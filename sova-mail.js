@@ -42,7 +42,7 @@ async function openWorkspace(){
  user=check(await db.auth.getUser()).user;isAdmin=Boolean(check(await db.rpc('sova_is_admin')));
  if(adminMode&&!isAdmin){say('У этого аккаунта нет прав администратора. Вернись в почту игрока.');return false}
  if(!adminMode&&isAdmin){location.replace('sova-mail.html?admin=1');return false}
- show('login',false);show('workspace');show('newTicket',!isAdmin);show('logout',isAdmin);show('stats',isAdmin);show('adminLink',!isAdmin);say('Почта подключена.');
+ show('login',false);show('workspace');show('newTicket',!isAdmin);show('logout',isAdmin);show('stats',isAdmin);show('adminLink',adminMode);say('Почта подключена.');
  await refresh();if(!isAdmin&&!tickets.length)newForm();setInterval(()=>{if(!document.hidden&&!busy)refresh().catch(error)},20000);return true
 }
 async function refresh(){
@@ -78,7 +78,7 @@ $('newForm').onsubmit=async e=>{e.preventDefault();if(busy||isAdmin)return;setBu
 $('replyForm').onsubmit=async e=>{e.preventDefault();if(busy||!active)return;setBusy(true);try{const body=$('replyBody').value.trim();if(!body)throw Error('empty');await send(active,body,fileList('replyFiles'));$('replyBody').value='';$('replyFiles').value='';$('replyPreview').replaceChildren();say('Сообщение отправлено.');await refresh()}catch(e){error(e)}finally{setBusy(false)}};
 $('ticketStatus').onchange=async()=>{if(busy||!isAdmin||!active)return;setBusy(true);try{check(await db.from('sova_tickets').update({status:$('ticketStatus').value}).eq('id',active));await refresh();say('Статус обновлён.')}catch(e){error(e)}finally{setBusy(false)}};
 async function init(){
- if(adminMode){$('heading').textContent='Кабинет SOVA';$('subtitle').textContent='Закрытые обращения и ответы игрокам';$('loginTitle').textContent='Вход администратора';show('playerHint',false);show('adminFields');$('email').required=true;$('password').required=true;$('loginButton').textContent='Войти';$('adminLink').href='sova-mail.html';$('adminLink').textContent='Почта игрока'}
+ if(adminMode){$('heading').textContent='Кабинет SOVA';$('subtitle').textContent='Закрытые обращения и ответы игрокам';$('loginTitle').textContent='Вход администратора';show('playerHint',false);show('adminFields');$('email').required=true;$('password').required=true;$('loginButton').textContent='Войти';show('adminLink');$('adminLink').href='sova-mail.html';$('adminLink').textContent='Почта игрока'}
  if(!cfg.enabled||!cfg.url||!cfg.publishableKey||!cfg.turnstileSiteKey){say('Совина почта ещё не подключена к базе данных.');return}
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url)||cfg.publishableKey.startsWith('sb_secret_'))throw Error('Unsafe config');
  await script('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:adminMode?'sova-mail-admin-v1':'sova-mail-player-v1',persistSession:true,autoRefreshToken:true}});
