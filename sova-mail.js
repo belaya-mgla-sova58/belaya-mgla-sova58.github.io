@@ -12,7 +12,32 @@ function fileList(id){const a=[...$(id).files];if(a.length>3||a.some(f=>!types[f
 function previews(id,out){const root=$(out);root.replaceChildren();let files;try{files=fileList(id)}catch{$(id).value='';say('До 3 изображений PNG, JPEG или WebP, каждое до 5 МБ.');return}for(const f of files){const img=el('img'),url=URL.createObjectURL(f);img.alt=f.name;img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url;root.append(img)}}
 function setBusy(v){busy=v;document.querySelectorAll('form button,#reload,#newTicket,#logout,#ticketStatus,.ticket').forEach(b=>b.disabled=v||b.id==='loginButton'&&!captchaToken)}
 function resetCaptcha(){captchaToken='';if(captchaWidget!==null)window.turnstile.reset(captchaWidget);$('loginButton').disabled=true}
-async function loadCaptcha(){await script('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit');await new Promise(ok=>window.turnstile.ready(ok));captchaWidget=window.turnstile.render('#captcha',{sitekey:cfg.turnstileSiteKey,callback:token=>{captchaToken=token;$('loginButton').disabled=busy},'expired-callback':()=>{captchaToken='';$('loginButton').disabled=true},'error-callback':()=>{captchaToken='';$('loginButton').disabled=true;say('Не удалось пройти проверку защиты от спама.')}})}
+function captchaError(code){
+ captchaToken='';$('loginButton').disabled=true;
+ const explanations={'110100':'Неверный Site Key.','110110':'Site Key не найден.','110200':'Домен портала не разрешён в Cloudflare.','200500':'Браузер или сеть блокируют окно проверки.','110600':'Время проверки истекло.'};
+ const clean=String(code||'').replace(/[^0-9]/g,'').slice(0,8);
+ say('Cloudflare: '+(explanations[clean]||'Проверка не завершена. Обнови страницу или попробуй другой браузер.')+(clean?' (код '+clean+')':''));
+ return true;
+}
+async function loadCaptcha(){
+ say('Загружается проверка Cloudflare…');
+ await new Promise((resolve,reject)=>{
+  let completed=false;
+  const finish=(err)=>{if(completed)return;completed=true;clearTimeout(timeout);if(err)reject(err);else resolve()};
+  const timeout=setTimeout(()=>finish(new Error('captcha_timeout')),20000);
+  window.sovaTurnstileReady=()=>finish();
+  const scriptEl=document.createElement('script');
+  scriptEl.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sovaTurnstileReady';
+  scriptEl.async=true;
+  scriptEl.onerror=()=>finish(new Error('captcha_script_blocked'));
+  document.head.append(scriptEl);
+ });
+ if(!window.turnstile||typeof window.turnstile.render!=='function')throw new Error('captcha_api_missing');
+ try{
+ captchaWidget=window.turnstile.render('#captcha',{sitekey:cfg.turnstileSiteKey,theme:'dark',size:'flexible',callback:token=>{captchaToken=token;$('loginButton').disabled=busy;say('Проверка пройдена. Можно войти.')},'expired-callback':()=>{captchaToken='';$('loginButton').disabled=true;say('Проверка истекла. Обнови страницу.')},'error-callback':captchaError});
+ }catch(e){console.error('Turnstile render:',e);throw new Error('captcha_render_failed')}
+ if(captchaWidget===undefined||captchaWidget===null)throw new Error('captcha_render_failed');
+}
 async function openWorkspace(){
  user=check(await db.auth.getUser()).user;isAdmin=Boolean(check(await db.rpc('sova_is_admin')));
  if(adminMode&&!isAdmin){say('У этого аккаунта нет прав администратора. Вернись в почту игрока.');return false}
@@ -57,7 +82,12 @@ async function init(){
  if(!cfg.enabled||!cfg.url||!cfg.publishableKey||!cfg.turnstileSiteKey){say('Совина почта ещё не подключена к базе данных.');return}
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url)||cfg.publishableKey.startsWith('sb_secret_'))throw Error('Unsafe config');
  await script('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:adminMode?'sova-mail-admin-v1':'sova-mail-player-v1',persistSession:true,autoRefreshToken:true}});
- show('disabled',false);const ses=check(await db.auth.getSession());if(ses.session&&await openWorkspace())return;show('login');await loadCaptcha();say('Пройди проверку для входа в почту.')
+ show('disabled',false);const ses=check(await db.auth.getSession());if(ses.session&&await openWorkspace())return;show('login');await loadCaptcha();if(!captchaToken&&$('status').textContent==='Загружается проверка Cloudflare…')say('Пройди проверку для входа в почту.')
 }
-init().catch(e=>{error(e);show('disabled')});
+init().catch(e=>{
+ console.error('Sova mail init:',e?.code||e?.message||'error');
+ const messages={captcha_timeout:'Cloudflare не ответил за 20 секунд. Проверь сеть или открой страницу в режиме инкогнито.',captcha_script_blocked:'Не загрузился скрипт Cloudflare. Проверь блокировщики и попробуй режим инкогнито.',captcha_api_missing:'Cloudflare загрузился, но API проверки недоступен.',captcha_render_failed:'Не удалось создать окно Cloudflare. Проверь Site Key и настройки виджета.'};
+ say(messages[e?.message]||'Ошибка подключения почты. Код: '+(e?.code||e?.name||'INIT'));
+ $('loginButton').disabled=true;
+});
 })();
