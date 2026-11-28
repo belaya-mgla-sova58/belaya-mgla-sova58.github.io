@@ -3,6 +3,7 @@ begin;
 create schema if not exists sova_private;
 revoke all on schema sova_private from public, anon, authenticated;
 create table sova_private.admins (user_id uuid primary key references auth.users(id) on delete cascade);
+alter table sova_private.admins enable row level security;
 revoke all on sova_private.admins from public, anon, authenticated;
 create function public.sova_is_admin() returns boolean language sql stable security definer set search_path = '' as $$
  select exists(select 1 from sova_private.admins where user_id = (select auth.uid()));
@@ -65,13 +66,13 @@ create policy sova_file_read on storage.objects for select to authenticated usin
  bucket_id='sova-mail' and exists(select 1 from public.sova_tickets t where t.id::text=(storage.foldername(name))[1])
 );
 -- Bound uploads per authenticated player independently of message creation.
-create function public.sova_upload_allowed() returns boolean language plpgsql volatile security definer set search_path='' as $
+create function public.sova_upload_allowed() returns boolean language plpgsql volatile security definer set search_path='' as $upload$
 begin
  if auth.uid() is null then return false; end if;
  if public.sova_is_admin() then return true; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(auth.uid()::text,2));
  return (select count(*) from storage.objects where bucket_id='sova-mail' and (storage.foldername(name))[2]=auth.uid()::text and created_at>now()-interval '24 hours') < 30;
-end;$;
+end;$upload$;
 revoke all on function public.sova_upload_allowed() from public, anon;
 grant execute on function public.sova_upload_allowed() to authenticated;
 create policy sova_file_upload on storage.objects for insert to authenticated with check (
