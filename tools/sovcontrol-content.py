@@ -143,12 +143,25 @@ try:
     d=json.loads(Path('search-index.json').read_text(encoding='utf-8'))
     items=d['items']+json.loads(Path('search-index-supplement.json').read_text(encoding='utf-8'))['items'];assert isinstance(items,list) and items,'Пустой индекс'
     seen=set()
+    seen_urls=set()
     for r in items:
         u=urlsplit(r.get('url',''));target=unquote(u.path).lstrip('/') or 'index.html'
         if u.netloc and u.netloc!='belaya-mgla-sova58.github.io':add('СовПоиск','review','search-index.json','external',r.get('url'));continue
         if target in banned or target not in tracked:add('СовПоиск','error','search-index.json','index-missing',target)
         if not r.get('title'):add('СовПоиск','error','search-index.json','title-empty',target)
-        if target in seen:add('СовПоиск','review','search-index.json','duplicate',target)
+        # A link to a specific guide section is a distinct, useful search result.
+        # Validate fragment existence; only repeat exact destinations are duplicates.
+        fragment=unquote(u.fragment)
+        key=(target,fragment)
+        if key in seen_urls:add('СовПоиск','review','search-index.json','duplicate',target+('#'+fragment if fragment else ''))
+        seen_urls.add(key)
+        if fragment:
+            try:
+                if target not in pages and target in tracked: pages[target]=read_page(target)
+                if target in pages and fragment not in pages[target].ids:
+                    add('СовПоиск','review','search-index.json','index-anchor',target+'#'+fragment)
+            except Exception as e:
+                add('СовПоиск','review','search-index.json','index-anchor-read',target)
         seen.add(target)
     for name in sorted(public-seen):add('СовПоиск','review',name,'index-coverage','Нет отдельной записи в индексе')
 except Exception as e:add('СовПоиск','error','search-index.json','invalid-index',e)
