@@ -1,0 +1,88 @@
+name: "🦉 СовКонтроль — адаптивные изображения главной"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sovcontrol-home-images.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Generate responsive images and validate quality
+        run: |
+          python - <<'PY'
+          import json,re,math
+          from pathlib import Path
+          from PIL import Image,ImageOps,ImageChops,ImageStat
+          records=[]
+          def candidate(source,width,quality=92):
+              p=Path(source); dst=p.with_name(p.stem+'-qa4-'+str(width)+'.webp')
+              with Image.open(p) as raw:
+                  im=ImageOps.exif_transpose(raw).convert('RGBA')
+                  icc=raw.info.get('icc_profile')
+              im.thumbnail((width,100000),Image.Resampling.LANCZOS)
+              args={'quality':quality,'method':6,'alpha_quality':100,'exact':True}
+              if icc:args['icc_profile']=icc
+              im.save(dst,'WEBP',**args)
+              with Image.open(dst) as raw: check=raw.convert('RGBA')
+              if im.size!=check.size:raise AssertionError(str(dst)+' dimensions')
+              assert not ImageChops.difference(im.getchannel('A'),check.getchannel('A')).getbbox(),str(dst)+' alpha'
+              rms=ImageStat.Stat(ImageChops.difference(im.convert('RGB'),check.convert('RGB'))).rms
+              mse=sum(x*x for x in rms)/3
+              psnr=99 if mse==0 else 10*math.log10(255*255/mse)
+              saving=1-dst.stat().st_size/p.stat().st_size
+              if psnr<35 or saving<.10:
+                  dst.unlink();print('SKIP',source,width,round(psnr,2),round(saving*100,1));return None
+              records.append({'source':source,'variant':str(dst),'size':list(im.size),'before':p.stat().st_size,'after':dst.stat().st_size,'psnr':round(psnr,2)})
+              return str(dst)
+          home=Path('index.html');s=home.read_text(encoding='utf-8')
+          # Preserve the approved artwork and original high-resolution source.
+          for width in (768,1280):
+              source='belaya_mgla_new_header_'+str(width)+'.jpg'
+              v=candidate(source,width)
+              if v:s=s.replace(source+'?v=gold-20261122',v)
+          # Width descriptors allow high-DPI screens to choose the right resolution.
+          for source in ['assets/whitefox-news-header-v447.webp','assets/creative-corner-header-v447.webp','assets/news-ru-selected-optimized.webp','assets/site-updates-banner-v1036.jpg']:
+              v480=candidate(source,480);v768=candidate(source,768)
+              if not v480 or not v768:continue
+              pat=r'(<img\b[^>]*\bsrc="'+re.escape(source)+r'")([^>]*>)'
+              replacement=r'\1 srcset="'+v480+' 480w, '+v768+' 768w, '+source+' 1280w" sizes="(max-width:820px) calc((100vw - 52px)/2), 380px"'+r'\2'
+              s,n=re.subn(pat,replacement,s,count=1)
+              assert n==1,source
+          home.write_text(s,encoding='utf-8')
+          # The 82–132px launcher does not need the full-size artwork. Keep full-size art for other uses.
+          source='assets/madam-ugu-branch-v682.webp'
+          v=candidate(source,400)
+          if v:
+              p=Path('madam-ugu-v655.js');t=p.read_text(encoding='utf-8')
+              old="src:'assets/madam-ugu-branch-v682.webp?v=682'"
+              assert old in t
+              p.write_text(t.replace(old,"src:'"+v+"'"),encoding='utf-8')
+              t=home.read_text(encoding='utf-8')
+              t=t.replace('madam-ugu-v655.js?v=960','madam-ugu-v655.js?v=961')
+              t=t.replace('owl-dismiss-v1097.js?v=1250','owl-dismiss-v1097.js?v=1251')
+              home.write_text(t,encoding='utf-8')
+          assert records
+          Path('tools/sovcontrol-home-images.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('HOME_IMAGE_RESULTS',json.dumps(records,ensure_ascii=False))
+          PY
+      - name: Check all local references
+        run: node scripts/static-links-audit-20261122.cjs
+      - name: Commit variants to review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html madam-ugu-v655.js tools/sovcontrol-home-images.json
+          git add -- ':(glob)**/*-qa4-*.webp'
+          git commit -m "Serve quality-checked responsive home thumbnails"
+          git push origin HEAD:refs/heads/sovcontrol-home-images-$GITHUB_RUN_ID
+          echo "HOME_IMAGES_BRANCH sovcontrol-home-images-$GITHUB_RUN_ID $(git rev-parse HEAD)"
