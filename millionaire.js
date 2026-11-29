@@ -18,7 +18,7 @@ function save(){try{localStorage.setItem(storeKey,JSON.stringify(db))}catch(e){s
 const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a};
 const hints={half:["50:50","Ледяное отсечение"],call:["☎","Звонок киту"],swap:["↻","Милость мадам Угу"],clue:["✦","Совина шпаргалка"]};
 let s=null,filter="newbie";
-const normalize=n=>n.trim().normalize("NFC").toLocaleLowerCase("ru");
+const normalize=n=>"nick:"+n.trim().normalize("NFC").toLocaleLowerCase("ru");
 function rank(n){const k=normalize(n),wins=Object.keys(MODES).filter(m=>db.records.some(r=>r.key===k&&r.mode===m&&r.won));if(wins.length===3)return ["chosen","♛","Избранник мадам Угу"];if(wins.includes("whale"))return ["gold","♛","Легенда Мглы"];if(wins.includes("experienced"))return ["silver","✦","Магистр Мглы"];if(wins.includes("newbie"))return ["ice","❄","Знаток Мглы"];return ["plain","","Без титула"]}
 function show(which){for(const id of ["lobby","game","result"])$(id).hidden=id!==which;$(which).focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}
 function say(t){$("owl-line").textContent=t}
