@@ -28,7 +28,7 @@ const category=r=>{const u=String(r.url||"").toLowerCase(),t=norm(r.title);
 const seeds=QUICK.map(([title,url])=>({title,url,desc:"Раздел портала",text:title+" "+url}));
 let dataPromise;
 function index(){
- if(!dataPromise)dataPromise=fetch("search-index.json?v=959",{cache:"force-cache"}).then(r=>r.ok?r.json():{items:[]}).then(v=>Array.isArray(v.items)?v.items:[]).catch(()=>[]);
+ if(!dataPromise)dataPromise=Promise.all(["search-index.json?v=1267","search-index-supplement.json?v=1"].map(url=>fetch(url,{cache:"no-store"}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]})))).then(parts=>parts.flatMap(v=>Array.isArray(v.items)?v.items:[]).filter(x=>!/(?:daily-chest|card-duel-58|guess-hero|owl-cafe)\.html(?:[?#]|$)/i.test(x.url||"")));
  return dataPromise;
 }
 function words(x){return norm(x).split(" ").filter(Boolean)}

@@ -10,7 +10,7 @@
  const owlWidth=82, owlHeight=82;
  let hiddenForThisPage=false;
  let owl=null, close=null, observer=null;
- let raf=0;
+ let raf=0,lastPosition='';
  function getHero(){
    return document.querySelector('.home-portal-hero-v1016') ||
           document.querySelector('.home-stamped-hero-v441');
@@ -35,12 +35,15 @@
    /* Original floating placement near the lower-right, not tied to the banner. */
    const overlayOpen=!!document.querySelector('#madamUguOverlayV720.is-open');
    if(overlayOpen){
+     lastPosition='';
      owl.style.setProperty('visibility','hidden','important');
      owl.style.setProperty('pointer-events','none','important');
      close.style.setProperty('visibility','hidden','important');
      close.style.setProperty('pointer-events','none','important');
      return;
    }
+   const key=[innerWidth,innerHeight,overlayOpen,hiddenForThisPage].join(':');
+   if(key===lastPosition)return;lastPosition=key;
    const left=Math.max(2,innerWidth-owlWidth-10);
    const bottomGap=innerHeight<570?165:216;
    const top=Math.max(4,innerHeight-owlHeight-bottomGap);
@@ -70,6 +73,7 @@
    const current=document.getElementById(owlId);
    if(!current || !getHero())return false;
    injectStyle();
+   if(owl!==current || !close || !close.isConnected)lastPosition='';
    owl=current;
    // Keep the popup trigger outside the hero's overflow:hidden clipping.
    if(owl.parentNode!==document.body)document.body.appendChild(owl);
@@ -95,15 +99,13 @@
    if(observer)observer.disconnect();
    observer=new MutationObserver(function(records){
      for(const record of records){
-       if(record.type==='childList'){
-         if(!owl || !owl.isConnected || !close || !close.isConnected || !getHero()){install();break;}
-       }
+       if(record.type==='childList' && (!owl || !owl.isConnected || !close || !close.isConnected)){install();break;}
      }
    });
    observer.observe(document.body,{childList:true,subtree:true});
    window.addEventListener('load',schedulePosition,{once:true});
    window.addEventListener('resize',schedulePosition,{passive:true});
-   window.addEventListener('scroll',schedulePosition,{passive:true});
+   // Fixed coordinates depend on the viewport, not scroll position.
    document.addEventListener('click',schedulePosition,{passive:true});
    setTimeout(function(){install();schedulePosition();},250);
  }

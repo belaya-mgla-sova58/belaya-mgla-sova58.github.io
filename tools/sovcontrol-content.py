@@ -16,9 +16,12 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.skip=0; self.text=[]; self.title=[]; self.in_title=False
         self.ids=[]; self.links=[]; self.data=[]; self.json_script=False; self.current=[]
-        self.h1=0; self.lang=''; self.meta={}; self.headers=[]
+        self.h1=0; self.lang=''; self.meta={}; self.headers=[]; self.prose=[]; self.segment=[]
+    def boundary(self):
+        if self.segment:self.prose.append(''.join(self.segment));self.segment=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag in ('title','head','body','main','section','article','div','p','h1','h2','h3','h4','h5','h6','nav','a','li','ul','ol','td','th','tr','button','summary','details','header','footer','br','hr','blockquote','script','style'):self.boundary()
         if tag=='html': self.lang=a.get('lang','')
         if a.get('id'): self.ids.append(a['id'])
         if tag=='a' and a.get('href'): self.links.append(a['href'])
@@ -30,6 +33,7 @@ class Page(HTMLParser):
             if tag=='script' and a.get('type')=='application/json':
                 self.json_script=True; self.current=[]
     def handle_endtag(self,tag):
+        if tag in ('title','head','body','main','section','article','div','p','h1','h2','h3','h4','h5','h6','nav','a','li','ul','ol','td','th','tr','button','summary','details','header','footer','br','hr','blockquote','script','style'):self.boundary()
         if tag=='title': self.in_title=False
         if tag in ('script','style'):
             self.skip=max(0,self.skip-1)
@@ -38,9 +42,9 @@ class Page(HTMLParser):
     def handle_data(self,data):
         if self.json_script:self.current.append(data)
         if self.in_title:self.title.append(data)
-        if not self.skip:self.text.append(data)
+        if not self.skip:self.text.append(data);self.segment.append(data)
 def read_page(path):
-    p=Page();p.feed(Path(path).read_text(encoding='utf-8'));return p
+    p=Page();p.feed(Path(path).read_text(encoding='utf-8'));p.boundary();return p
 import xml.etree.ElementTree as ET
 public=set()
 for node in ET.parse('sitemap.xml').getroot().iter():
@@ -60,8 +64,12 @@ for name in sorted(public):
     text=' '.join(p.text)
     if '\ufffd' in text:add('СовРедактор','error',name,'encoding','Символ замены Unicode')
     if re.search(r'\b(?:TODO|FIXME|Lorem ipsum|TBD)\b',text,re.I):add('СовРедактор','review',name,'placeholder','Возможный черновой текст')
-    for m in list(re.finditer(r'\b([А-Яа-яЁё]{4,})\s+\1\b',text,re.I))[:8]:
-        add('СовРедактор','review',name,'repeat',m.group(0))
+    # Compare within a continuous text block, not concatenated headings, cards, table cells or links.
+    for block in p.prose:
+        # Keep the deliberately repeated lyric in the author's story.
+        if name=='creative-boss-little-furnace.html':block=block.replace('пиво пиво пиво пиво','')
+        for m in re.finditer(r'\b([А-Яа-яЁё]{4,})\s+\1\b',block,re.I):
+            add('СовРедактор','review',name,'repeat',m.group(0)+' | '+block[max(0,m.start()-55):m.end()+55].strip())
     if not p.meta.get('description','').strip():add('СовПоиск','review',name,'description','Проверить описание')
     for h in p.links:
         u=urlsplit(h)
@@ -106,14 +114,14 @@ if chief:
         if b-a!=20 or actual!=expected or rows[b]['power_total']-rows[a]['power_total']!=816000:
             add('СовМатематик','error','chief-gear-calculator.html','control-C5-C6',actual)
     except Exception as e:add('СовМатематик','error','chief-gear-calculator.html','control-C5-C6',e)
-banned={'card-duel-58.html','guess-hero.html','owl-cafe.html'}
+banned={'card-duel-58.html','guess-hero.html','owl-cafe.html','daily-chest.html'}
 for name in sorted(banned&tracked):add('СовРевизор','error',name,'retired-game','Удалённая мини-игра вернулась')
 for name,p in pages.items():
     for href in p.links:
         if unquote(urlsplit(href).path).lstrip('/') in banned:add('СовПоиск','error',name,'retired-game-link',href)
 try:
     d=json.loads(Path('search-index.json').read_text(encoding='utf-8'))
-    items=d['items'];assert isinstance(items,list) and items,'Пустой индекс'
+    items=d['items']+json.loads(Path('search-index-supplement.json').read_text(encoding='utf-8'))['items'];assert isinstance(items,list) and items,'Пустой индекс'
     seen=set()
     for r in items:
         u=urlsplit(r.get('url',''));target=unquote(u.path).lstrip('/') or 'index.html'
