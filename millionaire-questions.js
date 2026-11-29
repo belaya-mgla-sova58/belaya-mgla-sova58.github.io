@@ -1,4 +1,4 @@
-/* Редакторская база: перед релизом требуется проверка локализации RU. Первый вариант правильный; клиент перемешивает варианты. */
+/* Редакторская база: перед релизом требуется проверка локализации RU и публикация дополненных гайдов. Первый вариант правильный; клиент перемешивает варианты. */
 window.MG_BANK = {
   "newbie": [
     {
@@ -12,7 +12,8 @@ window.MG_BANK = {
         "Обогреватель"
       ],
       "hint": "Главное здание управляет температурой и ограничивает уровни других зданий.",
-      "explain": ""
+      "explain": "",
+      "source": "buildings-before-fire.html"
     },
     {
       "id": "newbie-2",
@@ -25,20 +26,22 @@ window.MG_BANK = {
         "Наблюдательный пост"
       ],
       "hint": "Вспомни сооружение, связанное с поиском новых заданий на карте мира.",
-      "explain": ""
+      "explain": "",
+      "source": "beacon.html"
     },
     {
       "id": "newbie-3",
       "tier": 0,
       "q": "Как называется здание для лечения раненых войск?",
       "options": [
-        "Лазарет",
+        "Медпункт",
         "Госпиталь",
         "Лечебница",
         "Медицинский центр"
       ],
-      "hint": "В названии используется традиционный военный медицинский термин.",
-      "explain": ""
+      "hint": "Это медицинское здание для войск, а не для выживших.",
+      "explain": "",
+      "source": "buildings-before-fire.html"
     },
     {
       "id": "newbie-4",
@@ -51,7 +54,8 @@ window.MG_BANK = {
         "Дипломатический центр"
       ],
       "hint": "Это дипломатическое учреждение.",
-      "explain": ""
+      "explain": "",
+      "source": "buildings-before-fire.html"
     },
     {
       "id": "newbie-5",
@@ -64,7 +68,8 @@ window.MG_BANK = {
         "Резервный склад"
       ],
       "hint": "В интерфейсе используется короткое название.",
-      "explain": ""
+      "explain": "",
+      "source": "buildings-before-fire.html"
     },
     {
       "id": "newbie-6",
@@ -77,7 +82,8 @@ window.MG_BANK = {
         "Зал сражений"
       ],
       "hint": "Это отдельный соревновательный режим для героев.",
-      "explain": ""
+      "explain": "",
+      "source": "arena.html"
     },
     {
       "id": "newbie-7",
@@ -90,7 +96,8 @@ window.MG_BANK = {
         "Тренировочный лагерь"
       ],
       "hint": "В названии используется слово, связанное с обучением.",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "newbie-8",
@@ -103,12 +110,13 @@ window.MG_BANK = {
         "Солнечный дворец"
       ],
       "hint": "Вспомни объект, захват которого позволяет назначить президента.",
-      "explain": ""
+      "explain": "",
+      "source": "castle.html"
     },
     {
       "id": "newbie-9",
       "tier": 0,
-      "q": "Как называется основная премиальная валюта игры?",
+      "q": "Какая универсальная валюта используется для покупок и развития в игре?",
       "options": [
         "Алмазы",
         "Самоцветы",
@@ -116,7 +124,8 @@ window.MG_BANK = {
         "Кристаллы"
       ],
       "hint": "Это драгоценные камни, которые используются в магазине.",
-      "explain": ""
+      "explain": "",
+      "source": "resources.html"
     },
     {
       "id": "newbie-10",
@@ -129,7 +138,8 @@ window.MG_BANK = {
         "Легион"
       ],
       "hint": "Слово обозначает союз.",
-      "explain": ""
+      "explain": "",
+      "source": "alliance.html"
     },
     {
       "id": "newbie-11",
@@ -142,12 +152,13 @@ window.MG_BANK = {
         "Тактический центр"
       ],
       "hint": "Это здание отвечает за организацию совместных атак.",
-      "explain": ""
+      "explain": "",
+      "source": "buildings-before-fire.html"
     },
     {
       "id": "newbie-12",
       "tier": 1,
-      "q": "Как называется сильный зверь на мировой карте, для победы над которым собирают рейд?",
+      "q": "Как называется сильный зверь на мировой карте, на которого собирают рейд, не считая призванных Криптидов?",
       "options": [
         "Полярный ужас",
         "Арктический ужас",
@@ -155,7 +166,8 @@ window.MG_BANK = {
         "Полярный кошмар"
       ],
       "hint": "Это противник, которого атакуют совместно, а не одиночным маршем.",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "newbie-13",
@@ -168,7 +180,8 @@ window.MG_BANK = {
         "Джеронимо"
       ],
       "hint": "Её фрагменты можно получить в специальном событии охоты.",
-      "explain": ""
+      "explain": "",
+      "source": "hero-gina.html"
     },
     {
       "id": "newbie-14",
@@ -181,7 +194,8 @@ window.MG_BANK = {
         "Приключение Джины"
       ],
       "hint": "В названии события отражена история героини.",
-      "explain": ""
+      "explain": "",
+      "source": "ginas-revenge.html"
     },
     {
       "id": "newbie-15",
@@ -194,7 +208,8 @@ window.MG_BANK = {
         "Жетоны героев"
       ],
       "hint": "Их можно собирать по частям.",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "newbie-16",
@@ -207,7 +222,8 @@ window.MG_BANK = {
         "Яростная Джо"
       ],
       "hint": "Это событие альянса с повторяющимися атаками на города.",
-      "explain": ""
+      "explain": "",
+      "source": "crazy-joe.html"
     },
     {
       "id": "newbie-17",
@@ -220,7 +236,8 @@ window.MG_BANK = {
         "Битва за металлургию"
       ],
       "hint": "Название связано с производством отливок.",
-      "explain": ""
+      "explain": "",
+      "source": "foundry.html"
     },
     {
       "id": "newbie-18",
@@ -233,7 +250,8 @@ window.MG_BANK = {
         "Железо"
       ],
       "hint": "Вспомни ресурс лесопилки.",
-      "explain": ""
+      "explain": "",
+      "source": "hero-eugene.html"
     },
     {
       "id": "newbie-19",
@@ -246,7 +264,8 @@ window.MG_BANK = {
         "14"
       ],
       "hint": "Учебный лагерь появляется до доступа к снаряжению героев.",
-      "explain": ""
+      "explain": "",
+      "source": "buildings-before-fire.html"
     },
     {
       "id": "newbie-20",
@@ -259,7 +278,8 @@ window.MG_BANK = {
         "7"
       ],
       "hint": "Учитываются несколько героев с наиболее высокими уровнями.",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "newbie-21",
@@ -272,12 +292,13 @@ window.MG_BANK = {
         "Клорис"
       ],
       "hint": "Его имя напоминает английское название кузнеца.",
-      "explain": ""
+      "explain": "",
+      "source": "hero-smith.html"
     },
     {
       "id": "newbie-22",
       "tier": 2,
-      "q": "Какие навыки героев используются на Арене?",
+      "q": "Какие навыки героев используются на обычной Арене с пятью героями?",
       "options": [
         "Навыки освоения",
         "Навыки экспедиции",
@@ -285,7 +306,8 @@ window.MG_BANK = {
         "Только эксклюзивные навыки"
       ],
       "hint": "Здесь сражаются герои, а не армия.",
-      "explain": ""
+      "explain": "",
+      "source": "arena.html"
     },
     {
       "id": "newbie-23",
@@ -298,7 +320,8 @@ window.MG_BANK = {
         "17"
       ],
       "hint": "Снаряжение героев открывается раньше снаряжения губернатора.",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "newbie-24",
@@ -311,7 +334,8 @@ window.MG_BANK = {
         "Ни один тип войск"
       ],
       "hint": "Это бойцы среднего ряда.",
-      "explain": ""
+      "explain": "",
+      "source": "troops.html"
     },
     {
       "id": "newbie-25",
@@ -324,7 +348,8 @@ window.MG_BANK = {
         "49"
       ],
       "hint": "Лагерь не использует среднее значение уровней инструкторов.",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     }
   ],
   "experienced": [
@@ -339,12 +364,13 @@ window.MG_BANK = {
         "Горная гиена"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-2",
       "tier": 0,
-      "q": "Как называется питомец, восстанавливающий выносливость губернатора?",
+      "q": "Как называется питомец, восстанавливающий энергию губернатора?",
       "options": [
         "Арктический волк",
         "Морозный волк",
@@ -352,7 +378,8 @@ window.MG_BANK = {
         "Полярный волк"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-3",
@@ -365,7 +392,8 @@ window.MG_BANK = {
         "Пещерный тапир"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-4",
@@ -378,7 +406,8 @@ window.MG_BANK = {
         "Ахмос"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "hero-flint.html"
     },
     {
       "id": "experienced-5",
@@ -391,7 +420,8 @@ window.MG_BANK = {
         "Пятому"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "hero-mia.html"
     },
     {
       "id": "experienced-6",
@@ -404,7 +434,8 @@ window.MG_BANK = {
         "Со-Юн"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "hero-lynn.html"
     },
     {
       "id": "experienced-7",
@@ -417,7 +448,8 @@ window.MG_BANK = {
         "Сибилль"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "expert-cyrille-preview.html"
     },
     {
       "id": "experienced-8",
@@ -430,7 +462,8 @@ window.MG_BANK = {
         "Хольмар"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "arena.html"
     },
     {
       "id": "experienced-9",
@@ -443,7 +476,8 @@ window.MG_BANK = {
         "Агнета"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "expert-agnes-preview.html"
     },
     {
       "id": "experienced-10",
@@ -456,7 +490,8 @@ window.MG_BANK = {
         "24"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "experienced-11",
@@ -469,7 +504,8 @@ window.MG_BANK = {
         "Здоровье и смертоносность"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "experienced-12",
@@ -482,7 +518,8 @@ window.MG_BANK = {
         "27"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "experienced-13",
@@ -495,7 +532,8 @@ window.MG_BANK = {
         "Рух-колосс"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-14",
@@ -508,7 +546,8 @@ window.MG_BANK = {
         "Арктический примат"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-15",
@@ -521,7 +560,8 @@ window.MG_BANK = {
         "Каменный носорог"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-16",
@@ -534,7 +574,8 @@ window.MG_BANK = {
         "Орихард"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "frostfire-mine.html"
     },
     {
       "id": "experienced-17",
@@ -547,12 +588,13 @@ window.MG_BANK = {
         "Пять"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "experienced-18",
       "tier": 1,
-      "q": "Что происходит с войсками, потерянными на поле боя Битвы за литейную, после завершения события?",
+      "q": "Что происходит с войсками, пострадавшими на поле боя Битвы за литейную, после завершения события?",
       "options": [
         "Полностью восстанавливаются",
         "Возвращаются частично",
@@ -560,7 +602,8 @@ window.MG_BANK = {
         "Отправляются в Вербовочный центр"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "foundry.html"
     },
     {
       "id": "experienced-19",
@@ -573,7 +616,8 @@ window.MG_BANK = {
         "Валериана"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "experts.html"
     },
     {
       "id": "experienced-20",
@@ -586,7 +630,8 @@ window.MG_BANK = {
         "Фабрицио"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "experts.html"
     },
     {
       "id": "experienced-21",
@@ -599,7 +644,8 @@ window.MG_BANK = {
         "Метки природы"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "experienced-22",
@@ -612,7 +658,8 @@ window.MG_BANK = {
         "Камни обогащения"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "experienced-23",
@@ -625,7 +672,8 @@ window.MG_BANK = {
         "Митрал"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "experienced-24",
@@ -638,7 +686,8 @@ window.MG_BANK = {
         "Редкое"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "experienced-25",
@@ -651,7 +700,8 @@ window.MG_BANK = {
         "Боевой настрой"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "winter-siege.html"
     },
     {
       "id": "experienced-26",
@@ -664,7 +714,8 @@ window.MG_BANK = {
         "Ожидания в стартовой зоне"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "frostfire-mine.html"
     },
     {
       "id": "experienced-27",
@@ -677,7 +728,8 @@ window.MG_BANK = {
         "Провизия"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "experienced-28",
@@ -690,7 +742,8 @@ window.MG_BANK = {
         "В государстве с наименьшей общей мощью"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "svs.html"
     },
     {
       "id": "experienced-29",
@@ -703,7 +756,8 @@ window.MG_BANK = {
         "35 минут"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "bear.html"
     },
     {
       "id": "experienced-30",
@@ -716,7 +770,8 @@ window.MG_BANK = {
         "Бальдор"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "experts.html"
     }
   ],
   "whale": [
@@ -731,7 +786,8 @@ window.MG_BANK = {
         "6"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "whale-2",
@@ -744,12 +800,13 @@ window.MG_BANK = {
         "Навык более редкого героя"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "whale-3",
       "tier": 0,
-      "q": "При равном уровне учитываемого навыка какого участника рейда выберет система?",
+      "q": "При равном уровне первого экспедиционного навыка кому обычно отдаётся приоритет в наборе бонусов рейда?",
       "options": [
         "Присоединившегося раньше",
         "Имеющего больше войск",
@@ -757,7 +814,8 @@ window.MG_BANK = {
         "Имеющего более высокий уровень Топки"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "whale-4",
@@ -770,7 +828,8 @@ window.MG_BANK = {
         "Только навыки героя в первой ячейке"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "whale-5",
@@ -783,7 +842,8 @@ window.MG_BANK = {
         "Её бонус будет действовать только на собственные войска"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     },
     {
       "id": "whale-6",
@@ -796,7 +856,8 @@ window.MG_BANK = {
         "Смертоносность"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "whale-7",
@@ -809,7 +870,8 @@ window.MG_BANK = {
         "Усиление 90, ковка 10"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "whale-8",
@@ -822,7 +884,8 @@ window.MG_BANK = {
         "Четыре"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "whale-9",
@@ -835,7 +898,8 @@ window.MG_BANK = {
         "На обычной точке за пределами территории альянса"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pet-musk-ox.html"
     },
     {
       "id": "whale-10",
@@ -848,7 +912,8 @@ window.MG_BANK = {
         "15 минут"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pet-cave-hyena.html"
     },
     {
       "id": "whale-11",
@@ -861,12 +926,13 @@ window.MG_BANK = {
         "Смертоносность"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "whale-12",
       "tier": 1,
-      "q": "При достижении какого уровня хотя бы одного талисмана открывается обмен материалов талисманов?",
+      "q": "При достижении какого уровня хотя бы одного талисмана открывается обмен материалов талисманов, если эта механика уже доступна в государстве?",
       "options": [
         "11",
         "10",
@@ -874,7 +940,8 @@ window.MG_BANK = {
         "13"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "whale-13",
@@ -887,7 +954,8 @@ window.MG_BANK = {
         "Топка 22, снаряжение 22"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "whale-14",
@@ -900,12 +968,13 @@ window.MG_BANK = {
         "Головной убор и кольцо"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "governor.html"
     },
     {
       "id": "whale-15",
       "tier": 1,
-      "q": "Какие характеристики войск повышает эксклюзивное снаряжение героя своими основными командными бонусами?",
+      "q": "Какие характеристики соответствующего типа войск повышает эксклюзивное снаряжение мифического героя своими командными бонусами?",
       "options": [
         "Здоровье и смертоносность",
         "Атаку и защиту",
@@ -913,7 +982,8 @@ window.MG_BANK = {
         "Защиту и смертоносность"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "whale-16",
@@ -926,7 +996,8 @@ window.MG_BANK = {
         "Здоровье"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pet-cave-lion.html"
     },
     {
       "id": "whale-17",
@@ -939,7 +1010,8 @@ window.MG_BANK = {
         "Гигантского оленя"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "whale-18",
@@ -952,7 +1024,8 @@ window.MG_BANK = {
         "Саблезубого тигра"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pets.html"
     },
     {
       "id": "whale-19",
@@ -965,7 +1038,8 @@ window.MG_BANK = {
         "Скорость обучения"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "pet-snow-leopard.html"
     },
     {
       "id": "whale-20",
@@ -978,7 +1052,8 @@ window.MG_BANK = {
         "Четыре"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "gear.html"
     },
     {
       "id": "whale-21",
@@ -991,7 +1066,8 @@ window.MG_BANK = {
         "Усиления смертоносности войск"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "whale-22",
@@ -1004,7 +1080,8 @@ window.MG_BANK = {
         "Четыре"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "whale-23",
@@ -1017,7 +1094,8 @@ window.MG_BANK = {
         "По средней мощи зарегистрированных игроков"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "whale-24",
@@ -1030,7 +1108,8 @@ window.MG_BANK = {
         "8 минут"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "whale-25",
@@ -1043,7 +1122,8 @@ window.MG_BANK = {
         "Отряд перемещается между сооружениями"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "whale-26",
@@ -1056,7 +1136,8 @@ window.MG_BANK = {
         "6 минут"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "frostfire-mine.html"
     },
     {
       "id": "whale-27",
@@ -1069,7 +1150,8 @@ window.MG_BANK = {
         "Обычное усиление скорости марша в дикой местности"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "frostfire-mine.html"
     },
     {
       "id": "whale-28",
@@ -1082,7 +1164,8 @@ window.MG_BANK = {
         "Удерживать залежь не менее пяти минут"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "frostfire-mine.html"
     },
     {
       "id": "whale-29",
@@ -1095,7 +1178,8 @@ window.MG_BANK = {
         "Игрок, дольше всех удерживавший замок"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "castle.html"
     },
     {
       "id": "whale-30",
@@ -1108,12 +1192,13 @@ window.MG_BANK = {
         "Легиона с наибольшей мощью"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "canyon-clash.html"
     },
     {
       "id": "whale-31",
       "tier": 3,
-      "q": "Государство проиграло СВС и осталось без президента. Кто выполняет президентские обязанности во время трансфера?",
+      "q": "Государство осталось без президента после СВС. Кто первоначально выполняет президентские обязанности при переносе, если руководство ещё никому не передано?",
       "options": [
         "Последний президент своего государства",
         "Лидер сильнейшего альянса",
@@ -1121,7 +1206,8 @@ window.MG_BANK = {
         "Самый сильный игрок государства"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "state-transfer.html"
     },
     {
       "id": "whale-32",
@@ -1134,7 +1220,8 @@ window.MG_BANK = {
         "Уменьшатся только за счёт распущенных войск"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "state-transfer.html"
     },
     {
       "id": "whale-33",
@@ -1147,7 +1234,8 @@ window.MG_BANK = {
         "Превращаются в ресурсные предметы"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "state-transfer.html"
     },
     {
       "id": "whale-34",
@@ -1160,7 +1248,8 @@ window.MG_BANK = {
         "Персональное приглашение"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "state-transfer.html"
     },
     {
       "id": "whale-35",
@@ -1173,7 +1262,8 @@ window.MG_BANK = {
         "Влияет при поражении в обоих этапах"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "state-transfer.html"
     },
     {
       "id": "whale-36",
@@ -1186,7 +1276,8 @@ window.MG_BANK = {
         "Войска и стандартный бонус атаки участника"
       ],
       "hint": "",
-      "explain": ""
+      "explain": "",
+      "source": "heroes.html"
     }
   ],
   "final": [
@@ -1201,7 +1292,8 @@ window.MG_BANK = {
         "Характеристики участника с наибольшей суммарной мощью размещённых войск"
       ],
       "hint": "",
-      "explain": "В гарнизоне источником основных оборонительных бонусов становится участник с наибольшими бонусами характеристик."
+      "explain": "В гарнизоне источником основных оборонительных бонусов становится участник с наибольшими бонусами характеристик.",
+      "source": "castle.html"
     },
     {
       "id": "final-2",
@@ -1214,7 +1306,8 @@ window.MG_BANK = {
         "Увеличивается количество целей каждого выстрела"
       ],
       "hint": "",
-      "explain": "При длительном удержании башни интервал между её атаками сокращается."
+      "explain": "При длительном удержании башни интервал между её атаками сокращается.",
+      "source": "castle.html"
     },
     {
       "id": "final-3",
@@ -1227,7 +1320,8 @@ window.MG_BANK = {
         "Только поражения при повторной атаке залежи"
       ],
       "hint": "",
-      "explain": "Учитываются неудачные атаки на залежи, занятые игроками или NPC."
+      "explain": "Учитываются неудачные атаки на залежи, занятые игроками или NPC.",
+      "source": "frostfire-mine.html"
     },
     {
       "id": "final-4",
@@ -1240,7 +1334,8 @@ window.MG_BANK = {
         "Только если герой находится в первой ячейке"
       ],
       "hint": "",
-      "explain": "Общие навыки экспедиции не требуют наличия соответствующего герою типа войск."
+      "explain": "Общие навыки экспедиции не требуют наличия соответствующего герою типа войск.",
+      "source": "heroes.html"
     }
   ]
 };
