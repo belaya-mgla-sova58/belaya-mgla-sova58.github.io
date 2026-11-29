@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Read-only content/data/search audit. Editorial heuristics are review, not factual verdicts."""
+import collections, json, re, subprocess, datetime
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+ROOT=Path.cwd()
+OUT=ROOT/'sovcontrol-report'/'content'
+OUT.mkdir(parents=True,exist_ok=True)
+tracked=set(subprocess.check_output(['git','ls-files','-z']).decode().split('\0'))
+findings=[]
+def add(module,level,file,code,detail):
+    findings.append(dict(module=module,level=level,file=str(file),code=code,detail=str(detail)))
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip=0; self.text=[]; self.title=[]; self.in_title=False
+        self.ids=[]; self.links=[]; self.data=[]; self.json_script=False; self.current=[]
+        self.h1=0; self.lang=''; self.meta={}; self.headers=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='html': self.lang=a.get('lang','')
+        if a.get('id'): self.ids.append(a['id'])
+        if tag=='a' and a.get('href'): self.links.append(a['href'])
+        if tag=='meta' and a.get('name'): self.meta[a['name'].lower()]=a.get('content','')
+        if tag=='h1': self.h1+=1
+        if tag=='title': self.in_title=True
+        if tag in ('script','style'):
+            self.skip+=1
+            if tag=='script' and a.get('type')=='application/json':
+                self.json_script=True; self.current=[]
+    def handle_endtag(self,tag):
+        if tag=='title': self.in_title=False
+        if tag in ('script','style'):
+            self.skip=max(0,self.skip-1)
+            if tag=='script' and self.json_script:
+                self.data.append(''.join(self.current)); self.json_script=False
+    def handle_data(self,data):
+        if self.json_script:self.current.append(data)
+        if self.in_title:self.title.append(data)
+        if not self.skip:self.text.append(data)
+def read_page(path):
+    p=Page();p.feed(Path(path).read_text(encoding='utf-8'));return p
+import xml.etree.ElementTree as ET
+public=set()
+for node in ET.parse('sitemap.xml').getroot().iter():
+    if node.tag.endswith('}loc') or node.tag=='loc':
+        u=urlsplit(node.text or '')
+        if u.netloc=='belaya-mgla-sova58.github.io': public.add(unquote(u.path).lstrip('/') or 'index.html')
+pages={}
+for name in sorted(public):
+    if name not in tracked or not Path(name).is_file():
+        add('СовРевизор','error',name,'sitemap-missing','Нет файла из sitemap');continue
+    try: p=read_page(name);pages[name]=p
+    except Exception as e:
+        add('СовРедактор','error',name,'parse',e);continue
+    if not p.lang.startswith('ru'):add('СовРедактор','review',name,'lang',p.lang or 'нет lang')
+    for k,n in collections.Counter(p.ids).items():
+        if n>1:add('СовРевизор','review',name,'duplicate-id',f'{k}: {n}')
+    text=' '.join(p.text)
+    if '\ufffd' in text:add('СовРедактор','error',name,'encoding','Символ замены Unicode')
+    if re.search(r'\b(?:TODO|FIXME|Lorem ipsum|TBD)\b',text,re.I):add('СовРедактор','review',name,'placeholder','Возможный черновой текст')
+    for m in list(re.finditer(r'\b([А-Яа-яЁё]{4,})\s+\1\b',text,re.I))[:8]:
+        add('СовРедактор','review',name,'repeat',m.group(0))
+    if not p.meta.get('description','').strip():add('СовПоиск','review',name,'description','Проверить описание')
+    for h in p.links:
+        u=urlsplit(h)
+        if u.scheme or u.netloc or not u.fragment:continue
+        target=unquote(u.path).lstrip('/') or name
+        if target==name and unquote(u.fragment) not in p.ids:
+            add('СовПоиск','review',name,'anchor',h)
+    for raw in p.data:
+        try: d=json.loads(raw)
+        except Exception as e:add('СовЭксперт','error',name,'invalid-json',e);continue
+        if not isinstance(d,dict) or 'records' not in d:continue
+        rows=d['records']
+        if not isinstance(rows,list):add('СовЭксперт','error',name,'records-type','records должен быть массивом');continue
+        ids=[r.get('id') for r in rows if isinstance(r,dict)]
+        if len(set(ids))!=len(ids) or None in ids:add('СовЭксперт','error',name,'record-id','Пропущенные или повторные ID')
+        groups=collections.defaultdict(list)
+        for r in rows:
+            if not isinstance(r,dict):add('СовЭксперт','error',name,'record','Некорректная запись');continue
+            groups[r.get('kind')].append(r)
+            for k,v in (r.get('cost') or {}).items():
+                if type(v) not in (int,float) or v<0:add('СовМатематик','error',name,'negative-cost',f"{r.get('id')}: {k}")
+            if not r.get('source_url'):add('СовЭксперт','review',name,'source-missing',r.get('id'))
+        for kind,rs in groups.items():
+            orders=[r.get('order') for r in rs]
+            if orders!=list(range(1,len(rs)+1)):add('СовЭксперт','error',name,'sequence',f'{kind}: нарушен порядок')
+            for field in ('power_total','stat_total_percent'):
+                vals=[r.get(field) for r in rs]
+                if all(type(x) in (int,float) for x in vals) and any(b<a for a,b in zip(vals,vals[1:])):
+                    add('СовЭксперт','review',name,'nonmonotonic',f'{kind}: {field}')
+            pending=sum(r.get('ru_specific_verified') is not True for r in rs)
+            if pending:add('СовЭксперт','review',name,'ru-verification',f'{kind}: {pending}/{len(rs)} записей не подтверждены в RU')
+# Independently maintained controls from previous verified aggregate; not a new RU certification.
+chief=pages.get('chief-gear-calculator.html')
+if chief:
+    try:
+        d=next(json.loads(x) for x in chief.data if '"records"' in x)
+        rows=[r for r in d['records'] if r['kind']=='gear']
+        a=next(i for i,r in enumerate(rows) if r['label_ru']=='Красное С5 · этап 0')
+        b=next(i for i,r in enumerate(rows) if r['label_ru']=='Красное С6 · этап 0')
+        actual={k:sum(r['cost'].get(k,0) for r in rows[a+1:b+1]) for k in ('alloy','polishing_solution','design_plans','lunar_amber')}
+        expected={'alloy':1000000,'polishing_solution':9900,'design_plans':1650,'lunar_amber':260}
+        if b-a!=20 or actual!=expected or rows[b]['power_total']-rows[a]['power_total']!=816000:
+            add('СовМатематик','error','chief-gear-calculator.html','control-C5-C6',actual)
+    except Exception as e:add('СовМатематик','error','chief-gear-calculator.html','control-C5-C6',e)
+banned={'card-duel-58.html','guess-hero.html','owl-cafe.html'}
+for name in sorted(banned&tracked):add('СовРевизор','error',name,'retired-game','Удалённая мини-игра вернулась')
+for name,p in pages.items():
+    for href in p.links:
+        if unquote(urlsplit(href).path).lstrip('/') in banned:add('СовПоиск','error',name,'retired-game-link',href)
+try:
+    d=json.loads(Path('search-index.json').read_text(encoding='utf-8'))
+    items=d['items'];assert isinstance(items,list) and items,'Пустой индекс'
+    seen=set()
+    for r in items:
+        u=urlsplit(r.get('url',''));target=unquote(u.path).lstrip('/') or 'index.html'
+        if u.netloc and u.netloc!='belaya-mgla-sova58.github.io':add('СовПоиск','review','search-index.json','external',r.get('url'));continue
+        if target in banned or target not in tracked:add('СовПоиск','error','search-index.json','index-missing',target)
+        if not r.get('title'):add('СовПоиск','error','search-index.json','title-empty',target)
+        if target in seen:add('СовПоиск','review','search-index.json','duplicate',target)
+        seen.add(target)
+    for name in sorted(public-seen):add('СовПоиск','review',name,'index-coverage','Нет отдельной записи в индексе')
+except Exception as e:add('СовПоиск','error','search-index.json','invalid-index',e)
+summary={'pages':len(pages),'errors':sum(x['level']=='error' for x in findings),'review':sum(x['level']=='review' for x in findings),'modules':dict(collections.Counter(x['module'] for x in findings))}
+(OUT/'results.json').write_text(json.dumps({'summary':summary,'findings':findings},ensure_ascii=False,indent=2),encoding='utf-8')
+lines=['# СовКонтроль: данные, тексты, поиск','',f"Страниц: {summary['pages']}; ошибок: {summary['errors']}; на ручную проверку: {summary['review']}.",'','Замечания review не означают ошибку игры; RU-сверка и орфография требуют редактора.','']
+for module,count in summary['modules'].items():
+    lines.append(f'- {module}: {count}')
+for x in findings[:100]:lines.append(f"- [{x['level']}] {x['module']} / {x['file']}: {x['code']} — {x['detail']}")
+(OUT/'summary.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+print('CONTENT_TOTAL',json.dumps(summary,ensure_ascii=False))
+for x in findings:
+    if x['level']=='error':print('CONTENT_ERROR',json.dumps(x,ensure_ascii=False))
+if summary['errors']:raise SystemExit(1)
