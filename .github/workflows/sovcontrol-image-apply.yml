@@ -1,0 +1,98 @@
+name: "🦉 СовКонтроль — безопасная оптимизация изображений"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sovcontrol-image-apply.yml'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Validate approved candidates and rewrite only live image references
+        run: |
+          python - <<'PY'
+          import json,subprocess,re,math
+          from pathlib import Path
+          from PIL import Image,ImageOps,ImageChops,ImageStat
+          tracked=[Path(x) for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x]
+          refs=[p for p in tracked if p.is_file() and p.suffix.lower() in ('.html','.css','.js','.json') and not p.parts[0] in ('tools','scripts','security','.github') and p.stat().st_size<20_000_000]
+          texts={p:p.read_text(encoding='utf-8',errors='strict') for p in refs}
+          lossless=[
+            'assets/bear-hunt-cosmic-v1195.png','assets/catalog-mythril.png','assets/cosmic-nebula-frame-v438.png',
+            'assets/elena-autumn-maple-banner.png','assets/home-hero-official-v406.png','assets/snowy-owl-feather-v44.png',
+            'assets/tundra-trade-route-approved-2172x724.png','assets/Космический поединок в снежной арене.png'
+          ]+[str(p) for p in tracked if p.name.startswith('sova-chief-') and p.name.endswith('-v1223.png')]
+          lossy=[
+            'assets/alliance-championship-cosmic-v1198.jpg','assets/alliance-mobilization-cosmic-v1199.jpg',
+            'assets/brothers-in-arms-cosmic-v1205.jpg','assets/canyon-clash-cosmic-v1208.jpg','assets/castle-cosmic-v1206.jpg',
+            'assets/creative-corner-art-v330.jpg','assets/dreams-approved-2172x724.webp','assets/endless-trial-approved-2172x724.jpg',
+            'assets/fishing-tournament-approved-2172x724.webp','assets/forts-cosmic-v1204.jpg','assets/foundry-cosmic-v1203.jpg',
+            'assets/frostfire-mine-cosmic-v1200.jpg','assets/gina-revenge-cosmic-v1209.jpg','assets/mercenary-prestige-cosmic-v1210.jpg',
+            'assets/snowplow-approved-2172x724.webp','assets/state-power-approved-2172x724.webp','assets/svs-battle-siege-approved-2172x724.webp',
+            'assets/svs-prep-approved-2172x724.webp','assets/winter-siege-cosmic-v1207.jpg','belaya_mgla_new_header_2048.jpg'
+          ]
+          results=[]
+          for name in dict.fromkeys(lossless+lossy):
+              p=Path(name)
+              if not p.is_file():continue
+              pat=re.compile(r'(?<![\w.-])'+re.escape(p.name)+r'(?=[\s\x22\x27\x29\x3f\x23,<>]|$)')
+              users=[f for f,s in texts.items() if pat.search(s)]
+              if not users:continue
+              dst=p.with_name(p.stem+'-sovcontrol-v1.webp')
+              if dst.exists():continue
+              with Image.open(p) as src:
+                  if getattr(src,'n_frames',1)!=1:continue
+                  im=ImageOps.exif_transpose(src).convert('RGBA')
+                  icc=src.info.get('icc_profile')
+              exact=name in lossless
+              args={'lossless':True,'exact':True,'method':5} if exact else {'quality':92,'method':5,'alpha_quality':100,'exact':True}
+              if icc:args['icc_profile']=icc
+              im.save(dst,'WEBP',**args)
+              with Image.open(dst) as src: converted=src.convert('RGBA')
+              if im.size!=converted.size or ImageChops.difference(im.getchannel('A'),converted.getchannel('A')).getbbox():
+                  dst.unlink();continue
+              diff=ImageChops.difference(im,converted)
+              pixel_equal=diff.getbbox(alpha_only=False) is None
+              rms=ImageStat.Stat(ImageChops.difference(im.convert('RGB'),converted.convert('RGB'))).rms
+              mse=sum(x*x for x in rms)/3
+              psnr=99 if mse==0 else 10*math.log10(255*255/mse)
+              saving=1-dst.stat().st_size/p.stat().st_size
+              # For icons use exact pixels, for visually reviewed banners also require high PSNR.
+              if (exact and not pixel_equal) or (not exact and (psnr<36 or saving<.20)) or saving<.10:
+                  dst.unlink();print('SKIP',name,round(psnr,2),round(saving*100,1));continue
+              for f in users:texts[f]=pat.sub(dst.name,texts[f])
+              results.append({'source':name,'new':str(dst),'references':len(users),'before':p.stat().st_size,'after':dst.stat().st_size,'pixel_equal':pixel_equal,'psnr':round(psnr,2)})
+              print('OPTIMIZED',json.dumps(results[-1],ensure_ascii=False))
+          for f,s in texts.items():
+              if s!=f.read_text(encoding='utf-8'):f.write_text(s,encoding='utf-8')
+          # Original files are deliberately retained for rollback. New URLs use WebP extensions.
+          report=Path('tools/sovcontrol-image-applied.json')
+          report.write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('IMAGE_APPLY_TOTAL',len(results),sum(r['before']-r['after'] for r in results))
+          assert results,'No valid referenced candidates'
+          PY
+      - name: Verify local image and link references
+        run: node scripts/static-links-audit-20261122.cjs
+      - name: Commit verified assets to review branch (main unchanged)
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          git add -- ':(glob)**/*-sovcontrol-v1.webp' tools/sovcontrol-image-applied.json
+          git diff --cached --stat
+          git commit -m "Optimize reviewed portal assets with quality and reference checks"
+          branch="sovcontrol-images-$GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/"$branch"
+          echo "IMAGE_BRANCH $branch $(git rev-parse HEAD)"
+          echo "## Verified image candidates" >> "$GITHUB_STEP_SUMMARY"
+          echo "Review branch: $branch. Originals retained; main remains unchanged until reviewed." >> "$GITHUB_STEP_SUMMARY"
