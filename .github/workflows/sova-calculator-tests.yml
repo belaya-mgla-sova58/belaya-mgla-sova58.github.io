@@ -14,7 +14,7 @@ permissions:
 jobs:
   calculators:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -150,18 +150,74 @@ jobs:
               choose(page,"#ecXpRedTo",100)
               assert number(page,"#ecXpRedNeed")==502000
               assert number(page,"#ecXpTotalNeed")==575320
+          def bear_extended(page):
+              bear(page)
+              # Exact balanced allocations, including capacity and surplus.
+              for cap, marches, scale in [(100,1,1),(1000,3,3),(10000,5,7)]:
+                  choose(page,"#mc",marches)
+                  fill(page,"#cap",cap)
+                  total=cap*scale
+                  for selector,value in [("#inf",total//10),("#lan",total*3//10),("#mar",total*6//10)]:
+                      fill(page,selector,value)
+                  page.locator("#calc").click()
+                  assert number(page,"#all")==total
+                  used=number(page,"#used")
+                  assert used==min(total,cap*marches)
+                  assert number(page,"#leftover")==total-used
+          def essence_extended(page):
+              essence(page)
+              # Independent arithmetic from the fixed control totals.
+              for qty in [1,2,3]:
+                  choose(page,"#ecXpQuantity",qty)
+                  assert number(page,"#ecXpGoldNeed")==73320*qty
+                  assert number(page,"#ecXpRedNeed")==502000*qty
+                  assert number(page,"#ecXpTotalNeed")==575320*qty
+              choose(page,"#ecXpQuantity",1)
+              choose(page,"#ecXpRedEnabled",0)
+              for stock in [0,1,73149,73150,73151,1000000000]:
+                  fill(page,"#ecXpStock",stock)
+                  assert number(page,"#ecXpMissing")==max(0,73320-170-stock)
+              for stock in [-1,0]:
+                  fill(page,"#ecXpStock",stock)
+                  assert number(page,"#ecXpMissing")==73150
+          def furnace_extended(page):
+              furnace(page)
+              for level in range(20,30):
+                  choose(page,"#calcFrom",level)
+                  choose(page,"#calcTo",level+1)
+                  for selector in ["#curEmbassy","#curResearch","#curInfantry","#curMarksman","#curLancer"]:
+                      choose(page,selector,level)
+                  for selector in ["#totalMeat","#totalWood","#totalCoal","#totalIron"]:
+                      assert number(page,selector)>0
+              choose(page,"#calcFrom",30)
+              for selector in ["#totalMeat","#totalWood","#totalCoal","#totalIron"]:
+                  assert number(page,selector)==0
+          def fire_extended(page):
+              fire(page)
+              for owned in [0,1,1000000000,-1]:
+                  fill(page,"#refineOwned",owned)
+                  assert number(page,"#refineNeed")==max(0,number(page,"#fRefined")-max(0,owned))
+          def chief_extended(page):
+              chief(page)
+              # Every charm slot must remain reachable through the UI.
+              for i in range(18):
+                  slot=page.locator("#slots button").nth(i)
+                  expect(slot).to_be_visible()
+                  expect(slot).to_be_enabled()
+                  slot.click()
+              expect(page.locator("#charmTab")).to_have_attribute("aria-selected","true")
           cases=[
-              ("bear","bear-helper.html",bear),
-              ("furnace","furnace-calculator.html",furnace),
-              ("fire","fire-furnace-calculator.html",fire),
-              ("chief","chief-gear-calculator.html",chief),
-              ("essence","essence-mithril-calculator.html",essence),
+              ("bear","bear-helper.html",bear_extended),
+              ("furnace","furnace-calculator.html",furnace_extended),
+              ("fire","fire-furnace-calculator.html",fire_extended),
+              ("chief","chief-gear-calculator.html",chief_extended),
+              ("essence","essence-mithril-calculator.html",essence_extended),
           ]
           with sync_playwright() as pw:
               browser=pw.chromium.launch()
               for name,path,test in cases:
-                  for device,viewport in [("desktop",{"width":1366,"height":900}),("mobile",{"width":390,"height":844})]:
-                      context=browser.new_context(viewport=viewport, is_mobile=device=="mobile", has_touch=device=="mobile", device_scale_factor=1, locale="ru-RU")
+                  for device,viewport in [("desktop",{"width":1366,"height":900}),("mobile",{"width":390,"height":844}),("small-mobile",{"width":320,"height":720}),("tablet",{"width":768,"height":1024}),("wide",{"width":1920,"height":1080})]:
+                      context=browser.new_context(viewport=viewport, is_mobile=device in ("mobile","small-mobile","tablet"), has_touch=device in ("mobile","small-mobile","tablet"), device_scale_factor=1, locale="ru-RU")
                       # Keep tests deterministic and avoid external analytics traffic.
                       context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
                       page=context.new_page()
@@ -177,7 +233,7 @@ jobs:
                           test(page)
                           width=page.evaluate("({scroll:document.documentElement.scrollWidth, viewport:document.documentElement.clientWidth})")
                           if width["scroll"]>width["viewport"]+8:
-                              row["notes"].append(f"Horizontal overflow: {width}")
+                              raise AssertionError(f"Horizontal overflow: {width}")
                           assert not errors, "JavaScript: "+"; ".join(errors)
                       except Exception:
                           row["status"]="FAIL"
