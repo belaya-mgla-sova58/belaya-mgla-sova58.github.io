@@ -247,9 +247,21 @@ for(const [mode,m] of Object.entries(MODES)){const r=records.filter(x=>x.mode===
 const owlNode=$("achievement-owl"),owlKey=key+"|"+count;if(owlNode.dataset.owlKey!==owlKey){owlNode.dataset.owlKey=owlKey;owlNode.textContent=pickOwl("achievement"+count)}
 }
 
+let ratingScope="global",ratingRequest=0,ratingAbort=null;
+function ratingRows(records,global){const list=$("rating-list");list.replaceChildren();if(!records.length){list.append(el("p","muted",global?"В этом режиме пока нет подтверждённых результатов.":"Здесь появятся первые результаты на этом устройстве."));return}
+records.forEach((r,i)=>{const status=global?r.rank:rank(r.nick),place=global?r.place:i+1,row=el("div","rank-row"+(place<=3?" top-three":"")),person=el("div","rank-person"),name=el("span","nick "+status[0],r.nick);setRoyalNick(name,r.nick,status[0]);person.append(name,el("small","muted",status[2]));row.append(el("b","rank-place",String(place)),person,el("div","rank-score",fmt(r.cash)+" 💎"),el("small","muted",r.correct+"/"+MODES[r.mode].n+" · "+time(r.elapsed)));list.append(row)})}
 function renderRating(){renderAchievements();const tabs=$("rating-tabs");tabs.replaceChildren();for(const [k,m] of Object.entries(MODES)){const b=el("button","tab"+(k===filter?" selected":"") ,m.name);b.type="button";b.setAttribute("aria-pressed",String(k===filter));b.onclick=()=>{filter=k;renderRating()};tabs.append(b)}
-const list=$("rating-list");list.replaceChildren();const records=db.records.filter(r=>r.mode===filter).sort(better);if(!records.length){list.append(el("p","muted","Здесь появятся первые результаты на этом устройстве."));return}
-records.forEach((r,i)=>{const status=rank(r.nick),row=el("div","rank-row"),person=el("div","rank-person"),name=el("span","nick "+status[0],(status[1]?status[1]+" ":"")+r.nick);setRoyalNick(name,r.nick,status[0]);person.append(name,el("small","muted",status[2]));row.append(el("b","rank-place",String(i+1)),person,el("div","rank-score",fmt(r.cash)+" 💎"),el("small","muted",r.correct+"/"+MODES[r.mode].n+" · "+time(r.elapsed)));list.append(row)})}
+const global=ratingScope==="global",request=++ratingRequest,mode=filter;if(ratingAbort)ratingAbort.abort();ratingAbort=null;
+for(const [id,on] of [["rating-global",global],["rating-local",!global]]){$(id).className="tab"+(on?" selected":"");$(id).setAttribute("aria-pressed",String(on))}
+$("rating-list").replaceChildren();$("rating-refresh").hidden=!global||!window.MGLeaderboard?.configured();$("rating-status").textContent="";
+if(!global){$("rating-description").textContent="Локальные рекорды этого браузера. Они не входят в общий рейтинг.";ratingRows(db.records.filter(r=>r.mode===mode).sort(better),false);return}
+$("rating-description").textContent="Общий рейтинг: до 50 подтверждённых результатов в каждом режиме. Победа, выигрыш, верные ответы, затем время.";
+if(!window.MGLeaderboard?.configured()){$("rating-status").textContent="Общий рейтинг готовится к подключению. Пока можно посмотреть результаты на этом устройстве.";return}
+$("rating-status").textContent="Загружаем общий рейтинг…";ratingAbort=new AbortController();const timer=setTimeout(()=>controller.abort(),10000),controller=ratingAbort;
+window.MGLeaderboard.load(mode,controller.signal).then(result=>{if(request!==ratingRequest||ratingScope!=="global"||filter!==mode)return;if(result.status!=="ready"){$("rating-status").textContent="Общий рейтинг пока отключён.";return}$("rating-status").textContent="Обновлено: "+result.rows.length+" результатов";ratingRows(result.rows,true)}).catch(()=>{if(request!==ratingRequest)return;$("rating-status").textContent="Не удалось загрузить общий рейтинг. Попробуй обновить или открой локальные рекорды."}).finally(()=>{clearTimeout(timer);if(ratingAbort===controller)ratingAbort=null})}
+$("rating-global").onclick=()=>{ratingScope="global";renderRating()};
+$("rating-local").onclick=()=>{ratingScope="local";renderRating()};
+$("rating-refresh").onclick=()=>renderRating();
 $("review-errors").onclick=()=>renderReview(false);$("review-all").onclick=()=>renderReview(true);
 $("confirm").onclick=answer;$("next").onclick=()=>{if(!s||!s.locked||s.done)return;if(s.selected!==0){finish(false,guaranteed(),s.i);return}if(s.i+1===s.m.n){finish(true,1000000,s.m.n);return}s.i++;renderQuestion();announceQuestion();$("question").focus()};$("cash").onclick=()=>{if(s&&!s.locked&&!s.done&&window.confirm("Забрать "+fmt(actual())+" виртуальных алмазов и закончить игру?"))finish(false,actual(),s.i,"cash")};
 $("exit").onclick=()=>{if(s&&!s.done&&!window.confirm("Покинуть игру без сохранения текущего результата?"))return;s=null;show("lobby");renderRating()};
