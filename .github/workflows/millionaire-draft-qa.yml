@@ -1,0 +1,35 @@
+name: "СовКонтроль: Миллионер Мглы (черновик)"
+on:
+  push:
+    branches: [millionaire-mgla-draft]
+    paths:
+      - 'millionaire*.js'
+      - 'millionaire.html'
+      - 'assets/millionaire/**'
+      - 'tools/millionaire-*'
+      - '.github/workflows/millionaire-draft-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: millionaire-draft-qa
+  cancel-in-progress: true
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: UI logic regression
+        run: node tools/millionaire-sovcontrol.mjs
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mg-qa" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/mg-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser regression on local files and simulated server
+        env:
+          NODE_PATH: ${{ runner.temp }}/mg-qa/node_modules
+        run: node tools/millionaire-browser-qa.cjs
