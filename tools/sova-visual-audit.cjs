@@ -201,6 +201,8 @@ function report(){
   try{
     await Promise.all(Array.from({length:3},async()=>{while(next<urls.length){const url=urls[next++];const r=await inspect(browser,url);results.push(r);console.log(device,results.length+'/'+urls.length,url,r.status,r.findings.length);}}));
     comparePair();report();
+    const totals={};for(const r of results)for(const f of r.findings)totals[f.code]=(totals[f.code]||0)+1;
+    console.log('VISUAL_TOTAL',JSON.stringify({device,pages:results.length,total:Object.values(totals).reduce((a,b)=>a+b,0),categories:totals}));
     if(!results.some(r=>r.status==='incomplete')){fs.rmSync(baseline,{recursive:true,force:true});fs.renameSync(current,baseline);}
     if(results.some(r=>r.status==='incomplete'))process.exitCode=1;
   }finally{await browser.close()}
