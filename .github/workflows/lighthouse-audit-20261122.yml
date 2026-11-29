@@ -40,6 +40,30 @@ jobs:
           if [ -z "$CHROME" ]; then echo "No installed Chrome binary"; exit 1; fi
           "$CHROME" --version
           echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+      - name: Wait for the checked-out release on GitHub Pages
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib,urllib.request,time,os
+          from pathlib import Path
+          base='https://belaya-mgla-sova58.github.io/'
+          files=['index.html','calculators.html','chief-gear-calculator.html','site-home-v995.css','madam-ugu-v655.js']
+          expected={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in files}
+          for n in range(60):
+              mismatch=[]
+              for p,h in expected.items():
+                  try:
+                      url=base+p+'?sovcontrol-release='+os.environ['GITHUB_SHA']+'-'+str(n)
+                      r=urllib.request.Request(url,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(r,timeout=12) as response: actual=hashlib.sha256(response.read()).hexdigest()
+                      if actual!=h:mismatch.append(p)
+                  except Exception:mismatch.append(p)
+              if not mismatch:
+                  print('LIVE_RELEASE_VERIFIED',os.environ['GITHUB_SHA']);break
+              print('Awaiting matching published files:',', '.join(mismatch),flush=True)
+              time.sleep(8)
+          else:raise SystemExit('Published files do not match checkout; refuse stale performance measurement')
+          PY
       - name: Measure 3 published pages on simulated mobile and desktop
         shell: bash
         run: |
@@ -52,7 +76,7 @@ jobs:
               opts=()
               if [ "$device" = desktop ]; then opts+=(--preset=desktop); fi
               echo "LIGHTHOUSE_CHECK $name $device"
-              node ./node_modules/lighthouse/cli/index.js "$base/$file" \
+              node ./node_modules/lighthouse/cli/index.js "$base/$file?sovcontrol-release=$GITHUB_SHA" \
                 --output=json --output-path="lighthouse-audit-output/$name-$device.json" \
                 --only-categories=performance,accessibility,seo --max-wait-for-load=45000 \
                 --chrome-flags="--headless --no-sandbox --disable-gpu --disable-dev-shm-usage" \
