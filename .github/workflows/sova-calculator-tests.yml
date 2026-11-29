@@ -152,18 +152,65 @@ jobs:
               assert number(page,"#ecXpTotalNeed")==575320
           def bear_extended(page):
               bear(page)
-              # Exact balanced allocations, including capacity and surplus.
-              for cap, marches, scale in [(100,3,1),(1000,3,3),(10000,5,7)]:
-                  choose(page,"#mc",marches)
-                  fill(page,"#cap",cap)
-                  total=cap*scale
-                  for selector,value in [("#inf",total//10),("#lan",total*3//10),("#mar",total*6//10)]:
+              # Fixed independent examples: 10/30/60, three 1000-capacity marches.
+              # Keep: identical marches. Fill: maximum total. Priority: first full.
+              choose(page,"#mc",3)
+              fill(page,"#cap",1000)
+              cases=[
+                  ("keep",(300,900,1800),3000,[(100,300,600)]*3),
+                  ("keep",(100,300,600),999,None),
+                  ("keep",(0,0,0),0,None),
+                  ("fill",(0,900,1800),2700,None),
+                  ("fill",(700,2100,4200),3000,None),
+                  ("priority",(100,300,600),1000,[(100,300,600),(0,0,0),(0,0,0)]),
+                  ("priority",(200,600,1200),2000,[(100,300,600),(50,150,300),(50,150,300)]),
+              ]
+              # For 100/300/600, 333 per march rounds to 33/100/200;
+              # the exact maximum is 333 each.
+              for policy,army,wanted,exact_rows in cases:
+                  choose(page,"#distribution",policy)
+                  for selector,value in zip(["#inf","#lan","#mar"],army):
                       fill(page,selector,value)
                   page.locator("#calc").click()
-                  assert number(page,"#all")==total
+                  total=sum(army)
                   used=number(page,"#used")
-                  assert used==min(total,cap*marches)
+                  assert number(page,"#all")==total
+                  assert used==wanted, f"{policy} {army}: used {used}, expected {wanted}"
                   assert number(page,"#leftover")==total-used
+                  cards=page.locator("#marches .march")
+                  if total==0:
+                      expect(cards).to_have_count(0)
+                      continue
+                  expect(cards).to_have_count(3)
+                  actual=[]
+                  for i in range(3):
+                      values=cards.nth(i).locator(".troop b")
+                      expect(values).to_have_count(3)
+                      actual.append(tuple(int(re.sub(r"\\s+","",v)) for v in values.all_text_contents()))
+                  assert all(0<=sum(row)<=1000 and min(row)>=0 for row in actual)
+                  assert sum(map(sum,actual))==used
+                  assert all(sum(row[i] for row in actual)<=army[i] for i in range(3))
+                  if policy=="keep": assert actual[0]==actual[1]==actual[2]
+                  if policy=="fill": assert used==min(total,3000)
+                  if exact_rows is not None: assert actual==exact_rows, f"{policy}: {actual} != {exact_rows}"
+              # Check all legal march counts with an exactly balanced stock.
+              choose(page,"#distribution","keep")
+              for marches in range(3,9):
+                  choose(page,"#mc",marches)
+                  for selector,value in zip(["#inf","#lan","#mar"],[100*marches,300*marches,600*marches]):
+                      fill(page,selector,value)
+                  page.locator("#calc").click()
+                  assert number(page,"#used")==1000*marches
+                  assert number(page,"#leftover")==0
+              # Invalid troop counts must never produce a numerical plan.
+              for invalid in [-1,1000000001]:
+                  fill(page,"#inf",invalid)
+                  page.locator("#calc").click()
+                  expect(page.locator("#used")).to_have_text("—")
+                  expect(page.locator("#marches .march")).to_have_count(0)
+              fill(page,"#inf",800)
+              page.locator("#calc").click()
+              assert number(page,"#used")==8000
           def essence_extended(page):
               essence(page)
               # Independent arithmetic from the fixed control totals.
