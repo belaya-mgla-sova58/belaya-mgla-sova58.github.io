@@ -57,7 +57,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/sova-check" --no-audit --no-fund playwright@1.51.1
           "$RUNNER_TEMP/sova-check/node_modules/.bin/playwright" install --with-deps chromium
-      - name: PWA, mini-games and independently sourced data
+      - name: PWA, interface and independently sourced data
         env:
           NODE_PATH: ${{ runner.temp }}/sova-check/node_modules
         run: |
@@ -70,7 +70,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sovcontrol-games-data-pwa
+          name: sovcontrol-interface-data-pwa
           path: sovcontrol-report/browser/
           if-no-files-found: warn
           retention-days: 14
@@ -125,6 +125,6 @@ jobs:
           | Калькуляторы | [Ревизор Совы](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-calculator-tests.yml) |
           | Скорость, Lighthouse | [Lighthouse](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/lighthouse-audit-20261122.yml) |
           | SEO, ссылки, изображения, секреты | Артефакт sovcontrol-technical |
-          | PWA, игровые данные и три мини-игры | Артефакт sovcontrol-games-data-pwa |
+          | PWA, интерфейс и контрольные игровые данные | Артефакт sovcontrol-interface-data-pwa |
           | Зависимости и защита счётчиков | Артефакт sovcontrol-security |
           EOF

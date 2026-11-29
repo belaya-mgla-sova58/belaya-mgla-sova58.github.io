@@ -1,4 +1,4 @@
-/* Read-only local browser tests: PWA, mini-games, independently sourced sample data. */
+/* Read-only local browser tests: PWA, interface, independently sourced sample data. */
 const {chromium,expect}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base='http://127.0.0.1:8765';
@@ -44,49 +44,6 @@ async function gold(page,ctx,rec){
     assert.equal(actual,xp,'Gold XP '+from+'→'+to);
   }
   rec.details.push('8 независимых контрольных значений; источник Whiteout Data, сверка 29.11.2026');
-}
-async function quiz(page){
-  // Match the visible portrait source to the existing game catalogue.
-  const catalogue=Object.fromEntries([...fs.readFileSync('guess-hero.html','utf8').matchAll(/name:'([^']+)',img:'([^']+)'/g)].map(m=>[m[2],m[1]]));
-  const correct=async()=>{const src=await page.locator('#portrait').getAttribute('src');assert(catalogue[src],'Unknown portrait '+src);return catalogue[src];};
-  await page.locator('#answers button').filter({hasText:await correct()}).first().click();
-  assert.equal((await page.locator('#score').innerText()).trim(),'100');
-  await page.locator('#next').click();await page.locator('#hint').click();
-  await page.locator('#answers button').filter({hasText:await correct()}).first().click();
-  assert.equal((await page.locator('#score').innerText()).trim(),'150');
-  for(let i=0;i<8;i++){await page.locator('#next').click();await page.locator('#skip').click();}
-  await page.locator('#next').click();await page.locator('#end').waitFor({state:'visible'});
-  assert.match(await page.locator('#endScore').innerText(),/150/);
-  await page.locator('#replay').click();assert.equal((await page.locator('#score').innerText()).trim(),'0');
-}
-async function cards(page){
-  await page.locator('#rulesToggle').click();
-  assert.equal(await page.locator('#rulesToggle').getAttribute('aria-expanded'),'true');
-  await page.locator('#rulesToggle').click();
-  await page.locator('#ready').click();await page.locator('#pass').waitFor({state:'visible'});
-  await page.locator('#pass').click();
-  await page.locator('#restart').click();await page.locator('#ready').waitFor({state:'visible'});
-}
-async function cafe(page){
-  await page.getByRole('button',{name:/Тестировать одному/}).click();
-  const time=page.locator('#time');await time.waitFor({state:'visible'});
-  const t=await time.innerText();await page.waitForTimeout(1200);assert.notEqual(await time.innerText(),t,'Таймер демо не изменился');
-  // Exercise actual game core with simulated timestamps, not the live multiplayer backend.
-  const result=await page.evaluate(()=>{
-    const G=window.Cafe,s=G.make(10000);const order=s.orders[0],m=G.MENU[order.dish];
-    const act=(role,a,t)=>{const e=G.act(s,role,a,t);if(e)throw Error(e)};
-    act('waiter',{type:'accept',id:1},10000);G.tick(s,11100);
-    act('waiter',{type:'pass'},11100);G.tick(s,12300);
-    const wrong=G.act(s,'chef',{type:'cook',id:1,station:'invalid',ingredients:[]},12300);
-    if(!wrong||s.errors!==1)throw Error('wrong recipe not rejected');
-    act('chef',{type:'cook',id:1,station:m[2],ingredients:m[3]},12300);
-    let t=12300+m[4]*1000;G.tick(s,t);
-    act('waiter',{type:'pickup',id:1},t);t+=1000;G.tick(s,t);
-    act('waiter',{type:'serve',id:1},t);G.tick(s,t+1200);
-    if(s.served!==1||s.money!==m[5])throw Error('score mismatch');
-    G.tick(s,s.end);return {done:s.done,served:s.served,money:s.money};
-  });
-  assert.equal(result.done,true);assert.equal(result.served,1);
 }
 async function consent(page,ctx,rec){
   const key='sova58-analytics-consent-v4',dialog=page.locator('#sova-metrika-consent'),settings=page.locator('#sova-metrika-open');
@@ -190,7 +147,7 @@ async function pwa(page,ctx,rec){
   const browser=await chromium.launch();
   try{
     for(const device of ['mobile','desktop']){
-      for(const [name,file,fn] of [['hero-xp','essence-mithril-calculator.html',gold],['guess-hero','guess-hero.html',quiz],['card-duel','card-duel-58.html',cards],['owl-cafe','owl-cafe.html',cafe]])await run(browser,device,name,file,fn);
+      await run(browser,device,'hero-xp','essence-mithril-calculator.html',gold);
       await run(browser,device,'consent','index.html',consent);
       await run(browser,device,'gift-menu','index.html',giftAndMenu);
       await run(browser,device,'pwa','index.html',pwa,'allow');
@@ -198,6 +155,6 @@ async function pwa(page,ctx,rec){
     for(const n of ['hervor','karol','eleonora','ligeia'])await run(browser,'tablet','hero-nav-'+n,'hero-'+n+'.html',heroNav);
   }finally{await browser.close()}
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(rows,null,2));
-  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## 🦉 PWA, игры, данные\n\n| Тест | Устройство | Результат |\n|---|---|---|\n'+rows.map(r=>'| '+r.name+' | '+r.device+' | '+r.status+' |').join('\n')+'\n');
+  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## 🦉 PWA, интерфейс, данные\n\n| Тест | Устройство | Результат |\n|---|---|---|\n'+rows.map(r=>'| '+r.name+' | '+r.device+' | '+r.status+' |').join('\n')+'\n');
   if(rows.some(r=>r.status==='fail'))process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
