@@ -86,6 +86,7 @@ function scan(){
       const b=rects[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;
       const fixed=el=>{for(let p=el;p&&p!==document.body;p=p.parentElement){if(['fixed','sticky'].includes(getComputedStyle(p).position))return p;}return null;};
       const fa=fixed(a.el),fb=fixed(b.el);if(!!fa!==!!fb)continue; // Ordinary content passes under persistent navigation while scrolling.
+      // A sticky wrapper around a normal in-flow link is not a second fixed bar. Confirm by an independent scroll/hit test below for hero navigation.
       if(a.r.bottom<0||b.r.top>innerHeight)continue;
       if(a.el.closest('[role=dialog],dialog')!==b.el.closest('[role=dialog],dialog'))continue;
       const x=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),y=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);

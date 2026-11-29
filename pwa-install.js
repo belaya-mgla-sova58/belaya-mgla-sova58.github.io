@@ -1,7 +1,12 @@
 (function(){
   'use strict';
   if('serviceWorker' in navigator){
-    window.addEventListener('load',function(){navigator.serviceWorker.register('./service-worker.js?v=1226',{updateViaCache:'none'}).catch(function(){});},{once:true});
+    var registerWorker=function(){navigator.serviceWorker.register('./service-worker.js?v=1226',{updateViaCache:'none'}).catch(function(){});};
+    window.addEventListener('load',function(){
+      // Avoid competing with the first rendering tasks on the home page.
+      if(document.body.classList.contains('is-home-route')&&'requestIdleCallback' in window)window.requestIdleCallback(registerWorker,{timeout:1500});
+      else registerWorker();
+    },{once:true});
   }
   if(document.body&&document.body.classList.contains('is-experts-route')&&!document.querySelector('.expert-category-v781')&&!location.pathname.endsWith('/expert-generations.html')&&!location.pathname.endsWith('expert-generations.html')){
     var heading=document.querySelector('.page-heading-v424');

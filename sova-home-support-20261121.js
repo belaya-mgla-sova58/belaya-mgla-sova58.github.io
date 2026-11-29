@@ -23,7 +23,12 @@ function init(){
     #sovaSupportLayer{padding:12px max(10px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))!important;}
     #sovaSupportLayer .sova-support-dialog{max-height:calc(100dvh - 26px - env(safe-area-inset-bottom,0px))!important;overscroll-behavior:contain;}
   }
-  #sovaSupportLayer[hidden]{display:none!important}
+  #sovaSupportLayer[hidden],#sovaSupportLayer:not([open]){display:none!important}
+  #sovaSupportLayer{margin:0!important;border:0!important;background:transparent!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow:hidden!important}
+  #sovaSupportLayer::backdrop{background:transparent}
+  #sovaSupportLayer .sova-support-dialog{z-index:1!important}
+  #sovaSupportLayer .sova-support-close{z-index:2!important;touch-action:manipulation;pointer-events:auto!important}
+  html body.is-home-route:has(#sovaSupportLayer[open]) :is(#madamUguLauncherV720,#bmOwlDismissV1097,#madamUguCloseLauncherV720){visibility:hidden!important;pointer-events:none!important}
   #sovaSupportLayer{position:fixed!important;inset:0!important;z-index:2147482000!important;display:grid!important;place-items:center!important;padding:16px!important;font:400 14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif!important;color:#f3e9ee!important;box-sizing:border-box!important}
   #sovaSupportLayer *,#sovaSupportLayer *::before,#sovaSupportLayer *::after{box-sizing:border-box}
   #sovaSupportLayer .sova-support-shade{position:absolute;inset:0;background:rgba(11,8,16,.65);backdrop-filter:blur(4px);cursor:pointer}
@@ -126,11 +131,14 @@ function init(){
   const desktop=matchMedia('(min-width:821px)');
   const place=()=>{const destination=desktop.matches?document.body:(document.querySelector('.home-portal-hero-v1016')||hero);if(button.parentElement!==destination)destination.append(button)};
   place();desktop.addEventListener('change',place);
-  const layer=document.createElement('div');layer.id='sovaSupportLayer';layer.hidden=true;
-  layer.innerHTML=`<div class="sova-support-shade" data-sova-close></div><section role="dialog" aria-modal="true" aria-labelledby="sovaSupportTitle" class="sova-support-dialog"><button class="sova-support-close" type="button" aria-label="Закрыть окошко" data-sova-close>×</button><img class="sova-support-owl" src="${OWL_SRC}" alt="Милая белая сова с подарком"><div class="sova-support-kicker">🦉 Маленькая совиная просьба</div><h2 class="sova-support-title" id="sovaSupportTitle">Сова не кит,<br><span>но тоже любит подарочки</span> 💜</h2><p>До китовых запасов мне далеко, зато энтузиазма хоть отбавляй! 😂</p><p>Если вдруг захотите порадовать Сову подарочком в игре, буду очень рада! 💜</p><div class="sova-support-id"><div class="sova-support-id-label">🎁 Мой игровой ID</div><div class="sova-support-id-row"><span class="sova-support-id-num">${GAME_ID}</span><button type="button" class="sova-support-copy" id="sovaSupportCopy">⧉ Копировать</button></div><div class="sova-support-status" role="status" aria-live="polite" id="sovaSupportStatus"></div></div><p class="sova-support-aside">Сова, конечно, птица гордая… но от маленькой порции доната крылья не отвалятся! 😏✨</p><div class="sova-support-thanks">Спасибо каждому за поддержку! ❤️</div></section>`;
+  const layer=document.createElement('dialog');layer.id='sovaSupportLayer';layer.hidden=true;layer.setAttribute('aria-labelledby','sovaSupportTitle');
+  layer.innerHTML=`<div class="sova-support-shade" data-sova-close></div><section class="sova-support-dialog"><button class="sova-support-close" type="button" aria-label="Закрыть окошко" data-sova-close>×</button><img class="sova-support-owl" src="${OWL_SRC}" alt="Милая белая сова с подарком"><div class="sova-support-kicker">🦉 Маленькая совиная просьба</div><h2 class="sova-support-title" id="sovaSupportTitle">Сова не кит,<br><span>но тоже любит подарочки</span> 💜</h2><p>До китовых запасов мне далеко, зато энтузиазма хоть отбавляй! 😂</p><p>Если вдруг захотите порадовать Сову подарочком в игре, буду очень рада! 💜</p><div class="sova-support-id"><div class="sova-support-id-label">🎁 Мой игровой ID</div><div class="sova-support-id-row"><span class="sova-support-id-num">${GAME_ID}</span><button type="button" class="sova-support-copy" id="sovaSupportCopy">⧉ Копировать</button></div><div class="sova-support-status" role="status" aria-live="polite" id="sovaSupportStatus"></div></div><p class="sova-support-aside">Сова, конечно, птица гордая… но от маленькой порции доната крылья не отвалятся! 😏✨</p><div class="sova-support-thanks">Спасибо каждому за поддержку! ❤️</div></section>`;
   document.body.append(layer);
-  const close=()=>{layer.hidden=true;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});};
-  const open=()=>{layer.hidden=false;button.setAttribute('aria-expanded','true');layer.querySelector('.sova-support-close').focus({preventScroll:true});};
+  const reset=()=>{layer.hidden=true;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});};
+  const close=()=>{if(layer.open)layer.close();reset();};
+  const open=()=>{if(layer.open)return;layer.hidden=false;layer.showModal();button.setAttribute('aria-expanded','true');layer.querySelector('.sova-support-close').focus({preventScroll:true});};
+  layer.addEventListener('cancel',e=>{e.preventDefault();close()});
+  layer.addEventListener('close',()=>{if(!layer.open)reset()});
   button.addEventListener('click',()=>layer.hidden?open():close());
   layer.querySelectorAll('[data-sova-close]').forEach(el=>el.addEventListener('click',close));
   document.addEventListener('keydown',e=>{if(layer.hidden)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const focusables=Array.from(layer.querySelectorAll('button'));if(e.shiftKey&&document.activeElement===focusables[0]){e.preventDefault();focusables[focusables.length-1].focus()}else if(!e.shiftKey&&document.activeElement===focusables[focusables.length-1]){e.preventDefault();focusables[0].focus()}}});
