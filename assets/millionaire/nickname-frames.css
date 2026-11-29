@@ -1,0 +1,9 @@
+/* Adaptive nickname frame. Set --frame-h to change its height. */
+.royal-nick{--frame-h:76px;--nick-color:#e1f4ff;position:relative;display:inline-grid;grid-template-rows:minmax(0,1fr);grid-template-columns:calc(var(--frame-h)*.66989) minmax(0,1fr) calc(var(--frame-h)*1.20442) minmax(0,1fr) calc(var(--frame-h)*.66989);width:min(var(--frame-w,calc(var(--frame-h)*3)),100%);height:var(--frame-h);max-width:100%;min-width:0;padding:0;border:0;background:transparent;color:var(--nick-color);vertical-align:middle;cursor:pointer;isolation:isolate;box-sizing:border-box;overflow:hidden}
+.royal-nick[data-rank="gold"]{--nick-color:#ffe8b7}.royal-nick[data-rank="chosen"]{--nick-color:#fff1d2}
+.royal-nick .rn-piece{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:fill;pointer-events:none;user-select:none;grid-row:1}
+.royal-nick .rn-text{position:absolute;inset:0 calc(var(--frame-h)*.76);display:flex;align-items:center;justify-content:center;pointer-events:none;min-width:0;z-index:1;transform:translateY(-1px)}
+.royal-nick .rn-label{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 var(--nick-font,18px)/1.15 system-ui,-apple-system,sans-serif;letter-spacing:0;text-shadow:0 1px 3px #000,0 0 5px #071326;unicode-bidi:plaintext}
+.royal-nick:focus-visible{outline:2px solid #f6d58f;outline-offset:3px;border-radius:8px}
+.royal-nick-dialog{max-width:min(90vw,440px);box-sizing:border-box;border:1px solid #d5b66e;border-radius:14px;background:#101d35;color:#f2e7cb;padding:22px;overflow-wrap:anywhere;font:16px/1.5 system-ui}.royal-nick-dialog::backdrop{background:#0009}.royal-nick-dialog button{display:block;margin:16px 0 0 auto;padding:8px 14px;border:1px solid #d5b66e;border-radius:8px;background:#243955;color:white;cursor:pointer}
+@media(max-width:600px){.royal-nick{--frame-h:64px}}@media(max-width:360px){.royal-nick{--frame-h:56px}}
