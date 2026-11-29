@@ -495,3 +495,9 @@ html body.luxury-chronicle main#appMain,
 html body.luxury-chronicle .route-page.active{
   background-image:none!important;
 }
+
+/* SovControl 20261129: accessible labels on touch navigation. */
+@media(max-width:1099px) and (pointer:coarse){
+ html:not(.force-desktop-root) body.modern-v424 nav.mobile-bottom-v424>a>b{font:700 11px/1.2 system-ui,sans-serif!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;text-align:center!important;max-width:100%!important}
+ html:not(.force-desktop-root) body.modern-v424 nav.mobile-bottom-v424>a{min-width:0!important;min-height:44px!important}
+}
