@@ -47,3 +47,6 @@ html body.sova-guide-pair-v1 main#appMain :is(a,button):focus-visible{outline:2p
 /* SovControl: identical guide components across both routes, irrespective of legacy route theme. */
 html body.sova-guide-pair-v1:is(.is-heroes-route,.is-gear-route) main#appMain .route-page.active .pair-layout .guide-section{background:#2d2a2e!important;background-image:none!important;border-color:#6f6051!important}
 html body.sova-guide-pair-v1:is(.is-heroes-route,.is-gear-route) main#appMain .route-page.active .pair-layout .guide-section .guide-fold-title-v414{font-family:Georgia,serif!important;font-size:21px!important;font-weight:700!important;line-height:1.35!important;color:#e9c995!important;-webkit-text-fill-color:#e9c995!important}
+
+/* Match the concrete section nodes despite legacy route-specific overrides. */
+html body.modern-v424.sova-guide-pair-v1:is(.is-heroes-route,.is-gear-route) main#appMain#appMain > .route-page.active .pair-layout section.guide-section.guide-fold-v414{background-color:#2d2a2e!important;background-image:none!important;border-color:#6f6051!important;font-size:16px!important}
