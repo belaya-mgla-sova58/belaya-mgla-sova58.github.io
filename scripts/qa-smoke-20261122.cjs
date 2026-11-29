@@ -403,7 +403,7 @@ async function scenario(page,pathName,mode,record){
       // An impossible planned exchange must remain visible and prevent deduction.
       applied.gear.cap.from=-1;applied.gear.cap.to=-1;
       applied.exchanges=[[0,1000000]];
-      localStorage.setItem(k,JSON.stringify(applied));
+      await page.evaluate(({k,value})=>localStorage.setItem(k,JSON.stringify(value)),{k:key,value:applied});
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
       await page.locator('#target').selectOption('0');
       await reveal(page,'#markDone');
@@ -434,6 +434,7 @@ async function scenario(page,pathName,mode,record){
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
       const options=page.locator('#compare .compareItem');
       if(!(await options.count()))throw Error('Expected at least one individually affordable suggestion');
+      await reveal(page,'#compare .compareItem button');
       await options.first().locator('button').click();
       const result=await page.evaluate(k=>{
         const s=JSON.parse(localStorage.getItem(k));
@@ -471,6 +472,7 @@ async function scenario(page,pathName,mode,record){
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
       for(const button of ['optSvs','optPower']){
+        await reveal(page,'#'+button);
         await page.locator('#'+button).click({timeout:10000});
         if(await page.locator('#applyOpt').isHidden())throw Error('Optimizer did not offer any upgrades: '+button);
         if(!(await page.locator('#optList .opt-step').count()))throw Error('Optimizer did not list recommended upgrades');
