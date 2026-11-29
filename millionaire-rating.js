@@ -1,0 +1,10 @@
+/* Read-only common rating; never upload local game records. */
+(()=>{"use strict";
+const modes={newbie:15,experienced:20,whale:30};
+const ranks={plain:["plain","","Без титула"],ice:["ice","❄","Знаток Мглы"],silver:["silver","✦","Магистр Мглы"],gold:["gold","♛","Легенда Мглы"],chosen:["chosen","♛","Избранник мадам Угу"]};
+function configured(){const c=window.MG_RATING_CONFIG;return !!(c&&c.enabled===true&&typeof c.publishableKey==="string"&&c.publishableKey.length>10&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url))}
+function validate(raw,mode){if(!Array.isArray(raw)||!modes[mode])throw Error("Invalid rating response");return raw.slice(0,100).map((r,i)=>{
+if(!r||Number(r.place)!==i+1||r.mode!==mode||typeof r.nick!=="string"||!r.nick.trim()||[...r.nick].length>32||typeof r.won!=="boolean"||!Number.isInteger(r.cash)||r.cash<0||r.cash>1000000||!Number.isInteger(r.correct)||r.correct<0||r.correct>modes[mode]||!Number.isInteger(r.elapsed)||r.elapsed<1||r.elapsed>86400||!Object.hasOwn(ranks,r.rank_kind)||r.won!==(r.correct===modes[mode]&&r.cash===1000000)||(!r.won&&(r.cash===1000000||r.correct===modes[mode])))throw Error("Invalid rating row");
+return {place:i+1,nick:r.nick,mode,won:r.won,cash:r.cash,correct:r.correct,elapsed:r.elapsed,rank:ranks[r.rank_kind]};});}
+async function load(mode,signal){if(!configured())return {status:"disabled",rows:[]};if(!modes[mode])throw Error("Invalid mode");const c=window.MG_RATING_CONFIG;const r=await fetch(c.url+"/rest/v1/rpc/millionaire_leaderboard",{method:"POST",headers:{apikey:c.publishableKey,"Content-Type":"application/json"},body:JSON.stringify({p_mode:mode,p_limit:50}),cache:"no-store",signal});if(!r.ok)throw Error("Rating unavailable");return {status:"ready",rows:validate(await r.json(),mode)}}
+window.MGLeaderboard=Object.freeze({configured,load,validate});})();
