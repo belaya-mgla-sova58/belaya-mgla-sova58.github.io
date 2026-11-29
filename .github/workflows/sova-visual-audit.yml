@@ -1,0 +1,55 @@
+name: "🦉 Сова-дизайнер — визуальный аудит"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'sitemap.xml'
+      - 'tools/sova-visual-audit.cjs'
+      - '.github/workflows/sova-visual-audit.yml'
+concurrency:
+  group: sova-visual-audit-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  visual:
+    name: Visual audit — ${{ matrix.device }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, tablet, desktop]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and contrast checker
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sova-audit" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/sova-audit/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Visual audit
+        env:
+          AUDIT_DEVICE: ${{ matrix.device }}
+          NODE_PATH: ${{ runner.temp }}/sova-audit/node_modules
+        shell: bash
+        run: |
+          mkdir -p sova-visual-report
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/sova-visual-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node tools/sova-visual-audit.cjs
+      - name: Upload visual report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sova-visual-${{ matrix.device }}
+          path: sova-visual-report/${{ matrix.device }}/
+          if-no-files-found: warn
+          retention-days: 7
