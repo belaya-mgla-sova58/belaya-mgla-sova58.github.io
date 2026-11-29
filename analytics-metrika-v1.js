@@ -105,7 +105,7 @@
       "#sova-metrika-actions #sova-metrika-accept{background:#245fae;border-color:#245fae;color:#fff}",
       "#sova-metrika-open{position:fixed;left:9px;bottom:9px;z-index:2147482999;background:#10283de0;color:#e9f3ff;border:1px solid #50708a;border-radius:8px;padding:5px 8px;font:11px system-ui,Arial,sans-serif;cursor:pointer;opacity:.75}",
       "#sova-metrika-open:focus-visible,#sova-metrika-actions button:focus-visible{outline:3px solid #ffd775;outline-offset:3px}",
-      "@media(max-width:820px){#sova-metrika-open{left:9px!important;bottom:calc(106px + env(safe-area-inset-bottom,0px))!important;}#sova-metrika-consent{bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 145px)!important;overflow-y:auto!important;}}"
+      "@media(max-width:1099px),(hover:none) and (pointer:coarse){#sova-metrika-open{left:9px!important;bottom:calc(106px + env(safe-area-inset-bottom,0px))!important;}#sova-metrika-consent{bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 145px)!important;overflow-y:auto!important;}}"
     ].join("\n");
     document.head.appendChild(style);
 
