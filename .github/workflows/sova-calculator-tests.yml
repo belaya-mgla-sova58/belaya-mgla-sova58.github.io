@@ -1,0 +1,181 @@
+name: "🦉 Ревизор Совы — калькуляторы"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.js'
+      - '**.css'
+      - '**.json'
+      - '.github/workflows/sova-calculator-tests.yml'
+permissions:
+  contents: read
+jobs:
+  calculators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Test calculators
+        shell: bash
+        run: |
+          mkdir -p sova-test-report
+          python -m http.server 8765 --bind 127.0.0.1 >sova-test-report/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/calculators.html >/dev/null && break; sleep 1; done
+          python - <<'PY'
+          import json, os, re, traceback
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+          BASE = "http://127.0.0.1:8765/"
+          REPORT = Path("sova-test-report")
+          rows = []
+          def number(page, selector):
+              raw = page.locator(selector).inner_text().strip()
+              normalized = re.sub(r"[\s+]", "", raw)
+              assert re.fullmatch(r"\d+", normalized), f"{selector}: expected integer, got {raw!r}"
+              return int(normalized)
+          def choose(page, selector, value):
+              page.locator(selector).select_option(str(value))
+          def fill(page, selector, value):
+              page.locator(selector).fill(str(value))
+          def bear(page):
+              page.locator('[data-mode="troops"]').click()
+              choose(page, "#mc", 3)
+              choose(page, "#capSource", "bear")
+              choose(page, "#distribution", "keep")
+              page.get_by_role("button", name="10/30/60", exact=True).click()
+              fill(page, "#cap", 1000)
+              for selector, value in [("#inf",300),("#lan",900),("#mar",1800)]:
+                  fill(page, selector, value)
+              page.locator("#calc").click()
+              expect(page.locator("#used")).to_have_text(re.compile(r"3\s*000"))
+              assert number(page,"#all")==3000
+              assert number(page,"#leftover")==0
+              for selector in ["#inf","#lan","#mar"]:
+                  fill(page,selector,0)
+              page.locator("#calc").click()
+              assert number(page,"#used")==number(page,"#all")==number(page,"#leftover")==0
+          def furnace(page):
+              choose(page,"#calcFrom",20)
+              choose(page,"#calcTo",21)
+              for selector in ["#curEmbassy","#curResearch","#curInfantry","#curMarksman","#curLancer"]:
+                  choose(page,selector,20)
+              expect(page.locator("#totalMeat")).not_to_have_text("0")
+              assert page.locator("#calcSteps").inner_text().strip()
+              page.reload()
+              expect(page.locator("#calcFrom")).to_have_value("20")
+              expect(page.locator("#calcTo")).to_have_value("21")
+              choose(page,"#calcFrom",30)
+              for selector in ["#totalMeat","#totalWood","#totalCoal","#totalIron"]:
+                  expect(page.locator(selector)).to_have_text("0")
+          def fire(page):
+              choose(page,"#fireFrom",0)
+              choose(page,"#fireTo",5)
+              assert number(page,"#fCrystal")>0
+              assert number(page,"#fRefined")==0
+              choose(page,"#fireTo",50)
+              assert number(page,"#fRefined")>0
+              assert number(page,"#refineNeed")>0
+              fill(page,"#refineOwned",1000000)
+              assert number(page,"#refineNeed")==0
+          def chief(page):
+              page.locator("#gearTab").click()
+              choose(page,"#current",-1)
+              choose(page,"#target",3)
+              assert number(page,"#planned")>=1
+              assert number(page,"#totalPoints")>0
+              before=number(page,"#totalPoints")
+              page.reload()
+              assert number(page,"#totalPoints")==before
+              page.locator("#charmTab").click()
+              expect(page.locator("#charmTab")).to_have_attribute("aria-selected","true")
+              assert page.locator("#slots button").count()==18
+          def essence(page):
+              # Expand collapsed sections before interacting.
+              page.locator("#ecXpGoldFrom").evaluate("(el) => { for(let p=el.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS') p.open=true; }")
+              choose(page,"#ecXpQuantity",1)
+              choose(page,"#ecXpGoldFrom",0)
+              choose(page,"#ecXpGoldTo",100)
+              choose(page,"#ecXpRedEnabled",0)
+              assert number(page,"#ecXpGoldNeed")==73320
+              assert number(page,"#ecXpTotalNeed")==73320
+              fill(page,"#ecXpStock",0)
+              for selector in ["#ecXpFeedCommon","#ecXpFeedUncommon","#ecXpFeedRare","#ecXpFeedEpic","#ecXpFeedComponent10","#ecXpFeedComponent100"]:
+                  fill(page,selector,0)
+              fill(page,"#ecXpFeedCommon",2)
+              fill(page,"#ecXpFeedEpic",1)
+              assert number(page,"#ecXpFeedTotal")==170
+              assert number(page,"#ecXpMissing")==73150
+              choose(page,"#ecXpRedEnabled",1)
+              choose(page,"#ecXpRedFrom",1)
+              choose(page,"#ecXpRedTo",100)
+              assert number(page,"#ecXpRedNeed")==502000
+              assert number(page,"#ecXpTotalNeed")==575320
+          cases=[
+              ("bear","bear-helper.html",bear),
+              ("furnace","furnace-calculator.html",furnace),
+              ("fire","fire-furnace-calculator.html",fire),
+              ("chief","chief-gear-calculator.html",chief),
+              ("essence","essence-mithril-calculator.html",essence),
+          ]
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for name,path,test in cases:
+                  for device,viewport in [("desktop",{"width":1366,"height":900}),("mobile",{"width":390,"height":844})]:
+                      context=browser.new_context(viewport=viewport, is_mobile=device=="mobile", has_touch=device=="mobile", device_scale_factor=1, locale="ru-RU")
+                      # Keep tests deterministic and avoid external analytics traffic.
+                      context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
+                      page=context.new_page()
+                      page.set_default_timeout(7000)
+                      errors=[]
+                      page.on("pageerror",lambda error: errors.append(str(error)))
+                      page.on("dialog",lambda dialog: dialog.accept())
+                      row={"calculator":name,"device":device,"status":"PASS","notes":[]}
+                      try:
+                          response=page.goto(BASE+path,wait_until="load")
+                          assert response and response.ok, f"HTTP: {response.status if response else 'none'}"
+                          expect(page.locator("h1").first).to_be_visible()
+                          test(page)
+                          width=page.evaluate("({scroll:document.documentElement.scrollWidth, viewport:document.documentElement.clientWidth})")
+                          if width["scroll"]>width["viewport"]+8:
+                              row["notes"].append(f"Horizontal overflow: {width}")
+                          assert not errors, "JavaScript: "+"; ".join(errors)
+                      except Exception:
+                          row["status"]="FAIL"
+                          row["notes"].append(traceback.format_exc())
+                      finally:
+                          if errors: row["javascript_errors"]=errors
+                          try: page.screenshot(path=str(REPORT/f"{name}-{device}.png"),full_page=True,timeout=10000)
+                          except Exception as error: row["notes"].append(f"Screenshot: {error}")
+                          context.close()
+                          rows.append(row)
+                          print(f"{row['status']} {name} {device}", flush=True)
+              browser.close()
+          (REPORT/"results.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
+              out.write("## 🦉 Проверка калькуляторов\n\n| Калькулятор | Экран | Результат |\n|---|---|---|\n")
+              for row in rows:
+                  out.write(f"| {row['calculator']} | {row['device']} | {row['status']} {'⚠️' if row['notes'] else ''} |\n")
+              for row in rows:
+                  if row["notes"]:
+                      out.write(f"\n### {row['calculator']} / {row['device']}\n\n")
+                      out.write("\n".join("    "+line for note in row["notes"] for line in note.splitlines())+"\n")
+          raise SystemExit(1 if any(row["status"]=="FAIL" for row in rows) else 0)
+          PY
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sova-calculator-report
+          path: sova-test-report/
+          if-no-files-found: warn
