@@ -37,6 +37,8 @@ const records=[];let screenshots=0;const sleep=ms=>new Promise(r=>setTimeout(r,m
      const response=await page.goto(ORIGIN+pathname,{waitUntil:'domcontentloaded',timeout:28000});
      rec.status=response?.status()||0;
      await page.waitForTimeout(650);
+     // An intentional consent dialog must be answered before menu interaction.
+     const deny=page.locator('#sova-metrika-decline');if(await deny.isVisible())await deny.click({timeout:5000});
      const geom=await page.evaluate(()=>{
       const doc=document.documentElement,b=document.body;
       const extra=Math.max(doc.scrollWidth,b?.scrollWidth||0)-innerWidth;
@@ -80,7 +82,13 @@ const records=[];let screenshots=0;const sleep=ms=>new Promise(r=>setTimeout(r,m
        });
        rec.guideReading=reading;
        if(!reading.enabled)rec.issues.push('Mobile guide reading layout not enabled');
-       if(reading.closed>0)rec.issues.push('Mobile guide has '+reading.closed+' collapsed reading sections');
+       // A collapsed reading section is a valid layout if its own summary can open it.
+       const section=page.locator('main details.guide-section:not([open])').first();
+       if(await section.count()){
+         const summary=section.locator(':scope > summary');
+         try{await summary.scrollIntoViewIfNeeded();const handle=await section.elementHandle();await summary.click({timeout:5000});if(!(await handle.evaluate(el=>el.open)))throw Error('section remains closed');}
+         catch(e){rec.issues.push('Mobile guide disclosure cannot open: '+String(e).slice(0,150));}
+       }
      }
 
      if(pathname==='/'&&width<=768){

@@ -5,3 +5,8 @@ html body.is-experts-route #appMain :is(.ag-name,.ba-name,.cy-name,.fa-name,.ga-
 html body.is-experts-route #appMain :is(.ag-name,.ba-name,.cy-name,.fa-name,.ga-name,.hg-name,.ka-name,.rm-name,.ro-name,.va-name) > .sova58-byline{display:block!important;max-width:100%!important;width:100%!important;margin:0!important;padding:0!important;font-size:12px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important}
 html body.is-experts-route #appMain :is(.ag-name,.ba-name,.cy-name,.fa-name,.ga-name,.hg-name,.ka-name,.rm-name,.ro-name,.va-name) > .sova58-byline .sova58-role{font-size:11px!important;white-space:normal!important}
 }
+
+/* Cost, milestone and reward labels are useful information, not decorative microtext. */
+html body.is-experts-route #appMain .route-page :is(.costs>div,.costs>div small,.milestone small,.reward>span,.reward small,.reward-grid .reward span){font-size:clamp(12px,1.1vw,14px)!important;line-height:1.45!important;min-width:0!important;overflow-wrap:anywhere!important;white-space:normal!important}
+html body.is-experts-route #appMain .route-page :is(.costs>div,.milestone,.reward){height:auto!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
+@media(max-width:540px){html body.is-experts-route #appMain .route-page :is(.costs,.milestones,.reward-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body.is-experts-route #appMain .route-page .costs>.total{grid-column:1/-1!important}}

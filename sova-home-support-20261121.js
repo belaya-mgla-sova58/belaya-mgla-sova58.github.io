@@ -121,7 +121,11 @@ function init(){
   `;
   document.head.append(style);
   const button=document.createElement('button');button.type='button';button.id='sovaSupportTrigger';button.title='Поддержать Сову в игре';button.setAttribute('aria-label','Поддержать Сову в игре');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','sovaSupportLayer');
-  const img=document.createElement('img');img.src=OWL_SRC;img.alt='';img.width=80;img.height=80;img.decoding='async';button.append(img);hero.append(button);
+  const img=document.createElement('img');img.src=OWL_SRC;img.alt='';img.width=80;img.height=80;img.decoding='async';button.append(img);
+  // Fixed desktop controls must not be trapped in a transformed hero stacking context.
+  const desktop=matchMedia('(min-width:821px)');
+  const place=()=>{const destination=desktop.matches?document.body:(document.querySelector('.home-portal-hero-v1016')||hero);if(button.parentElement!==destination)destination.append(button)};
+  place();desktop.addEventListener('change',place);
   const layer=document.createElement('div');layer.id='sovaSupportLayer';layer.hidden=true;
   layer.innerHTML=`<div class="sova-support-shade" data-sova-close></div><section role="dialog" aria-modal="true" aria-labelledby="sovaSupportTitle" class="sova-support-dialog"><button class="sova-support-close" type="button" aria-label="Закрыть окошко" data-sova-close>×</button><img class="sova-support-owl" src="${OWL_SRC}" alt="Милая белая сова с подарком"><div class="sova-support-kicker">🦉 Маленькая совиная просьба</div><h2 class="sova-support-title" id="sovaSupportTitle">Сова не кит,<br><span>но тоже любит подарочки</span> 💜</h2><p>До китовых запасов мне далеко, зато энтузиазма хоть отбавляй! 😂</p><p>Если вдруг захотите порадовать Сову подарочком в игре, буду очень рада! 💜</p><div class="sova-support-id"><div class="sova-support-id-label">🎁 Мой игровой ID</div><div class="sova-support-id-row"><span class="sova-support-id-num">${GAME_ID}</span><button type="button" class="sova-support-copy" id="sovaSupportCopy">⧉ Копировать</button></div><div class="sova-support-status" role="status" aria-live="polite" id="sovaSupportStatus"></div></div><p class="sova-support-aside">Сова, конечно, птица гордая… но от маленькой порции доната крылья не отвалятся! 😏✨</p><div class="sova-support-thanks">Спасибо каждому за поддержку! ❤️</div></section>`;
   document.body.append(layer);

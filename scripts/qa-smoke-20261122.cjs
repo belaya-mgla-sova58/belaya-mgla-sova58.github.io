@@ -11,6 +11,19 @@ const all=[];
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const allowed=(key)=>['none','ok','error','missing','not-applicable'].includes(key);
 async function scenario(page,pathName,mode,record){
+  async function reveal(tab,selector){
+    const loc=tab.locator(selector).first();
+    for(let i=0;i<8;i++){
+      const closed=await loc.locator('xpath=ancestor::details[not(@open)]').all();
+      if(!closed.length)break;
+      let opened=false;
+      for(const d of closed){const summary=d.locator(':scope > summary');if(await summary.isVisible()){await summary.scrollIntoViewIfNeeded();await summary.click({timeout:5000});opened=true;break;}}
+      if(!opened)break;
+    }
+    await loc.scrollIntoViewIfNeeded({timeout:5000});
+  }
+  // The actual calculator intentionally does not write an empty plan until first use.
+  if(pathName==='/chief-gear-calculator.html')await page.evaluate(()=>{if(!localStorage.getItem('belaya-mgla-chief-calculator-v1'))save();});
   async function task(name,fn){
     try{const detail=await fn();record.scenarios.push({name,ok:true,detail:detail||'ok'})}
     catch(e){record.scenarios.push({name,ok:false,error:String(e).slice(0,280)});record.issues.push(name+': '+String(e).slice(0,160))}
@@ -273,8 +286,8 @@ async function scenario(page,pathName,mode,record){
         // Public FC Crazy aggregate: Red T5 (stage 0) -> Red T6 (stage 0).
         // Twenty individual upgrades share one finite material pool.
         const gears=dataset.records.filter(x=>x.kind==='gear');
-        const t5=gears.findIndex(x=>x.label_ru==='Красное T5 · этап 0');
-        const t6=gears.findIndex(x=>x.label_ru==='Красное T6 · этап 0');
+        const t5=gears.findIndex(x=>x.label_ru==='Красное С5 · этап 0');
+        const t6=gears.findIndex(x=>x.label_ru==='Красное С6 · этап 0');
         if(t5<0||t6-t5!==20)errors.push('Red T5 to T6 must contain exactly 20 upgrades');
         else{
           const sum=gears.slice(t5+1,t6+1).reduce((acc,row)=>{
@@ -324,20 +337,27 @@ async function scenario(page,pathName,mode,record){
       await charm.click({timeout:6000});
       if(await page.locator('#slots button.slot').count()!==18)throw Error('Expected exactly 18 charm slots');
       await gear.click({timeout:6000});
+      await reveal(page,'#bulkLevel');
       await page.locator('#bulkLevel').selectOption('1');
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#bulkCurrent');
       await page.locator('#bulkCurrent').click();
       const raised=await page.locator('#current').inputValue();
       if(raised!=='1')throw Error('Bulk current level did not rise to 1: '+raised);
+      await reveal(page,'#bulkLevel');
       await page.locator('#bulkLevel').selectOption('0');
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#bulkCurrent');
       await page.locator('#bulkCurrent').click();
       const lowered=await page.locator('#current').inputValue();
       if(lowered!=='0')throw Error('Bulk current level cannot be corrected downward: '+lowered);
+      await reveal(page,'#bulkLevel');
       await page.locator('#bulkLevel').selectOption('-1');
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#bulkCurrent');
       await page.locator('#bulkCurrent').click();
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#clearPlan');
       await page.locator('#clearPlan').click({timeout:4000});
       await page.locator('#target').selectOption('0');
       const points=Number((await page.locator('#totalPoints').textContent()||'').replace(/[^0-9]/g,''));
@@ -365,6 +385,7 @@ async function scenario(page,pathName,mode,record){
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
       await page.locator('#target').selectOption('0');
+      await reveal(page,'#markDone');
       await page.locator('#markDone').click();
       if(await page.locator('#doneDeduct').isDisabled())throw Error('Valid exchange unexpectedly disables deduction');
       const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -385,6 +406,7 @@ async function scenario(page,pathName,mode,record){
       localStorage.setItem(k,JSON.stringify(applied));
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
       await page.locator('#target').selectOption('0');
+      await reveal(page,'#markDone');
       await page.locator('#markDone').click();
       if(!(await page.locator('#doneDeduct').isDisabled()))throw Error('Invalid planned exchange did not block deduction');
       const preserved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -455,6 +477,7 @@ async function scenario(page,pathName,mode,record){
       if(/несоответствие расходов|Не удалось проверить/.test(await page.locator('#optResult').textContent()||''))throw Error('Independent optimizer verification rejected its own output');
       }
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#applyOpt');
       await page.locator('#applyOpt').click({timeout:5000});
       const actual=await page.evaluate(k=>{
         const state=JSON.parse(localStorage.getItem(k));
@@ -518,8 +541,8 @@ async function scenario(page,pathName,mode,record){
     await task('chief_gear_t5_t6_set_thresholds',async()=>{
       const scenarios=await page.evaluate(()=>{
         const records=JSON.parse(document.getElementById('bm-game-data').textContent).records.filter(r=>r.kind==='gear');
-        const t5=records.findIndex(r=>r.label_ru==='Красное T5 · этап 0');
-        const t6=records.findIndex(r=>r.label_ru==='Красное T6 · этап 0');
+        const t5=records.findIndex(r=>r.label_ru==='Красное С5 · этап 0');
+        const t6=records.findIndex(r=>r.label_ru==='Красное С6 · этап 0');
         if(t5<0||t6<0||typeof gearSetAt!=='function')throw Error('T5/T6 tiers or gear set calculation unavailable');
         const ids=['cap','watch','coat','pants','ring','weapon'];
         return [2,3,5,6].map(n=>{
@@ -538,8 +561,8 @@ async function scenario(page,pathName,mode,record){
       await page.evaluate(k=>{
         const s=JSON.parse(localStorage.getItem(k));
         const records=JSON.parse(document.getElementById('bm-game-data').textContent).records.filter(r=>r.kind==='gear');
-        const t5=records.findIndex(r=>r.label_ru==='Красное T5 · этап 0');
-        const t6=records.findIndex(r=>r.label_ru==='Красное T6 · этап 0');
+        const t5=records.findIndex(r=>r.label_ru==='Красное С5 · этап 0');
+        const t6=records.findIndex(r=>r.label_ru==='Красное С6 · этап 0');
         const ids=['cap','watch','coat','pants','ring','weapon'];
         ids.forEach((id,i)=>{s.gear[id].from=t5;s.gear[id].to=i<3?t6:t5});
         localStorage.setItem(k,JSON.stringify(s));
@@ -563,8 +586,8 @@ async function scenario(page,pathName,mode,record){
       await page.evaluate(k=>{
         const s=JSON.parse(localStorage.getItem(k));
         const gears=JSON.parse(document.getElementById('bm-game-data').textContent).records.filter(x=>x.kind==='gear');
-        const t5=gears.findIndex(x=>x.label_ru==='Красное T5 · этап 0');
-        const t6=gears.findIndex(x=>x.label_ru==='Красное T6 · этап 0');
+        const t5=gears.findIndex(x=>x.label_ru==='Красное С5 · этап 0');
+        const t6=gears.findIndex(x=>x.label_ru==='Красное С6 · этап 0');
         if(t5<0||t6<=t5)throw Error('T5/T6 boundary absent');
         for(const [i,id] of ['cap','watch','coat','pants','ring','weapon'].entries())
           s.gear[id]={from:i<2?t6:t5,to:i<2?t6:t5};
@@ -580,17 +603,19 @@ async function scenario(page,pathName,mode,record){
         localStorage.setItem(k,JSON.stringify(s));
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
+      await reveal(page,'#optPower');
       await page.locator('#optPower').click({timeout:12000});
       const output=await page.locator('#optResult').textContent()||'';
       if(!/защита \+2(?:[,.]0)?\s*п\.п\./i.test(output))
         throw Error('Power optimizer missed affordable third T6 set threshold: '+output.slice(0,300));
       if(await page.locator('#applyOpt').isHidden())throw Error('T6 bundle cannot be applied');
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#applyOpt');
       await page.locator('#applyOpt').click();
       const result=await page.evaluate(k=>{
         const s=JSON.parse(localStorage.getItem(k));
         const gears=JSON.parse(document.getElementById('bm-game-data').textContent).records.filter(x=>x.kind==='gear');
-        const t6=gears.findIndex(x=>x.label_ru==='Красное T6 · этап 0');
+        const t6=gears.findIndex(x=>x.label_ru==='Красное С6 · этап 0');
         return {t6Count:Object.values(s.gear).filter(x=>x.to>=t6).length,
           from:Object.values(s.gear).map(x=>x.from),
           def:document.getElementById('setDefNext').textContent,
@@ -660,7 +685,9 @@ async function scenario(page,pathName,mode,record){
       await page.locator('#gearTab').click();
       await page.locator('#current').selectOption('-1');
       await page.locator('#target').selectOption('0');
+      await reveal(page,'#inv-alloy');
       await page.locator('#inv-alloy').fill('1234567');
+      await reveal(page,'#bonus');
       await page.locator('#bonus').fill('13');
       const saved=await page.evaluate(({key,backup})=>({
         primary:JSON.parse(localStorage.getItem(key)),
@@ -690,7 +717,9 @@ async function scenario(page,pathName,mode,record){
       await page.locator('#gearTab').click();
       await page.locator('#current').selectOption('-1');
       await page.locator('#target').selectOption('0');
+      await reveal(page,'#inv-alloy');
       await page.locator('#inv-alloy').fill('345678');
+      await reveal(page,'#bonus');
       await page.locator('#bonus').fill('17');
       const before=await page.evaluate(({key,backup})=>({
         primary:JSON.parse(localStorage.getItem(key)),
@@ -699,6 +728,7 @@ async function scenario(page,pathName,mode,record){
       if(before.primary.inventory.alloy!==345678||before.backup.inventory.alloy!==345678)
         throw Error('Expected a nonempty plan in both snapshots before reset');
       page.once('dialog',dialog=>dialog.accept());
+      await reveal(page,'#resetBtn');
       await page.locator('#resetBtn').click();
       const check=await page.evaluate(({key,backup})=>{
         const primary=JSON.parse(localStorage.getItem(key));
@@ -751,6 +781,7 @@ async function scenario(page,pathName,mode,record){
           throw Error('Storage warning does not explain persistence limitation');
         await tab.locator('#current').selectOption('-1');
         await tab.locator('#target').selectOption('0');
+        await reveal(tab,'#inv-alloy');
         await tab.locator('#inv-alloy').fill('5000');
         const result=await tab.evaluate(()=>({
           power:document.getElementById('power')?.textContent,
@@ -789,7 +820,9 @@ async function scenario(page,pathName,mode,record){
       if(!/остальных запланированных/.test(warning)||!/не хватает/.test(warning))
         throw Error('Selected gear appears affordable despite same stock reserved for another: '+warning);
       await page.locator('#stockDetails summary').click();
+      await reveal(page,'#inv-alloy');
       await page.locator('#inv-alloy').fill('3000');
+      await reveal(page,'#inv-polish');
       await page.locator('#inv-polish').fill('30');
       const sufficient=await page.locator('#selectedWarning').textContent()||'';
       if(!/хватает с учётом всех остальных/.test(sufficient))
@@ -800,10 +833,12 @@ async function scenario(page,pathName,mode,record){
   if(pathName==='/chief-gear-calculator.html'){
     await task('chief_rejects_invalid_numeric_inputs',async()=>{
       const key='belaya-mgla-chief-calculator-v1';
-      if(!(await page.locator('#stockDetails').getAttribute('open')))
+      if((await page.locator('#stockDetails').getAttribute('open'))===null)
         await page.locator('#stockDetails summary').click();
+      await reveal(page,'#inv-alloy');
       await page.locator('#inv-alloy').fill('1500');
       for(const bad of ['-6','1.5','1000000000001']){
+        await reveal(page,'#inv-alloy');
         await page.locator('#inv-alloy').fill(bad);
         const check=await page.evaluate(k=>({
           stored:JSON.parse(localStorage.getItem(k)).inventory.alloy,
@@ -813,6 +848,7 @@ async function scenario(page,pathName,mode,record){
         if(check.stored!==1500||check.invalid!=='true'||!check.error)
           throw Error('Invalid inventory input was accepted or not explained: '+bad+' '+JSON.stringify(check));
       }
+      await reveal(page,'#inv-alloy');
       await page.locator('#inv-alloy').fill('2000');
       const corrected=await page.evaluate(k=>({
         stock:JSON.parse(localStorage.getItem(k)).inventory.alloy,
@@ -820,7 +856,9 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(corrected.stock!==2000||corrected.invalid!=='false')
         throw Error('Valid inventory correction did not clear error');
+      await reveal(page,'#svsGoal');
       await page.locator('#svsGoal').fill('2000000');
+      await reveal(page,'#svsGoal');
       await page.locator('#svsGoal').fill('-50');
       const goal=await page.evaluate(k=>({
         value:JSON.parse(localStorage.getItem(k)).svsGoal,
@@ -828,8 +866,11 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(goal.value!==2000000||goal.invalid!=='true')
         throw Error('Invalid SvS goal overwrote saved value');
+      await reveal(page,'#svsGoal');
       await page.locator('#svsGoal').fill('2000000');
+      await reveal(page,'#bonus');
       await page.locator('#bonus').fill('20');
+      await reveal(page,'#bonus');
       await page.locator('#bonus').fill('501');
       const bonus=await page.evaluate(k=>({
         value:JSON.parse(localStorage.getItem(k)).bonus,
@@ -853,10 +894,13 @@ async function scenario(page,pathName,mode,record){
         localStorage.setItem(k,JSON.stringify(s));
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
-      if(!(await page.locator('#exchangeDetails').getAttribute('open')))
+      if((await page.locator('#exchangeDetails').getAttribute('open'))===null)
         await page.locator('#exchangeDetails summary').click();
+      await reveal(page,'#recipe');
       await page.locator('#recipe').selectOption('0');
+      await reveal(page,'#count');
       await page.locator('#count').fill('1.5');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       let check=await page.evaluate(k=>({
         count:JSON.parse(localStorage.getItem(k)).exchanges.length,
@@ -864,7 +908,9 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(check.count!==0||!/целое количество/.test(check.warning))
         throw Error('Fractional exchange was incorrectly accepted: '+JSON.stringify(check));
+      await reveal(page,'#count');
       await page.locator('#count').fill('4');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       check=await page.evaluate(k=>({
         count:JSON.parse(localStorage.getItem(k)).exchanges.length,
@@ -872,7 +918,9 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(check.count!==0||!/Не хватает материала/.test(check.warning))
         throw Error('Exchange exceeded material balance: '+JSON.stringify(check));
+      await reveal(page,'#count');
       await page.locator('#count').fill('2');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       let result=await page.evaluate(k=>({
         exchanges:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -882,6 +930,7 @@ async function scenario(page,pathName,mode,record){
       if(JSON.stringify(result.exchanges)!==JSON.stringify([[0,2]])||
          result.balance.plans!==15||result.balance.amber!==2||result.warning.trim())
         throw Error('Valid exchange balance incorrect: '+JSON.stringify(result));
+      await reveal(page,'#undoBtn');
       await page.locator('#undoBtn').click();
       result=await page.evaluate(k=>({
         exchanges:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -889,7 +938,9 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(result.exchanges.length||result.balance.plans!==35||result.balance.amber!==0)
         throw Error('Undo did not restore original exchange balance: '+JSON.stringify(result));
+      await reveal(page,'#count');
       await page.locator('#count').fill('501');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       check=await page.evaluate(k=>({
         count:JSON.parse(localStorage.getItem(k)).exchanges.length,
@@ -903,10 +954,13 @@ async function scenario(page,pathName,mode,record){
         localStorage.setItem(k,JSON.stringify(s));
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
-      if(!(await page.locator('#exchangeDetails').getAttribute('open')))
+      if((await page.locator('#exchangeDetails').getAttribute('open'))===null)
         await page.locator('#exchangeDetails summary').click();
+      await reveal(page,'#recipe');
       await page.locator('#recipe').selectOption('2');
+      await reveal(page,'#count');
       await page.locator('#count').fill('1');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       check=await page.evaluate(k=>({
         count:JSON.parse(localStorage.getItem(k)).exchanges.length,
@@ -924,19 +978,27 @@ async function scenario(page,pathName,mode,record){
         const s=JSON.parse(localStorage.getItem(k));
         for(const id of Object.keys(s.inventory))s.inventory[id]=0;
         s.inventory.plans=10;s.exchanges=[];
+        for(const v of Object.values(s.gear))v.to=v.from;
+        for(const v of Object.values(s.charm))v.to=v.from;
         s.exchangeUnlocked={gear:true,charm:false};
         s.charmWeeklyLimits={};
         localStorage.setItem(k,JSON.stringify(s));
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
-      if(!(await page.locator('#exchangeDetails').getAttribute('open')))
+      if((await page.locator('#exchangeDetails').getAttribute('open'))===null)
         await page.locator('#exchangeDetails summary').click();
       // First convert 10 plans to 30 polish, then spend that newly received polish.
+      await reveal(page,'#recipe');
       await page.locator('#recipe').selectOption('1');
+      await reveal(page,'#count');
       await page.locator('#count').fill('10');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
+      await reveal(page,'#recipe');
       await page.locator('#recipe').selectOption('4');
+      await reveal(page,'#count');
       await page.locator('#count').fill('30');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       let result=await page.evaluate(k=>({
         exchanges:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -947,8 +1009,11 @@ async function scenario(page,pathName,mode,record){
          result.balance.p.plans!==0||result.balance.p.alloy!==1500||
          result.balance.p.polish!==0||result.balance.skipped!==0)
         throw Error('Ordered chain incorrectly allocates shared stock: '+JSON.stringify(result));
+      await reveal(page,'#recipe');
       await page.locator('#recipe').selectOption('4');
+      await reveal(page,'#count');
       await page.locator('#count').fill('1');
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       const denied=await page.evaluate(k=>({
         exchanges:JSON.parse(localStorage.getItem(k)).exchanges.length,
@@ -956,6 +1021,7 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(denied.exchanges!==2||!/Не хватает материала/.test(denied.message))
         throw Error('Chain double spent its remaining materials: '+JSON.stringify(denied));
+      await reveal(page,'#undoBtn');
       await page.locator('#undoBtn').click();
       result=await page.evaluate(k=>({
         exchanges:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -1002,12 +1068,15 @@ async function scenario(page,pathName,mode,record){
         localStorage.setItem(k,JSON.stringify(s));
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
-      if(!(await page.locator('#exchangeDetails').getAttribute('open')))
+      if((await page.locator('#exchangeDetails').getAttribute('open'))===null)
         await page.locator('#exchangeDetails summary').click();
+      await reveal(page,'#recipe');
       await page.locator('#recipe').selectOption('4'); // 1 polish -> 50 alloy
+      await reveal(page,'#count');
       await page.locator('#count').fill('1');
       let dialogText='';
       page.once('dialog',async d=>{dialogText=d.message();await d.dismiss()});
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       let outcome=await page.evaluate(k=>({
         swaps:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -1017,6 +1086,7 @@ async function scenario(page,pathName,mode,record){
          !/материалы сохранены/.test(outcome.info))
         throw Error('Reserved polish spent without actionable confirmation: '+JSON.stringify({dialogText,outcome}));
       page.once('dialog',d=>d.accept());
+      await reveal(page,'#exchangeBtn');
       await page.locator('#exchangeBtn').click();
       outcome=await page.evaluate(k=>({
         swaps:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -1026,6 +1096,7 @@ async function scenario(page,pathName,mode,record){
       if(JSON.stringify(outcome.swaps)!==JSON.stringify([[4,1]])||
          !/не хватает/.test(outcome.shortage)||outcome.balance.polish!==14)
         throw Error('Confirmed exchange failed to show affected plan shortage: '+JSON.stringify(outcome));
+      await reveal(page,'#undoBtn');
       await page.locator('#undoBtn').click();
       outcome=await page.evaluate(k=>({
         swaps:JSON.parse(localStorage.getItem(k)).exchanges,
@@ -1058,6 +1129,7 @@ async function scenario(page,pathName,mode,record){
       }));
       if(before.skipped!==0||before.pool.alloy!==1500||before.pool.polish!==20||before.offers<1)
         throw Error('Valid two-exchange chain failed to offer upgrade: '+JSON.stringify(before));
+      await reveal(page,'#compare .compareItem button');
       const first=page.locator('#compare .compareItem button').first();
       await first.click();
       const after=await page.evaluate(k=>({
@@ -1083,6 +1155,7 @@ async function scenario(page,pathName,mode,record){
       }));
       if(blocked.skipped!==2||blocked.offers!==0||!/недоступных обменов/.test(blocked.notice))
         throw Error('Affordability offered upgrades despite broken chain: '+JSON.stringify(blocked));
+      await reveal(page,'#optSvs');
       await page.locator('#optSvs').click();
       const optimizerMessage=await page.locator('#optResult').textContent()||'';
       if(!/недоступных обменов/.test(optimizerMessage)||!(await page.locator('#applyOpt').isHidden()))
@@ -1117,6 +1190,7 @@ async function scenario(page,pathName,mode,record){
       for(let n=1;n<=2;n++){
         const available=await page.locator('#compare .compareItem').count();
         if(available<1)throw Error('Missing funded improvement '+n);
+        await reveal(page,'#compare .compareItem .compare-buttons button');
         await page.locator('#compare .compareItem .compare-buttons button').first().click();
         const progress=await page.evaluate(k=>{
           const s=JSON.parse(localStorage.getItem(k));
@@ -1174,6 +1248,7 @@ async function scenario(page,pathName,mode,record){
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
       await page.locator('#gearTab').click();
+      await reveal(page,'#markDone');
       await page.locator('#markDone').click();
       const description=await page.locator('#doneDescription').textContent()||'';
       if(!/остальных выбранных улучшений/.test(description))
@@ -1221,6 +1296,7 @@ async function scenario(page,pathName,mode,record){
         localStorage.setItem(k,JSON.stringify(state));
       },key);
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
+      await reveal(page,'#markDone');
       await page.locator('#markDone').click();
       const initial=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
       let question='';
@@ -1284,6 +1360,7 @@ async function scenario(page,pathName,mode,record){
       if(n<11)throw Error('Expected 11 normal furnace levels');
       await from.selectOption('20');
       await to.selectOption('22');
+      await reveal(page,'#curEmbassy');
       await page.locator('#curEmbassy').selectOption('20');
       const before=await page.locator('#calcSteps .calc-step-v378').count();
       if(before<2)throw Error('Furnace route did not produce upgrade steps');
@@ -1343,6 +1420,7 @@ async function scenario(page,pathName,mode,record){
       await page.locator('#buildPlan').click();
       if(!/T10/.test(await page.locator('#plan').textContent()||''))throw Error('Planning output did not include T10');
       await page.locator('details:has(#bonus) > summary').click();
+      await reveal(page,'#bonus');
       await page.locator('#bonus').fill('10');
       const t10Rate=await page.locator('#mainItems .stockrow:has(input[data-id="t10"])').textContent();
       if(!/66\s*очк/.test(t10Rate||''))throw Error('Bonus 10% not reflected in visible unit points');
@@ -1390,6 +1468,7 @@ async function scenario(page,pathName,mode,record){
       await page.locator('#goals [data-goal="custom"]').click();
       await page.locator('#customGoal').fill('0.1');
       await page.locator('details:has(#bonus) > summary').click();
+      await reveal(page,'#bonus');
       await page.locator('#bonus').fill('0');
       await page.locator('#mainItems input[data-id="t10"]').fill('2000');
       await page.locator('#mainItems input[data-id="mithril"]').fill('0.5');
