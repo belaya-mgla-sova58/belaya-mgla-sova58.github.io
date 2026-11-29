@@ -208,3 +208,16 @@ body.is-pets-route .pet-detail-page :is(h1,h2,p,th,td){overflow-wrap:break-word}
   padding:10px 6px!important;overflow-wrap:anywhere;
  }
 }
+
+/* SovControl 2026-11-29: legible pet details, no change to portraits or values. */
+html body.is-pets-route #appMain .pet-detail-page{min-width:0!important;max-width:100%!important}
+html body.is-pets-route #appMain .pet-detail-page :is(.pet-detail-hero,.pet-detail-panel){box-sizing:border-box!important;min-width:0!important;border-radius:14px!important;padding:clamp(14px,2.4vw,22px)!important}
+html body.is-pets-route #appMain .pet-detail-grid{align-items:start!important}
+html body.is-pets-route #appMain .pet-detail-page :is(.pet-detail-panel p,.pet-detail-panel li,.pet-detail-hero p){font-size:15px!important;line-height:1.6!important;color:#e3dee0!important;-webkit-text-fill-color:#e3dee0!important}
+html body.is-pets-route #appMain .pet-detail-page :is(.pet-detail-tag,.pet-detail-metrics span,.pet-detail-footnote,.pet-detail-crumb,.pets-index a){font-size:14px!important;line-height:1.5!important;white-space:normal!important;overflow-wrap:break-word!important}
+html body.is-pets-route #appMain .pet-detail-page .pet-detail-table{width:100%!important;max-width:100%!important;table-layout:auto!important;font-size:14px!important}
+html body.is-pets-route #appMain .pet-detail-page .pet-detail-table :is(th,td){font-size:14px!important;line-height:1.5!important;white-space:normal!important;overflow-wrap:anywhere!important;padding:9px 7px!important;color:#e3dee0!important}
+html body.is-pets-route #appMain .pet-detail-page .pet-detail-table th{color:#e9c995!important;background:#302d31!important}
+html body.is-pets-route #appMain .pet-detail-page .pet-detail-panel h2{color:#e9c995!important;line-height:1.35!important}
+@media(max-width:900px){html body.is-pets-route #appMain .pet-detail-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:690px){html body.is-pets-route #appMain .pet-detail-page .pet-detail-hero{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}html body.is-pets-route #appMain .pet-detail-page .pet-detail-img{margin:auto!important}}
