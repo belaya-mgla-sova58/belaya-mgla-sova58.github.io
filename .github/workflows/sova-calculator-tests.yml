@@ -262,6 +262,23 @@ jobs:
               for owned in [0,1,1000000000,-1]:
                   fill(page,"#refineOwned",owned)
                   assert number(page,"#refineNeed")==max(0,number(page,"#fRefined")-max(0,owned))
+              # With one missing refined crystal, one exchange suffices.
+              fill(page,"#refineOwned",number(page,"#fRefined")-1)
+              choose(page,"#refineStrategy",94)
+              for done,price in [(0,20),(19,20),(20,50),(39,50),(40,100),(59,100),(60,130),(79,130),(80,160),(99,160),(100,20)]:
+                  fill(page,"#refineDone",done)
+                  assert number(page,"#refineFC")==price, f"RU full price after {done} exchanges"
+                  assert number(page,"#refineCount")==1
+              # All weekly plans: with their quota reached, restart at tier one.
+              for strategy,quota in [(1,7),(14,20),(20,26),(40,46),(94,100)]:
+                  choose(page,"#refineStrategy",strategy)
+                  fill(page,"#refineDone",quota)
+                  assert number(page,"#refineFC")==20
+              fill(page,"#refineDone",19)
+              page.reload()
+              reveal(page,"#refineDone")
+              expect(page.locator("#refineDone")).to_have_value("19")
+              assert number(page,"#refineFC")==20
           def chief_extended(page):
               chief(page)
               # Every charm slot must remain reachable through the UI.
