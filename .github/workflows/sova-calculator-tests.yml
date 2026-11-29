@@ -86,6 +86,12 @@ jobs:
               for selector in ["#curEmbassy","#curResearch","#curInfantry","#curMarksman","#curLancer"]:
                   choose(page,selector,20)
               expect(page.locator("#totalMeat")).not_to_have_text("0")
+              route = page.locator("details.simple-furnace-route")
+              summary = route.locator(":scope > summary")
+              summary.scroll_into_view_if_needed()
+              if route.get_attribute("open") is None:
+                  summary.click()
+              expect(route).to_have_attribute("open", "")
               reveal(page, "#calcSteps")
               page.locator("#calcSteps").scroll_into_view_if_needed()
               expect(page.locator("#calcSteps")).not_to_have_text("")
