@@ -107,6 +107,7 @@ async function giftAndMenu(page,ctx,rec){
 async function heroNav(page,ctx,rec){
   await dismissConsent(page);
   const nav=page.locator('.jero-nav');await nav.waitFor({state:'visible'});
+  await page.waitForFunction(()=>!!document.querySelector('#heroGuideNav') && !!document.querySelector('link[data-sovcontrol-readable]')?.sheet);
   await nav.scrollIntoViewIfNeeded();
   await nav.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
   await page.waitForTimeout(300);
@@ -114,9 +115,9 @@ async function heroNav(page,ctx,rec){
     const bar=document.querySelector('nav.mobile-bottom-v424'),br=bar.getBoundingClientRect();
     const r=el.getBoundingClientRect();
     const links=[...el.querySelectorAll('a[href^="#"]')].map(a=>{const b=a.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,hit=document.elementFromPoint(x,y);return {href:a.getAttribute('href'),visible:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,hit:!!hit&&a.contains(hit),target:!!document.getElementById(a.hash.slice(1))};});
-    return {navBottom:r.bottom,barTop:br.top,position:getComputedStyle(el).position,links};
+    return {navBottom:r.bottom,barTop:br.top,position:getComputedStyle(el).position,viewport:innerWidth,forced:document.documentElement.classList.contains('force-desktop-root'),bodyClass:document.body.className,links};
   });
-  assert.equal(result.position,'relative','guide navigation must be in flow on tablet');
+  assert.equal(result.position,'relative','guide navigation must be in flow on tablet: '+JSON.stringify(result));
   assert(result.links.filter(x=>x.visible).length>0,'no visible guide links');
   assert(result.links.every(x=>x.target&&(!x.visible||x.hit)),JSON.stringify(result));
   assert(result.navBottom<=result.barTop,'guide navigation overlaps bottom bar after scrolling');
