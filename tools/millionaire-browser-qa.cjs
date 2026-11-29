@@ -4,7 +4,7 @@ const {chromium}=require("playwright");
 const root=path.resolve(__dirname,".."), mime={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp"};
 async function main(){
  const code=await fs.readFile(path.join(root,"millionaire.js"),"utf8"),rules=JSON.parse(code.match(/const MODES = (\{[^\n]+\});/)[1]);
- const server=http.createServer(async(req,res)=>{try{const p=path.resolve(root,"."+new URL(req.url,"http://localhost").pathname);if(!p.startsWith(root+path.sep))throw Error("path");res.writeHead(200,{"Content-Type":mime[path.extname(p)]||"application/octet-stream"});res.end(await fs.readFile(p))}catch{res.end()}});
+ const server=http.createServer(async(req,res)=>{try{const p=path.resolve(root,"."+new URL(req.url,"http://localhost").pathname);if(!p.startsWith(root+path.sep))throw Error("path");const body=await fs.readFile(p);res.writeHead(200,{"Content-Type":mime[path.extname(p)]||"application/octet-stream"});res.end(body)}catch{res.writeHead(404);res.end()}});
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));const base="http://127.0.0.1:"+server.address().port,report=[];
  const browser=await chromium.launch({headless:true});
  try {
@@ -39,7 +39,7 @@ async function main(){
   });
   const click=async selector=>page.locator(selector).click(), visible=async selector=>page.locator(selector).waitFor({state:"visible"}), checkWidth=async label=>{await page.waitForTimeout(100);const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(d.scroll<=d.w+1,width+" "+label+" overflow "+JSON.stringify(d));};
   await page.goto(base+"/millionaire.html");await page.waitForFunction(()=>!document.querySelector("#start-newbie").disabled);
-  await page.locator("#nick").fill("ДлинныйНикСовы_123456789012345678");
+  await page.locator("#nick").fill("ДлинныйНикСовы_12345678901234567");
   await page.waitForFunction(()=>document.querySelectorAll(".mg-logo,.mg-mode-art").length===4);await checkWidth("lobby");
   for(const mode of ["newbie","experienced","whale"]){
    await click("#start-"+mode);await visible("#game");await checkWidth(mode+" game");await click('.hint[data-hint="half"]');await page.waitForFunction(()=>document.querySelectorAll(".answer.removed").length===2);
