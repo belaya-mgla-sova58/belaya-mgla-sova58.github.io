@@ -303,10 +303,10 @@ async function scenario(page,pathName,mode,record){
             errors.push('Unexpected power delta between red T5 and T6');
         }
         const finalCharm=dataset.records.filter(x=>x.kind==='charm').at(-1);
-        if(!finalCharm||finalCharm.order!==75||!finalCharm.label_ru.includes('этап 1'))
-          errors.push('Level 18 must clearly indicate only its first verified stage');
-        if(dataset.status?.level_18_after_final_row!=='later_substages_reported_external_costs_not_verified')
-          errors.push('Unverified later level 18 stages must be explicitly disclosed');
+        if(!finalCharm||finalCharm.order!==75||!finalCharm.label_ru.includes('Ур. 18')||finalCharm.stat_total_percent!==118||finalCharm.power_total!==2832000)
+          errors.push('Level 18 reference endpoint must have 118% and 2832000 power');
+        if(dataset.status?.level_18_after_final_row!=='reference_level_18_endpoint_ru_label_and_availability_unverified')
+          errors.push('Unverified RU label and availability must be explicitly disclosed');
         if(dataset.status?.svs_gear_multiplier_reference!==36||dataset.status?.svs_charm_multiplier_reference!==70)
           errors.push('Unexpected reference SvS scoring coefficients');
         return {counts,samples,errors:errors.slice(0,20),ruVerified:dataset.status?.ru_game_verified};

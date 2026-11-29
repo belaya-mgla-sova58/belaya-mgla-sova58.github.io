@@ -34,7 +34,13 @@ async function search(page){
    await input.fill(q);
    await output.locator('a[href$="'+target+'"]').first().waitFor({state:'visible'});
    const urls=await output.locator('a[href]').evaluateAll(els=>els.map(e=>new URL(e.href).pathname));
-   assert(!urls.some(x=>/card-duel-58|guess-hero|owl-cafe/.test(x)),'retired game returned');
+   assert(!urls.some(x=>/card-duel-58|guess-hero|owl-cafe|daily-chest/.test(x)),'retired game returned');
+ }
+ // Verify every newly indexed page is actually reachable from the search UI.
+ const extra=JSON.parse(fs.readFileSync('search-index-supplement.json','utf8')).items;
+ for(const entry of extra){
+   await input.fill(entry.title);
+   await output.locator('a[href$="'+entry.url+'"]').first().waitFor({state:'visible'});
  }
  await input.fill('медведь');await root.locator('.sova-search-category').selectOption({label:'События'});
  await output.locator('a[href$="bear.html"]').waitFor({state:'visible'});

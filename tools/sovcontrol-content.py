@@ -114,6 +114,26 @@ if chief:
         if b-a!=20 or actual!=expected or rows[b]['power_total']-rows[a]['power_total']!=816000:
             add('СовМатематик','error','chief-gear-calculator.html','control-C5-C6',actual)
     except Exception as e:add('СовМатематик','error','chief-gear-calculator.html','control-C5-C6',e)
+# Reference checkpoints: WoS Atlas (2026-11-26), corroborated for the endpoint by
+# FC Crazy and WoS Guru. These are aggregate comparisons, not RU client verification.
+if chief:
+    try:
+        d=next(json.loads(x) for x in chief.data if '"records"' in x)
+        rows=[r for r in d['records'] if r['kind']=='gear']
+        keys=('alloy','polishing_solution','design_plans','lunar_amber')
+        totals=tuple(sum(r['cost'].get(k,0) for r in rows) for k in keys)
+        if totals!=(4310500,45330,8040,1000):add('СовМатематик','error','chief-gear-calculator.html','gear-reference-total',totals)
+        charms=[r for r in d['records'] if r['kind']=='charm']
+        expected=[(1,5,5,0,9),(1,40,15,0,12),(1,60,40,0,16),(1,80,100,0,19),(4,100,200,0,25),(4,120,300,0,30),(4,140,400,0,35),(4,200,400,0,40),(4,300,400,0,45),(4,420,420,0,50),(4,560,420,0,55),(5,580,450,15,64),(5,580,450,30,73),(5,600,500,45,82),(5,600,500,70,91),(5,650,550,100,100),(9,765,630,135,109),(9,1300,1130,180,118)]
+        cursor=0
+        for level,(n,guides,designs,secrets,stat) in enumerate(expected,1):
+            segment=charms[cursor:cursor+n];cursor+=n
+            vals=tuple(sum(r['cost'].get(k,0) for r in segment) for k in ('charm_guide','charm_design','charm_secrets'))
+            if len(segment)!=n or vals!=(guides,designs,secrets) or segment[-1]['stat_total_percent']!=stat:
+                add('СовМатематик','error','chief-gear-calculator.html','charm-reference-level',f'{level}: {vals}')
+        if cursor!=len(charms):add('СовЭксперт','error','chief-gear-calculator.html','charm-reference-length',len(charms))
+        print('REFERENCE_CHECKPOINTS',json.dumps({'gear_total':totals,'charm_levels':18,'charm_steps':cursor,'ru_verified':False}))
+    except Exception as e:add('СовМатематик','error','chief-gear-calculator.html','reference-aggregate',e)
 banned={'card-duel-58.html','guess-hero.html','owl-cafe.html','daily-chest.html'}
 for name in sorted(banned&tracked):add('СовРевизор','error',name,'retired-game','Удалённая мини-игра вернулась')
 for name,p in pages.items():
