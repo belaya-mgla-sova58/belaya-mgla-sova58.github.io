@@ -93,15 +93,32 @@
 .portal-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #806d59;border-radius:10px;color:#ffe1ad;text-decoration:none;font-size:13px;font-weight:750;background:#27232a}
 .portal-back:hover,.portal-back:focus-visible{background:#3a3136;border-color:#f0c98e;color:#fff4dc}
 @media(max-width:520px){.portal-back{padding:9px 10px;font-size:12px;min-height:44px}.top{align-items:center;gap:8px}.brand{font-size:11px;letter-spacing:.04em}}
+
+/* На больших экранах две независимые колонки, без пустоты между разделами. */
+@media (min-width:951px){
+ .layout{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(350px,.90fr);grid-template-areas:none;gap:18px;align-items:start}
+ .leftColumn,.rightColumn{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;min-width:0}
+ .dayPanel,.stocksPanel,.goalPanel,.planPanel{grid-area:auto}
+ .dayPanel .days{margin-bottom:0}
+ .stocksPanel{min-height:0}
+ .planPanel .result{padding-top:0;margin-top:0;border-top:0}
+ .rightColumn .goalPanel .owl-talk{margin-bottom:0}
+}
+/* На телефонах порядок остаётся прежним: день, цель, запасы, итог. */
+@media (max-width:950px){.leftColumn,.rightColumn{display:contents}}
 </style></head>
 <body><main>
 <div class="top"><span class="brand">🦉 БЕЛАЯ МГЛА · СВС</span><a class="portal-back" href="calculators.html">← Все калькуляторы</a></div>
 <h1>Совина копилка</h1><p class="subtitle">Сколько есть, сколько хочешь очков и сколько понадобится.</p>
 <div class="layout">
+<div class="leftColumn">
 <section class="panel dayPanel"><span class="eyebrow">ШАГ 1</span><h2>Выбери день</h2><div class="days" id="days" role="group" aria-label="День СВС"></div></section>
 <section class="panel stocksPanel"><div class="sectiontitle"><div><span class="eyebrow">ШАГ 3</span><h2>Сколько у тебя есть?</h2></div><span class="row-head" id="filledCount">0 заполнено</span></div><p class="small" id="dayDescription">Укажи количества только для предметов этого дня. Остальные оставь пустыми.</p><div class="items" id="items"></div></section>
+</div>
+<div class="rightColumn">
 <section class="panel goalPanel"><span class="eyebrow">ШАГ 2</span><h2>Сколько хочешь очков?</h2><div class="controls"><label class="targetLabel" for="goal">Цель по очкам</label><input id="goal" class="targetInput" type="text" inputmode="decimal" autocomplete="off" value="5м" aria-label="Желаемое количество очков"><div class="chips" id="goals" role="group" aria-label="Быстрый выбор цели"><button class="chip" type="button" data-goal="1000000">1 млн</button><button class="chip" type="button" data-goal="5000000">5 млн</button><button class="chip" type="button" data-goal="10000000">10 млн</button><button class="chip" type="button" data-goal="15000000">15 млн</button></div><section class="owl-talk" aria-label="Ехидный комментарий Совы"><span class="owl-talk-avatar" aria-hidden="true">🦉</span><div class="owl-talk-bubble"><strong>СОВА ГОВОРИТ</strong><p id="owlPhrase" aria-live="polite">Цифры на стол, а чудеса оставим для волшебников.</p></div></section></div></section>
 <section class="panel planPanel" id="planPanel"><span class="eyebrow">РЕЗУЛЬТАТ</span><h2>🦉 Сколько потребуется</h2><div class="result" aria-live="polite" id="results"></div></section>
+</div>
 </div><p class="footer">Сова считает по правилам события «Мощь государств». Очки даются за действия в игре, а не за предметы в рюкзаке. После расхода ресурсов обнови остатки сам: при смене дня они не уменьшаются. Если очки в твоём событии отличаются, проверь раздел «Источники очков» в игре.</p>
 </main><div class="mobileDock"><div class="dockInfo" aria-live="off"><strong>Цель: <span id="mobileGoal">5 млн</span></strong><span id="mobileCount">0 указано</span></div><button class="dockBtn" type="button" id="viewResult">🦉 Мой расчёт</button></div>
 <script>
