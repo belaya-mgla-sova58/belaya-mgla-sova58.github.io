@@ -1,0 +1,24 @@
+[
+  {
+    "source": "assets/whitefox-news-header-v447.webp",
+    "variant": "assets/whitefox-news-header-v447-qa4-480.webp",
+    "size": [
+      480,
+      160
+    ],
+    "before": 40066,
+    "after": 15210,
+    "psnr": 36.78
+  },
+  {
+    "source": "assets/whitefox-news-header-v447.webp",
+    "variant": "assets/whitefox-news-header-v447-qa4-768.webp",
+    "size": [
+      768,
+      256
+    ],
+    "before": 40066,
+    "after": 27582,
+    "psnr": 39.41
+  }
+]
