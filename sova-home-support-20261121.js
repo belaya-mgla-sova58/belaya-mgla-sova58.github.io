@@ -69,7 +69,7 @@ function init(){
     z-index:2147483050!important;
     padding:4px!important;
     transform-origin:center bottom;
-    animation:sovaGiftFloatV1250 3.2s ease-in-out infinite,sovaGiftGlowV1250 3.2s ease-in-out infinite!important;
+    animation:sovaGiftGlowV1250 3.2s ease-in-out infinite!important;
     -webkit-tap-highlight-color:transparent;
   }
   html body.is-home-route #sovaSupportTrigger:focus-visible{
@@ -138,6 +138,16 @@ function init(){
       width:70px!important;height:70px!important;
     }
   }
+  `;
+  style.textContent+=`
+  /* Stable clickable target: glow may animate, geometry must not. */
+  html body.is-home-route #sovaSupportTrigger,
+  html body.is-home-route #sovaSupportTrigger:hover,
+  html body.is-home-route #sovaSupportTrigger:focus-visible{
+    transform:none!important;transition:box-shadow .18s ease!important;
+  }
+  html body.is-home-route #sovaSupportTrigger img{animation:none!important;transform:none!important}
+  @media(prefers-reduced-motion:reduce){html body.is-home-route #sovaSupportTrigger{animation:none!important;transition:none!important}}
   `;
   document.head.append(style);
   const button=document.createElement('button');button.type='button';button.id='sovaSupportTrigger';button.title='Поддержать Сову в игре';button.setAttribute('aria-label','Поддержать Сову в игре');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','sovaSupportLayer');
