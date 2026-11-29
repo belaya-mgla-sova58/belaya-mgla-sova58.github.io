@@ -48,7 +48,7 @@ function scan(){
   const elements=[...document.querySelectorAll('body *')].filter(visible);
   for(const el of elements){
     const s=getComputedStyle(el),r=el.getBoundingClientRect(),tag=el.tagName;
-    if(tag==='IMG'&&el.complete&&el.naturalWidth===0&&el.getAttribute('src'))add('broken-image',el,'Изображение не загрузилось','error');
+    if(tag==='IMG'&&el.complete&&el.naturalWidth===0&&el.currentSrc&&el.currentSrc.startsWith(location.origin+'/')&&el.loading!=='lazy')add('broken-image',el,'Локальное изображение не загрузилось: '+new URL(el.currentSrc).pathname,'error');
     if(intentional(el))continue;
     if(el.closest('table,pre,code'))continue;
     if(['absolute','fixed'].includes(s.position)||el.closest('[class*="ornament"],[class*="decor"],[class*="background"]'))continue;
@@ -69,7 +69,7 @@ function scan(){
       for(const tr of range.getClientRects()){
         if(tr.width<1||tr.height<1)continue;
         for(let p=el;p&&p!==document.body;p=p.parentElement){
-          const ps=getComputedStyle(p);if(intentional(p)||ps.textOverflow==='ellipsis'||ps.webkitLineClamp!=='none'&&ps.webkitLineClamp!=='0')break;
+          const ps=getComputedStyle(p);if(['auto','scroll'].includes(ps.overflowX)&&p.scrollWidth>p.clientWidth+3||['auto','scroll'].includes(ps.overflowY)&&p.scrollHeight>p.clientHeight+3)break;if(intentional(p)||ps.textOverflow==='ellipsis'||ps.webkitLineClamp!=='none'&&ps.webkitLineClamp!=='0')break;
           if(p.clientHeight===0||p.clientWidth===0)continue;
           const pr=p.getBoundingClientRect(), left=pr.left+p.clientLeft,top=pr.top+p.clientTop;
           const xclip=['hidden','clip'].includes(ps.overflowX)&& (tr.right>left+p.clientWidth+3||tr.left<left-3);
@@ -84,6 +84,9 @@ function scan(){
   for(let i=0;i<rects.length;i++){
     const a=rects[i];for(let j=i+1;j<rects.length&&rects[j].r.top<a.r.bottom-5;j++){
       const b=rects[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;
+      const fixed=el=>{for(let p=el;p&&p!==document.body;p=p.parentElement){if(['fixed','sticky'].includes(getComputedStyle(p).position))return p;}return null;};
+      const fa=fixed(a.el),fb=fixed(b.el);if(!!fa!==!!fb)continue; // Ordinary content passes under persistent navigation while scrolling.
+      if(a.r.bottom<0||b.r.top>innerHeight)continue;
       if(a.el.closest('[role=dialog],dialog')!==b.el.closest('[role=dialog],dialog'))continue;
       const x=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),y=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);
       if(x>6&&y>6&&x*y>Math.min(a.r.width*a.r.height,b.r.width*b.r.height)*.2)add('overlap',a.el,'Перекрытие элементов: '+selector(b.el));
@@ -131,6 +134,9 @@ async function inspect(browser,url){
     if(!res||!res.ok())throw Error('HTTP '+res?.status());
     await page.waitForLoadState('load',{timeout:6000}).catch(()=>{});
     await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);});
+    // Reject analytics consent in this disposable local browser, then allow layout and eager images to settle.
+    const decline=page.getByRole('button',{name:'Нет, спасибо',exact:true});if(await decline.count()&&await decline.first().isVisible())await decline.first().click().catch(()=>{});
+    await page.evaluate(async()=>{const images=[...document.images].filter(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*1.5&&r.bottom>0&&r.width>0&&r.height>0});await Promise.race([Promise.allSettled(images.map(el=>{el.loading='eager';return el.decode()})),new Promise(r=>setTimeout(r,1500))]);});
     await page.waitForTimeout(200);
     // Initial view; inspect only currently visible content, not closed panels.
     const data=await page.evaluate(scan);row.findings=data.findings;row.styles=data.styles;

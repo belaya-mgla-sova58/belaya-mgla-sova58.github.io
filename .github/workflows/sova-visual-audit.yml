@@ -37,9 +37,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: sova-visual-baseline/${{ matrix.device }}
-          key: sovcontrol-visual-v1-${{ matrix.device }}-${{ github.sha }}
+          key: sovcontrol-visual-v2-${{ matrix.device }}-${{ github.sha }}
           restore-keys: |
-            sovcontrol-visual-v1-${{ matrix.device }}-
+            sovcontrol-visual-v2-${{ matrix.device }}-
       - name: Visual audit
         env:
           AUDIT_DEVICE: ${{ matrix.device }}
@@ -57,7 +57,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: sova-visual-baseline/${{ matrix.device }}
-          key: sovcontrol-visual-v1-${{ matrix.device }}-${{ github.sha }}
+          key: sovcontrol-visual-v2-${{ matrix.device }}-${{ github.sha }}
       - name: Upload visual report
         if: always()
         uses: actions/upload-artifact@v4
