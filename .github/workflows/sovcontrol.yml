@@ -1,0 +1,130 @@
+name: "🦉 СовКонтроль — технический аудит"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - '**.json'
+      - '**.mjs'
+      - '**.cjs'
+      - '**.webmanifest'
+      - 'assets/**'
+      - 'security/**'
+      - 'sitemap*.xml'
+      - 'robots.txt'
+      - 'tools/sovcontrol-static.py'
+      - '.github/workflows/sovcontrol.yml'
+  schedule:
+    - cron: '15 5 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: sovcontrol-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  technical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: SEO, links, media, manifest and secret patterns
+        run: python3 tools/sovcontrol-static.py
+      - name: Existing CSS and local link audit
+        if: always()
+        run: node scripts/static-links-audit-20261122.cjs
+      - name: Save technical reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovcontrol-technical
+          path: |
+            sovcontrol-report/static/
+            static-links-audit-output/
+          if-no-files-found: warn
+          retention-days: 14
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sova-check" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/sova-check/node_modules/.bin/playwright" install --with-deps chromium
+      - name: PWA, mini-games and independently sourced data
+        env:
+          NODE_PATH: ${{ runner.temp }}/sova-check/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sovcontrol-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node tools/sovcontrol-browser.cjs
+      - name: Save browser tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovcontrol-games-data-pwa
+          path: sovcontrol-report/browser/
+          if-no-files-found: warn
+          retention-days: 14
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test counter protections
+        run: |
+          npm test --prefix security/worker
+          node --check security/worker/src/index.mjs
+          node --check security/site/secure-stats-v1.js
+      - name: Dependency advisory scan (resolved dependency graph)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p sovcontrol-report/security "$RUNNER_TEMP/sova-deps"
+          cp security/worker/package.json "$RUNNER_TEMP/sova-deps/"
+          if [ -f security/worker/package-lock.json ]; then cp security/worker/package-lock.json "$RUNNER_TEMP/sova-deps/"; fi
+          cd "$RUNNER_TEMP/sova-deps"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          set +e
+          npm audit --json > "$GITHUB_WORKSPACE/sovcontrol-report/security/npm-audit.json"
+          AUDIT_EXIT=$?
+          set -e
+          node -e 'const r=require(process.argv[1]); if(!r.metadata) { console.error("Audit incomplete", r.error?.code || "unknown"); process.exit(1); } console.log(r.metadata.vulnerabilities); require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Dependency audit\\n\\n"+JSON.stringify(r.metadata.vulnerabilities)+"\\n");' "$GITHUB_WORKSPACE/sovcontrol-report/security/npm-audit.json"
+          exit "$AUDIT_EXIT"
+      - name: Save security report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovcontrol-security
+          path: sovcontrol-report/security/
+          if-no-files-found: warn
+          retention-days: 14
+  modules:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Link to all existing checks
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ## 🦉 СовКонтроль — все модули
+          | Проверка | Отчёты |
+          |---|---|
+          | Все страницы и JavaScript | [Full portal audit](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/full-site-audit-20261122.yml) |
+          | Дизайн, контраст, сравнение скриншотов | [Сова-дизайнер](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-visual-audit.yml) |
+          | Адаптивность | [Responsive matrix](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/responsive-matrix-20261122.yml) |
+          | Калькуляторы | [Ревизор Совы](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-calculator-tests.yml) |
+          | Скорость, Lighthouse | [Lighthouse](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/lighthouse-audit-20261122.yml) |
+          | SEO, ссылки, изображения, секреты | Артефакт sovcontrol-technical |
+          | PWA, игровые данные и три мини-игры | Артефакт sovcontrol-games-data-pwa |
+          | Зависимости и защита счётчиков | Артефакт sovcontrol-security |
+          EOF
