@@ -1,0 +1,44 @@
+name: "🦉 СовКонтроль — объединение CSS без изменения оформления"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sovcontrol-cascade-bundle.yml'
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/sova-css" --no-audit --no-fund playwright@1.51.1 postcss@8.5.6 pngjs@7.0.0 pixelmatch@5.3.0
+          "$RUNNER_TEMP/sova-css/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Compare original and candidate at four screen sizes
+        env:
+          NODE_PATH: ${{ runner.temp }}/sova-css/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sova-css-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node tools/sovcontrol-cascade-bundle.cjs
+      - name: Save review report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovcontrol-cascade-review
+          path: css-review/
+          retention-days: 14
+      - name: Save passing candidate to separate branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html home-cascade-bundle-qa10.css
+          git commit -m "Review candidate: exact cascade bundle with visual equivalence gate"
+          git push origin HEAD:refs/heads/sovcontrol-cascade-$GITHUB_RUN_ID
+          echo "CASCADE_BRANCH sovcontrol-css-$GITHUB_RUN_ID $(git rev-parse HEAD)"
