@@ -88,7 +88,17 @@ async function scenario(page,pathName,mode,record){
         throw Error('Gift owl not clickable: '+JSON.stringify(diagnostic).slice(0,195));
       }
       if(!(await modal.isVisible()))throw Error('Donation dialog did not open');
-      await modal.locator('.sova-support-close').click({timeout:3500});
+      const close=modal.locator('.sova-support-close');
+      try{
+        await close.click({timeout:5000});
+      }catch(e){
+        const diagnostic=await close.evaluate(el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {rect:[r.x,r.y,r.width,r.height],display:c.display,visibility:c.visibility,opacity:c.opacity,zIndex:c.zIndex,hit:hit?.tagName+'#'+hit?.id,modal:el.closest('dialog')?.open,scroll:el.parentElement?.scrollTop}}).catch(err=>({error:String(err)}));
+        console.log('QA_GIFT_CLOSE_DIAG '+JSON.stringify(diagnostic));
+        await page.screenshot({path:path.join(output,'gift-close-failure-'+mode+'.jpg'),type:'jpeg',quality:80}).catch(()=>{});
+        // Preserve the actual failure, but isolate subsequent menu/fortune-teller checks.
+        await page.keyboard.press('Escape').catch(()=>{});
+        throw Error('Gift close is not clickable: '+JSON.stringify(diagnostic));
+      }
       if(await modal.isVisible())throw Error('Donation dialog did not close');
       const rect=await button.boundingBox();
       if(!rect)throw Error('Donation owl hidden after closing');

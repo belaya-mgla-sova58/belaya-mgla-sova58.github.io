@@ -7,7 +7,7 @@ const engine=process.argv[2]||'chromium',browserType={chromium,firefox,webkit}[e
 const rows=[];
 async function run(browser,device,name,fn){
  const mobile=device==='mobile';
- const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:900},hasTouch:mobile,...(engine==='firefox'?{}:{isMobile:mobile}),reducedMotion:'reduce',serviceWorkers:'block'});
+ const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:900},hasTouch:mobile,...(engine==='firefox'?{}:{isMobile:mobile}),reducedMotion:name==='home'?'no-preference':'reduce',serviceWorkers:'block'});
  const page=await ctx.newPage();page.setDefaultTimeout(10000);
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
@@ -20,7 +20,12 @@ async function go(page,file){const r=await page.goto(base+'/'+file,{waitUntil:'l
 async function home(page){
  await go(page,'index.html');
  const gift=page.locator('#sovaSupportTrigger'),modal=page.locator('#sovaSupportLayer');
- await gift.click();await modal.waitFor({state:'visible'});await modal.locator('.sova-support-close').click();await modal.waitFor({state:'hidden'});
+ await gift.click();await modal.waitFor({state:'visible'});
+ const close=modal.locator('#sovaSupportClose');
+ await close.waitFor({state:'visible'});
+ const hit=await close.evaluate(el=>{const r=el.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),c=getComputedStyle(el);return {hit:el===at||el.contains(at),w:r.width,h:r.height,opacity:c.opacity,visibility:c.visibility}});
+ assert(hit.hit&&hit.w>=44&&hit.h>=44&&Number(hit.opacity)>0&&hit.visibility==='visible',JSON.stringify(hit));
+ await close.click();await modal.waitFor({state:'hidden'});
  const toggle=page.locator('#mobileMenuToggle');if(await toggle.isVisible()){await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await page.locator('#sovaMobileCloseV986').click();assert.equal(await toggle.getAttribute('aria-expanded'),'false');}
  const w=await page.evaluate(()=>({actual:document.documentElement.scrollWidth,viewport:innerWidth}));assert(w.actual<=w.viewport+8,JSON.stringify(w));
 }
