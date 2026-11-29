@@ -3,12 +3,16 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const axe=require('axe-core');
+const {PNG}=require('pngjs');
+const pixelmatch=require('pixelmatch');
 const BASE='http://127.0.0.1:8765';
 const device=process.env.AUDIT_DEVICE||'mobile';
 const sizes={mobile:[390,844,true],tablet:[768,1024,true],desktop:[1366,900,false]};
 const [width,height,touch]=sizes[device];
 const dir=path.resolve('sova-visual-report',device);
 fs.mkdirSync(dir,{recursive:true});
+const baseline=path.resolve('sova-visual-baseline',device);fs.mkdirSync(baseline,{recursive:true});
+const current=path.resolve('sova-visual-current',device);fs.mkdirSync(current,{recursive:true});
 const priority=['/','/heroes.html','/gear.html','/mails.html','/calculators.html','/bear-helper.html','/furnace-calculator.html','/fire-furnace-calculator.html','/chief-gear-calculator.html','/essence-mithril-calculator.html','/pets.html','/events.html','/experts.html'];
 const sitemap=[...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m=>new URL(m[1]).pathname);
 const urls=[...new Set([...priority,...sitemap])].filter(p=>p==='/'||p.endsWith('.html')).filter(p=>fs.existsSync(p==='/'?'index.html':'.'+p));
@@ -114,7 +118,8 @@ async function inspect(browser,url){
   const row={url,findings:[],styles:{},shots:[],status:'ok'};
   const context=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,deviceScaleFactor:1,locale:'ru-RU',reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await context.newPage();page.setDefaultTimeout(5000);
-  const errors=new Set();
+  const errors=new Set();const failedAssets=new Set();
+  page.on('response',r=>{if(r.url().startsWith(BASE+'/')&&r.status()>=400)failedAssets.add(r.status()+' '+new URL(r.url()).pathname)});
   page.on('pageerror',e=>errors.add(String(e)));
   const stem=url==='/'?'index':url.replace(/^\//,'').replace(/[^a-zA-Z0-9._-]/g,'_').replace(/\.html$/,'');
   try{
@@ -136,6 +141,15 @@ async function inspect(browser,url){
     });
     for(const n of contrast.violations.slice(0,60))row.findings.push({code:'contrast',severity:'error',target:n.target,message:n.message});
     row.contrastNeedsReview=contrast.uncertain;
+    // Compare the visible viewport with the preceding completed audit; never treat an intentional visual change as a confirmed defect.
+    const fresh=await page.screenshot({animations:'disabled',timeout:8000});
+    const currentFile=path.join(current,stem+'.png'), oldFile=path.join(baseline,stem+'.png');fs.writeFileSync(currentFile,fresh);
+    if(fs.existsSync(oldFile)){
+      const a=PNG.sync.read(fs.readFileSync(oldFile)),b=PNG.sync.read(fresh);
+      if(a.width===b.width&&a.height===b.height){const diff=new PNG({width:a.width,height:a.height});const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const pct=100*changed/(a.width*a.height);row.visualChangePercent=Number(pct.toFixed(2));
+        if(pct>=1){const before=stem+'-before.png', after=stem+'-after.png', d=stem+'-diff.png';fs.copyFileSync(oldFile,path.join(dir,before));fs.writeFileSync(path.join(dir,after),fresh);fs.writeFileSync(path.join(dir,d),PNG.sync.write(diff));row.shots.push(before,after,d);row.findings.push({code:'visual-change',severity:'review',target:'html',message:'Изменено '+pct.toFixed(2)+'% видимой области относительно предыдущего снимка; проверить, было ли изменение намеренным.'});}}
+      else row.findings.push({code:'visual-size-change',severity:'review',target:'html',message:'Размер предыдущего снимка отличается'});
+    }else row.baseline='first-capture';
     if(priority.includes(url)||row.findings.length){
       const filename=stem+'.png';await page.screenshot({path:path.join(dir,filename),animations:'disabled',timeout:8000});row.shots.push(filename);
       const target=row.findings.find(f=>f.target&&f.target!=='html'&&f.code!=='small-text');
@@ -144,6 +158,7 @@ async function inspect(browser,url){
   }catch(e){row.status='incomplete';row.findings.push({code:'audit-error',severity:'error',target:'',message:String(e)});}
   finally{
     for(const err of errors)row.findings.push({code:'javascript',severity:'error',target:'',message:err});
+    for(const msg of failedAssets)row.findings.push({code:'asset-http',severity:'error',target:'',message:msg});
     await context.close();
   }
   return row;
@@ -180,6 +195,7 @@ function report(){
   try{
     await Promise.all(Array.from({length:3},async()=>{while(next<urls.length){const url=urls[next++];const r=await inspect(browser,url);results.push(r);console.log(device,results.length+'/'+urls.length,url,r.status,r.findings.length);}}));
     comparePair();report();
+    if(!results.some(r=>r.status==='incomplete')){fs.rmSync(baseline,{recursive:true,force:true});fs.renameSync(current,baseline);}
     if(results.some(r=>r.status==='incomplete'))process.exitCode=1;
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);report();process.exitCode=1});
