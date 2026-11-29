@@ -31,8 +31,15 @@ jobs:
           node-version: '22'
       - name: Install browser and contrast checker
         run: |
-          npm install --prefix "$RUNNER_TEMP/sova-audit" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          npm install --prefix "$RUNNER_TEMP/sova-audit" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3 pngjs@7.0.0 pixelmatch@5.3.0
           "$RUNNER_TEMP/sova-audit/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Restore previous visual baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: sova-visual-baseline/${{ matrix.device }}
+          key: sovcontrol-visual-v1-${{ matrix.device }}-${{ github.sha }}
+          restore-keys: |
+            sovcontrol-visual-v1-${{ matrix.device }}-
       - name: Visual audit
         env:
           AUDIT_DEVICE: ${{ matrix.device }}
@@ -45,6 +52,12 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
           node tools/sova-visual-audit.cjs
+      - name: Save completed visual baseline
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: sova-visual-baseline/${{ matrix.device }}
+          key: sovcontrol-visual-v1-${{ matrix.device }}-${{ github.sha }}
       - name: Upload visual report
         if: always()
         uses: actions/upload-artifact@v4
