@@ -248,3 +248,12 @@
     transform:none!important;
   }
 }
+
+/* SovControl 2026-11-29: desktop sidebar text and predictable vertical scrolling. */
+@media screen and (min-width:1100px) and (hover:hover) and (pointer:fine){
+html:not(.force-desktop-root) body.modern-v424:is(.site-hq-v407,.home-site-v407) .nav-wrap:has(>.sidebar-exact-logo){box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;justify-content:flex-start!important}
+html:not(.force-desktop-root) body.modern-v424:is(.site-hq-v407,.home-site-v407) .nav-wrap>nav{min-height:0!important;flex-shrink:0!important;max-width:100%!important}
+html:not(.force-desktop-root) body.modern-v424:is(.site-hq-v407,.home-site-v407) .nav-wrap>nav>a.route-link{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;min-height:40px!important;height:auto!important;align-items:center!important}
+html:not(.force-desktop-root) body.modern-v424:is(.site-hq-v407,.home-site-v407) .nav-wrap>nav>a.route-link>span{min-width:0!important;flex:1 1 auto!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.35!important}
+html:not(.force-desktop-root) body.modern-v424:is(.site-hq-v407,.home-site-v407) .nav-wrap>nav>a.route-link:focus-visible{outline:2px solid #e9c995!important;outline-offset:-2px!important}
+}
