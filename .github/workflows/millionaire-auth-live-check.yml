@@ -1,0 +1,21 @@
+name: "СовСтраж: реальная проверка входа Миллионера"
+on:
+  push:
+    branches: [millionaire-mgla-draft]
+    paths:
+      - '.github/workflows/millionaire-auth-live-check.yml'
+      - 'tools/millionaire-auth-live-check.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  negative-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Live API check, game remains closed
+        run: node tools/millionaire-auth-live-check.mjs
