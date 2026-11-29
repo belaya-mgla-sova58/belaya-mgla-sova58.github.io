@@ -52,7 +52,7 @@
    owl.style.setProperty('visibility','visible','important');
    owl.style.setProperty('pointer-events','auto','important');
    close.style.setProperty('left',Math.min(innerWidth-28,left+owlWidth-25)+'px','important');
-   close.style.setProperty('top',Math.max(2,top-2)+'px','important');
+   close.style.setProperty('top',Math.max(2,top-30)+'px','important');
    close.style.setProperty('right','auto','important');
    close.style.setProperty('bottom','auto','important');
    close.style.setProperty('display','grid','important');

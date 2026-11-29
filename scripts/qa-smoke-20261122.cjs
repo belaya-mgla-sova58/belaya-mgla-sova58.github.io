@@ -758,6 +758,11 @@ async function scenario(page,pathName,mode,record){
       }),key);
       if(after.stock!=='0'||after.bonus!=='0'||after.plan.gear.cap.to!==-1)
         throw Error('Old saved data returned after reset and primary corruption');
+      // Restore the verified in-memory blank plan before the next independent scenario.
+      // Keep all corruption/recovery assertions above, then explicitly persist the recovered state.
+      await page.evaluate(()=>save());
+      const healed=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+      if(healed.inventory.alloy!==0||healed.gear.cap.to!==-1)throw Error('Recovered empty plan cannot be saved');
       return 'Both records reset to blank; even corrupted primary cannot resurrect old stock or upgrades';
     });
   }
