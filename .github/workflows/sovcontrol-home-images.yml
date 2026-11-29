@@ -32,16 +32,26 @@ jobs:
               im.thumbnail((width,100000),Image.Resampling.LANCZOS)
               args={'quality':quality,'method':6,'alpha_quality':100,'exact':True}
               if icc:args['icc_profile']=icc
-              im.save(dst,'WEBP',**args)
-              with Image.open(dst) as raw: check=raw.convert('RGBA')
-              if im.size!=check.size:raise AssertionError(str(dst)+' dimensions')
-              assert not ImageChops.difference(im.getchannel('A'),check.getchannel('A')).getbbox(),str(dst)+' alpha'
-              rms=ImageStat.Stat(ImageChops.difference(im.convert('RGB'),check.convert('RGB'))).rms
-              mse=sum(x*x for x in rms)/3
-              psnr=99 if mse==0 else 10*math.log10(255*255/mse)
-              saving=1-dst.stat().st_size/p.stat().st_size
-              if psnr<35 or saving<.10:
-                  dst.unlink();print('SKIP',source,width,round(psnr,2),round(saving*100,1));return None
+              options=[dict(args,quality=98),dict(args,quality=95),args,dict(args,lossless=True)]
+              approved=[]
+              for i,opt in enumerate(options):
+                  tmp=dst.with_name(dst.stem+'-try'+str(i)+'.webp')
+                  im.save(tmp,'WEBP',**opt)
+                  with Image.open(tmp) as raw: check=raw.convert('RGBA')
+                  assert im.size==check.size,str(tmp)+' dimensions'
+                  assert not ImageChops.difference(im.getchannel('A'),check.getchannel('A')).getbbox(),str(tmp)+' alpha'
+                  rms=ImageStat.Stat(ImageChops.difference(im.convert('RGB'),check.convert('RGB'))).rms
+                  mse=sum(x*x for x in rms)/3
+                  psnr=99 if mse==0 else 10*math.log10(255*255/mse)
+                  saving=1-tmp.stat().st_size/p.stat().st_size
+                  if psnr>=35 and saving>=.10:approved.append((tmp.stat().st_size,tmp,psnr))
+                  else:tmp.unlink()
+              if not approved:
+                  print('SKIP',source,width,'quality/size gate');return None
+              _,winner,psnr=min(approved,key=lambda x:x[0])
+              winner.rename(dst)
+              for _,tmp,_ in approved:
+                  if tmp!=winner:tmp.unlink()
               records.append({'source':source,'variant':str(dst),'size':list(im.size),'before':p.stat().st_size,'after':dst.stat().st_size,'psnr':round(psnr,2)})
               return str(dst)
           home=Path('index.html');s=home.read_text(encoding='utf-8')
@@ -53,9 +63,11 @@ jobs:
           # Width descriptors allow high-DPI screens to choose the right resolution.
           for source in ['assets/whitefox-news-header-v447.webp','assets/creative-corner-header-v447.webp','assets/news-ru-selected-optimized.webp','assets/site-updates-banner-v1036.jpg']:
               v480=candidate(source,480);v768=candidate(source,768)
-              if not v480 or not v768:continue
+              if not v480 and not v768:continue
               pat=r'(<img\b[^>]*\bsrc="'+re.escape(source)+r'")([^>]*>)'
-              replacement=r'\1 srcset="'+v480+' 480w, '+v768+' 768w, '+source+' 1280w" sizes="(max-width:820px) calc((100vw - 52px)/2), 380px"'+r'\2'
+              choices=[v+' '+str(w)+'w' for v,w in [(v480,480),(v768,768)] if v]
+              choices.append(source+' 1280w')
+              replacement=r'\1 srcset="'+', '.join(choices)+'" sizes="(max-width:820px) calc((100vw - 52px)/2), 380px"'+r'\2'
               s,n=re.subn(pat,replacement,s,count=1)
               assert n==1,source
           home.write_text(s,encoding='utf-8')
