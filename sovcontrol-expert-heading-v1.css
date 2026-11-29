@@ -12,3 +12,22 @@ html body.is-experts-route #appMain .route-page :is(.costs>div,.milestone,.rewar
 @media(max-width:540px){html body.is-experts-route #appMain .route-page :is(.costs,.milestones,.reward-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body.is-experts-route #appMain .route-page .costs>.total{grid-column:1/-1!important}}
 
 html body.is-experts-route #appMain .route-page .skill .skill-top .max small{font-size:12px!important;line-height:1.35!important;white-space:normal!important}
+
+/* SovControl 2026-11-29: consistent expert detail readability. */
+html body.is-experts-route #appMain .route-page :is(.ag-name,.ba-name,.cy-name,.fa-name,.ga-name,.hg-name,.ka-name,.rm-name,.ro-name,.va-name){box-sizing:border-box!important;height:auto!important;min-height:66px!important;flex-wrap:wrap!important;padding:12px 40px 12px 20px!important;gap:4px 12px!important}
+html body.is-experts-route #appMain .route-page :is(.ag-name,.ba-name,.cy-name,.fa-name,.ga-name,.hg-name,.ka-name,.rm-name,.ro-name,.va-name) h1{line-height:1.25!important;white-space:normal!important;overflow-wrap:break-word!important;min-width:0!important}
+html body.is-experts-route #appMain .route-page :is(.ag-sub,.ba-sub,.cy-sub,.fa-sub,.ga-sub,.hg-sub,.ka-sub,.rm-sub,.ro-sub,.va-sub){font-size:13px!important;line-height:1.5!important;white-space:normal!important}
+html body.is-experts-route #appMain .route-page :is(.ag-quick,.ba-quick,.cy-quick,.fa-quick,.ga-quick,.hg-quick,.ka-quick,.rm-quick,.ro-quick,.va-quick)>div{font-size:13px!important;line-height:1.55!important;min-width:0!important;overflow-wrap:break-word!important}
+html body.is-experts-route #appMain .route-page :is(.ag-quick,.ba-quick,.cy-quick,.fa-quick,.ga-quick,.hg-quick,.ka-quick,.rm-quick,.ro-quick,.va-quick)>div>b{font-size:14px!important}
+html body.is-experts-route #appMain .route-page :is(.ag-sec,.ba-sec,.cy-sec,.fa-sec,.ga-sec,.hg-sec,.ka-sec,.rm-sec,.ro-sec,.va-sec) p{font-size:15px!important;line-height:1.6!important}
+html body.is-experts-route #appMain .route-page .skill{min-width:0!important;box-sizing:border-box!important;height:auto!important}
+html body.is-experts-route #appMain .route-page .skill-top{flex-wrap:wrap!important;gap:8px!important}
+html body.is-experts-route #appMain .route-page .skill-title{flex:1 1 155px!important;min-width:0!important}
+html body.is-experts-route #appMain .route-page .skill-title h4{white-space:normal!important;overflow-wrap:break-word!important;line-height:1.4!important}
+html body.is-experts-route #appMain .route-page .skill p{font-size:13px!important;line-height:1.5!important;color:#e3d8e6!important}
+html body.is-experts-route #appMain .route-page .steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))!important}
+html body.is-experts-route #appMain .route-page .steps span{font-size:13px!important;line-height:1.4!important;min-height:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body.is-experts-route #appMain .route-page .steps b{font-size:14px!important}
+html body.is-experts-route #appMain .route-page :is(.note,.source-card span,.milestone small,.reward span){font-size:13px!important;line-height:1.5!important;color:#e0d4e5!important}
+html body.is-experts-route #appMain .route-page :is(.ag-grid,.ba-grid,.cy-grid,.fa-grid,.ga-grid,.hg-grid,.ka-grid,.rm-grid,.ro-grid,.va-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;align-items:start!important}
+@media(max-width:760px){html body.is-experts-route #appMain .route-page :is(.ag-grid,.ba-grid,.cy-grid,.fa-grid,.ga-grid,.hg-grid,.ka-grid,.rm-grid,.ro-grid,.va-grid){grid-template-columns:minmax(0,1fr)!important}}
