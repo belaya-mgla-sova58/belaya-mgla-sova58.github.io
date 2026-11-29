@@ -55,3 +55,6 @@
     max-width:100%;
   }
 }
+
+/* SovControl 20261129: increase previously 9px labels, including 320px. */
+@media(max-width:390px){html:not(.force-desktop-root) body.modern-v424 nav.mobile-bottom-v424>a>b{font:700 11px/1.18 system-ui,Arial,sans-serif!important;overflow-wrap:normal!important;word-break:normal!important}}
