@@ -1,0 +1,2671 @@
+
+/* home-mobile-complete-v1047.css */
+@media screen and (max-width:820px){
+/* Белая Мгла • Mobile homepage composition v1047
+   Only phone layouts. Desktop and manually selected desktop-view are untouched. */
+@media screen and (max-width:820px) {
+html:not(.force-desktop-root) body.is-home-route {
+ --mobile-edge:12px;
+ padding-bottom:calc(77px + env(safe-area-inset-bottom,0px))!important;
+ overflow-x:clip!important;
+}
+html:not(.force-desktop-root) body.is-home-route main#appMain{
+ box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:10px var(--mobile-edge) 0!important;
+ overflow:visible!important;
+}
+html:not(.force-desktop-root) body.is-home-route main#appMain>.site-search-v426{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+ margin:0 0 12px!important;padding:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .site-search-box-v426{
+ min-height:44px!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#0c264c,#102b55)!important;
+ border:1px solid rgba(148,210,255,.42)!important;
+ box-shadow:inset 0 1px rgba(240,250,255,.07),0 5px 14px rgba(0,5,23,.24)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .site-search-input-v426{
+ min-height:44px!important;height:44px!important;font-size:16px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .route-page.active,
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424.home-portal-v1016{
+ display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ width:100%!important;height:156px!important;min-height:156px!important;max-height:156px!important;
+ aspect-ratio:auto!important;margin:0 0 12px!important;padding:0!important;
+ border:1px solid rgba(145,209,252,.5)!important;border-radius:15px!important;
+ background:#0d2146!important;overflow:hidden!important;
+ box-shadow:0 9px 22px rgba(0,8,34,.29)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016 img{
+ display:block!important;width:100%!important;height:100%!important;
+ min-height:100%!important;max-height:none!important;aspect-ratio:auto!important;
+ object-fit:cover!important;object-position:57% 50%!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-hero-v1016 .mobile-hero-info-v1047{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ position:absolute!important;z-index:3!important;inset:0!important;
+ padding:18px 14px!important;pointer-events:none;
+ background:linear-gradient(90deg,rgba(3,13,34,.91),rgba(5,17,44,.72) 51%,rgba(4,21,51,.16))!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-hero-info-v1047 strong{
+ display:block;color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.5)!important;
+ font:800 clamp(26px,8vw,36px)/1.08 Georgia,"Times New Roman",serif!important;
+ letter-spacing:.015em!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-hero-info-v1047 span{
+ display:block;margin-top:8px!important;max-width:245px!important;
+ color:#cceeff!important;font-size:12px!important;line-height:1.35!important;font-weight:650!important;
+ text-shadow:0 1px 6px rgba(0,0,0,.65)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-grid-v1016{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ width:100%!important;gap:12px!important;margin:0 0 12px!important;padding:0!important;
+ align-items:stretch!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-box-v1016,
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025{
+ min-width:0!important;width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;padding:12px!important;margin:0!important;
+ border:1px solid rgba(125,187,243,.38)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#111f42,#0b1a37)!important;
+ box-shadow:0 6px 18px rgba(0,8,30,.2)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-aside-v1016{
+ display:flex!important;flex-direction:column!important;gap:12px!important;
+ width:100%!important;min-width:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-block-title-v1016{
+ min-height:30px!important;box-sizing:border-box!important;
+ margin:0 0 11px!important;padding:0 0 10px!important;
+ border-bottom:1px solid rgba(154,204,247,.22)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-block-title-v1016{
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ font-size:clamp(18px,5.2vw,21px)!important;font-weight:800!important;line-height:1.2!important;
+ letter-spacing:-.025em!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424>a{
+ font-size:11px!important;white-space:nowrap!important;margin-left:auto!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022{
+ display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(4,126px)!important;
+ gap:9px!important;width:100%!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449:first-child{
+ position:relative!important;grid-column:1!important;grid-row:auto!important;
+ display:block!important;height:126px!important;min-height:126px!important;max-height:126px!important;
+ width:100%!important;box-sizing:border-box!important;margin:0!important;
+ overflow:hidden!important;border-radius:11px!important;
+ border:1px solid rgba(153,214,255,.55)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-media-v449,
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-media-v449 img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-media-v449{
+ position:absolute!important;inset:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-media-v449 img{
+ object-fit:cover!important;object-position:center center!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-overlay-v449{
+ display:block!important;position:absolute!important;inset:0!important;z-index:1!important;
+ background:linear-gradient(0deg,rgba(1,8,29,.94),rgba(4,12,32,.12) 75%)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-whitefox-v449:before{
+ display:none!important;content:none!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-copy-v449{
+ display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+ position:absolute!important;z-index:3!important;inset:auto 32px 11px 12px!important;
+ gap:2px!important;padding:0!important;margin:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-copy-v449 b{
+ font:800 17px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 2px 8px #061127!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .home-news-banner-copy-v449 small{
+ font:500 11px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ color:#d9ecff!important;-webkit-text-fill-color:#d9ecff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-v1016{
+ display:block!important;margin:12px 0 0!important;padding:11px 0 0!important;
+ background:transparent!important;border:0!important;border-top:1px solid rgba(140,198,238,.22)!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-links-v1016{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;width:100%!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-links-v1016>a{
+ display:flex!important;min-width:0!important;min-height:72px!important;
+ flex-direction:row!important;align-items:center!important;gap:8px!important;
+ box-sizing:border-box!important;padding:9px!important;
+ border-radius:11px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-index-links-v1016>a img{
+ display:block!important;width:34px!important;height:34px!important;
+ min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;
+ object-fit:contain!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-index-links-v1016>a b{
+ font-size:13px!important;line-height:1.16!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-index-links-v1016>a small{
+ font-size:10px!important;line-height:1.25!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-tools-grid-v1016{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ box-sizing:border-box!important;min-width:0!important;min-height:75px!important;
+ gap:9px!important;padding:10px 9px!important;border-radius:11px!important;text-align:left!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-tools-grid-v1016>a>img,
+html:not(.force-desktop-root) body.is-home-route .home-tools-grid-v1016>a[href="bear-helper.html"]>img{
+ display:block!important;position:static!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ max-width:40px!important;max-height:40px!important;
+ flex:0 0 40px!important;object-fit:contain!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-tools-grid-v1016>a span{
+ font-size:12px!important;line-height:1.2!important;font-weight:750!important;
+ text-align:left!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016{
+ display:grid!important;gap:8px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a{
+ min-height:66px!important;display:flex!important;align-items:center!important;
+ box-sizing:border-box!important;padding:9px 11px!important;gap:10px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a img{
+ width:40px!important;height:40px!important;flex:0 0 40px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016 b{
+ font-size:14px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-bottom-grid-v1025{
+ display:grid!important;grid-template-columns:1fr!important;gap:12px!important;
+ margin:0 0 12px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-bear-calc-v780,
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-utility-v1025{
+ min-width:0!important;width:100%!important;box-sizing:border-box!important;
+ padding:15px!important;gap:10px!important;border-radius:15px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-bear-title-icon-v1046{
+ display:flex!important;align-items:center!important;gap:11px!important;
+ font-size:21px!important;line-height:1.15!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-bear-title-icon-v1046>img{
+ display:block!important;width:48px!important;height:48px!important;
+ min-width:48px!important;flex:0 0 48px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-bottom-grid-v1025 .home-bear-calc-v780 p{
+ padding-right:0!important;font-size:13px!important;line-height:1.45!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-bottom-grid-v1025 .home-bear-calc-btn-v780{
+ display:flex!important;align-self:stretch!important;width:100%!important;
+ min-width:0!important;min-height:48px!important;padding:11px!important;margin:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-utility-v1025 .home-quick-links-v1024{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-utility-v1025 .home-quick-links-v1024>a{
+ min-height:66px!important;gap:7px!important;padding:8px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-utility-v1025>.pwa-install-v540{
+ flex-wrap:wrap!important;gap:10px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-utility-v1025 .pwa-install-copy-v540{
+ min-width:180px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025{
+ display:block!important;margin:0 0 12px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025>.home-portal-secondary-v1016{
+ display:grid!important;grid-template-columns:1fr!important;gap:10px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-home-columns-v424,
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-home-columns-bottom-v424{
+ display:block!important;width:100%!important;min-width:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-panel-v424{
+ min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ margin:0 0 10px!important;padding:11px!important;border-radius:12px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-card-grid-v424{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-topic-card-v424{
+ display:flex!important;flex-direction:column!important;min-width:0!important;
+ min-height:103px!important;padding:10px!important;gap:5px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-topic-card-v424 b{
+ font-size:12px!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-topic-card-v424 small{
+ font-size:10px!important;line-height:1.25!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-list-v424{
+ display:grid!important;grid-template-columns:1fr!important;gap:6px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-list-v424>a{
+ box-sizing:border-box!important;min-width:0!important;min-height:58px!important;
+ padding:8px 10px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-list-v424>a div{
+ min-width:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-list-v424>a div>b{
+ font-size:13px!important;line-height:1.2!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-list-v424>a div>small{
+ font-size:11px!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-topbar{
+ height:58px!important;
+ background:linear-gradient(100deg,#0c234b,#153568 63%,#1b4279)!important;
+ border-bottom:1px solid rgba(148,210,255,.35)!important;
+ box-shadow:0 5px 22px rgba(0,5,25,.4)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-topbar-title small{
+ color:#a8dfff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424{
+ padding-bottom:env(safe-area-inset-bottom,0px)!important;
+ background:linear-gradient(180deg,rgba(8,26,60,.97),#07182f)!important;
+ border-top:1px solid rgba(147,203,244,.4)!important;
+ box-shadow:0 -7px 22px rgba(0,7,25,.3)!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424 a{
+ min-width:0!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424 b{
+ font-size:10px!important;line-height:1.15!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424 .mobile-nav-icon-v429 img{
+ width:23px!important;height:23px!important;object-fit:contain!important;
+}
+html:not(.force-desktop-root) body.is-home-route a:focus-visible{
+ outline:2px solid #b4ecff!important;outline-offset:2px!important;
+}
+}
+@media screen and (max-width:370px){
+html:not(.force-desktop-root) body.is-home-route{--mobile-edge:9px}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{height:141px!important;min-height:141px!important;max-height:141px!important}
+html:not(.force-desktop-root) body.is-home-route .home-tools-grid-v1016>a>img{width:34px!important;height:34px!important;min-width:34px!important;flex-basis:34px!important}
+html:not(.force-desktop-root) body.is-home-route .home-tools-grid-v1016>a span{font-size:11px!important}
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-card-grid-v424{grid-template-columns:1fr!important}
+}
+
+
+/* v1049: Stable blocks and higher-contrast secondary text on small screens.
+   Scoped to the homepage and mobile viewport; no desktop layout changes. */
+@media screen and (max-width:820px) {
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424{
+ min-height:40px!important;align-items:center!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449{
+ contain:layout paint!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 .home-news-banner-media-v449 img{
+ display:block!important;width:100%!important;height:100%!important;
+ aspect-ratio:1280/427!important;object-fit:cover!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-links-v1016>a small,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016 small,
+html:not(.force-desktop-root) body.is-home-route .home-utility-v1025 .home-quick-links-v1024 small,
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-topic-card-v424 small,
+html:not(.force-desktop-root) body.is-home-route .home-more-visible-v1025 .modern-list-v424 small{
+ color:#d8ebff!important;-webkit-text-fill-color:#d8ebff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a span,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-links-v1016>a b,
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a b{
+ color:#f7fcff!important;-webkit-text-fill-color:#f7fcff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-bear-calc-v780 p,
+html:not(.force-desktop-root) body.is-home-route .home-utility-v1025 .home-quick-copy-v1024 p{
+ color:#e0efff!important;-webkit-text-fill-color:#e0efff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424>a,
+html:not(.force-desktop-root) body.is-home-route .home-bear-calc-kicker-v780,
+html:not(.force-desktop-root) body.is-home-route .home-quick-kicker-v1024{
+ color:#bfeeff!important;-webkit-text-fill-color:#bfeeff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .mobile-topbar-title small,
+html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424 b{
+ color:#e0efff!important;-webkit-text-fill-color:#e0efff!important;
+}
+html:not(.force-desktop-root) body.is-home-route .home-portal-hero-v1016,
+html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022>a{
+ overflow:hidden!important;box-sizing:border-box!important;
+}
+}
+
+/* v1050: Lighthouse identified the dynamically inserted footer, not the news text. */
+@media screen and (max-width:820px){
+html:not(.force-desktop-root) body.is-home-route.modern-v424 > footer.site-footer-v256{
+ background:linear-gradient(120deg,#102749,#0c1e3d)!important;
+ border-color:rgba(147,203,247,.43)!important;
+}
+html:not(.force-desktop-root) body.is-home-route.modern-v424 > footer.site-footer-v256 .site-footer-copy strong{
+ color:#effaff!important;-webkit-text-fill-color:#effaff!important;
+}
+html:not(.force-desktop-root) body.is-home-route.modern-v424 > footer.site-footer-v256 .site-footer-copy span{
+ color:#cde7fa!important;-webkit-text-fill-color:#cde7fa!important;
+}
+html:not(.force-desktop-root) body.is-home-route.modern-v424 > footer.site-footer-v256 button.site-footer-top{
+ color:#f6fbff!important;-webkit-text-fill-color:#f6fbff!important;
+ background:#173e67!important;border-color:#93c6e6!important;
+}
+}
+
+}
+
+/* home-royal-bundle-v1222.css */
+/* Home royal visual layer v1222. Source order retained. */
+/* home-royal-sapphire-v1051.css */
+/* Белая Мгла — Royal Sapphire visual layer v1051
+   A reversible aesthetic-only overlay for the homepage.
+   Keeps all original artwork, navigation, content, click targets and functionality. */
+body.is-home-route .home-portal-v1016{
+ --royal-gold:#d6b776;--royal-light:#f4e3b7;--royal-ice:#d8dbe1;
+ --royal-line:rgba(217,181,112,.68);--royal-shadow:rgba(0,4,18,.4);
+}
+
+/* Rich sapphire mantle, existing cosmic picture remains behind it. */
+body.is-home-route.cosmic-visible-v444 main#appMain{
+ background-image:
+  radial-gradient(ellipse 75% 43% at 50% 0%,rgba(98,75,155,.18),transparent 76%),
+  linear-gradient(180deg,rgba(1,7,22,.18),rgba(3,9,29,.22) 42%,rgba(1,5,18,.35)),
+  url("assets/belaya-mgla-cosmos-background.avif")!important;
+ background-repeat:no-repeat,no-repeat,repeat-y!important;
+ background-size:auto,auto,auto 100vh!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+ position:relative!important;isolation:isolate!important;
+ border:2px solid var(--royal-gold)!important;
+ border-radius:13px!important;
+ outline:1px solid rgba(181,221,252,.32)!important;
+ outline-offset:-6px!important;
+ box-shadow:0 0 0 3px rgba(8,16,43,.85),0 13px 36px rgba(0,5,25,.46),0 0 25px rgba(204,172,109,.16)!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-hero-v1016::after{
+ content:""!important;display:block!important;position:absolute!important;inset:9px!important;z-index:2!important;
+ border:1px solid rgba(244,219,159,.45)!important;border-radius:4px!important;
+ background:linear-gradient(90deg,rgba(238,201,124,.53),transparent 9%,transparent 91%,rgba(238,201,124,.53)) top/100% 1px no-repeat,
+ linear-gradient(90deg,rgba(238,201,124,.53),transparent 9%,transparent 91%,rgba(238,201,124,.53)) bottom/100% 1px no-repeat!important;
+ pointer-events:none!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-hero-v1016:before{
+ content:"✦"!important;display:block!important;position:absolute!important;z-index:3!important;top:5px!important;left:12px!important;
+ color:var(--royal-light)!important;font:17px Georgia,serif!important;
+ text-shadow:0 0 11px #d8dbe1!important;pointer-events:none!important;
+}
+
+/* Polished imperial panels without touching their grid geometry. */
+body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016,.home-index-v1016,.home-more-visible-v1025),
+body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-bear-calc-v780,
+body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-utility-v1025{
+ background:
+ radial-gradient(ellipse at 90% 0%,rgba(106,92,160,.23),transparent 47%),
+ linear-gradient(155deg,rgba(20,44,88,.97),rgba(8,19,48,.98) 68%,rgba(12,25,58,.98))!important;
+ border:1px solid var(--royal-line)!important;
+ border-radius:17px!important;
+ box-shadow:inset 0 1px 0 rgba(254,233,185,.2),inset 0 0 0 3px rgba(6,16,40,.4),0 13px 34px var(--royal-shadow),0 0 21px rgba(196,159,101,.07)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016,
+body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-bear-calc-v780,
+body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-utility-v1025{position:relative!important;}
+
+/* Status typography and fine decorative rules. */
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2,
+body.is-home-route .home-portal-v1016 .home-portal-block-title-v1016,
+body.is-home-route .modern-home-v424 .home-more-title-v1025,
+body.is-home-route .modern-home-v424 .home-bear-calc-v780 h2,
+body.is-home-route .modern-home-v424 .home-utility-v1025 .home-quick-copy-v1024 h2{
+ color:#f7eac9!important;-webkit-text-fill-color:#f7eac9!important;
+ text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 17px rgba(221,181,104,.19)!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-block-title-v1016:before{
+ color:#e9c681!important;text-shadow:0 0 8px rgba(219,177,92,.56)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016,
+body.is-home-route .modern-home-v424 .home-more-title-v1025{
+ border-bottom:1px solid rgba(220,187,125,.39)!important;
+}
+body.is-home-route .home-portal-v1016 .modern-panel-head-v424>a{
+ color:#d5f0ff!important;-webkit-text-fill-color:#d5f0ff!important;
+}
+
+/* Editorial banners: always keep the actual approved image visible. */
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449{
+ border:1px solid rgba(239,205,136,.79)!important;
+ border-radius:12px!important;
+ box-shadow:inset 0 0 0 2px rgba(5,16,43,.7),0 7px 20px rgba(0,5,25,.33),0 0 13px rgba(221,187,114,.13)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-media-v449,
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-media-v449 img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-overlay-v449{
+ background:linear-gradient(0deg,rgba(2,8,28,.88),rgba(7,19,44,.21) 60%,rgba(5,15,40,.1))!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-copy-v449 b{
+ color:#fff4d5!important;-webkit-text-fill-color:#fff4d5!important;
+ text-shadow:0 2px 9px rgba(0,0,0,.75)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-copy-v449 small{
+ color:#dcefff!important;-webkit-text-fill-color:#dcefff!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449:focus-visible{
+ outline:2px solid #fff2cb!important;outline-offset:3px!important;
+}
+
+/* Jewel-toned link tiles. All original icons remain unchanged. */
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a,
+body.is-home-route .modern-home-v424 .home-utility-v1025 .home-quick-links-v1024>a{
+ background:linear-gradient(146deg,rgba(41,70,121,.96),rgba(13,30,68,.98))!important;
+ border:1px solid rgba(181,167,145,.55)!important;
+ border-radius:12px!important;
+ box-shadow:inset 0 1px 0 rgba(232,213,178,.12),0 6px 15px rgba(1,7,27,.22)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a:hover,
+body.is-home-route .modern-home-v424 .home-utility-v1025 .home-quick-links-v1024>a:hover{
+ border-color:#f5d898!important;
+ background:linear-gradient(145deg,#424751,#1b202a)!important;
+ box-shadow:inset 0 1px 0 rgba(255,233,181,.2),0 8px 22px rgba(1,8,32,.28),0 0 16px rgba(210,176,109,.18)!important;
+}
+body.is-home-route .home-portal-v1016 .home-index-links-v1016 b,
+body.is-home-route .home-portal-v1016 .home-portal-links-v1016 b,
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016 span{
+ color:#f8f4e9!important;-webkit-text-fill-color:#f8f4e9!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-portal-links-v1016) small{
+ color:#d6e8fa!important;-webkit-text-fill-color:#d6e8fa!important;
+}
+
+/* Gold button, fine sparkling edges. */
+body.is-home-route .home-bear-calc-v780 .home-bear-calc-btn-v780{
+ border:1px solid #ffe5a9!important;
+ color:#26190d!important;
+ background:linear-gradient(180deg,#fff1bf 0%,#e4ba65 23%,#c98b33 78%,#8f5a21 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.56),0 8px 22px rgba(0,3,15,.32),0 0 20px rgba(222,165,69,.16)!important;
+}
+body.is-home-route .home-bear-calc-v780 .home-bear-calc-btn-v780:hover{
+ filter:brightness(1.09)!important;
+}
+
+/* Decorative detailing in side nav without covering buttons. */
+body.is-home-route .nav-wrap{
+ border-right:1px solid rgba(225,186,117,.6)!important;
+ box-shadow:inset -1px 0 0 rgba(249,222,156,.12),5px 0 26px rgba(0,3,20,.34)!important;
+}
+body.is-home-route .nav-wrap nav a.active,
+body.is-home-route .nav-wrap nav a[aria-current="page"]{
+ border-color:rgba(237,197,120,.83)!important;
+ box-shadow:inset 0 1px 0 rgba(255,232,176,.15),0 0 12px rgba(203,167,100,.19)!important;
+}
+body.is-home-route .mobile-topbar,
+body.is-home-route .mobile-bottom-v424{
+ border-color:rgba(218,181,114,.62)!important;
+ background:linear-gradient(145deg,#1b202a,#2b303a)!important;
+}
+body.is-home-route .mobile-bottom-v424 a[aria-current="page"],
+body.is-home-route .mobile-bottom-v424 a.active{
+ color:#f7dfa5!important;
+}
+
+/* Related materials use the same quiet ceremonial trim. */
+body.is-home-route .home-more-visible-v1025 .modern-panel-v424{
+ border:1px solid rgba(216,180,112,.45)!important;
+ background:linear-gradient(145deg,rgba(18,37,75,.97),rgba(7,20,47,.98))!important;
+ border-radius:13px!important;
+ box-shadow:inset 0 1px 0 rgba(251,223,171,.08),0 7px 17px rgba(0,5,26,.19)!important;
+}
+body.is-home-route .modern-home-footer-v424{
+ color:#e3d0a8!important;border-top:1px solid rgba(221,178,104,.38)!important;
+}
+
+/* Mobile gets the same finish but not heavy effects or new layout. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+  border-width:1px!important;border-radius:14px!important;outline-offset:-5px!important;
+  box-shadow:0 7px 18px rgba(0,7,28,.29),0 0 0 2px rgba(197,160,96,.18)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016:after{
+  inset:6px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016,.home-index-v1016,.home-more-visible-v1025),
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-bear-calc-v780,
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-bottom-grid-v1025>.home-utility-v1025{
+  border-radius:13px!important;
+  box-shadow:inset 0 1px rgba(255,231,179,.15),0 6px 15px rgba(0,5,25,.21)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449{
+  box-shadow:0 3px 11px rgba(1,6,24,.23)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.cosmic-visible-v444 main#appMain{
+  background:transparent!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.is-home-route .home-portal-v1016 *{transition:none!important;animation:none!important;}
+}
+
+
+/* home-royal-details-v1052.css */
+/* Белая Мгла • Imperial detailing v1052.
+   Second visual pass: banners, royal navigation, jewel controls.
+   Homepage ONLY; no changes to page structure, sizing, content or image assets. */
+
+/* Double-line ceremonial detail in headlines and boxed feature panels */
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016,
+body.is-home-route .modern-home-v424 .home-more-title-v1025{
+ position:relative!important;
+ border-image:none!important;
+ background-image:linear-gradient(90deg,rgba(238,196,122,.54),rgba(228,188,113,.1) 60%,transparent)!important;
+ background-repeat:no-repeat!important;background-size:100% 1px!important;background-position:left bottom!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 .v424-head-icon{
+ color:#f6d699!important;text-shadow:0 0 14px rgba(227,180,91,.6)!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-block-title-v1016:before{
+ font-size:16px!important;content:"✦"!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2{
+ letter-spacing:.012em!important;
+}
+
+/* Approved illustrated banners remain dominant; gilded corners sit above them. */
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449{
+ isolation:isolate!important;
+ border:1px solid #d8b978!important;
+ outline:1px solid rgba(255,224,168,.25)!important;
+ outline-offset:-5px!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449:after{
+ content:""!important;display:block!important;position:absolute!important;inset:6px!important;z-index:4!important;
+ border:1px solid rgba(235,204,142,.28)!important;border-radius:6px!important;
+ background:
+ linear-gradient(#f5dca2,#f5dca2) left top/20px 1px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) left top/1px 20px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) right top/20px 1px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) right top/1px 20px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) left bottom/20px 1px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) left bottom/1px 20px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) right bottom/20px 1px no-repeat,
+ linear-gradient(#f5dca2,#f5dca2) right bottom/1px 20px no-repeat!important;
+ pointer-events:none!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449:hover{
+ transform:translateY(-2px)!important;
+ border-color:#ffebaf!important;
+ box-shadow:0 8px 25px rgba(0,5,26,.42),0 0 19px rgba(235,192,112,.19)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449>i{
+ color:#f6d99c!important;text-shadow:0 0 10px rgba(0,0,0,.55)!important;z-index:5!important;
+}
+
+/* A deluxe winter finish for navigational tiles, not a new icon set. */
+body.is-home-route .home-portal-v1016 .home-index-links-v1016>a,
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a,
+body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a,
+body.is-home-route .home-utility-v1025 .home-quick-links-v1024>a{
+ position:relative!important;overflow:hidden!important;
+ background-image:linear-gradient(145deg,rgba(56,88,139,.94),rgba(15,30,66,.98))!important;
+}
+body.is-home-route .home-portal-v1016 .home-index-links-v1016>a:before,
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a:before,
+body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a:before{
+ content:""!important;position:absolute!important;top:0!important;left:12px!important;right:12px!important;
+ height:1px!important;display:block!important;
+ background:linear-gradient(90deg,transparent,rgba(255,229,166,.52),transparent)!important;
+ pointer-events:none!important;
+}
+body.is-home-route .home-portal-v1016 .home-index-links-v1016>a img,
+body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a img,
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a img{
+ position:relative!important;z-index:1!important;
+ filter:drop-shadow(0 2px 4px rgba(1,10,29,.42))!important;
+}
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a[href="bear-helper.html"]>img{
+ filter:drop-shadow(0 0 5px rgba(135,225,255,.35))!important;
+}
+
+/* Sidebar: platinum separators, gold active state, understated pinstripe. */
+body.is-home-route .nav-wrap{
+ background-image:linear-gradient(165deg,rgba(17,37,78,.97),rgba(5,15,40,.99))!important;
+}
+body.is-home-route .nav-wrap .sidebar-exact-logo{
+ filter:drop-shadow(0 4px 12px rgba(162,183,235,.23))!important;
+}
+body.is-home-route .nav-wrap nav{
+ gap:6px!important;
+}
+body.is-home-route .nav-wrap nav a.route-link{
+ position:relative!important;
+ border:1px solid rgba(166,188,219,.19)!important;
+ border-radius:11px!important;
+ background:linear-gradient(110deg,rgba(41,71,119,.46),rgba(13,32,66,.5))!important;
+ box-shadow:inset 0 1px 0 rgba(231,245,255,.05)!important;
+}
+body.is-home-route .nav-wrap nav a.route-link:hover{
+ border-color:rgba(231,204,147,.62)!important;
+ background:linear-gradient(110deg,rgba(56,84,130,.78),rgba(17,44,83,.81))!important;
+}
+body.is-home-route .nav-wrap nav a.route-link.active,
+body.is-home-route .nav-wrap nav a.route-link[aria-current="page"]{
+ background:linear-gradient(110deg,rgba(92,73,48,.66),rgba(36,55,101,.87))!important;
+ border-color:#d6b577!important;
+ box-shadow:inset 3px 0 0 #f1d397,inset 0 1px 0 rgba(255,235,188,.19),0 0 12px rgba(222,178,96,.15)!important;
+}
+body.is-home-route .nav-wrap nav a.route-link span{
+ color:#ecf5ff!important;-webkit-text-fill-color:#ecf5ff!important;
+}
+
+/* The mobile bar gets luxury treatment without growing taller. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .mobile-topbar{
+  background:linear-gradient(100deg,#10141c,#2b303a 61%,#1b202a)!important;
+  border-bottom:1px solid rgba(237,199,125,.62)!important;
+  box-shadow:inset 0 -2px 0 rgba(8,19,41,.65),0 4px 16px rgba(0,3,19,.35)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .mobile-topbar-title strong{
+  color:#fff0ca!important;-webkit-text-fill-color:#fff0ca!important;
+  text-shadow:0 1px 8px rgba(235,199,122,.27)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .mobile-topbar button,
+ html:not(.force-desktop-root) body.is-home-route .mobile-topbar>a{
+  border:1px solid rgba(228,193,123,.56)!important;
+  color:#fff3d7!important;
+  background:rgba(15,35,75,.85)!important;
+  border-radius:11px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424{
+  background:linear-gradient(180deg,rgba(21,41,82,.98),rgba(5,15,37,.99))!important;
+  border-top:1px solid #cfaf73!important;
+  box-shadow:inset 0 2px 0 rgba(249,230,183,.07),0 -6px 20px rgba(0,3,20,.36)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424>a{
+  border-radius:9px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424>a[data-v424-nav="home"]{
+  background:linear-gradient(180deg,rgba(133,107,62,.31),rgba(44,58,101,.15))!important;
+  box-shadow:inset 0 2px 0 rgba(247,215,144,.55)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .mobile-bottom-v424>a[data-v424-nav="home"] b{
+  color:#ffecbb!important;-webkit-text-fill-color:#ffecbb!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav a.route-link{
+  min-height:44px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022>a.home-news-banner-v449:after{
+  inset:5px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.is-home-route .home-news-pair-v1022>a.home-news-banner-v449{transition:none!important}
+}
+
+
+
+/* home-palace-bundle-v1066.css */
+/* Consolidated homepage design layers v1066.
+   Pure concatenation, exact original cascade sequence. Source files remain intact. */
+
+/* BEGIN imperial-palace-art-v1055.css */
+/* Белая Мгла • Imperial Palace Art v1055
+   Original SVG ornament illustrations, editorial detailing only.
+   Safe to revert by removing this linked stylesheet. */
+body.modern-v424 :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.gen-page-hero,.experts-head,.pets-redesign-head,.calc-hub-head){
+ background-image:
+  url("assets/imperial-arc-v1055.svg"),
+  radial-gradient(ellipse at 68% 19%,rgba(136,165,238,.28),transparent 58%),
+  linear-gradient(120deg,#10141c 0%,#2b303a 48%,#1b202a 100%)!important;
+ background-size:100% 100%,cover,cover!important;
+ background-position:center,center,center!important;
+ background-repeat:no-repeat!important;
+ overflow:hidden!important;
+}
+body.modern-v424 :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.gen-page-hero,.experts-head,.pets-redesign-head,.calc-hub-head)::before{
+ content:""!important;
+ width:145px!important;height:45px!important;
+ position:absolute!important;top:auto!important;left:auto!important;
+ bottom:10px!important;right:16px!important;
+ background:url("assets/imperial-crystal-divider-v1055.svg") center/contain no-repeat!important;
+ border:0!important;opacity:.95!important;
+ pointer-events:none!important;filter:drop-shadow(0 1px 5px rgba(242,206,143,.3))!important;
+}
+body.modern-v424 :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.gen-page-hero,.experts-head,.pets-redesign-head,.calc-hub-head) h1{
+ position:relative!important;z-index:4!important;
+ padding-bottom:8px!important;
+ text-shadow:0 3px 5px rgba(0,0,0,.59),0 0 18px rgba(250,208,127,.24)!important;
+}
+body.modern-v424 :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.gen-page-hero,.experts-head,.pets-redesign-head,.calc-hub-head) p{
+ position:relative!important;z-index:4!important;
+}
+body.modern-v424:not(.is-home-route) :is(.guide-page-v69,.kb-clean-v920,.calc-hub,.experts-clean,.pets-redesign,.hero-gens-page) h2{
+ text-shadow:0 1px 2px rgba(1,9,30,.46)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.guide-fold-summary-v414,.pet-section-heading,.calc-hub-group>h2,.kb-clean-group-v920>h2){
+ background-image:linear-gradient(90deg,rgba(226,187,115,.45),transparent 70%)!important;
+ background-position:left bottom!important;background-size:100% 1px!important;background-repeat:no-repeat!important;
+}
+body.modern-v424:not(.is-home-route) :is(.gen-acc,.pet-stage,.experts-clean .wave){
+ box-shadow:inset 0 1px 0 rgba(246,210,144,.21),0 10px 27px rgba(0,4,22,.38),0 0 13px rgba(205,158,77,.09)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.calc-hub-card,.kb-clean-card-v920,.hero-category-link-v708){
+ outline:1px solid rgba(246,215,150,.22)!important;outline-offset:-5px!important;
+}
+body.modern-v424:not(.is-home-route) .site-search-box-v426{
+ background-image:linear-gradient(110deg,rgba(31,66,119,.94),rgba(9,27,62,.97))!important;
+ border:1px solid rgba(235,195,115,.71)!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-hero-v1016:after{
+ content:""!important;position:absolute!important;inset:0!important;
+ background:url("assets/imperial-arc-v1055.svg") center/100% 100% no-repeat!important;
+ border:0!important;z-index:4!important;pointer-events:none!important;opacity:.78!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424:after,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:1!important;
+ top:0!important;right:0!important;width:105px!important;height:34px!important;
+ background:url("assets/imperial-crystal-divider-v1055.svg") center/contain no-repeat!important;
+ opacity:.5!important;pointer-events:none!important;
+}
+body.modern-v424 .nav-wrap{
+ background-image:linear-gradient(165deg,rgba(12,28,60,.97),rgba(4,14,33,.99))!important;
+ border-right-color:#daba79!important;
+}
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.modern-v424 :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.gen-page-hero,.experts-head,.pets-redesign-head,.calc-hub-head){
+  background-size:auto 100%,cover,cover!important;background-position:center!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424 :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.gen-page-hero,.experts-head,.pets-redesign-head,.calc-hub-head)::before{
+  width:95px!important;height:26px!important;bottom:7px!important;right:10px!important;opacity:.7!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016:after{
+  opacity:.55!important;background-size:auto 100%!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424:after,
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016:after{
+  width:65px!important;opacity:.3!important;
+ }
+}
+
+/* END imperial-palace-art-v1055.css */
+
+/* BEGIN crown-jewel-cards-v1057.css */
+/* Белая Мгла • Crown Jewel Cards v1057
+   Strong illustrated visual redesign without changing sizes, links or gameplay logic.
+   A separate layer for straightforward reversal. */
+body.modern-v424{
+ --jewel-gold:#efcb82;
+ --jewel-white:#fff1ce;
+ --jewel-edge:#e6c47f;
+}
+body.modern-v424:not(.is-home-route) :is(
+ .hero-category-link-v708,.kb-clean-card-v920,.calc-hub-card,
+ .pet-catalog-card,.experts-clean .expert-row,.gen-direct-pages-v1048 nav a
+){
+ position:relative!important;
+ isolation:isolate!important;
+ background:
+ radial-gradient(ellipse at 8% 0%,rgba(117,173,238,.25),transparent 57%),
+ linear-gradient(140deg,#424751 0%,#2b303a 50%,#1b202a 100%)!important;
+ border:2px solid #d8b36b!important;
+ border-radius:15px!important;
+ box-shadow:inset 0 0 0 4px rgba(7,19,51,.87),
+ inset 0 0 0 5px rgba(244,219,159,.22),
+ inset 0 1px 0 rgba(255,235,192,.45),
+ 0 11px 28px rgba(0,4,26,.4),
+ 0 0 14px rgba(207,164,85,.1)!important;
+}
+body.modern-v424:not(.is-home-route) :is(
+ .hero-category-link-v708,.kb-clean-card-v920,.calc-hub-card,
+ .pet-catalog-card,.experts-clean .expert-row,.gen-direct-pages-v1048 nav a
+):hover{
+ border-color:#ffebb7!important;
+ box-shadow:inset 0 0 0 4px rgba(7,19,51,.87),
+ inset 0 0 0 5px rgba(255,239,192,.37),
+ 0 12px 28px rgba(0,4,26,.4),0 0 23px rgba(255,208,127,.25)!important;
+}
+body.modern-v424:not(.is-home-route) :is(
+ .hero-category-link-v708,.kb-clean-card-v920,.calc-hub-card,
+ .pet-catalog-card,.experts-clean .expert-row
+)::before{
+ content:""!important;position:absolute!important;top:0!important;left:0!important;
+ width:62px!important;height:62px!important;
+ background:url("assets/royal-card-filigree-v1057.svg") top left/contain no-repeat!important;
+ opacity:.95!important;pointer-events:none!important;z-index:3!important;
+}
+body.modern-v424:not(.is-home-route) :is(
+ .hero-category-link-v708,.kb-clean-card-v920,.calc-hub-card,
+ .pet-catalog-card,.experts-clean .expert-row
+) :is(strong,b,h3){
+ color:#fff0cb!important;-webkit-text-fill-color:#fff0cb!important;
+ text-shadow:0 1px 8px rgba(241,191,89,.17)!important;
+}
+body.modern-v424:not(.is-home-route) :is(
+ .kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708
+) :is(small,span){
+ text-shadow:0 1px 2px rgba(0,0,0,.24);
+}
+body.modern-v424:not(.is-home-route) :is(
+ .guide-section,.kb-clean-group-v920,.calc-hub-group,.pet-redesign-section
+){
+ border:2px solid rgba(219,183,115,.7)!important;
+ border-radius:17px!important;
+ background:radial-gradient(ellipse at 100% 0%,rgba(102,91,155,.18),transparent 49%),
+ linear-gradient(150deg,#2b303a 0%,#1b202a 67%,#10141c 100%)!important;
+ box-shadow:inset 0 0 0 4px rgba(5,18,48,.65),inset 0 0 0 5px rgba(219,188,130,.17),
+ 0 14px 34px rgba(0,4,24,.35)!important;
+}
+body.modern-v424:not(.is-home-route) :is(
+ .guide-section,.kb-clean-group-v920,.calc-hub-group,.pet-redesign-section
+) h2{
+ color:#ffedc4!important;-webkit-text-fill-color:#ffedc4!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.38),0 0 17px rgba(237,195,119,.2)!important;
+}
+body.modern-v424:not(.is-home-route) .event-group-v522{
+ border:2px solid #c9ac78!important;border-radius:17px!important;
+ background:radial-gradient(ellipse at 100% 0%,rgba(88,135,204,.21),transparent 58%),
+ linear-gradient(145deg,#2b303a,#1b202a 75%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,232,181,.23),inset 0 0 0 4px rgba(4,15,41,.48),
+ 0 10px 29px rgba(0,4,27,.34)!important;
+}
+body.modern-v424:not(.is-home-route) .event-group-v522 .event-group-head-v522{
+ border-bottom:1px solid rgba(244,204,125,.46)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.event-group-grid-v522 .guide-nav-card,.gen-acc,.pet-stage,.experts-clean .wave){
+ border:2px solid rgba(223,187,117,.85)!important;
+ border-radius:15px!important;
+ box-shadow:inset 0 0 0 3px rgba(5,18,41,.5),0 9px 24px rgba(0,3,20,.36),
+ 0 0 14px rgba(221,170,95,.1)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.gen-acc,.pet-stage,.experts-clean .wave)>summary{
+ border-bottom-color:rgba(236,201,138,.5)!important;
+}
+/* Main portal: make existing smaller image/icon tiles look like jewelled objects. */
+body.is-home-route .home-portal-v1016 :is(
+ .home-tools-grid-v1016,.home-index-links-v1016,.home-portal-links-v1016
+)>a,
+body.is-home-route .home-quick-links-v1024>a{
+ border:2px solid rgba(239,197,121,.88)!important;
+ border-radius:14px!important;
+ background:radial-gradient(ellipse at 13% 0%,rgba(134,185,255,.21),transparent 60%),
+ linear-gradient(145deg,#424751,#1b202a 64%,#10141c)!important;
+ box-shadow:inset 0 0 0 3px rgba(4,17,45,.68),inset 0 0 0 4px rgba(234,199,139,.17),
+ 0 8px 22px rgba(0,4,25,.34)!important;
+}
+body.is-home-route .home-portal-v1016 :is(
+ .home-tools-grid-v1016,.home-index-links-v1016,.home-portal-links-v1016
+)>a:hover,
+body.is-home-route .home-quick-links-v1024>a:hover{
+ border-color:#ffe5ab!important;
+ box-shadow:inset 0 0 0 3px rgba(4,17,45,.68),inset 0 0 0 4px rgba(234,199,139,.27),
+ 0 10px 25px rgba(0,5,25,.37),0 0 18px rgba(245,198,109,.21)!important;
+}
+body.is-home-route .home-portal-v1016 :is(
+ .home-tools-grid-v1016,.home-index-links-v1016,.home-portal-links-v1016
+)>a::before{
+ content:""!important;position:absolute!important;left:0!important;top:0!important;
+ width:46px!important;height:46px!important;
+ background:url("assets/royal-card-filigree-v1057.svg") top left/contain no-repeat!important;
+ opacity:.88!important;pointer-events:none!important;z-index:2!important;
+}
+body.is-home-route .home-portal-v1016 :is(
+ .home-tools-grid-v1016,.home-index-links-v1016,.home-portal-links-v1016
+)>a img{
+ position:relative!important;z-index:3!important;
+}
+/* Keep the approved four actual news pictures and their proportions. */
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449{
+ border:2px solid rgba(245,208,139,.95)!important;
+ outline:1px solid rgba(255,241,196,.25)!important;outline-offset:-7px!important;
+ box-shadow:inset 0 0 0 4px rgba(5,18,40,.78),0 12px 26px rgba(0,5,23,.41),
+ 0 0 15px rgba(240,188,97,.16)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-copy-v449 b{
+ color:#fff2d2!important;-webkit-text-fill-color:#fff2d2!important;
+ text-shadow:0 3px 9px rgba(0,0,0,.7),0 0 10px rgba(245,199,115,.24)!important;
+}
+/* Mobile: preserve all taps and avoid expensive perpetual effects. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(
+  .hero-category-link-v708,.kb-clean-card-v920,.calc-hub-card,.pet-catalog-card,.experts-clean .expert-row
+ )::before{width:37px!important;height:37px!important;opacity:.73!important}
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 :is(
+  .home-tools-grid-v1016,.home-index-links-v1016,.home-portal-links-v1016
+ )>a::before{width:29px!important;height:29px!important;opacity:.65!important}
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(
+  .hero-category-link-v708,.kb-clean-card-v920,.calc-hub-card,.pet-catalog-card,.experts-clean .expert-row
+ ){box-shadow:inset 0 0 0 3px rgba(7,19,51,.7),0 5px 15px rgba(0,5,27,.27)!important}
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(
+  .guide-section,.kb-clean-group-v920,.calc-hub-group,.pet-redesign-section
+ ){box-shadow:inset 0 0 0 3px rgba(7,19,51,.7),0 7px 19px rgba(0,5,27,.24)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.modern-v424 :is(.kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708){transition:none!important}
+}
+
+/* END crown-jewel-cards-v1057.css */
+
+/* BEGIN royal-ice-gallery-v1058.css */
+/* Белая Мгла · Royal Ice Gallery v1058.
+   Visual polish with static, lightweight illustrated ribbon.
+   Layout dimensions and functional UI remain unchanged. */
+body.modern-v424:not(.is-home-route) :is(.event-group-v522,.kb-clean-group-v920,.calc-hub-group,.pet-redesign-section){
+ position:relative!important;
+ background-image:
+ radial-gradient(ellipse 45% 72% at 97% 0%,rgba(150,105,175,.22),transparent 95%),
+ linear-gradient(145deg,#2b303a 0%,#1b202a 50%,#10141c 100%)!important;
+ border-color:#d4aa65!important;
+ box-shadow:inset 0 1px 0 rgba(255,241,197,.32),
+ inset 0 0 0 4px rgba(4,16,42,.54),
+ 0 16px 38px rgba(0,5,27,.37)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.event-group-head-v522,.pet-section-heading,.calc-hub-group>h2,.kb-clean-group-v920>h2){
+ background-image:url("assets/royal-ice-ribbon-v1058.svg")!important;
+ background-size:100% 26px!important;
+ background-position:center bottom!important;
+ background-repeat:no-repeat!important;
+ padding-bottom:20px!important;
+ border-bottom:0!important;
+}
+body.modern-v424:not(.is-home-route) :is(.event-group-head-v522 h3,.pet-section-heading h2,.calc-hub-group>h2,.kb-clean-group-v920>h2){
+ color:#fff0c9!important;-webkit-text-fill-color:#fff0c9!important;
+ text-shadow:0 2px 3px rgba(1,9,29,.63),0 0 12px rgba(238,183,92,.22)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.guide-section,.page-toc-v409) summary{
+ background-image:linear-gradient(90deg,rgba(240,198,120,.17),transparent 74%)!important;
+ border-bottom:1px solid rgba(246,213,149,.34)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.pet-stage>summary,.experts-clean .wave>summary){
+ box-shadow:inset 0 1px 0 rgba(255,235,181,.22),
+ inset 0 -2px 0 rgba(230,190,115,.22)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.pet-stage,.experts-clean .wave) :is(strong,.pet-stage-title strong,.wave-copy strong){
+ text-shadow:0 2px 5px rgba(0,7,27,.65),0 0 12px rgba(228,174,88,.16)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708,.pet-catalog-card){
+ background-image:
+ linear-gradient(110deg,rgba(183,213,255,.08),transparent 48%),
+ radial-gradient(ellipse 56% 33% at 70% 0%,rgba(193,161,99,.16),transparent 100%),
+ linear-gradient(143deg,#424751,#1b202a 74%)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016){
+ border-color:rgba(237,195,123,.82)!important;
+ box-shadow:inset 0 0 0 4px rgba(8,22,52,.65),
+ inset 0 0 0 5px rgba(255,229,173,.19),
+ 0 16px 33px rgba(0,5,27,.39)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016{
+ background-image:url("assets/royal-ice-ribbon-v1058.svg")!important;
+ background-size:100% 22px!important;
+ background-position:bottom center!important;
+ background-repeat:no-repeat!important;
+ padding-bottom:21px!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a{
+ background-image:linear-gradient(155deg,rgba(155,198,245,.15),transparent 55%),
+ linear-gradient(145deg,#424751,#1b202a 72%,#10141c)!important;
+}
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(.event-group-head-v522,.pet-section-heading,.calc-hub-group>h2,.kb-clean-group-v920>h2){
+  background-size:100% 17px!important;padding-bottom:14px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424,
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016{
+  background-size:100% 16px!important;padding-bottom:16px!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(.event-group-v522,.kb-clean-group-v920,.calc-hub-group,.pet-redesign-section){
+  box-shadow:inset 0 0 0 3px rgba(5,17,43,.48),0 8px 17px rgba(0,5,27,.26)!important;
+ }
+}
+
+/* END royal-ice-gallery-v1058.css */
+
+/* BEGIN palace-chapters-v1059.css */
+/* Белая Мгла • Palace Chapters v1059.
+   Editorial hierarchy and category-specific visual identities.
+   Static CSS; preserves approved art, links, image sizes and all calculations. */
+
+/* 01 The main homepage receives visual chapter organization. */
+body.is-home-route .home-portal-v1016 .home-portal-grid-v1016{
+ position:relative!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442,
+body.is-home-route .home-portal-v1016 .home-portal-aside-v1016>.home-portal-box-v1016{
+ position:relative!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442{
+ background:
+ linear-gradient(112deg,rgba(238,189,106,.045),transparent 38%),
+ radial-gradient(ellipse at 90% 6%,rgba(123,143,223,.17),transparent 49%),
+ linear-gradient(145deg,#2b303a,#1b202a 77%)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-variant:small-caps!important;
+ letter-spacing:.045em!important;
+ color:#fff1cc!important;-webkit-text-fill-color:#fff1cc!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449{
+ isolation:isolate!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449 .home-news-banner-copy-v449{
+ z-index:5!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-aside-v1016>.home-portal-box-v1016:first-child{
+ background:
+ radial-gradient(circle at 95% 9%,rgba(119,185,237,.24),transparent 59%),
+ linear-gradient(149deg,#2b303a,#1b202a 76%)!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-aside-v1016>.home-portal-box-v1016:nth-child(2){
+ background:
+ radial-gradient(circle at 91% 8%,rgba(220,160,88,.17),transparent 60%),
+ linear-gradient(149deg,#2b303a,#1b202a 76%)!important;
+}
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a,
+body.is-home-route .home-portal-v1016 .home-index-links-v1016>a,
+body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a{
+ transition:border-color .16s ease,box-shadow .16s ease!important;
+}
+body.is-home-route .home-bottom-grid-v1025{
+ position:relative!important;
+}
+body.is-home-route .home-bottom-grid-v1025 .home-bear-calc-v780{
+ border:2px solid rgba(224,187,123,.78)!important;
+ background:
+ radial-gradient(ellipse at 93% 10%,rgba(78,157,217,.27),transparent 50%),
+ linear-gradient(145deg,#2b303a,#10141c)!important;
+ box-shadow:inset 0 0 0 4px rgba(5,16,43,.5),0 15px 32px rgba(0,3,21,.31)!important;
+}
+body.is-home-route .home-bottom-grid-v1025 .home-utility-v1025{
+ border:2px solid rgba(224,187,123,.78)!important;
+ background:
+ radial-gradient(ellipse at 90% 12%,rgba(188,119,174,.18),transparent 55%),
+ linear-gradient(145deg,#2b303a,#10141c)!important;
+ box-shadow:inset 0 0 0 4px rgba(5,16,43,.5),0 15px 32px rgba(0,3,21,.31)!important;
+}
+
+/* 02 Five event halls, each with its own subtle gemstone hue.
+   All original event artworks remain visible. */
+body.is-events-route .events-groups-v522{
+ counter-reset:imperial-hall!important;
+}
+body.is-events-route .event-group-v522{
+ --hall-glow:rgba(135,179,244,.19);
+ counter-increment:imperial-hall!important;
+ background:
+ radial-gradient(ellipse at 93% 0%,var(--hall-glow),transparent 64%),
+ linear-gradient(143deg,#2b303a,#1b202a 77%)!important;
+}
+body.is-events-route .event-group-alliance-v522{--hall-glow:rgba(95,181,218,.26)}
+body.is-events-route .event-group-pvp-v522{--hall-glow:rgba(220,119,137,.19)}
+body.is-events-route .event-group-pve-v522{--hall-glow:rgba(133,188,115,.19)}
+body.is-events-route .event-group-mini-v522{--hall-glow:rgba(181,135,225,.22)}
+body.is-events-route .event-group-svs-v522{--hall-glow:rgba(245,188,95,.23)}
+body.is-events-route .event-group-v522 .event-group-head-v522{
+ position:relative!important;
+}
+body.is-events-route .event-group-v522 .event-group-head-v522::after{
+ content:"0" counter(imperial-hall)!important;
+ display:block!important;
+ position:absolute!important;right:14px!important;top:50%!important;
+ transform:translateY(-50%)!important;
+ color:rgba(255,235,184,.21)!important;
+ font-family:Georgia,serif!important;
+ font-weight:bold!important;font-size:clamp(34px,4vw,59px)!important;
+ line-height:1!important;pointer-events:none!important;
+}
+body.is-events-route .event-group-v522 .event-group-copy-v522{
+ position:relative!important;z-index:2!important;
+}
+body.is-events-route .event-group-v522 .event-group-copy-v522 h3{
+ font-family:Georgia,"Times New Roman",serif!important;
+ letter-spacing:.025em!important;
+ color:#ffeac1!important;-webkit-text-fill-color:#ffeac1!important;
+}
+body.is-events-route .event-group-v522 .event-group-grid-v522{
+ border-top:1px solid rgba(255,231,180,.12)!important;
+}
+
+/* 03 Library-like expert and pet collections.
+   Avoid background replacement on portrait and generation image areas. */
+body.is-pets-route .pet-redesign .pet-stage-list,
+body.is-experts-route .experts-clean .wave-stack{
+ position:relative!important;
+}
+body.is-pets-route .pet-redesign .pet-section-heading h2,
+body.is-experts-route .experts-clean .wave-copy strong{
+ font-family:Georgia,"Times New Roman",serif!important;
+ letter-spacing:.01em!important;
+ color:#fff0c7!important;-webkit-text-fill-color:#fff0c7!important;
+ text-shadow:0 2px 5px rgba(0,0,0,.5),0 0 14px rgba(239,184,97,.18)!important;
+}
+body.is-pets-route .pet-redesign .pet-stage,
+body.is-experts-route .experts-clean .wave{
+ border-color:rgba(245,204,139,.76)!important;
+ box-shadow:inset 0 1px 0 rgba(249,237,205,.25),
+ 0 13px 25px rgba(0,4,23,.33),0 0 12px rgba(211,173,109,.08)!important;
+}
+body.is-pets-route .pet-redesign .pet-stage[open],
+body.is-experts-route .experts-clean .wave[open]{
+ border-color:#fbe1a3!important;
+ box-shadow:inset 0 1px 0 rgba(255,243,208,.3),
+ 0 17px 32px rgba(0,4,23,.38),0 0 19px rgba(222,184,107,.17)!important;
+}
+body.is-pets-route .pet-redesign .pet-stage .pet-card-portrait,
+body.is-experts-route .experts-clean .wave-faces img{
+ filter:drop-shadow(0 5px 8px rgba(0,7,30,.44))!important;
+}
+
+/* 04 Knowledge gallery + calculators: clearer hierarchy, less identical surfaces. */
+body.is-other-route:not(.is-calculators-route) .kb-clean-group-v920:nth-child(2n){
+ background:linear-gradient(145deg,#2b303a,#1b202a 76%)!important;
+}
+body.is-other-route:not(.is-calculators-route) .kb-clean-group-v920:nth-child(2n+1){
+ background:linear-gradient(145deg,#2b303a,#1b202a 76%)!important;
+}
+body.is-calculators-route .calc-hub-group:nth-of-type(even){
+ background:linear-gradient(145deg,#2b303a,#1b202a 76%)!important;
+}
+body.is-calculators-route .calc-hub-group:nth-of-type(odd){
+ background:linear-gradient(145deg,#2b303a,#1b202a 76%)!important;
+}
+body.is-other-route .kb-clean-group-v920>h2,
+body.is-calculators-route .calc-hub-group>h2{
+ font-family:Georgia,"Times New Roman",serif!important;
+ letter-spacing:.024em!important;
+ color:#ffedc4!important;-webkit-text-fill-color:#ffedc4!important;
+}
+body.is-other-route .kb-clean-group-v920 a.kb-clean-card-v920,
+body.is-calculators-route a.calc-hub-card{
+ transition:border-color .16s ease,box-shadow .16s ease!important;
+}
+body.modern-v424 :is(a,button,summary):focus-visible{
+ outline:2px solid #ffebb8!important;
+ outline-offset:3px!important;
+}
+@media(max-width:820px){
+ html:not(.force-desktop-root) body.is-events-route .event-group-v522 .event-group-head-v522::after{
+  right:6px!important;font-size:29px!important;opacity:.75!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2,
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016{
+  letter-spacing:.02em!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-bottom-grid-v1025 :is(.home-bear-calc-v780,.home-utility-v1025){
+  box-shadow:inset 0 0 0 3px rgba(5,16,43,.4),0 7px 16px rgba(0,3,21,.25)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.modern-v424 :is(a,button){transition:none!important}
+}
+
+/* END palace-chapters-v1059.css */
+
+/* BEGIN imperial-balance-v1060.css */
+/* Белая Мгла • Imperial Balance v1060
+   Final visual hierarchy pass. Keep the sapphire-and-gold art; reduce duplicated
+   ornaments and GPU-heavy shadows, especially on narrow devices.
+   No DOM changes, no changes to widget sizing, data, links or functions. */
+
+/* Gold remains an accent rather than a border on every surface. */
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a,
+body.is-home-route .home-quick-links-v1024>a{
+ border-width:1px!important;
+ border-color:rgba(216,183,120,.69)!important;
+ box-shadow:inset 0 1px 0 rgba(250,226,175,.19),0 5px 13px rgba(0,5,23,.21)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a:hover,
+body.is-home-route .home-quick-links-v1024>a:hover{
+ border-color:#ffe6b2!important;
+ box-shadow:inset 0 1px 0 rgba(255,233,179,.3),0 7px 17px rgba(0,5,23,.27)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a::before{
+ opacity:.38!important;
+ width:33px!important;height:33px!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449{
+ border-width:1px!important;
+ box-shadow:0 7px 18px rgba(0,5,24,.25)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449::after{
+ opacity:.7!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016){
+ box-shadow:inset 0 1px 0 rgba(255,236,190,.15),0 8px 23px rgba(0,6,24,.28)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016) .modern-panel-head-v424,
+body.is-home-route .home-portal-v1016 .home-portal-box-v1016 .home-portal-block-title-v1016{
+ background-size:100% 14px!important;
+}
+/* Interior headers stay lavish, but the jewelry doesn't compete with text. */
+body.modern-v424:not(.is-home-route) :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.experts-head,.pets-redesign-head,.calc-hub-head){
+ box-shadow:inset 0 0 0 4px rgba(5,17,41,.7),inset 0 0 0 5px rgba(235,199,125,.24),
+ 0 11px 29px rgba(0,5,25,.34)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.experts-head,.pets-redesign-head,.calc-hub-head)::before{
+ opacity:.55!important;
+}
+body.modern-v424:not(.is-home-route) :is(.kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708,.pet-catalog-card,.experts-clean .expert-row){
+ border-width:1px!important;
+ border-color:rgba(222,184,111,.74)!important;
+ box-shadow:inset 0 1px 0 rgba(255,231,187,.19),0 6px 15px rgba(0,5,28,.21)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708,.pet-catalog-card,.experts-clean .expert-row)::before{
+ width:40px!important;height:40px!important;opacity:.48!important;
+}
+body.modern-v424:not(.is-home-route) :is(.kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708,.pet-catalog-card,.experts-clean .expert-row):hover{
+ border-color:#f8d99a!important;
+ box-shadow:inset 0 1px 0 rgba(255,234,181,.24),0 7px 18px rgba(0,5,28,.25)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.guide-section,.calc-hub-group,.kb-clean-group-v920,.pet-redesign-section,.event-group-v522){
+ box-shadow:inset 0 1px 0 rgba(245,218,173,.12),0 9px 22px rgba(0,5,28,.25)!important;
+}
+body.modern-v424:not(.is-home-route) :is(.event-group-head-v522,.pet-section-heading,.calc-hub-group>h2,.kb-clean-group-v920>h2){
+ background-size:100% 16px!important;
+ padding-bottom:15px!important;
+}
+/* Reduce costly paint work on touch screens, preserve hit targets. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a::before{
+  opacity:.2!important;width:24px!important;height:24px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449::after{
+  opacity:.43!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016::after{
+  opacity:.32!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.experts-head,.pets-redesign-head,.calc-hub-head){
+  background-size:auto 55%,auto 100%,cover,cover!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(.page-heading-v424.frost-header-v431,.gen-hub-hero,.experts-head,.pets-redesign-head,.calc-hub-head)::before{
+  opacity:.32!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(.kb-clean-card-v920,.calc-hub-card,.hero-category-link-v708,.pet-catalog-card,.experts-clean .expert-row)::before{
+  opacity:.23!important;width:26px!important;height:26px!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424:not(.is-home-route) :is(.event-group-head-v522,.pet-section-heading,.calc-hub-group>h2,.kb-clean-group-v920>h2){
+  background-size:100% 10px!important;padding-bottom:11px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route :is(.home-portal-v1016,.home-more-visible-v1025) a{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.modern-v424 a{transition:none!important;}
+}
+
+/* END imperial-balance-v1060.css */
+
+/* BEGIN home-curated-portal-v1061.css */
+/* Белая Мгла • Curated Portal v1061
+   A clearer homepage visual hierarchy, without replacing the approved owl,
+   image banners, section artwork, icons, links or responsive grids. */
+body.is-home-route .home-portal-v1016{
+ --curated-champagne:#e9c992;
+ --curated-silver:#d8dbe1;
+ --curated-night:#10141c;
+}
+/* News becomes the editorial centerpiece rather than one of many equal boxes. */
+body.is-home-route .home-portal-v1016 .home-news-v442{
+ border-color:rgba(233,201,146,.68)!important;
+ background:
+  radial-gradient(ellipse 75% 58% at 91% 0%,rgba(90,158,225,.24),transparent 75%),
+  linear-gradient(145deg,rgba(22,48,89,.98),rgba(5,19,43,.99) 78%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,244,209,.20),0 17px 44px rgba(0,4,20,.30)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424{
+ padding-bottom:clamp(12px,1.2vw,19px)!important;
+ margin-bottom:clamp(13px,1.35vw,21px)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2{
+ font-size:clamp(22px,2.1vw,32px)!important;
+ letter-spacing:.035em!important;
+ line-height:1.16!important;
+}
+/* Side modules are quiet library shelves: fewer competing gold edges. */
+body.is-home-route .home-portal-v1016 .home-portal-aside-v1016>.home-portal-box-v1016{
+ border-color:rgba(178,210,237,.36)!important;
+ box-shadow:inset 0 1px 0 rgba(247,252,255,.11),0 11px 28px rgba(0,5,23,.20)!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-aside-v1016>.home-portal-box-v1016 .home-portal-block-title-v1016{
+ font-size:clamp(17px,1.5vw,23px)!important;
+ line-height:1.3!important;
+ letter-spacing:.024em!important;
+ padding-bottom:12px!important;
+}
+/* A pale-metal hairline inside every module: architectural, not ornate. */
+body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016){
+ outline:1px solid rgba(183,220,245,.12)!important;
+ outline-offset:-7px!important;
+}
+/* The directory and tools look like curated pieces, not gold buttons. */
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a,
+body.is-home-route .home-utility-v1025 .home-quick-links-v1024>a{
+ border-color:rgba(182,205,226,.42)!important;
+ background:linear-gradient(135deg,rgba(42,75,119,.91),rgba(10,29,63,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(236,249,255,.12),0 6px 15px rgba(1,8,26,.16)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a:is(:hover,:focus-visible),
+body.is-home-route .home-utility-v1025 .home-quick-links-v1024>a:is(:hover,:focus-visible){
+ border-color:var(--curated-champagne)!important;
+ background:linear-gradient(135deg,rgba(56,91,137,.98),rgba(18,39,79,.99))!important;
+ box-shadow:inset 0 1px 0 rgba(255,244,207,.17),0 9px 22px rgba(1,8,28,.25)!important;
+}
+/* Better spacing and ink rhythm without changing number of columns. */
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a :is(b,strong,span),
+body.is-home-route .home-utility-v1025 .home-quick-links-v1024>a :is(b,strong,span){
+ line-height:1.37!important;
+ text-wrap:pretty;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a small{
+ line-height:1.45!important;
+}
+/* Bottom cards have contrasting moods, keeping the bear helper as the star. */
+body.is-home-route .home-bottom-grid-v1025 .home-bear-calc-v780{
+ border-color:rgba(233,199,134,.78)!important;
+ background:
+  radial-gradient(ellipse at 98% 0%,rgba(75,187,244,.26),transparent 60%),
+  linear-gradient(142deg,#2b303a,#1b202a 75%)!important;
+}
+body.is-home-route .home-bottom-grid-v1025 .home-utility-v1025{
+ border-color:rgba(181,207,237,.49)!important;
+ background:
+  radial-gradient(ellipse at 95% 0%,rgba(145,137,205,.14),transparent 64%),
+  linear-gradient(142deg,#2b303a,#10141c 78%)!important;
+}
+/* Do not enlarge mobile content or add GPU-intensive blurs. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2{
+  font-size:clamp(19px,5vw,24px)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016){
+  outline-offset:-5px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442{
+  box-shadow:inset 0 1px 0 rgba(255,244,209,.14),0 8px 20px rgba(0,4,20,.20)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a{
+  transform:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016)>a{
+  transition:none!important;transform:none!important;
+ }
+}
+
+
+/* v1062 | Palace composition, desktop proportions and mobile rhythm.
+   All changes are layout cosmetics; retain images, links and actions. */
+body.is-home-route .home-portal-v1016{
+ --palace-gap:clamp(13px,1.5vw,23px);
+}
+body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+ margin-bottom:clamp(17px,2.1vw,29px)!important;
+}
+@media screen and (min-width:1160px) and (hover:hover) and (pointer:fine){
+ body.is-home-route .home-portal-v1016 .home-portal-grid-v1016{
+  grid-template-columns:minmax(0,1.23fr) minmax(370px,.91fr)!important;
+  gap:var(--palace-gap)!important;
+  align-items:start!important;
+ }
+ body.is-home-route .home-portal-v1016 .home-portal-aside-v1016{
+  gap:var(--palace-gap)!important;
+ }
+ body.is-home-route .home-portal-v1016 .home-news-v442{
+  padding:clamp(18px,1.75vw,27px)!important;
+ }
+ body.is-home-route .home-portal-v1016 .home-portal-box-v1016{
+  padding:clamp(16px,1.5vw,24px)!important;
+ }
+ body.is-home-route .home-portal-v1016 .home-index-v1016{
+  margin-top:clamp(17px,1.8vw,28px)!important;
+ }
+ body.is-home-route .home-portal-v1016 .home-index-links-v1016{
+  gap:clamp(10px,1vw,17px)!important;
+ }
+}
+/* The news ledger reads as a designed editorial sequence. */
+body.is-home-route .home-portal-v1016 .home-news-ledger-v1017>a{
+ border-left:2px solid rgba(219,189,131,.57)!important;
+ background:linear-gradient(105deg,rgba(45,71,111,.77),rgba(12,33,70,.91))!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-ledger-v1017>a:is(:hover,:focus-visible){
+ border-left-color:#f4d9a6!important;
+ box-shadow:0 6px 18px rgba(0,8,30,.21)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-ledger-v1017>a :is(b,small){
+ overflow-wrap:break-word;
+}
+/* Secondary sections line up with consistent, breathable gutters. */
+body.is-home-route .modern-home-v424 .home-bottom-grid-v1025,
+body.is-home-route .modern-home-v424 .home-more-visible-v1025{
+ margin-top:clamp(14px,1.5vw,23px)!important;
+ margin-bottom:clamp(15px,1.7vw,25px)!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025{
+ padding:clamp(16px,1.55vw,25px)!important;
+ border-color:rgba(184,210,235,.39)!important;
+ box-shadow:inset 0 1px 0 rgba(250,243,220,.11),0 10px 27px rgba(0,5,22,.19)!important;
+}
+body.is-home-route .modern-home-v424 .home-more-title-v1025{
+ font-size:clamp(20px,1.85vw,27px)!important;
+ line-height:1.25!important;
+ text-wrap:balance;
+}
+/* Mobile: same visual order, comfortable spacing, no horizontal overflow. */
+@media screen and (max-width:1159px){
+ body.is-home-route .home-portal-v1016 .home-portal-grid-v1016{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:clamp(12px,2.2vw,19px)!important;
+ }
+}
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+  margin-bottom:14px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442,
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-box-v1016{
+  min-width:0!important;
+  padding:clamp(12px,3.6vw,17px)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-ledger-v1017>a{
+  min-width:0!important;
+  gap:10px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025{
+  padding:14px!important;
+ }
+}
+
+
+/* v1065 | unified design tokens home: one palette, consistent spacing. */
+body.is-home-route .home-portal-v1016{
+ --bm-unified-gold:#e6ca93;
+ --bm-unified-ice:#d8dbe1;
+ --bm-unified-line:rgba(198,213,230,.42);
+ --bm-unified-radius:16px;
+ --bm-unified-gap:clamp(12px,1.4vw,20px);
+}
+body.is-home-route .home-portal-v1016 :is(.home-news-v442,.home-portal-box-v1016){
+ border-radius:var(--bm-unified-radius)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-v442 .modern-panel-head-v424 h2,
+body.is-home-route .home-portal-v1016 .home-portal-block-title-v1016,
+body.is-home-route .modern-home-v424 .home-more-title-v1025{
+ color:#f7e9c8!important;-webkit-text-fill-color:#f7e9c8!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-news-ledger-v1017>a,.home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a){
+ border-radius:12px!important;
+}
+@media(max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016{
+  --bm-unified-radius:14px;
+  --bm-unified-gap:12px;
+ }
+}
+/* END home-curated-portal-v1061.css */
+
+
+/* v1069 | Mobile paint-cost guard.
+   The deep sapphire opaque panels already provide separation, so disable
+   costly backdrop sampling on decorative containers only. Keep overlay
+   menus, popup controls, images and calculator logic unchanged. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.home-news-v442,.home-portal-box-v1016,.home-more-visible-v1025,.home-bear-calc-v780,.home-utility-v1025,.modern-panel-v424){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.home-news-v442,.home-portal-box-v1016,.home-more-visible-v1025,.home-bear-calc-v780,.home-utility-v1025,.modern-panel-v424){
+  background-attachment:scroll!important;
+ }
+}
+
+
+/* home-grand-editorial-v1072.css */
+/* Белая мгла | Grand Editorial v1072
+   Reversible, homepage-only premium visual treatment.
+   No new assets, no hide/show changes, and no changes to information architecture. */
+body.is-home-route .home-portal-v1016{
+ --grand-gold:#ecd4a1;
+ --grand-brass:#b98c48;
+ --grand-frost:#d5f1ff;
+ --grand-dark:#061528;
+ --grand-line:rgba(225,188,116,.56);
+ --grand-inset:rgba(255,229,179,.15);
+}
+body.is-home-route .home-portal-v1016 .home-portal-grid-v1016{
+ gap:clamp(15px,2vw,26px)!important;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-news-v442,.home-portal-box-v1016),
+body.is-home-route .modern-home-v424
+:is(.home-bear-calc-v780,.home-utility-v1025,.home-more-visible-v1025){
+ position:relative;
+ isolation:isolate;
+ border:1px solid var(--grand-line)!important;
+ border-radius:18px!important;
+ background-color:#071c35!important;
+ background-image:
+   linear-gradient(145deg,rgba(9,36,68,.96),rgba(5,18,37,.97) 64%,rgba(11,36,63,.94))!important;
+ box-shadow:
+   inset 0 1px 0 var(--grand-inset),
+   inset 0 0 0 5px rgba(232,192,113,.035),
+   0 14px 36px rgba(0,6,22,.37),
+   0 0 0 1px rgba(10,28,48,.65)!important;
+ overflow:hidden;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-news-v442,.home-portal-box-v1016)::before,
+body.is-home-route .modern-home-v424
+:is(.home-bear-calc-v780,.home-utility-v1025,.home-more-visible-v1025)::before{
+ content:"";
+ position:absolute;
+ z-index:0;
+ top:0;
+ left:0;
+ right:0;
+ height:3px;
+ pointer-events:none;
+ background:linear-gradient(90deg,transparent 2%,#956d3b 14%,#f5dfad 50%,#956d3b 86%,transparent 98%);
+ opacity:.95;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-news-v442,.home-portal-box-v1016)>*,
+body.is-home-route .modern-home-v424
+:is(.home-bear-calc-v780,.home-utility-v1025,.home-more-visible-v1025)>*{
+ position:relative;
+ z-index:1;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-news-v442,.home-portal-box-v1016) :is(.modern-panel-head-v424 h2,.home-portal-block-title-v1016,.home-index-v1016>h2),
+body.is-home-route .modern-home-v424
+:is(.home-more-title-v1025,.home-quick-copy-v1024 h2,.home-bear-calc-copy-v780 h2){
+ color:#ffe9ba!important;
+ -webkit-text-fill-color:#ffe9ba!important;
+ font-weight:800!important;
+ letter-spacing:.02em!important;
+ text-shadow:0 1px 0 rgba(1,8,24,.6),0 3px 14px rgba(190,146,65,.18)!important;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-portal-block-title-v1016,.home-index-v1016>h2){
+ border-bottom:1px solid rgba(226,188,111,.28)!important;
+ padding-bottom:12px!important;
+ margin-bottom:14px!important;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-portal-block-title-v1016,.home-index-v1016>h2)::after{
+ content:"";
+ display:block;
+ width:56px;
+ height:2px;
+ margin-top:10px;
+ background:linear-gradient(90deg,#b58541,#f7e3bd,transparent);
+ box-shadow:0 0 12px rgba(236,191,112,.26);
+}
+body.is-home-route .home-portal-v1016
+:is(.home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a),
+body.is-home-route .modern-home-v424
+:is(.home-quick-links-v1024>a){
+ box-sizing:border-box!important;
+ border:1px solid rgba(173,197,227,.32)!important;
+ border-radius:13px!important;
+ background:
+   linear-gradient(125deg,rgba(28,60,96,.91),rgba(10,27,53,.96))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.13),0 5px 16px rgba(0,7,24,.2)!important;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a):hover,
+body.is-home-route .modern-home-v424 .home-quick-links-v1024>a:hover{
+ border-color:#eac988!important;
+ box-shadow:inset 0 1px rgba(255,241,209,.16),0 8px 24px rgba(0,7,25,.35)!important;
+ transform:translateY(-2px);
+}
+body.is-home-route .home-portal-v1016
+:is(.home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a)
+:is(b,span),
+body.is-home-route .modern-home-v424 .home-quick-links-v1024>a b{
+ color:#f6faff!important;
+ -webkit-text-fill-color:#f6faff!important;
+}
+body.is-home-route .home-portal-v1016
+:is(.home-index-links-v1016>a,.home-portal-links-v1016>a) small,
+body.is-home-route .modern-home-v424 .home-quick-links-v1024>a small{
+ color:#c5dcf1!important;
+ -webkit-text-fill-color:#c5dcf1!important;
+}
+body.is-home-route .home-portal-v1016
+.home-news-pair-v1022>a.home-news-banner-v449{
+ border:1px solid rgba(234,194,116,.44)!important;
+ border-radius:12px!important;
+ box-shadow:0 9px 25px rgba(0,6,22,.28),inset 0 1px rgba(255,255,255,.12)!important;
+ transition:transform .18s ease,box-shadow .18s ease!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-pair-v1022>a.home-news-banner-v449:hover{
+ transform:translateY(-2px)!important;
+ box-shadow:0 14px 28px rgba(0,6,22,.42)!important;
+}
+body.is-home-route .home-portal-v1016 .home-news-banner-media-v449 img{
+ object-position:center!important;
+}
+body.is-home-route .modern-home-v424 .home-bear-calc-btn-v780{
+ border:1px solid #f3dba2!important;
+ background:linear-gradient(135deg,#eed8a7,#c79d58)!important;
+ color:#10233d!important;
+ -webkit-text-fill-color:#10233d!important;
+ box-shadow:0 8px 21px rgba(3,9,22,.34),inset 0 1px rgba(255,255,255,.55)!important;
+}
+body.is-home-route .modern-home-v424 .home-bear-calc-btn-v780 :is(span,b){
+ color:#10233d!important;
+ -webkit-text-fill-color:#10233d!important;
+}
+body.is-home-route .modern-home-v424 .home-bear-calc-tags-v780>span{
+ border:1px solid rgba(235,196,119,.45)!important;
+ background:rgba(186,147,83,.15)!important;
+ color:#f4dbad!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+ border:2px solid rgba(239,203,136,.82)!important;
+ box-shadow:0 0 0 5px rgba(8,23,47,.8),0 0 0 6px rgba(224,184,112,.3),0 19px 44px rgba(1,8,23,.45)!important;
+}
+@media screen and (min-width:821px) and (hover:hover){
+ body.is-home-route .home-portal-v1016
+ :is(.home-news-v442,.home-portal-box-v1016){
+  padding-top:clamp(19px,2vw,27px)!important;
+ }
+ body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+  margin-bottom:23px!important;
+ }
+}
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016
+ :is(.home-news-v442,.home-portal-box-v1016),
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424
+ :is(.home-bear-calc-v780,.home-utility-v1025,.home-more-visible-v1025){
+  border-radius:14px!important;
+  box-shadow:inset 0 1px var(--grand-inset),0 5px 15px rgba(0,7,24,.24)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-hero-v1016{
+  border-width:1px!important;
+  box-shadow:0 5px 17px rgba(1,7,25,.3),0 0 0 2px rgba(236,197,124,.23)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016
+ :is(.home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a),
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-quick-links-v1024>a{
+  transform:none!important;
+  transition:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body.is-home-route .home-portal-v1016 :is(a,.home-news-banner-v449){transition:none!important;transform:none!important}
+}
+
+
+/* home-mobile-news-grid-v1078.css */
+@media screen and (max-width:820px){
+/* Mobile homepage: four news banners in a compact 2 x 2 layout.
+   Intentionally overrides the old four-row mobile news layout. Desktop untouched.
+   The original four artwork assets and link destinations remain unchanged. */
+@media screen and (max-width:820px) {
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-grid-v442.home-news-pair-v1022{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,clamp(86px,25vw,145px))!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:auto!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  gap:clamp(7px,1.9vw,12px)!important;
+  min-width:0!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 > a.home-news-banner-v449,
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 > a.home-news-banner-v449:first-child{
+  display:block!important;
+  position:relative!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  height:100%!important;
+  margin:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(226,194,125,.65)!important;
+  border-radius:10px!important;
+  box-shadow:0 5px 15px rgba(2,10,31,.35)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 > a.home-news-banner-v449:nth-child(1){grid-column:1!important;grid-row:1!important;}
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 > a.home-news-banner-v449:nth-child(2){grid-column:2!important;grid-row:1!important;}
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 > a.home-news-banner-v449:nth-child(3){grid-column:1!important;grid-row:2!important;}
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-news-v442 .home-news-pair-v1022 > a.home-news-banner-v449:nth-child(4){grid-column:2!important;grid-row:2!important;}
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-media-v449{
+  position:absolute!important;
+  display:block!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-media-v449 img{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  aspect-ratio:auto!important;
+  opacity:1!important;
+ }
+ /* Keep the owl visible in these naturally wide illustrations. */
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-ru-banner-v1034 .home-news-banner-media-v449 img{object-position:72% center!important;}
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-updates-banner-v1035 .home-news-banner-media-v449 img{object-position:82% center!important;}
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-overlay-v449{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  background:linear-gradient(0deg,rgba(2,9,28,.93),rgba(2,9,28,.08) 66%)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-copy-v449{
+  position:absolute!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:end!important;
+  inset:auto 7px 8px 8px!important;
+  z-index:5!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:calc(100% - 15px)!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  text-align:left!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-copy-v449 b{
+  display:block!important;
+  min-width:0!important;
+  font:800 clamp(12px,3.05vw,17px)/1.15 Georgia,serif!important;
+  color:#fff3da!important;
+  -webkit-text-fill-color:#fff3da!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.9)!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:auto!important;
+  text-wrap:balance!important;
+ }
+ /* On narrow phones only the heading fits comfortably; preserve subtitles in HTML. */
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-copy-v449 small{
+  display:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-copy-v449 b>svg.bm-news-icon-v1076,
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 > i{
+  display:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-copy-v449 b:has(>svg.bm-news-icon-v1076){
+  display:block!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449::before,
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449::after{
+  pointer-events:none!important;
+ }
+}
+@media screen and (min-width:540px) and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 > a.home-news-banner-v449 .home-news-banner-copy-v449 small{
+  display:block!important;
+  font:500 10px/1.22 system-ui,sans-serif!important;
+  color:#e7f3ff!important;
+  -webkit-text-fill-color:#e7f3ff!important;
+  margin-top:3px!important;
+ }
+}
+
+/* v1090 | Mobile 2x2 news artwork: keep the ORIGINAL panoramic illustrations
+   fully visible instead of cutting off the outer half of each 1280px image.
+   Photographs are never distorted; the lower sapphire space carries captions. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449{
+  background:#0b1c3a!important;
+  background-image:linear-gradient(180deg,#102d50 0%,#0b1c3a 68%,#07152e 100%)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-media-v449{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+  background:transparent!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-media-v449>img{
+  display:block!important;
+  position:absolute!important;
+  top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:center top!important;
+  aspect-ratio:auto!important;
+  transform:none!important;
+  scale:1!important;
+  border:0!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-overlay-v449{
+  background:linear-gradient(180deg,rgba(4,11,30,0) 5%,rgba(5,14,34,.06) 35%,rgba(5,13,32,.55) 63%,rgba(3,10,27,.97) 100%)!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-copy-v449{
+  inset:auto 8px 8px 9px!important;
+  max-width:calc(100% - 17px)!important;
+  text-align:left!important;
+ }
+ /* Restore normal focal alignment for all four original artworks. */
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-ru-banner-v1034
+ .home-news-banner-media-v449>img,
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-updates-banner-v1035
+ .home-news-banner-media-v449>img{
+  object-position:center top!important;
+ }
+}
+
+
+/* v1095 | Four mobile news banners: remove the oversized empty caption area.
+   Keep the uncropped panorama; proportionate compact tiles with a readable title strip. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-grid-v442.home-news-pair-v1022{
+  grid-template-rows:repeat(2,clamp(82px,22vw,108px))!important;
+  grid-auto-rows:clamp(82px,22vw,108px)!important;
+  align-content:start!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449,
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449:first-child{
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-media-v449>img{
+  object-fit:contain!important;
+  object-position:center top!important;
+  aspect-ratio:auto!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-copy-v449{
+  inset:auto 7px 5px 7px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-copy-v449 b{
+  font-size:clamp(11px,2.9vw,15px)!important;
+  line-height:1.13!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-overlay-v449{
+  background:linear-gradient(to bottom,transparent 0%,transparent 48%,rgba(3,12,32,.72) 77%,rgba(3,10,29,.98) 100%)!important;
+ }
+}
+
+
+/* v1096 | Match card geometry to the actual 3:1 panoramic news illustrations.
+   Removes the inherited 126px card height and the empty navy bottom band. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-grid-v442.home-news-pair-v1022{
+  grid-template-rows:repeat(2,auto)!important;
+  grid-auto-rows:auto!important;
+  align-items:start!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-grid-v442.home-news-pair-v1022>a.home-news-banner-v449,
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-grid-v442.home-news-pair-v1022>a.home-news-banner-v449:first-child{
+  aspect-ratio:3/1!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  align-self:start!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-media-v449>img{
+  object-fit:cover!important;
+  object-position:center center!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-copy-v449{
+  inset:auto 5px 4px 6px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-copy-v449 b{
+  font-size:clamp(10px,2.6vw,14px)!important;
+  line-height:1.1!important;
+  white-space:normal!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ .home-portal-v1016 .home-news-v442 .home-news-pair-v1022>a.home-news-banner-v449
+ .home-news-banner-overlay-v449{
+  background:linear-gradient(to bottom,transparent 18%,rgba(2,9,27,.09) 37%,rgba(2,9,27,.83) 100%)!important;
+ }
+}
+
+}
+
+/* home-vector-icons-v1074.css */
+/* Белая Мгла | Neon cosmos icons v1082
+   Homepage only. Icon artwork is self-contained SVG in index.html.
+   Clear symbols, aligned headers/cards and one consistent mobile navigation.
+   Other pages, game pictures and banner photos are never changed. */
+body.is-home-route :is(svg.bm-home-glyph-v1074,svg.bm-heading-icon-v1076,svg.bm-news-icon-v1076,svg.bm-mobile-nav-icon-v1082){
+ --bm-icon-glow:rgba(87,233,255,.49);
+ display:block!important;
+ position:static!important;
+ box-sizing:border-box!important;
+ flex-shrink:0!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-width:none!important;
+ max-height:none!important;
+ aspect-ratio:1 / 1!important;
+ overflow:visible!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:none!important;
+ box-shadow:none!important;
+ visibility:visible!important;
+ opacity:1!important;
+ vertical-align:middle!important;
+ transform:none!important;
+ object-fit:contain!important;
+ filter:drop-shadow(0 0 3px var(--bm-icon-glow)) drop-shadow(0 2px 3px rgba(0,5,27,.45))!important;
+ transition:filter .18s ease,transform .18s ease!important;
+}
+body.is-home-route svg[data-neon="violet"]{--bm-icon-glow:rgba(177,109,255,.6)!important}
+body.is-home-route svg[data-neon="pink"]{--bm-icon-glow:rgba(255,105,206,.56)!important}
+body.is-home-route svg[data-neon="mint"]{--bm-icon-glow:rgba(109,255,186,.52)!important}
+body.is-home-route svg[data-neon="gold"]{--bm-icon-glow:rgba(255,213,113,.45)!important}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-portal-links-v1016,.home-quick-links-v1024)>a{
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ flex-wrap:nowrap!important;
+ min-width:0!important;
+ gap:clamp(9px,1vw,14px)!important;
+}
+body.is-home-route .home-portal-v1016 :is(.home-index-links-v1016,.home-portal-links-v1016,.home-quick-links-v1024)>a>span{
+ flex:1 1 auto!important;
+ min-width:0!important;
+ max-width:100%!important;
+ text-align:left!important;
+}
+body.is-home-route .home-portal-v1016 .home-index-links-v1016>a>svg.bm-home-glyph-v1074{
+ width:52px!important;height:52px!important;flex:0 0 52px!important;
+}
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:0!important;
+ gap:8px!important;
+ text-align:center!important;
+}
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a>svg.bm-home-glyph-v1074{
+ width:52px!important;height:52px!important;flex:0 0 52px!important;
+}
+body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a>span{
+ min-width:0!important;
+ text-align:center!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a>svg.bm-home-glyph-v1074{
+ width:51px!important;height:51px!important;flex:0 0 51px!important;
+}
+body.is-home-route .home-portal-v1016 .home-quick-links-v1024>a>svg.bm-home-glyph-v1074{
+ width:40px!important;height:40px!important;flex:0 0 40px!important;
+}
+body.is-home-route .home-bear-title-icon-v1046{
+ display:flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ flex-wrap:wrap!important;
+}
+body.is-home-route .home-bear-title-icon-v1046>svg.bm-home-glyph-v1074{
+ width:55px!important;height:55px!important;flex:0 0 55px!important;margin:0!important;
+}
+/* Headings: keep symbol centered on the title's first line. */
+body.is-home-route .home-portal-block-title-v1016,
+body.is-home-route .home-more-title-v1025,
+body.is-home-route .home-quick-copy-v1024>h2{
+ display:flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ min-width:0!important;
+ line-height:1.28!important;
+}
+body.is-home-route .home-portal-block-title-v1016>svg.bm-heading-icon-v1076,
+body.is-home-route .home-more-title-v1025>svg.bm-heading-icon-v1076,
+body.is-home-route .home-quick-copy-v1024>h2>svg.bm-heading-icon-v1076{
+ width:35px!important;height:35px!important;flex:0 0 35px!important;
+ margin:0!important;align-self:center!important;
+}
+body.is-home-route .modern-panel-head-v424>div{
+ display:flex!important;
+ align-items:center!important;
+ min-width:0!important;
+ gap:10px!important;
+}
+body.is-home-route .modern-panel-head-v424>div>h2{
+ flex:1 1 auto!important;
+ min-width:0!important;
+ margin:0!important;
+ line-height:1.25!important;
+}
+body.is-home-route .modern-panel-head-v424 .v424-head-icon.bm-heading-medallion-v1076{
+ display:grid!important;
+ place-items:center!important;
+ position:static!important;
+ width:35px!important;height:35px!important;
+ min-width:35px!important;min-height:35px!important;
+ max-width:35px!important;max-height:35px!important;
+ flex:0 0 35px!important;
+ padding:0!important;margin:0!important;
+ border:0!important;background:none!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+body.is-home-route .modern-panel-head-v424 .bm-heading-medallion-v1076>svg.bm-heading-icon-v1076{
+ width:35px!important;height:35px!important;flex:0 0 35px!important;
+}
+/* Section cards keep a separate reliable icon column. */
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424{
+ box-sizing:border-box!important;
+ display:grid!important;
+ grid-template-columns:45px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ align-items:center!important;
+ gap:3px 11px!important;
+ min-height:79px!important;
+ overflow:hidden!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424>span.v445-topic-icon{
+ grid-column:1!important;grid-row:1/span 2!important;
+ display:grid!important;place-items:center!important;
+ width:44px!important;height:44px!important;
+ min-width:44px!important;min-height:44px!important;
+ max-width:44px!important;max-height:44px!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:none!important;box-shadow:none!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424 .v445-topic-icon>svg.bm-home-glyph-v1074{
+ width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;
+ max-width:42px!important;max-height:42px!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424>b{
+ grid-column:2!important;grid-row:1!important;
+ min-width:0!important;
+ margin:0!important;
+ align-self:end!important;
+ line-height:1.24!important;
+ overflow-wrap:break-word!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424>small{
+ grid-column:2!important;grid-row:2!important;
+ min-width:0!important;margin:0!important;
+ align-self:start!important;line-height:1.35!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a{
+ display:grid!important;
+ grid-template-columns:44px minmax(0,1fr) 14px!important;
+ align-items:center!important;
+ column-gap:10px!important;
+ min-height:67px!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a>.v424-list-icon{
+ display:grid!important;place-items:center!important;
+ width:44px!important;height:44px!important;
+ min-width:44px!important;min-height:44px!important;
+ max-width:44px!important;max-height:44px!important;
+ padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;
+ background:none!important;box-shadow:none!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .v424-list-icon>svg.bm-home-glyph-v1074{
+ width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;
+ max-width:42px!important;max-height:42px!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a>div{
+ min-width:0!important;
+}
+/* One distinct glowing icon floats above each news image, not inside titles. */
+body.is-home-route .home-news-pair-v1022>a.home-news-banner-v449{
+ position:relative!important;
+ isolation:isolate!important;
+}
+body.is-home-route .home-news-pair-v1022>a.home-news-banner-v449>.bm-news-floating-icon-v1082{
+ position:absolute!important;
+ display:grid!important;
+ place-items:center!important;
+ z-index:9!important;
+ right:9px!important;top:9px!important;
+ width:33px!important;height:33px!important;
+ padding:0!important;
+ margin:0!important;
+ pointer-events:none!important;
+}
+body.is-home-route .home-news-pair-v1022 .bm-news-floating-icon-v1082>svg.bm-news-icon-v1076{
+ width:33px!important;height:33px!important;
+ min-width:33px!important;min-height:33px!important;
+}
+body.is-home-route .home-news-pair-v1022 .home-news-banner-copy-v449 b{
+ display:block!important;
+ min-width:0!important;
+ overflow-wrap:break-word!important;
+}
+body.is-home-route .home-news-pair-v1022 .bm-news-floating-icon-v1082+.home-news-banner-copy-v449{
+ z-index:5!important;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ body.is-home-route :is(.home-index-links-v1016,.home-tools-grid-v1016,.home-portal-links-v1016,.home-quick-links-v1024,.modern-list-v424,.modern-card-grid-v424)>a:hover svg.bm-home-glyph-v1074{
+  filter:drop-shadow(0 0 7px var(--bm-icon-glow)) drop-shadow(0 2px 5px rgba(0,5,27,.5))!important;
+  transform:scale(1.035)!important;
+ }
+}
+/* Mobile preserves the news 2x2 layout and fixes all icon baselines. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-links-v1016>a>svg.bm-home-glyph-v1074{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a>svg.bm-home-glyph-v1074{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-portal-links-v1016>a>svg.bm-home-glyph-v1074{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-quick-links-v1024>a>svg.bm-home-glyph-v1074{
+  width:33px!important;height:33px!important;flex:0 0 33px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-bear-title-icon-v1046>svg.bm-home-glyph-v1074{
+  width:46px!important;height:46px!important;flex:0 0 46px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-block-title-v1016>svg.bm-heading-icon-v1076,
+ html:not(.force-desktop-root) body.is-home-route .home-more-title-v1025>svg.bm-heading-icon-v1076,
+ html:not(.force-desktop-root) body.is-home-route .home-quick-copy-v1024>h2>svg.bm-heading-icon-v1076{
+  width:29px!important;height:29px!important;flex:0 0 29px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-panel-head-v424>div{
+  gap:7px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-panel-head-v424 .v424-head-icon.bm-heading-medallion-v1076,
+ html:not(.force-desktop-root) body.is-home-route .modern-panel-head-v424 .bm-heading-medallion-v1076>svg.bm-heading-icon-v1076{
+  width:29px!important;height:29px!important;
+  min-width:29px!important;min-height:29px!important;
+  max-width:29px!important;max-height:29px!important;
+  flex:0 0 29px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022>a.home-news-banner-v449>.bm-news-floating-icon-v1082{
+  display:grid!important;top:5px!important;right:5px!important;
+  width:25px!important;height:25px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-news-pair-v1022 .bm-news-floating-icon-v1082>svg.bm-news-icon-v1076{
+  display:block!important;position:static!important;
+  width:25px!important;height:25px!important;
+  min-width:25px!important;min-height:25px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424{
+  grid-template-columns:37px minmax(0,1fr)!important;
+  column-gap:8px!important;
+  min-height:71px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424>span.v445-topic-icon,
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424 .v445-topic-icon>svg.bm-home-glyph-v1074{
+  width:35px!important;height:35px!important;
+  min-width:35px!important;min-height:35px!important;
+  max-width:35px!important;max-height:35px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a{
+  grid-template-columns:37px minmax(0,1fr) 13px!important;
+  gap:8px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a>.v424-list-icon,
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 .home-more-visible-v1025 .v424-list-icon>svg.bm-home-glyph-v1074{
+  width:35px!important;height:35px!important;
+  min-width:35px!important;min-height:35px!important;
+  max-width:35px!important;max-height:35px!important;
+ }
+ /* Bottom bar is a 5-column equal-width grid, with icons perfectly centered. */
+ html:not(.force-desktop-root) body.is-home-route nav.mobile-bottom-v424{
+  align-items:stretch!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route nav.mobile-bottom-v424>a{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  text-align:center!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route nav.mobile-bottom-v424>a>.mobile-nav-icon-v429{
+  display:grid!important;
+  place-items:center!important;
+  width:32px!important;height:32px!important;
+  min-width:32px!important;min-height:32px!important;
+  margin:0 auto!important;padding:0!important;
+  background:none!important;
+  border:0!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route nav.mobile-bottom-v424 .mobile-nav-icon-v429>svg.bm-mobile-nav-icon-v1082{
+  width:32px!important;height:32px!important;flex:0 0 32px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route nav.mobile-bottom-v424>a>b{
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;padding:0!important;
+  color:#eaf4ff!important;
+  font-size:clamp(10px,2.55vw,12px)!important;
+  line-height:1.18!important;
+  letter-spacing:-.015em!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  hyphens:none!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+ }
+}
+@media screen and (max-width:370px){
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-index-links-v1016>a>svg.bm-home-glyph-v1074{
+  width:33px!important;height:33px!important;flex:0 0 33px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .home-portal-v1016 .home-tools-grid-v1016>a>svg.bm-home-glyph-v1074{
+  width:37px!important;height:37px!important;flex:0 0 37px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route nav.mobile-bottom-v424>a>b{
+  font-size:9.5px!important;
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ body.is-home-route :is(svg.bm-home-glyph-v1074,svg.bm-heading-icon-v1076,svg.bm-news-icon-v1076,svg.bm-mobile-nav-icon-v1082){
+  transition:none!important;transform:none!important;
+ }
+}
+
+
+/* home-mobile-smooth-scroll-v1086.css */
+@media screen and (max-width:820px){
+/* Белая Мгла: v1086 low-paint mobile scrolling on homepage only.
+   One nebula image layer, no backdrop sampling, predictable static cards.
+   No changes to desktop, other routes, news artwork or SVG drawings. */
+@media screen and (max-width:820px) {
+ html:not(.force-desktop-root){
+  background-image:none!important;
+  background-color:#07132b!important;
+  background-attachment:scroll!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.cosmic-visible-v444{
+  /* Previously the same large nebula was repainted on body and four nested wrappers,
+     each using cover against the page's full scroll height. Keep it once, tiled cheaply. */
+  background-color:#05132b!important;
+  background-image:none!important;
+  background-position:center top!important;
+  background-repeat:repeat-y!important;
+  background-size:100% auto!important;
+  background-attachment:scroll!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.cosmic-visible-v444
+ :is(main#appMain,.modern-home-v424,.route-page.active,.route-page[data-route="home"]){
+  background-image:none!important;
+  background-color:transparent!important;
+  background-attachment:scroll!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .site-cosmic-background-v442{
+  display:none!important;
+  animation:none!important;
+  transform:none!important;
+ }
+ /* Static sapphire panels replace real-time glass/backdrop sampling while preserving outlines. */
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.home-news-v442,.home-portal-box-v1016,.home-more-visible-v1025,
+     .home-utility-v1025,.home-bear-calc-v780,.modern-panel-v424,
+     .modern-topic-card-v424,.modern-list-v424>a,.home-index-links-v1016>a,
+     .home-tools-grid-v1016>a,.home-portal-links-v1016>a,.home-quick-links-v1024>a,
+     .home-news-banner-v449,.home-news-card-v442,.mobile-topbar,.mobile-bottom-v424,
+     .site-search-box-v426,.nav-wrap){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background-attachment:scroll!important;
+  will-change:auto!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.mobile-topbar,.mobile-bottom-v424,.site-search-box-v426){
+  background-color:rgba(6,22,49,.97)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+ }
+ /* Large diffuse shadows on dozens of moving cards trigger expensive paint work. */
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a,
+     .home-quick-links-v1024>a,.modern-topic-card-v424,.modern-list-v424>a,
+     .home-news-banner-v449){
+  box-shadow:0 3px 9px rgba(0,8,28,.30)!important;
+  transition:none!important;
+  will-change:auto!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.home-news-v442,.home-portal-box-v1016,.home-bear-calc-v780,.home-utility-v1025,.modern-panel-v424){
+  box-shadow:0 4px 12px rgba(0,7,26,.28)!important;
+  will-change:auto!important;
+ }
+ /* Bright SVG strokes and gradient borders carry the neon look;
+    CSS drop-shadow on every icon is unnecessary on a phone. */
+ html:not(.force-desktop-root) body.is-home-route
+ :is(svg.bm-home-glyph-v1074,svg.bm-heading-icon-v1076,
+     svg.bm-news-icon-v1076,svg.bm-mobile-nav-icon-v1082){
+  filter:none!important;
+  -webkit-filter:none!important;
+  animation:none!important;
+  transition:none!important;
+  transform:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route
+ :is(.home-news-card-v442,.modern-topic-card-v424,.modern-list-v424>a,
+     .home-index-links-v1016>a,.home-tools-grid-v1016>a,.home-portal-links-v1016>a,
+     .home-quick-links-v1024>a):hover{
+  transform:none!important;
+ }
+ /* Sections below the fold can skip their own painting until near the viewport;
+    do not do this to the hero, search or main news, which need immediate layout. */
+ html:not(.force-desktop-root) body.is-home-route
+ .home-more-visible-v1025>.home-portal-secondary-v1016>.modern-home-columns-v424>.modern-panel-v424{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 360px;
+ }
+ html:not(.force-desktop-root) body.is-home-route .reader-progress-v451{
+  display:none!important;
+ }
+}
+
+}
+
+/* home-premium-icons-v1100.css */
+/* Belaya Mgla v1114. All approved illustrated icons use 54x54 on PC and 42x42 on mobile.
+   No stretching, clipping or per-icon zoom. Layout accommodates fixed icon size. */
+body.is-home-route .modern-home-v424 img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-tools-grid-v1016>a>img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-index-links-v1016>a>img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-portal-links-v1016>a>img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-quick-links-v1024>a>img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .modern-topic-card-v424 img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .modern-list-v424>a img.bm-premium-icon-v1100{
+ box-sizing:border-box!important;
+ display:block!important;
+ width:54px!important;height:54px!important;
+ min-width:54px!important;min-height:54px!important;
+ max-width:54px!important;max-height:54px!important;
+ flex:0 0 54px!important;
+ aspect-ratio:1/1!important;
+ object-fit:contain!important;object-position:center!important;
+ padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+ transform:none!important;filter:none!important;
+ opacity:1!important;
+}
+/* Icon wrapper is also 54px to avoid wasted empty space. */
+body.is-home-route .modern-home-v424 a:has(>span>img.bm-premium-icon-v1100)>span:is(.v445-topic-icon,.v424-list-icon),
+body.is-home-route .modern-home-v424 a.modern-topic-card-v424:has(img.bm-premium-icon-v1100)>span.v445-topic-icon,
+body.is-home-route .modern-home-v424 .modern-list-v424>a:has(img.bm-premium-icon-v1100)>span.v424-list-icon{
+ box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;
+ width:54px!important;height:54px!important;
+ min-width:54px!important;min-height:54px!important;
+ max-width:54px!important;max-height:54px!important;
+ flex:0 0 54px!important;
+ margin:0!important;padding:0!important;
+ overflow:visible!important;
+ background:transparent!important;
+ border:0!important;box-shadow:none!important;
+}
+/* Small cards must grow to fit artwork without hiding text. */
+body.is-home-route .modern-home-v424 a.modern-topic-card-v424:has(img.bm-premium-icon-v1100){
+ min-height:70px!important;
+ box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;
+ gap:9px!important;
+}
+body.is-home-route .modern-home-v424 .modern-list-v424>a:has(img.bm-premium-icon-v1100){
+ min-height:70px!important;
+ box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;
+ gap:11px!important;
+}
+body.is-home-route .modern-home-v424 .modern-list-v424>a:has(img.bm-premium-icon-v1100)>div,
+body.is-home-route .modern-home-v424 a.modern-topic-card-v424:has(img.bm-premium-icon-v1100)>div{
+ min-width:0!important;flex:1 1 auto!important;
+}
+body.is-home-route .modern-home-v424 .home-tools-grid-v1016>a:has(img.bm-premium-icon-v1100),
+body.is-home-route .modern-home-v424 .home-index-links-v1016>a:has(img.bm-premium-icon-v1100){
+ box-sizing:border-box!important;
+ min-height:94px!important;
+ min-width:0!important;
+ overflow:visible!important;
+}
+body.is-home-route .modern-home-v424 .home-tools-grid-v1016>a>img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-index-links-v1016>a>img.bm-premium-icon-v1100{
+ margin:0 auto!important;
+}
+body.is-home-route .modern-home-v424 .home-portal-links-v1016>a:has(img.bm-premium-icon-v1100){
+ min-height:70px!important;min-width:0!important;
+ display:flex!important;align-items:center!important;gap:9px!important;
+}
+/* Phone uses the requested smaller 42x42 icons. */
+@media(max-width:820px){
+ body.is-home-route .modern-home-v424 a.modern-topic-card-v424:has(img.bm-premium-icon-v1100),
+ body.is-home-route .modern-home-v424 .modern-list-v424>a:has(img.bm-premium-icon-v1100){
+  min-height:60px!important;gap:8px!important;
+ }
+ body.is-home-route .modern-home-v424 .home-tools-grid-v1016>a:has(img.bm-premium-icon-v1100),
+ body.is-home-route .modern-home-v424 .home-index-links-v1016>a:has(img.bm-premium-icon-v1100){
+  min-height:84px!important;
+ }
+}
+
+/* v1114 mobile override: same image and wrapper sizing across every section. */
+@media(max-width:820px){
+ body.is-home-route .modern-home-v424 img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-tools-grid-v1016>a>img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-index-links-v1016>a>img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-portal-links-v1016>a>img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-quick-links-v1024>a>img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .modern-topic-card-v424 img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .modern-list-v424>a img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 a:has(>span>img.bm-premium-icon-v1100)>span:is(.v445-topic-icon,.v424-list-icon),
+ body.is-home-route .modern-home-v424 a.modern-topic-card-v424:has(img.bm-premium-icon-v1100)>span.v445-topic-icon,
+ body.is-home-route .modern-home-v424 .modern-list-v424>a:has(img.bm-premium-icon-v1100)>span.v424-list-icon{
+  width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;
+  flex:0 0 42px!important;
+ }
+ body.is-home-route .modern-home-v424 a.modern-topic-card-v424:has(img.bm-premium-icon-v1100),
+ body.is-home-route .modern-home-v424 .modern-list-v424>a:has(img.bm-premium-icon-v1100){
+  min-height:60px!important;gap:8px!important;
+ }
+}
+
+/* v1115: IMPORTANT: legacy home-portal-bundle-v1067.css forces icon images
+   down to 23px and columns to 29px in .home-more-visible-v1025.
+   Override at GREATER CSS specificity, not only later source order. */
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424 .v445-topic-icon img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424 .v424-list-icon img.bm-premium-icon-v1100,
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a>.v424-list-icon img.bm-premium-icon-v1100{
+ box-sizing:border-box!important;
+ display:block!important;
+ width:54px!important;height:54px!important;
+ min-width:54px!important;min-height:54px!important;
+ max-width:54px!important;max-height:54px!important;
+ flex:0 0 54px!important;
+ object-fit:contain!important;object-position:center!important;
+ image-rendering:auto!important;
+ padding:0!important;margin:0!important;
+ transform:none!important;filter:none!important;
+}
+/* Fix previously hard-coded 29px grid column, otherwise 54px icon collides
+   with labels. Target illustrated tiles only. */
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424:has(img.bm-premium-icon-v1100){
+ display:grid!important;
+ grid-template-columns:54px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ column-gap:10px!important;
+ row-gap:3px!important;
+ min-height:78px!important;
+ align-items:center!important;
+ overflow:visible!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424:has(img.bm-premium-icon-v1100)>span.v445-topic-icon,
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a:has(img.bm-premium-icon-v1100)>span.v424-list-icon{
+ box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;
+ width:54px!important;height:54px!important;
+ min-width:54px!important;min-height:54px!important;
+ max-width:54px!important;max-height:54px!important;
+ flex:0 0 54px!important;
+ padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;
+ box-shadow:none!important;overflow:visible!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a:has(img.bm-premium-icon-v1100){
+ display:flex!important;align-items:center!important;
+ gap:11px!important;min-height:74px!important;
+}
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424:has(img.bm-premium-icon-v1100)>b,
+body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424:has(img.bm-premium-icon-v1100)>small{
+ grid-column:2!important;min-width:0!important;
+}
+@media(max-width:820px){
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424 .v445-topic-icon img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424 .v424-list-icon img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a>.v424-list-icon img.bm-premium-icon-v1100,
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424:has(img.bm-premium-icon-v1100)>span.v445-topic-icon,
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a:has(img.bm-premium-icon-v1100)>span.v424-list-icon{
+  width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;
+  flex:0 0 42px!important;
+ }
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-topic-card-v424:has(img.bm-premium-icon-v1100){
+  grid-template-columns:42px minmax(0,1fr)!important;
+  column-gap:8px!important;
+  min-height:64px!important;
+ }
+ body.is-home-route .modern-home-v424 .home-more-visible-v1025 .modern-list-v424>a:has(img.bm-premium-icon-v1100){
+  gap:8px!important;min-height:60px!important;
+ }
+}
+/* v1119: per-icon visual corrections are performed on full-quality raster pixels in JS, not with CSS transform. */
+
+
+/* v1155: the five mobile shortcut pictures are now the SAME WebP art as the desktop sidebar. */
+body.is-home-route nav.mobile-bottom-v424 a > .mobile-nav-icon-v429 > img.bm-mobile-parity-icon-v1155{
+ box-sizing:border-box!important;
+ display:block!important;
+ position:static!important;
+ visibility:visible!important;
+ opacity:1!important;
+ width:32px!important;height:32px!important;
+ min-width:32px!important;min-height:32px!important;
+ max-width:32px!important;max-height:32px!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ padding:0!important;margin:0 auto!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;filter:none!important;
+ transform:none!important;
+}
+/* Keep the desktop artwork on narrow devices as well: same files, smaller presentation. */
+@media screen and (max-width:820px){
+ html:not(.force-desktop-root) body.is-home-route .modern-home-v424 img.bm-premium-icon-v1100{
+  object-fit:contain!important;
+  object-position:center!important;
+  image-rendering:auto!important;
+  filter:none!important;
+ }
+}
+
