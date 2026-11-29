@@ -199,12 +199,13 @@ html body.is-fire-furnace-calc-route #appMain details.calc-refining-v1,html body
 <div class="calc-refining-controls-v1">
 <label>Что рассчитываем<select id="refineBasis"><option value="buildings">Выбранные здания</option><option value="route">Общий маршрут Топки</option></select></label>
 <label>📅 Стратегия обмена за неделю<select id="refineStrategy">
-<option value="1">Экономия: по 1 в день (7 за неделю)</option>
-<option value="14">Умеренная: 14 после сброса + по 1 в другие 6 дней</option>
-<option value="20" selected>Баланс: 20 после сброса + по 1 в другие 6 дней</option>
-<option value="40">Быстрее: 40 после сброса + по 1 в другие 6 дней</option>
-<option value="94">Максимум: 94 после сброса + по 1 в другие 6 дней</option>
+<option value="1">7 обменов за неделю</option>
+<option value="14">20 обменов за неделю</option>
+<option value="20" selected>26 обменов за неделю</option>
+<option value="40">46 обменов за неделю</option>
+<option value="94">100 обменов за неделю</option>
 </select></label>
+<label>Уже выполнено обменов на этой неделе<input id="refineDone" type="number" inputmode="numeric" min="0" max="100" step="1" value="0"/></label>
 </div>
 <div class="calc-refining-grid-v1">
 <div><span>Нужно получить дополнительно</span><strong id="refineNeed">0</strong><small>Очищенных кристаллов</small></div>
@@ -214,8 +215,8 @@ html body.is-fire-furnace-calc-route #appMain details.calc-refining-v1,html body
 </div>
 <p class="calc-refining-caption-v1" id="refineSummary">Измените параметры для расчёта.</p>
 <div class="calc-refining-guarantee-v1" id="refineWorst"></div><p id="refineShortage" aria-live="polite"></p>
-<p class="calc-refining-fine-v1">Механика: до <b>100 суперочисток в неделю</b>. Обмены 1–20 стоят по 20 Огненных кристаллов, 21–40 по 50, 41–60 по 100, 61–80 по 130 и 81–100 по 160. Первая суперочистка каждого дня со скидкой 50%. Обмен приносит от 1 до 12 Очищенных кристаллов в зависимости от ступени и удачи. Расчёт начинается <b>с новой игровой недели</b> и предполагает, что другие обмены на этой неделе ещё не выполнялись.</p>
-<p class="calc-refining-fine-v1">Бонусы, игровые награды и уже выполненные суперочистки не учитываются. Суперочистка доступна только после открытия соответствующей системы в государстве. Источники: <a href="https://www.whiteoutsurvival.wiki/refinement-in-crystal-laboratory/" target="_blank" rel="noopener noreferrer">таблица суперочистки</a>, <a href="https://www.reddit.com/r/whiteoutsurvival/comments/1rr2w50/please_explain_cost_strategy_refining_fire_crystal/" target="_blank" rel="noopener noreferrer">опыт игроков</a>.</p>
+<p class="calc-refining-fine-v1">Механика: до <b>100 суперочисток в неделю</b>. Обмены 1–20 стоят по 20 Огненных кристаллов, 21–40 по 50, 41–60 по 100, 61–80 по 130 и 81–100 по 160. Для RU расчёт ведётся по полной стоимости каждого обмена, без скидок. Обмен приносит от 1 до 12 Очищенных кристаллов в зависимости от ступени и удачи. Укажите число уже выполненных обменов: оно учитывается при выборе ступени цены и остатка недельного плана. Полученные ранее очищенные кристаллы внесите в запасы. Если недельный план уже выполнен, следующие обмены начнутся после сброса.</p>
+<p class="calc-refining-fine-v1">Бонусы и будущие игровые награды не учитываются. Суперочистка доступна только после открытия соответствующей системы в государстве. Источники: <a href="https://www.whiteoutsurvival.wiki/refinement-in-crystal-laboratory/" target="_blank" rel="noopener noreferrer">таблица суперочистки</a>, <a href="https://www.reddit.com/r/whiteoutsurvival/comments/1rr2w50/please_explain_cost_strategy_refining_fire_crystal/" target="_blank" rel="noopener noreferrer">опыт игроков</a>.</p>
 </div>
 </details>
 <details class="simple-furnace-route"><summary>🏗️ Посмотреть порядок улучшений</summary><section class="calc-route-v378">
@@ -276,29 +277,30 @@ const extraLadders={'Медпункт':[infirmary,lateInfirmary],'Командн
  const fmt=n=>{const x=n*1e6;if(x>=1e9)return (x/1e9).toLocaleString('ru-RU',{maximumFractionDigits:3})+' млрд';if(x>=1e6)return (x/1e6).toLocaleString('ru-RU',{maximumFractionDigits:3})+' млн';if(x>=1e3)return Math.round(x/1e3).toLocaleString('ru-RU')+' тыс.';return Math.round(x).toLocaleString('ru-RU')};
 
 // Forecast refining Fire Crystals into Refined Fire Crystals (from a fresh weekly reset).
-const refineOwned=document.getElementById('refineOwned'),refineStrategy=document.getElementById('refineStrategy'),refineBasis=document.getElementById('refineBasis');
+const refineOwned=document.getElementById('refineOwned'),refineStrategy=document.getElementById('refineStrategy'),refineBasis=document.getElementById('refineBasis'),refineDone=document.getElementById('refineDone');
 let refineBuildFC=0,refineBuildRFC=0;
 const refineTiersCost=[20,50,100,130,160];
-const refineTiersExpected=[1.45,2.15,3.18,3.435,3.71];
+const refineTiersExpected=[1.45,2.15,3.175,3.435,3.71];
 const refineTiersMinimum=[1,2,3,3,3];
 const compactCount=x=>Math.round(x).toLocaleString('ru-RU');
-function refiningSimulation(needed,firstDay,probabilistic){
+function cleanRefineDone(){
+ const raw=Number(refineDone.value);
+ return Number.isFinite(raw)?Math.max(0,Math.min(100,Math.floor(raw))):0;
+}
+function refiningSimulation(needed,firstDay,probabilistic,done=0){
  let got=0,spent=0,pulls=0,weeks=0;
  const yields=probabilistic?refineTiersExpected:refineTiersMinimum;
+ const weeklyPlan=Math.min(100,firstDay+6);
  for(let w=0;w<500 && got+1e-9<needed;w++){
-   let weeklyPull=0;
-   for(let day=0;day<7 && got+1e-9<needed;day++){
-     const today=day===0?firstDay:1;
-     for(let k=0;k<today && got+1e-9<needed;k++){
-       if(weeklyPull>=100)break;
-       const tier=Math.floor(weeklyPull/20);
-       spent+=refineTiersCost[tier]*(k===0?.5:1);
-       got+=yields[tier];
-       weeklyPull++;
-       pulls++;
-     }
+   let weeklyPull=w===0?done:0;
+   while(weeklyPull<weeklyPlan && got+1e-9<needed){
+     const tier=Math.floor(weeklyPull/20);
+     spent+=refineTiersCost[tier];
+     got+=yields[tier];
+     weeklyPull++;
+     pulls++;
    }
-   if(weeklyPull>0)weeks++;
+   weeks++;
  }
  return {got,spent,pulls,weeks,fulfilled:got+1e-9>=needed};
 }
@@ -307,8 +309,9 @@ function updateRefining(buildFC,buildRFC){
  const stock=Math.max(0,Math.min(1000000,Math.floor(Number(refineOwned.value)||0)));
  const needed=Math.max(0,buildRFC-stock);
  const firstDay=Number(refineStrategy.value)||20;
- const average=refiningSimulation(needed,firstDay,true);
- const worst=refiningSimulation(needed,firstDay,false);
+ const done=cleanRefineDone();
+ const average=refiningSimulation(needed,firstDay,true,done);
+ const worst=refiningSimulation(needed,firstDay,false,done);
  document.getElementById('refineNeed').textContent=compactCount(needed);
  document.getElementById('refineFC').textContent=compactCount(average.spent);
  document.getElementById('refineGrand').textContent=compactCount(buildFC+average.spent);
@@ -320,7 +323,7 @@ function updateRefining(buildFC,buildRFC){
   'По среднему результату: примерно '+average.weeks+' игровых недель, '+compactCount(average.pulls)+' обменов, ожидаемая выработка '+average.got.toFixed(1).replace('.',',')+' Очищенных кристаллов.':
   'За '+average.weeks+' игровых недель расчёта по среднему результату цель ещё не достигнута. Получится примерно '+average.got.toFixed(1).replace('.',',')+' Очищенных кристаллов; срок и полная стоимость не определены.';
  document.getElementById('refineWorst').textContent=needed===0?'':worst.fulfilled?
-  'Если каждый обмен принесёт только минимальную награду: суммарно до '+compactCount(worst.spent)+' обычных Огненных кристаллов за все обмены ('+worst.weeks+' игровых недель). Фактический итог может быть между этими ориентирами.':
+  'Если каждый обмен принесёт только минимальную награду: суммарно до '+compactCount(worst.spent)+' обычных Огненных кристаллов за все обмены ('+worst.weeks+' игровых недель). Средний прогноз не является гарантией: при удачных обменах расход может оказаться ниже него.':
   'При минимальной награде за '+worst.weeks+' игровых недель цель не достигнута. За этот период потребуется '+compactCount(worst.spent)+' обычных Огненных кристаллов; полная стоимость пока не определена.';
 }
 refineOwned.addEventListener('input',()=>updateRefining(refineBuildFC,refineBuildRFC));
@@ -340,7 +343,7 @@ refineStrategy.addEventListener('change',()=>updateRefining(refineBuildFC,refine
  }
  // Remember the player's own building levels and refining preferences on this device.
  const savedKey='sova58-fire-furnace-progress-v1';
- const controls=[from,to,...Object.values(ids).map(id=>document.getElementById(id)),refineOwned,refineStrategy,refineBasis];
+ const controls=[from,to,...Object.values(ids).map(id=>document.getElementById(id)),refineOwned,refineStrategy,refineBasis,refineDone];
  let restoredManual=false;
  try{
   const stored=JSON.parse(localStorage.getItem(savedKey)||'null');
@@ -427,6 +430,8 @@ renderIndependent();
   saveProgress();
  });
  refineStrategy.addEventListener('change',saveProgress);
+ refineDone.addEventListener('input',()=>{updateRefining(refineBuildFC,refineBuildRFC);saveProgress()});
+ refineDone.addEventListener('change',()=>{refineDone.value=String(cleanRefineDone());updateRefining(refineBuildFC,refineBuildRFC);saveProgress()});
  refineBasis.addEventListener('change',()=>{refreshBudgets();saveProgress()});
  calc();
 })();
