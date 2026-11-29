@@ -19,11 +19,11 @@ jobs:
   visual:
     name: Visual audit — ${{ matrix.device }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        device: [mobile, tablet, desktop]
+        device: [small, mobile, tablet, landscape, desktop, wide]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
