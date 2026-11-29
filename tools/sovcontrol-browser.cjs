@@ -88,6 +88,43 @@ async function cafe(page){
   });
   assert.equal(result.done,true);assert.equal(result.served,1);
 }
+async function consent(page,ctx,rec){
+  const key='sova58-analytics-consent-v4',dialog=page.locator('#sova-metrika-consent'),settings=page.locator('#sova-metrika-open');
+  await page.waitForFunction(()=>document.querySelector('#sova-metrika-consent')?.dataset.sovaBound==='1');
+  assert.equal(await dialog.count(),1);
+  assert(await dialog.isVisible(),'fresh visitor must see consent');
+  const analytics=()=>page.locator('script[src*="mc.yandex.ru"],script[src*="googletagmanager.com/gtag/js"]').count();
+  assert.equal(await analytics(),0,'no Yandex/GA before consent');
+  await page.locator('#sova-metrika-decline').click();
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'declined');
+  assert(!(await dialog.isVisible()));
+  await page.reload({waitUntil:'load'});
+  assert(!(await dialog.isVisible()));
+  assert.equal(await analytics(),0,'decline persists after reload');
+  await settings.click();
+  await page.locator('#sova-metrika-accept').click();
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'accepted');
+  await page.waitForFunction(()=>!!document.querySelector('script[src*="mc.yandex.ru"]')&&!!document.querySelector('script[src*="googletagmanager.com/gtag/js"]'));
+  // All non-local traffic is blocked by run(); this tests DOM and consent only.
+  const early=await ctx.newPage();
+  let release;
+  try{
+    await early.addInitScript(k=>localStorage.removeItem(k),key);
+    const held=new Promise(resolve=>{release=resolve});
+    await early.route('**/analytics-metrika-v1.js?*',async r=>{await held;await r.continue()});
+    await early.goto(base+'/index.html',{waitUntil:'commit'});
+    const earlyDialog=early.locator('#sova-metrika-consent');
+    await earlyDialog.waitFor({state:'visible',timeout:15000});
+    assert.notEqual(await earlyDialog.getAttribute('data-sova-bound'),'1');
+    await early.locator('#sova-metrika-decline').click();
+    assert.equal(await early.evaluate(k=>localStorage.getItem(k),key),'declined');
+    release();
+    await early.waitForFunction(()=>document.querySelector('#sova-metrika-consent')?.dataset.sovaBound==='1');
+    assert(!(await earlyDialog.isVisible()));
+    assert.equal(await early.locator('script[src*="mc.yandex.ru"],script[src*="googletagmanager.com/gtag/js"]').count(),0);
+  }finally{if(release)release();await early.close();}
+  rec.details.push('Consent visible before its JS; early decline saved; normal accept/decline and reload checked; no live analytics traffic.');
+}
 async function pwa(page,ctx,rec){
   const cdp=await ctx.newCDPSession(page);
   const info=await cdp.send('Page.getAppManifest');
@@ -114,6 +151,7 @@ async function pwa(page,ctx,rec){
   try{
     for(const device of ['mobile','desktop']){
       for(const [name,file,fn] of [['hero-xp','essence-mithril-calculator.html',gold],['guess-hero','guess-hero.html',quiz],['card-duel','card-duel-58.html',cards],['owl-cafe','owl-cafe.html',cafe]])await run(browser,device,name,file,fn);
+      await run(browser,device,'consent','index.html',consent);
       await run(browser,device,'pwa','index.html',pwa,'allow');
     }
   }finally{await browser.close()}
