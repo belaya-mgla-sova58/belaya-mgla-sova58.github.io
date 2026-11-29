@@ -59,14 +59,28 @@ const lines=won?(newChosen?["Три испытания позади. Сова о
 $("result-line").textContent=lines[Math.floor(Math.random()*lines.length)];filter=s.mode;renderRating();show("result")}
 function better(a,b){return Number(b.won)-Number(a.won)||b.cash-a.cash||b.correct-a.correct||a.elapsed-b.elapsed}
 function time(t){return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
-function renderRating(){const tabs=$("rating-tabs");tabs.replaceChildren();for(const [k,m] of Object.entries(MODES)){const b=el("button","tab"+(k===filter?" selected":"") ,m.name);b.type="button";b.setAttribute("aria-pressed",String(k===filter));b.onclick=()=>{filter=k;renderRating()};tabs.append(b)}
+function renderAchievements(){
+const nick=$("nick").value.trim(),valid=nick.length>0&&nick.length<=32;
+$("achievement-empty").hidden=valid;$("achievement-content").hidden=!valid;
+$("achievement-medals").replaceChildren();$("achievement-records").replaceChildren();if(!valid)return;
+const key=normalize(nick),records=db.records.filter(r=>r.key===key),wins=Object.keys(MODES).filter(mode=>records.some(r=>r.mode===mode&&r.won)),status=rank(nick);
+$("achievement-nick").textContent=nick;$("achievement-nick").className="nick "+status[0];$("achievement-rank").textContent=status[2];
+const awards=[["newbie","ice","❄",MODES.newbie.title,"Победа в режиме «Новичок»"],["experienced","silver","✦",MODES.experienced.title,"Победа в режиме «Опытный»"],["whale","gold","♛",MODES.whale.title,"Победа в режиме «Кит»"],["chosen","chosen","♛","Избранник мадам Угу","Победа во всех трёх режимах"]];
+const count=wins.length+Number(wins.length===3);$("achievement-count").textContent="Получено медалей: "+count+" из 4 · Победы в режимах: "+wins.length+" из 3";$("achievement-progress").value=count;
+for(const [mode,kind,symbol,title,condition] of awards){const earned=mode==="chosen"?wins.length===3:wins.includes(mode),card=el("div","achievement-medal "+kind+(earned?" earned":" locked")),mark=el("span","achievement-mark",symbol);mark.setAttribute("aria-hidden","true");card.append(mark,el("strong","",title),el("small","",condition),el("span","achievement-status",earned?"✓ Получено":"🔒 Не получено"));$("achievement-medals").append(card)}
+for(const [mode,m] of Object.entries(MODES)){const r=records.filter(x=>x.mode===mode).sort(better)[0],card=el("div","achievement-record");card.append(el("b","",m.name),el("strong","",r?fmt(r.cash)+" 💎":"Нет результата"),el("small","",r?"Верных ответов: "+r.correct+" из "+m.n:"Ещё не пройден"),el("small","",r?"Время: "+time(r.elapsed)+(r.won?" · Победа":""):""));$("achievement-records").append(card)}
+$("achievement-owl").textContent=count===4?"Все четыре медали! Даже сове нечего добавить.":wins.length===2?"Ещё одна победа, и корона знаний твоя!":wins.length===1?"Первая победа уже есть. Не останавливайся, птенчик!":"Пустая коллекция? Самое время заглянуть в мои гайды!";
+}
+
+function renderRating(){renderAchievements();const tabs=$("rating-tabs");tabs.replaceChildren();for(const [k,m] of Object.entries(MODES)){const b=el("button","tab"+(k===filter?" selected":"") ,m.name);b.type="button";b.setAttribute("aria-pressed",String(k===filter));b.onclick=()=>{filter=k;renderRating()};tabs.append(b)}
 const list=$("rating-list");list.replaceChildren();const records=db.records.filter(r=>r.mode===filter).sort(better);if(!records.length){list.append(el("p","muted","Здесь появятся первые результаты на этом устройстве."));return}
 records.forEach((r,i)=>{const status=rank(r.nick),row=el("div","rank-row"),person=el("div","rank-person"),name=el("span","nick "+status[0],(status[1]?status[1]+" ":"")+r.nick);person.append(name,el("small","muted",status[2]));row.append(el("b","rank-place",String(i+1)),person,el("div","rank-score",fmt(r.cash)+" 💎"),el("small","muted",r.correct+"/"+MODES[r.mode].n+" · "+time(r.elapsed)));list.append(row)})}
 $("confirm").onclick=answer;$("next").onclick=()=>{if(!s||!s.locked||s.done)return;if(s.selected!==0){finish(false,guaranteed(),s.i);return}if(s.i+1===s.m.n){finish(true,1000000,s.m.n);return}s.i++;renderQuestion();$("question").focus()};$("cash").onclick=()=>{if(s&&!s.locked&&!s.done&&window.confirm("Забрать "+fmt(actual())+" виртуальных алмазов и закончить игру?"))finish(false,actual(),s.i,"cash")};
 $("exit").onclick=()=>{if(s&&!s.done&&!window.confirm("Покинуть игру без сохранения текущего результата?"))return;s=null;show("lobby");renderRating()};
 $("again").onclick=()=>{s=null;show("lobby");renderRating()};
 $("replay").onclick=()=>{if(s)start(s.mode)};
-$("nick").value=db.nick||"";$("nick").addEventListener("input",()=>{$("nick-error").textContent=""});
+$("nick").value=db.nick||"";$("nick").addEventListener("input",()=>{$("nick-error").textContent="";renderAchievements()});
+$("view-achievements").onclick=()=>{if(s){$("nick").value=s.nick}s=null;show("lobby");renderAchievements();$("achievements").focus();$("achievements").scrollIntoView({block:"start",behavior:"instant"})};
 for(const [k,m] of Object.entries(MODES)){$("start-"+k).onclick=()=>start(k)}
 if(typeof window.matchMedia==="function"){const compact=window.matchMedia("(max-width: 850px)");const setLadderLayout=()=>{$("ladder-details").open=!compact.matches};setLadderLayout();if(compact.addEventListener)compact.addEventListener("change",setLadderLayout);else if(compact.addListener)compact.addListener(setLadderLayout);}
 renderRating();storageMsg();
