@@ -191,6 +191,14 @@ html body.bm-unified-guides-v1 #bm-sticky-contents-v1 button{color:#f0d5a9;backg
  html body.bm-unified-guides-v1.bm-has-fixed-toc #bm-sticky-contents-v1 .bm-sticky-links{display:flex!important;overflow-y:auto!important;min-height:0!important;pointer-events:auto!important}
  }
  @media(max-width:920px){html body.bm-unified-guides-v1 .bm-toc-docking-slot{display:none!important}}
+ 
+ /* Keep the scroll-to-top control outside the right-hand contents column. */
+ @media(min-width:921px){
+ html body.bm-unified-guides-v1.bm-has-fixed-toc.luxury-chronicle #toTop{right:280px!important;bottom:20px!important}
+ }
+ @media(max-width:920px){
+ html body.bm-unified-guides-v1.bm-has-fixed-toc.luxury-chronicle #toTop{right:auto!important;left:12px!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+ }
  `;document.head.appendChild(dockingStyle);
  var media=matchMedia("(min-width:921px)"),frame=0;
  function dock(){panel.classList.remove("bm-toc-floating");if(panel.parentNode!==slot)slot.appendChild(panel)}
