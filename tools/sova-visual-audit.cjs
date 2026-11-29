@@ -7,7 +7,7 @@ const {PNG}=require('pngjs');
 const pixelmatch=require('pixelmatch');
 const BASE='http://127.0.0.1:8765';
 const device=process.env.AUDIT_DEVICE||'mobile';
-const sizes={mobile:[390,844,true],tablet:[768,1024,true],desktop:[1366,900,false]};
+const sizes={small:[320,720,true],mobile:[390,844,true],tablet:[768,1024,true],landscape:[1024,768,true],desktop:[1366,900,false],wide:[1920,1080,false]};
 const [width,height,touch]=sizes[device];
 const dir=path.resolve('sova-visual-report',device);
 fs.mkdirSync(dir,{recursive:true});
@@ -48,7 +48,7 @@ function scan(){
   const elements=[...document.querySelectorAll('body *')].filter(visible);
   for(const el of elements){
     const s=getComputedStyle(el),r=el.getBoundingClientRect(),tag=el.tagName;
-    if(tag==='IMG'&&el.complete&&el.naturalWidth===0&&el.currentSrc&&el.currentSrc.startsWith(location.origin+'/')&&el.loading!=='lazy')add('broken-image',el,'Локальное изображение не загрузилось: '+new URL(el.currentSrc).pathname,'error');
+    if(tag==='IMG'&&el.complete&&el.naturalWidth===0&&el.currentSrc&&el.currentSrc.startsWith(location.origin+'/'))add('broken-image',el,'Локальное изображение не загрузилось: '+new URL(el.currentSrc).pathname,'error');
     if(intentional(el))continue;
     if(el.closest('table,pre,code'))continue;
     if(['absolute','fixed'].includes(s.position)||el.closest('[class*="ornament"],[class*="decor"],[class*="background"]'))continue;
@@ -59,6 +59,7 @@ function scan(){
       }
       if(!scrollParent&&/^(P|H[1-6]|BUTTON|A|INPUT|SELECT|ARTICLE|SECTION|ASIDE|NAV|LABEL|TD)$/.test(tag))add('element-overflow',el,'Элемент выходит за границы экрана');
     }
+    if(/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(tag)&&matchMedia('(pointer:coarse)').matches&&Math.min(r.width,r.height)<24)add('small-control',el,'Малая область управления: '+Math.round(r.width)+' × '+Math.round(r.height)+' px');
     const direct=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim().length>=2);
     if(!direct.length)continue;
     if(s.textOverflow==='ellipsis'||s.webkitLineClamp!=='none'&&s.webkitLineClamp!=='0')continue;
@@ -167,6 +168,36 @@ async function inspect(browser,url){
         if(pct>=1){const before=stem+'-before.png', after=stem+'-after.png', d=stem+'-diff.png';fs.copyFileSync(oldFile,path.join(dir,before));fs.writeFileSync(path.join(dir,after),fresh);fs.writeFileSync(path.join(dir,d),PNG.sync.write(diff));row.shots.push(before,after,d);row.findings.push({code:'visual-change',severity:'review',target:'html',message:'Изменено '+pct.toFixed(2)+'% видимой области относительно предыдущего снимка; проверить, было ли изменение намеренным.'});}}
       else row.findings.push({code:'visual-size-change',severity:'review',target:'html',message:'Размер предыдущего снимка отличается'});
     }else row.baseline='first-capture';
+    // Inspect scrolled content, lazy rendering and sticky navigation independently.
+    const seen=new Set(row.findings.map(f=>f.code+'|'+f.target+'|'+f.message));
+    const merge=(extra,phase)=>{for(const f of extra){const k=f.code+'|'+f.target+'|'+f.message;if(!seen.has(k)){seen.add(k);row.findings.push({...f,phase});}}};
+    row.phases=['initial'];
+    for(const fraction of [.25,.5,.75,1]){
+      await page.evaluate(f=>window.scrollTo(0,Math.round((document.documentElement.scrollHeight-innerHeight)*f)),fraction);
+      await page.waitForTimeout(120);
+      merge((await page.evaluate(scan)).findings,'scroll-'+fraction);
+      row.phases.push('scroll-'+fraction);
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));
+    // Open native disclosures only; no forms, account actions or live submissions.
+    const disclosures=page.locator('main details > summary');
+    const count=Math.min(await disclosures.count(),12);
+    for(let i=0;i<count;i++){
+      const summary=disclosures.nth(i);
+      if(!await summary.isVisible())continue;
+      try{
+        await summary.scrollIntoViewIfNeeded({timeout:1500});
+        const wasOpen=await summary.evaluate(e=>e.parentElement.open);
+        if(wasOpen)continue;
+        await summary.click({timeout:1500});
+        if(!await summary.evaluate(e=>e.parentElement.open)){merge([{code:'disclosure-unopened',severity:'review',target:'main details > summary',message:'Не удалось раскрыть блок '+i}],'disclosure');continue;}
+        await page.waitForTimeout(100);
+        merge((await page.evaluate(scan)).findings,'disclosure-'+i);
+        row.phases.push('disclosure-'+i);
+        await summary.click({timeout:1500});
+      }catch(e){merge([{code:'disclosure-audit',severity:'review',target:'main details > summary',message:'Блок '+i+': '+String(e).slice(0,200)}],'disclosure');}
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));
     if(priority.includes(url)||row.findings.length){
       const filename=stem+'.png';await page.screenshot({path:path.join(dir,filename),animations:'disabled',timeout:8000});row.shots.push(filename);
       const target=row.findings.find(f=>f.target&&f.target!=='html'&&f.code!=='small-text');
