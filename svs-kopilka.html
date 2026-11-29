@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17171d"><link rel="canonical" href="https://belaya-mgla-sova58.github.io/svs-kopilka.html"><link rel="icon" href="favicon.ico"><title>Совина копилка СВС | Белая мгла</title><style>
+:root{color-scheme:dark;--bg:#0e1014;--paper:#1a1b20;--surface:#26252a;--line:#494344;--text:#f7f1e9;--muted:#bcb4ae;--gold:#edca8d;--ok:#a5e0bb;--warn:#ffd19d;--bad:#ffc4b5}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font:15px/1.45 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:radial-gradient(ellipse at 72% -6%,#393039 0,transparent 500px),var(--bg)}main{width:min(1260px,calc(100% - 32px));margin:0 auto 50px}
+.top{padding:27px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:.13em;color:var(--gold);font-weight:750}.hint{font-size:12px;color:var(--muted)}h1{font:400 clamp(30px,3vw,43px)/1.14 Georgia,'Times New Roman',serif;margin:3px 0 8px}h2{font:400 23px/1.22 Georgia,serif;margin:0}.subtitle{color:var(--muted);margin:0 0 22px}.layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(310px,.86fr);align-items:start;gap:18px}.panel{padding:21px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#222126,#18191e 80%);box-shadow:0 10px 24px #0002}.right{position:sticky;top:15px}.eyebrow{display:block;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.1em;margin-bottom:6px}.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:17px 0 18px}.day{border:1px solid #6d5947;background:#2c2829;color:#eee3d7;border-radius:10px;padding:13px 5px;font-weight:800;min-width:0}.day[aria-pressed=true]{color:#25201b;background:#e8c68f;border-color:#f5dba8}.day:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffdc9c;outline-offset:3px}.day b{display:block;font-size:15px}.day small{font-size:11px;font-weight:500;opacity:.8}.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0 12px}.small{color:var(--muted);font-size:12px}.items{display:flex;flex-direction:column;gap:4px}.item{display:grid;grid-template-columns:minmax(0,1fr) 142px;align-items:center;gap:14px;padding:12px 8px 12px 13px;border:1px solid transparent;border-bottom-color:#494348}.item.filled{background:#29272a;border-color:#6c5a48;border-radius:10px}.item-title{font-size:14px;font-weight:720;line-height:1.32}.item-title small{display:block;color:var(--muted);font-size:11.5px;font-weight:450;margin-top:3px}.value-field{display:flex;align-items:center;gap:5px}.value-field input{width:100%;min-width:0;border:1px solid #887258;background:#111216;border-radius:9px;color:white;font:700 17px system-ui;padding:10px 8px;text-align:right;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted);width:38px;flex-shrink:0}.extra-select{margin:7px 0 0;display:flex;flex-wrap:wrap;gap:6px}.extra-select select{background:#343037;color:white;border:1px solid #786a59;border-radius:7px;padding:7px;font:12px system-ui;min-width:130px;max-width:100%}.explain{margin:6px 0 0;color:#d4be9e;font-size:11px}.row-head{font-size:12px;color:var(--muted);font-weight:650}.controls{margin-top:16px}.targetLabel{display:block;font-weight:760;margin-bottom:7px}.targetInput{width:100%;background:#101116;border:1px solid #8e7654;border-radius:12px;padding:15px;color:white;font:800 27px system-ui;font-variant-numeric:tabular-nums}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chip{background:#303037;color:#f7e3c2;border:1px solid #635648;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800}.chip[aria-pressed=true]{background:#e8c68f;color:#292017;border-color:#eed4a9}.result{margin-top:17px;border-top:1px solid #5b5148;padding-top:18px}.metric{font-size:24px;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}.metricLabel{font-size:12px;color:var(--muted);margin-bottom:3px}.status{border:1px solid #766247;padding:11px 12px;border-radius:11px;margin:13px 0 0;background:#302a28;font-size:13px;font-weight:650}.status.ok{color:var(--ok);border-color:#5c9070;background:#1a2821}.status.low{color:var(--bad);border-color:#98634e;background:#32221e}.recommend{margin:16px 0 0}.recommend strong{display:block;margin-bottom:9px;font-size:15px}.reco{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid #494248;align-items:center;font-size:13px}.reco b{white-space:nowrap;color:#f1d8ad;font-variant-numeric:tabular-nums}.reco small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.reco-empty{color:var(--muted);font-size:13px;margin-top:8px}.fineprint{font-size:11.5px;color:var(--muted);margin:14px 0 0;line-height:1.55}.footer{margin:20px auto;color:var(--muted);font-size:11px;line-height:1.6}.callout{margin:9px 0;padding:10px 12px;border-left:3px solid #dfb985;background:#2d2726;font-size:12px;color:#e3cba6}.muted{color:var(--muted)}.danger{color:#ffd2b8}.minihelp{color:var(--muted);font-size:11px;margin-top:9px}.badinput{border-color:#df8274!important}
+@media (max-width:950px){.layout{grid-template-columns:1fr}.right{position:static}.panel{padding:17px}.item{grid-template-columns:minmax(0,1fr) 132px}}@media(max-width:520px){main{width:min(100% - 16px,1260px)}.top{padding:15px 6px 10px}.hint{display:none}.panel{padding:12px}.days{gap:4px}.day{padding:9px 2px}.day b{font-size:13px}.day small{font-size:10px}.item{grid-template-columns:minmax(0,1fr) 113px;gap:5px;padding:10px 4px}.item-title{font-size:12px}.item-title small{font-size:10px}.unit{width:27px;font-size:10px}.value-field input{padding:8px 5px;font-size:15px}.extra-select select{min-width:0}}
+
+/* Сова: заметная реплика рядом с вводом цели, без модальных окон. */
+.owl-talk{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:14px;
+  margin:21px 0 18px;padding:17px 16px;border:2px solid #e7c68c;border-radius:16px;
+  background:linear-gradient(125deg,#44313d 0%,#302733 58%,#282229 100%);
+  box-shadow:inset 0 1px 0 #ffffff25,0 0 0 3px #f1c9820c,0 10px 24px #0005}
+.owl-talk-avatar{width:62px;height:62px;display:grid;place-items:center;
+  border:1px solid #e9c78e;border-radius:17px;background:linear-gradient(140deg,#eacb9c,#aa774b);
+  box-shadow:0 6px 12px #0004;font-size:39px;line-height:1}
+.owl-talk-bubble{min-width:0;background:transparent;border:0;padding:0;position:static}
+.owl-talk-bubble::before{content:none}
+.owl-talk-bubble strong{display:block;color:#ffe1a5;font-size:14px;font-weight:850;
+  line-height:1.35;letter-spacing:.045em;margin:0 0 8px}
+.owl-talk-bubble p{margin:0;color:#fff9f3;font-size:18px;line-height:1.5;font-weight:570;
+  text-shadow:0 1px 2px #0005;overflow-wrap:break-word}
+@media (max-width:520px){.owl-talk{grid-template-columns:48px minmax(0,1fr);gap:10px;
+  margin:17px 0;padding:13px 10px;border-radius:13px}
+  .owl-talk-avatar{width:48px;height:48px;border-radius:12px;font-size:29px}
+  .owl-talk-bubble strong{font-size:12px;margin-bottom:6px}
+  .owl-talk-bubble p{font-size:16px;line-height:1.45}}
+
+
+/* Mobile-first information hierarchy without changing calculator logic. */
+.layout{grid-template-columns:minmax(0,1.58fr) minmax(325px,.86fr);grid-template-areas:"day goal" "stocks plan";gap:14px;align-items:start}
+.dayPanel{grid-area:day}.stocksPanel{grid-area:stocks}.goalPanel{grid-area:goal}.planPanel{grid-area:plan;scroll-margin-top:16px}
+.stocksPanel .sectiontitle{margin-top:0}
+.planPanel .result{border-top:0;margin-top:0;padding-top:0}
+.goalPanel .controls{margin-top:10px}
+.mobileDock{display:none}
+@media (min-width:951px){.dayPanel{padding-bottom:12px}.dayPanel .days{margin:12px 0 0}.goalPanel .owl-talk{margin-bottom:0}.stocksPanel{min-height:320px}}
+@media (max-width:950px){.layout{grid-template-columns:1fr;grid-template-areas:"day" "goal" "stocks" "plan"}.right{position:static}}
+@media (max-width:620px){
+  html{scroll-padding-bottom:100px}body{font-size:15px;line-height:1.45;overflow-x:hidden;background:radial-gradient(ellipse at 60% -4%,#30262e 0,transparent 380px),#0e1014}
+  main{width:100%;margin:0 auto;padding:0 12px calc(102px + env(safe-area-inset-bottom,0px))}
+  .top{padding:16px 4px 8px;min-height:38px}
+  .brand{font-size:11px;letter-spacing:.1em}.hint{display:none}
+  h1{font-size:clamp(29px,8.5vw,36px);line-height:1.07;margin:5px 3px 5px}
+  .subtitle{font-size:13px;line-height:1.5;margin:0 3px 15px;color:#d4c9c1}
+  .layout{gap:12px}
+  .panel{border-radius:16px;padding:17px 15px;background:linear-gradient(147deg,#25232a,#19191e 84%);border-color:#645547;box-shadow:0 7px 17px #0003}
+  .eyebrow{font-size:10px;letter-spacing:.13em;margin-bottom:3px}
+  h2{font-size:24px;line-height:1.22}
+  .dayPanel{padding-bottom:13px}
+  .days{margin:12px 0 0;gap:7px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .day{min-height:54px;padding:8px 0;border-radius:12px;border-color:#81705b;background:#2c2930;touch-action:manipulation}
+  .day b{font-size:17px}.day small{font-size:10px;display:block;margin-top:1px}
+  .goalPanel .controls{margin-top:12px}
+  .targetLabel{font-size:13px;margin:0 0 6px}
+  .targetInput{font-size:29px;min-height:59px;border-radius:12px;padding:11px 15px;background:#111217}
+  .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+  .chip{padding:10px 4px;min-height:44px;font-size:12px;border-radius:10px;touch-action:manipulation}
+  .owl-talk{margin:15px 0 0!important;grid-template-columns:45px minmax(0,1fr);gap:10px;padding:12px!important;border-width:1.5px;border-radius:13px}
+  .owl-talk-avatar{width:45px;height:45px;font-size:28px;border-radius:12px}
+  .owl-talk-bubble strong{font-size:11px;letter-spacing:.09em;margin-bottom:4px}
+  .owl-talk-bubble p{font-size:15px;line-height:1.43}
+  .stocksPanel .sectiontitle{margin:0 0 5px;flex-wrap:nowrap;align-items:baseline}
+  .row-head{font-size:11px;white-space:nowrap;color:#e3c9a0}
+  .stocksPanel .small{font-size:12px;line-height:1.4;margin:0 0 13px}
+  .items{display:flex;flex-direction:column;gap:9px}
+  .item{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:8px;padding:12px 10px 12px 13px;border:1px solid #554b47;border-radius:12px;background:#242329;min-height:72px}
+  .item.filled{background:#302a2b;border-color:#c49c64;box-shadow:inset 3px 0 #e6bf89}
+  .item-title{font-size:14px;line-height:1.33;overflow-wrap:anywhere;word-break:normal}
+  .item-title small{font-size:11px;line-height:1.4;margin-top:5px;color:#c6bbb1}
+  .value-field{gap:5px;min-width:0}
+  .value-field input{padding:10px 8px;min-height:48px;width:100%;min-width:0;font-size:17px;border-radius:10px;text-align:right;font-variant-numeric:tabular-nums}
+  .unit{width:28px;flex-shrink:0;font-size:10px}
+  .extra-select{margin-top:9px;gap:7px;align-items:center}
+  .extra-select label{font-size:12px;line-height:1.4}
+  .extra-select select{font-size:13px;min-height:39px;padding:8px 9px;border-radius:9px;max-width:100%}
+  .planPanel{scroll-margin-top:13px}
+  .planPanel h2{margin-bottom:12px}
+  .metric{font-size:27px}.metricLabel{font-size:12px}
+  .status{font-size:14px;line-height:1.4;padding:13px}
+  .recommend strong{font-size:16px}
+  .reco{gap:8px;padding:13px 0;font-size:13px}
+  .reco b{font-size:15px}
+  .reco small{font-size:11px}
+  .fineprint{font-size:12px;line-height:1.55}.footer{margin:20px 4px 10px;font-size:11px}
+  .mobileDock{position:fixed;display:flex;align-items:center;justify-content:space-between;gap:10px;bottom:0;left:0;right:0;z-index:60;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,#201d24fa,#17171dfc);border-top:1px solid #9b7a56;box-shadow:0 -8px 28px #0008;backdrop-filter:blur(16px)}
+  .dockInfo{flex:1;min-width:0;display:grid;gap:2px}.dockInfo strong{font-size:12px;color:#f2d5a5}.dockInfo span{font-size:11px;color:#cdc1b9}
+  .dockBtn{border:1px solid #ffe3b4;background:linear-gradient(116deg,#f3d9aa,#d5ae78);color:#281c17;font-size:14px;font-weight:850;padding:13px 16px;min-height:48px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 8px #0005}
+  body:has(input:focus) .mobileDock,body:has(select:focus) .mobileDock{display:none}
+}
+@media(max-width:365px){main{padding-left:9px;padding-right:9px}.panel{padding:14px 11px}.days{gap:4px}.day b{font-size:15px}.day small{font-size:9px}.chips{gap:4px}.chip{font-size:11px}.item{grid-template-columns:minmax(0,1fr) 107px;padding:10px 7px}.item-title{font-size:13px}.unit{width:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Кнопка возврата на портал, адаптивная и доступная */
+.portal-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #806d59;border-radius:10px;color:#ffe1ad;text-decoration:none;font-size:13px;font-weight:750;background:#27232a}
+.portal-back:hover,.portal-back:focus-visible{background:#3a3136;border-color:#f0c98e;color:#fff4dc}
+@media(max-width:520px){.portal-back{padding:9px 10px;font-size:12px;min-height:44px}.top{align-items:center;gap:8px}.brand{font-size:11px;letter-spacing:.04em}}
+</style></head>
+<body><main>
+<div class="top"><span class="brand">🦉 БЕЛАЯ МГЛА · СВС</span><a class="portal-back" href="calculators.html">← Все калькуляторы</a></div>
+<h1>Совина копилка</h1><p class="subtitle">Сколько есть, сколько хочешь очков и сколько понадобится.</p>
+<div class="layout">
+<section class="panel dayPanel"><span class="eyebrow">ШАГ 1</span><h2>Выбери день</h2><div class="days" id="days" role="group" aria-label="День СВС"></div></section>
+<section class="panel stocksPanel"><div class="sectiontitle"><div><span class="eyebrow">ШАГ 3</span><h2>Сколько у тебя есть?</h2></div><span class="row-head" id="filledCount">0 заполнено</span></div><p class="small" id="dayDescription">Укажи количества только для предметов этого дня. Остальные оставь пустыми.</p><div class="items" id="items"></div></section>
+<section class="panel goalPanel"><span class="eyebrow">ШАГ 2</span><h2>Сколько хочешь очков?</h2><div class="controls"><label class="targetLabel" for="goal">Цель по очкам</label><input id="goal" class="targetInput" type="text" inputmode="decimal" autocomplete="off" value="5м" aria-label="Желаемое количество очков"><div class="chips" id="goals" role="group" aria-label="Быстрый выбор цели"><button class="chip" type="button" data-goal="1000000">1 млн</button><button class="chip" type="button" data-goal="5000000">5 млн</button><button class="chip" type="button" data-goal="10000000">10 млн</button><button class="chip" type="button" data-goal="15000000">15 млн</button></div><section class="owl-talk" aria-label="Ехидный комментарий Совы"><span class="owl-talk-avatar" aria-hidden="true">🦉</span><div class="owl-talk-bubble"><strong>СОВА ГОВОРИТ</strong><p id="owlPhrase" aria-live="polite">Цифры на стол, а чудеса оставим для волшебников.</p></div></section></div></section>
+<section class="panel planPanel" id="planPanel"><span class="eyebrow">РЕЗУЛЬТАТ</span><h2>🦉 Сколько потребуется</h2><div class="result" aria-live="polite" id="results"></div></section>
+</div><p class="footer">Расчёт основан на присланной таблице события «Мощь государств». Очки начисляются за выполненные действия, а не за простое наличие предметов. Улучшения, ускорения, рейды и обучение должны быть доступны и выполнены в игре. Если правила конкретного СВС отличаются, ориентируйся на экран «Источники очков» в игре.</p>
+</main><div class="mobileDock"><div class="dockInfo" aria-live="off"><strong>Цель: <span id="mobileGoal">5 млн</span></strong><span id="mobileCount">0 указано</span></div><button class="dockBtn" type="button" id="viewResult">🦉 Мой расчёт</button></div>
+<script>
+'use strict';
+const DAYS={"1":[{"id":"charm_score","name":"Прирост очков талисмана губернатора","rate":70,"step":1,"unit":"пунктов","kind":"improvement","note":"Это прирост показателя при улучшении, а не количество предметов"},{"id":"fire","name":"Кристалл огня","rate":2000,"step":1,"unit":"шт.","kind":"item","note":"Засчитываются при подходящем улучшении здания"},{"id":"build","name":"Ускорение строительства","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"research","name":"Ускорение исследований","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"training","name":"Ускорение тренировок","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"expert","name":"Ускорение изучения навыков экспертов","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"}],"2":[{"id":"fire","name":"Кристалл огня","rate":2000,"step":1,"unit":"шт.","kind":"item","note":"Засчитываются при подходящем улучшении здания"},{"id":"build","name":"Ускорение строительства","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"research","name":"Ускорение исследований","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"training","name":"Ускорение тренировок","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"expert","name":"Ускорение изучения навыков экспертов","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"wheel","name":"Колесо фортуны","rate":8000,"step":1,"unit":"раз","kind":"action","note":"Введи количество завершённых действий"},{"id":"rare_frag","name":"Редкие фрагменты героя","rate":350,"step":1,"unit":"шт.","kind":"item","note":"Учитываются только личные фрагменты при повышении героя"},{"id":"great_frag","name":"Великие фрагменты героя","rate":1220,"step":1,"unit":"шт.","kind":"item","note":"Учитываются только личные фрагменты при повышении героя"},{"id":"mythic_frag","name":"Мифические фрагменты героя","rate":3040,"step":1,"unit":"шт.","kind":"item","note":"Учитываются только личные фрагменты при повышении героя"},{"id":"gather_meat","name":"Сбор мяса","rate":2,"step":1000,"unit":"ед.","kind":"action","note":"Введи объём ресурсов, который планируешь собрать"},{"id":"gather_wood","name":"Сбор древесины","rate":2,"step":1000,"unit":"ед.","kind":"action","note":"Введи объём ресурсов, который планируешь собрать"},{"id":"gather_coal","name":"Сбор угля","rate":2,"step":200,"unit":"ед.","kind":"action","note":"Введи объём ресурсов, который планируешь собрать"},{"id":"gather_iron","name":"Сбор железа","rate":2,"step":50,"unit":"ед.","kind":"action","note":"Введи объём ресурсов, который планируешь собрать"},{"id":"expert_seal","name":"Печать эксперта (кроме обычной)","rate":6000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"knowledge","name":"Книга знаний","rate":60,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"}],"3":[{"id":"pet_level","name":"Прирост очков развития питомца","rate":50,"step":1,"unit":"пунктов","kind":"improvement","note":"Это прирост показателя при улучшении, а не количество предметов"},{"id":"advanced_wild","name":"Продвинутая дикая метка","rate":15000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"wild","name":"Обычная дикая метка","rate":1150,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"charm_score","name":"Прирост очков талисмана губернатора","rate":70,"step":1,"unit":"пунктов","kind":"improvement","note":"Это прирост показателя при улучшении, а не количество предметов"},{"id":"wheel","name":"Колесо фортуны","rate":8000,"step":1,"unit":"раз","kind":"action","note":"Введи количество завершённых действий"},{"id":"rare_frag","name":"Редкие фрагменты героя","rate":350,"step":1,"unit":"шт.","kind":"item","note":"Учитываются только личные фрагменты при повышении героя"},{"id":"great_frag","name":"Великие фрагменты героя","rate":1220,"step":1,"unit":"шт.","kind":"item","note":"Учитываются только личные фрагменты при повышении героя"},{"id":"mythic_frag","name":"Мифические фрагменты героя","rate":3040,"step":1,"unit":"шт.","kind":"item","note":"Учитываются только личные фрагменты при повышении героя"},{"id":"bear","name":"Полярный ужас (победные рейды)","rate":30000,"step":1,"unit":"раз","kind":"action","note":"Введи количество завершённых действий"},{"id":"beasts","name":"Победы над зверями в глуши","rate":12000,"step":1,"unit":"побед","kind":"beast","note":"Выбери уровень зверя. Учитываются успешные охоты."},{"id":"expert_seal","name":"Печать эксперта (кроме обычной)","rate":6000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"knowledge","name":"Книга знаний","rate":60,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"expert","name":"Ускорение изучения навыков экспертов","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"}],"4":[{"id":"charm_score","name":"Прирост очков талисмана губернатора","rate":70,"step":1,"unit":"пунктов","kind":"improvement","note":"Это прирост показателя при улучшении, а не количество предметов"},{"id":"essence","name":"Камни эссенции","rate":4000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"widget","name":"Эксклюзивные поделки снаряжения героя","rate":8000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"mythril","name":"Мифрил","rate":144000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"troops","name":"Подготовка войск","rate":60,"step":1,"unit":"бойцов","kind":"troops","note":"Выбери уровень и обучение либо повышение войск."}],"5":[{"id":"pet_level","name":"Прирост очков развития питомца","rate":50,"step":1,"unit":"пунктов","kind":"improvement","note":"Это прирост показателя при улучшении, а не количество предметов"},{"id":"advanced_wild","name":"Продвинутая дикая метка","rate":15000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"wild","name":"Обычная дикая метка","rate":1150,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"mythril","name":"Мифрил","rate":144000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"governor_gear","name":"Прирост очков снаряжения губернатора","rate":36,"step":1,"unit":"пунктов","kind":"improvement","note":"Это прирост показателя при улучшении, а не количество предметов"},{"id":"essence","name":"Камни эссенции","rate":4000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"widget","name":"Эксклюзивные поделки снаряжения героя","rate":8000,"step":1,"unit":"шт.","kind":"item","note":"Очки после использования по условиям этапа"},{"id":"fire","name":"Кристалл огня","rate":2000,"step":1,"unit":"шт.","kind":"item","note":"Засчитываются при подходящем улучшении здания"},{"id":"build","name":"Ускорение строительства","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"research","name":"Ускорение исследований","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"training","name":"Ускорение тренировок","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"},{"id":"expert","name":"Ускорение изучения навыков экспертов","rate":30,"step":1,"unit":"мин.","kind":"minutes","note":"Вводи общее время ускорений в минутах"}]};
+const NAMES=['','Понедельник','Вторник','Среда','Четверг','Пятница'];
+const TROOPS={1:3,2:4,3:5,4:8,5:12,6:18,7:25,8:35,9:45,10:60};
+const BEASTS=[['1–10',9000],['11–15',9750],['16–20',10500],['21–25',11250],['26–30',12000]];
+const STORE='sova-simple-quantity-goal-v1';
+let state={day:1,goal:'5м',values:{},beastTier:4,troopTier:10,troopMode:'train',oldTroop:9};
+try{let stored=JSON.parse(localStorage.getItem(STORE)||'null');if(stored&&typeof stored==='object'){state={...state,...stored,values:stored.values&&typeof stored.values==='object'?stored.values:{}}}}catch(e){}
+if(!DAYS[state.day])state.day=1;
+const $=id=>document.getElementById(id);
+const num=n=>Math.round(Number(n)||0).toLocaleString('ru-RU');
+function parseValue(value){let s=String(value??'').trim().toLowerCase().replace(/\s/g,'').replace(/,/g,'.');if(!s)return 0;let m=s.match(/^(\d+(?:\.\d+)?)(тыс|млн|к|k|м|m)?$/);if(!m)return NaN;let mult=({'тыс':1e3,'к':1e3,k:1e3,'млн':1e6,'м':1e6,m:1e6})[m[2]]||1;let v=Number(m[1])*mult;return v<=1e13&&Number.isFinite(v)?v:NaN;}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function itemRate(it){if(it.kind==='beast')return BEASTS[state.beastTier]?.[1]||12000;if(it.kind==='troops'){let high=TROOPS[state.troopTier]||60;if(state.troopMode==='upgrade')return Math.max(0,high-(TROOPS[state.oldTroop]||0));return high;}return it.rate}
+function ratioText(it){let p=itemRate(it),step=it.step||1;return num(p)+' очк. за '+(step>1?num(step)+' ед.':it.kind==='minutes'?'1 мин.':it.kind==='improvement'?'1 пункт':it.kind==='troops'?'1 бойца':it.kind==='beast'?'1 победу':'1 шт.');}
+function itemLabel(it){return it.id==='beasts'?'Победы над зверями':it.id==='troops'?'Войска':it.name}
+function row(it){let v=state.values[it.id]??'',extra='';
+if(it.kind==='beast')extra='<div class="extra-select"><label><span class="muted">Уровень зверей </span><select id="beastTier">'+BEASTS.map((a,i)=>'<option value="'+i+'" '+(i===state.beastTier?'selected':'')+'>'+a[0]+'</option>').join('')+'</select></label></div>';
+if(it.kind==='troops')extra='<div class="extra-select"><select aria-label="Действие с войсками" id="troopMode"><option value="train" '+(state.troopMode==='train'?'selected':'')+'>Обучение</option><option value="upgrade" '+(state.troopMode==='upgrade'?'selected':'')+'>Повышение</option></select>'+ (state.troopMode==='upgrade'?'<label><span class="muted">с T </span><select aria-label="Старый уровень войск" id="oldTroop">'+Array.from({length:state.troopTier-1},(_,i)=>i+1).map(n=>'<option value="'+n+'" '+(n===state.oldTroop?'selected':'')+'>'+n+'</option>').join('')+'</select></label>':'') + '<label><span class="muted">до T </span><select aria-label="Новый уровень войск" id="troopTier">'+Array.from({length:10},(_,i)=>i+1).map(n=>'<option value="'+n+'" '+(n===state.troopTier?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>';
+let label=it.kind==='minutes'?'мин.':it.kind==='improvement'?'пнк.':it.kind==='troops'?'шт.':it.kind==='beast'?'раз':it.unit;
+return '<div class="item '+(parseValue(v)>0?'filled':'')+'" data-item="'+it.id+'"><div class="item-label"><div class="item-title">'+itemLabel(it)+'<small>'+ratioText(it)+'</small></div>'+extra+'</div><label class="value-field"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Количество: '+itemLabel(it)+'" data-stock="'+it.id+'" placeholder="0" value="'+String(v).replace(/[^\d.,кКkKмМmMтысТЫСмлнМЛН ]/g,'')+'"><span class="unit">'+label+'</span></label></div>'
+}
+function draw(){
+ $('days').innerHTML=NAMES.slice(1).map((s,i)=>'<button type="button" class="day" data-day="'+(i+1)+'" aria-pressed="'+(state.day===i+1)+'"><b>'+['Пн','Вт','Ср','Чт','Пт'][i]+'</b><small>'+(i+1)+'-й день</small></button>').join('');
+ $('dayDescription').textContent=state.day===4?'Выбери уровень войск и укажи количество. Для повышения считаем разницу очков.':state.day===3?'Для охоты указывай количество побед. Ускорения вводи в минутах.':'Вписывай только те количества, которые реально можешь использовать. Ускорения — в минутах.';
+ $('items').innerHTML=DAYS[state.day].map(row).join('');
+ $('goal').value=state.goal;recalc();
+}
+// Небольшие ехидные подсказки: меняются вместе с вводом и результатом.
+const OWL_EMPTY={
+  1:'Понедельник. Запасы ещё спят? Разбудим цифрами, а не заклинаниями.',
+  2:'Вторник. Колесо фортуны само себя не раскрутит. И рюкзак тоже.',
+  3:'Среда. Полярный ужас уже нервничает. Осталось узнать, есть ли у нас чем его удивить.',
+  4:'Четверг. Войска к построению! А цифры — ко мне на проверку.',
+  5:'Пятница. Финальный рывок — не повод опустошать всё подряд.'
+};
+function owlSpeak(kind, info={}){
+  const line=kind==='goal'?'Цель не указана. Без цели даже моя мудрость очков не принесёт.'
+   :kind==='invalid'?'Цифры немного взбунтовались. Проверь ввод, и я разберусь с ними.'
+   :kind==='empty'?(OWL_EMPTY[state.day]||OWL_EMPTY[1])
+   :kind==='short_far'?'Цель впечатляет. Запасы пока делают вид, что не слышали. Давай доберём недостающее.'
+   :kind==='short_near'?'До цели осталось '+num(info.deficit)+' очков. Почти победа, но округлять в свою пользу я не умею.'
+   :kind==='short'?'Не хватает '+num(info.deficit)+' очков. Увы, мой сарказм пока не конвертируется в ресурсы.'
+   :kind==='exact'?'Тютелька в тютельку! Даже мне придраться почти не к чему. Только сначала сделай улучшения в игре.'
+   :kind==='surplus_big'?'Запасов с избытком. Оставь лишнее в покое, оно ещё успеет прославиться.'
+   :'На цель хватает. Не трать лишнего, а то мне придётся спасать твой рюкзак от тебя же.';
+  const el=$('owlPhrase');if(el&&el.textContent!==line)el.textContent=line;
+}
+function recalc(){
+ let items=DAYS[state.day],goal=parseValue(state.goal),valid=Number.isFinite(goal)&&goal>0;
+ let values=items.map(it=>({...it,amount:parseValue(state.values[it.id]??''),rateNow:itemRate(it)}));
+ let hasInvalid=values.some(it=>!Number.isFinite(it.amount)||it.amount<0);
+ $('filledCount').textContent=values.filter(it=>it.amount>0).length+' из '+items.length+' заполнено';
+ const bar=$('mobileCount');if(bar)bar.textContent=values.filter(it=>it.amount>0).length+' из '+items.length+' указано';
+ const goalBar=$('mobileGoal');if(goalBar)goalBar.textContent=Number.isFinite(goal)&&goal>0?(goal>=1000000?(goal/1000000).toLocaleString('ru-RU',{maximumFractionDigits:2})+' млн':num(goal)):'Укажи цель';
+ document.querySelectorAll('[data-item]').forEach(row=>{let v=state.values[row.dataset.item]??'';row.classList.toggle('filled',parseValue(v)>0);let input=row.querySelector('input');if(input)input.classList.toggle('badinput',!Number.isFinite(parseValue(v)));});
+ let chips=document.querySelectorAll('[data-goal]');for(let c of chips)c.setAttribute('aria-pressed',String(valid&&goal===Number(c.dataset.goal)));
+ $('goal').classList.toggle('badinput',!valid);
+ if(!valid){$('results').innerHTML='<div class="status low">Введи цель, например 5м или 5000000.</div>';owlSpeak('goal');return}
+ if(hasInvalid){$('results').innerHTML='<div class="status low">Проверь количество: можно вводить 500, 15к или 2м.</div>';owlSpeak('invalid');return}
+ let entries=values.filter(it=>it.amount>0&&it.rateNow>0);
+ let potential=Math.round(entries.reduce((s,it)=>s+Math.floor(it.amount/it.step)*it.rateNow,0));
+ if(!entries.length){$('results').innerHTML='<div class="metricLabel">Твоя цель</div><div class="metric">'+num(goal)+' очк.</div><div class="status">Укажи хотя бы одно количество слева. Сова сразу покажет, сколько нужно.</div>';owlSpeak('empty');return;}
+ // This is a sample combination, not a mathematically optimal or upgrade-feasible spending plan.
+ let ordered=[...entries].sort((a,b)=>b.rateNow/b.step-a.rateNow/a.step || a.id.localeCompare(b.id));
+ let remainder=goal,plan=[];
+ for(let it of ordered){if(remainder<=0)break;let units=Math.floor(it.amount/it.step),needed=Math.ceil(remainder/it.rateNow);let taken=Math.min(units,needed);if(taken>0){let amount=taken*it.step,earned=taken*it.rateNow;plan.push({it,amount,earned,remain:Math.max(0,it.amount-amount)});remainder=Math.max(0,remainder-earned)}}
+ let deficit=Math.max(0,goal-potential);
+ let html='<div class="metricLabel">Можно получить из введённого</div><div class="metric">'+num(potential)+' очк.</div>';
+ html+=deficit>0?'<div class="status low">До цели не хватает '+num(deficit)+' очк.</div>':'<div class="status ok">Запасов по расчёту хватает на цель!</div>';
+ html+='<div class="recommend"><strong>'+(deficit?'Что можно использовать из имеющегося':'Один из вариантов, сколько потратить')+'</strong>';
+ for(let p of plan){html+='<div class="reco"><div>'+itemLabel(p.it)+'<small>Останется '+num(p.remain)+' '+p.it.unit+'</small></div><b>'+num(p.amount)+' '+p.it.unit+'</b></div>'}
+ html+='</div>';
+ if(deficit){let x=ordered[0];let extra=Math.ceil(deficit/x.rateNow)*x.step;html+='<div class="callout">Если добирать только «'+itemLabel(x)+'», дополнительно понадобится примерно <b>'+num(extra)+' '+x.unit+'</b>.</div>'}
+ if(entries.length===1){let e=entries[0],need=Math.ceil(goal/e.rateNow)*e.step;html+='<p class="fineprint"><b>Для всей цели только этим способом:</b> '+num(need)+' '+e.unit+' Есть '+num(e.amount)+'. '+(need<=e.amount?'После траты останется '+num(e.amount-need)+'.':'Не хватает '+num(need-e.amount)+'.')+'</p>'}
+ else html+='<p class="fineprint">Это один возможный вариант сочетания введённых запасов, без учёта стоимости реальных улучшений и ценности предметов. Можно использовать другие сочетания.</p>';
+ if(entries.some(it=>it.kind==='improvement'||it.kind==='troops'))html+='<p class="fineprint">Поля прироста и войск обозначают выполненные улучшения или завершённое обучение, не число материалов в рюкзаке.</p>';
+ $('results').innerHTML=html;
+ owlSpeak(deficit>0 ? (potential<goal*.4?'short_far':potential>=goal*.9?'short_near':'short') : potential===goal?'exact':potential>=goal*2?'surplus_big':'enough',{deficit});
+}
+$('items').addEventListener('input',e=>{let id=e.target.dataset.stock;if(!id)return;state.values[id]=e.target.value;save();recalc()});
+$('items').addEventListener('change',e=>{let t=e.target;if(t.id==='beastTier')state.beastTier=+t.value;if(t.id==='troopTier'){state.troopTier=+t.value;if(state.oldTroop>=state.troopTier)state.oldTroop=Math.max(1,state.troopTier-1)}if(t.id==='oldTroop')state.oldTroop=+t.value;if(t.id==='troopMode')state.troopMode=t.value;if(['beastTier','troopTier','oldTroop','troopMode'].includes(t.id)){save();draw();}});
+$('days').addEventListener('click',e=>{let b=e.target.closest('[data-day]');if(!b)return;state.day=+b.dataset.day;save();draw()});
+$('goals').addEventListener('click',e=>{let b=e.target.closest('[data-goal]');if(!b)return;state.goal=String(b.dataset.goal);save();$('goal').value=state.goal;recalc()});
+$('goal').addEventListener('input',e=>{state.goal=e.target.value;save();recalc()});
+$('viewResult').addEventListener('click',()=>{$('planPanel').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+draw();
+</script></body></html>
