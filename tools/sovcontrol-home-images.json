@@ -1,0 +1,79 @@
+[
+  {
+    "source": "assets/whitefox-news-header-v447.webp",
+    "variant": "assets/whitefox-news-header-v447-qa4-480.webp",
+    "size": [
+      480,
+      160
+    ],
+    "before": 40066,
+    "after": 15210,
+    "psnr": 36.78
+  },
+  {
+    "source": "assets/whitefox-news-header-v447.webp",
+    "variant": "assets/whitefox-news-header-v447-qa4-768.webp",
+    "size": [
+      768,
+      256
+    ],
+    "before": 40066,
+    "after": 27582,
+    "psnr": 39.41
+  },
+  {
+    "source": "assets/creative-corner-header-v447.webp",
+    "variant": "assets/creative-corner-header-v447-qa4-480.webp",
+    "size": [
+      480,
+      180
+    ],
+    "before": 220672,
+    "after": 173940,
+    "psnr": 99
+  },
+  {
+    "source": "assets/creative-corner-header-v447.webp",
+    "variant": "assets/creative-corner-header-v447-qa4-768.webp",
+    "size": [
+      768,
+      288
+    ],
+    "before": 220672,
+    "after": 156846,
+    "psnr": 35.12
+  },
+  {
+    "source": "assets/news-ru-selected-optimized.webp",
+    "variant": "assets/news-ru-selected-optimized-qa4-480.webp",
+    "size": [
+      480,
+      126
+    ],
+    "before": 159460,
+    "after": 110612,
+    "psnr": 99
+  },
+  {
+    "source": "assets/news-ru-selected-optimized.webp",
+    "variant": "assets/news-ru-selected-optimized-qa4-768.webp",
+    "size": [
+      768,
+      202
+    ],
+    "before": 159460,
+    "after": 74432,
+    "psnr": 35.02
+  },
+  {
+    "source": "assets/madam-ugu-branch-v682.webp",
+    "variant": "assets/madam-ugu-branch-v682-qa4-400.webp",
+    "size": [
+      400,
+      386
+    ],
+    "before": 395652,
+    "after": 187390,
+    "psnr": 99
+  }
+]

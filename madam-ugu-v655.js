@@ -134,7 +134,7 @@ function init(){
   panel.appendChild(inner);overlay.appendChild(panel);overlay.appendChild(close);document.body.appendChild(overlay);
 
   var launcher=el('a',{id:'madamUguLauncherV720',href:'#','aria-label':'Открыть шар предсказаний Мадам Угу'});
-  var img=el('img',{src:'assets/madam-ugu-branch-v682.webp?v=682',alt:'Мадам Угу'});
+  var img=el('img',{src:'assets/madam-ugu-branch-v682-qa4-400.webp',alt:'Мадам Угу'});
   launcher.appendChild(img);document.body.appendChild(launcher);
   var closeLauncher=el('button',{id:'madamUguCloseLauncherV720','aria-label':'Скрыть Мадам Угу ×'},'×');
   document.body.appendChild(closeLauncher);
