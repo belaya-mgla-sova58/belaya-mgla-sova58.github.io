@@ -108,6 +108,12 @@ jobs:
               assert number(page,"#fRefined")==0
               choose(page,"#fireTo",50)
               assert number(page,"#fRefined")>0
+              refining=page.locator("details.calc-refining-v1")
+              summary=refining.locator(":scope > summary")
+              summary.scroll_into_view_if_needed()
+              if refining.get_attribute("open") is None:
+                  summary.click()
+              expect(refining).to_have_attribute("open", "")
               choose(page,"#refineBasis","route")
               assert number(page,"#refineNeed")==number(page,"#fRefined")
               fill(page,"#refineOwned",1000000)
