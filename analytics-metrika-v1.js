@@ -128,6 +128,20 @@
     openButton.setAttribute("aria-label", "Изменить настройки аналитики");
     document.body.appendChild(dialog);
     document.body.appendChild(openButton);
+    // Keep the settings button accessible without covering hero guide links.
+    if(document.body.classList.contains('is-heroes-route')){
+      var heroTouch=window.matchMedia('(max-width:1099px),(hover:none) and (pointer:coarse)');
+      var placeSettings=function(){
+        var useFlow=heroTouch.matches&&!document.documentElement.classList.contains('force-desktop-root');
+        if(useFlow){
+          openButton.style.setProperty('position','relative','important');
+          openButton.style.setProperty('inset','auto','important');
+          openButton.style.setProperty('margin','12px 12px calc(88px + env(safe-area-inset-bottom,0px))','important');
+        }else ['position','inset','margin'].forEach(function(prop){openButton.style.removeProperty(prop)});
+      };
+      placeSettings();if(heroTouch.addEventListener)heroTouch.addEventListener('change',placeSettings);
+      new MutationObserver(placeSettings).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    }
 
     function showDialog() {
       dialog.hidden = false;

@@ -12,3 +12,15 @@ html body #appMain .updates-day li a{line-height:1.6!important;white-space:norma
 }
 
 @media(max-width:820px){html:not(.force-desktop-root) body.is-heroes-route main .jero-page nav.jero-nav{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;inset:auto!important;margin-block:14px!important}html:not(.force-desktop-root) body.is-heroes-route button#sova-metrika-open{position:relative!important;inset:auto!important;transform:none!important;margin:12px 12px calc(88px + env(safe-area-inset-bottom,0px))!important}}
+
+/* One graphite-gold navigation standard. Scope to portal navigation, never game menus. */
+html body.modern-v424.modern-v424 .nav-wrap nav a.route-link:not(.active):not([aria-current="page"]):not(:hover):not(:focus-visible){
+ background:#3b333a!important;background-image:linear-gradient(130deg,#493d43,#302a32)!important;border-color:rgba(221,185,141,.65)!important;border-radius:12px!important;color:#fbf2ec!important;
+}
+html body.modern-v424.modern-v424 nav.mobile-bottom-v424>a:not(.active):not([aria-current="page"]):not(:hover):not(:focus-visible){
+ background:#252226!important;background-image:linear-gradient(130deg,#302a32,#252226)!important;border-color:rgba(224,192,145,.6)!important;border-radius:12px!important;color:#fbf2ec!important;
+}
+@media(max-width:1099px),(hover:none) and (pointer:coarse){
+ html:not(.force-desktop-root) body.is-heroes-route.is-heroes-route .jero-page nav.jero-nav,html:not(.force-desktop-root) body.is-heroes-route.is-heroes-route .epic-page nav.epic-nav{position:relative!important;inset:auto!important;transform:none!important;z-index:auto!important;scroll-margin-bottom:112px!important}
+ html:not(.force-desktop-root) body.is-heroes-route.is-heroes-route #sova-metrika-open{position:relative!important;inset:auto!important;transform:none!important;margin:12px 12px calc(88px + env(safe-area-inset-bottom,0px))!important}
+}

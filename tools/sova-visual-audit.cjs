@@ -89,7 +89,15 @@ function scan(){
       if(a.r.bottom<0||b.r.top>innerHeight)continue;
       if(a.el.closest('[role=dialog],dialog')!==b.el.closest('[role=dialog],dialog'))continue;
       const x=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),y=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);
-      if(x>6&&y>6&&x*y>Math.min(a.r.width*a.r.height,b.r.width*b.r.height)*.2)add('overlap',a.el,'Перекрытие элементов: '+selector(b.el));
+      if(x>6&&y>6&&x*y>Math.min(a.r.width*a.r.height,b.r.width*b.r.height)*.2){
+        // Inline wrapped anchors have disjoint line boxes despite overlapping union rectangles.
+        // Confirm an actual intersecting client rect; never suppress genuine fixed-control collisions.
+        const actual=[...a.el.getClientRects()].some(ar=>[...b.el.getClientRects()].some(br=>{
+          const w=Math.min(ar.right,br.right)-Math.max(ar.left,br.left),h=Math.min(ar.bottom,br.bottom)-Math.max(ar.top,br.top);
+          return w>5&&h>5&&w*h>Math.min(ar.width*ar.height,br.width*br.height)*.15;
+        }));
+        if(actual)add('overlap',a.el,'Перекрытие элементов: '+selector(b.el));
+      }
     }
   }
   const sig=el=>{const s=getComputedStyle(el);return {fontFamily:s.fontFamily,fontSize:s.fontSize,fontWeight:s.fontWeight,color:s.color,background:s.backgroundColor,borderColor:s.borderTopColor,borderWidth:s.borderTopWidth,radius:s.borderTopLeftRadius,padding:s.padding,textAlign:s.textAlign}};
@@ -138,6 +146,8 @@ async function inspect(browser,url){
     const decline=page.getByRole('button',{name:'Нет, спасибо',exact:true});if(await decline.count()&&await decline.first().isVisible())await decline.first().click().catch(()=>{});
     await page.evaluate(async()=>{const images=[...document.images].filter(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight*1.5&&r.bottom>0&&r.width>0&&r.height>0});await Promise.race([Promise.allSettled(images.map(el=>{el.loading='eager';return el.decode()})),new Promise(r=>setTimeout(r,1500))]);});
     await page.waitForTimeout(200);
+    // Wait for shared CSS that the legacy loader appends after DOMContentLoaded.
+    if(await page.locator('script[src*="site-v629.min.js"]').count())await page.waitForFunction(()=>{const l=document.querySelector('link[data-sovcontrol-readable]');return !!l&&!!l.sheet;},{},{timeout:5000}).catch(()=>{});
     // Initial view; inspect only currently visible content, not closed panels.
     const data=await page.evaluate(scan);row.findings=data.findings;row.styles=data.styles;
     await page.evaluate(axe.source);
