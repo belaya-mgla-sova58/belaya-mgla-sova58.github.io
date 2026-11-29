@@ -10,6 +10,7 @@
   var started = false;
 
   function preference() {
+    if(window.__sovaEarlyConsent === "accepted" || window.__sovaEarlyConsent === "declined")return window.__sovaEarlyConsent;
     try {
       var saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "accepted" || saved === "declined") return saved;
@@ -90,7 +91,9 @@
     }
   }
   function buildControls() {
-    if (document.getElementById("sova-metrika-consent")) return;
+    var dialog=document.getElementById("sova-metrika-consent"),openButton=document.getElementById("sova-metrika-open");
+    if(dialog && dialog.dataset.sovaBound==="1")return;
+    if(!dialog || !openButton){
     var style = document.createElement("style");
     style.textContent = [
       "#sova-metrika-consent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;width:min(510px,calc(100vw - 28px));box-sizing:border-box;padding:16px 18px;border:1px solid #42627d;border-radius:15px;background:#10283d;color:#f2f7fd;box-shadow:0 12px 44px #0009;font:14px/1.5 system-ui,-apple-system,Arial,sans-serif}",
@@ -106,7 +109,7 @@
     ].join("\n");
     document.head.appendChild(style);
 
-    var dialog = document.createElement("section");
+    dialog = document.createElement("section");
     dialog.id = "sova-metrika-consent";
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-label", "Настройки аналитики");
@@ -121,13 +124,17 @@
       '<button type="button" id="sova-metrika-decline">Нет, спасибо</button>' +
       '</div>';
 
-    var openButton = document.createElement("button");
+    openButton = document.createElement("button");
     openButton.type = "button";
     openButton.id = "sova-metrika-open";
     openButton.textContent = "⚙ Аналитика";
     openButton.setAttribute("aria-label", "Изменить настройки аналитики");
     document.body.appendChild(dialog);
     document.body.appendChild(openButton);
+
+    }
+    dialog.dataset.sovaBound="1";
+    document.documentElement.removeAttribute("data-sova-consent-known");
     // Keep the settings button accessible without covering hero guide links.
     if(document.body.classList.contains('is-heroes-route')){
       var heroTouch=window.matchMedia('(max-width:1099px),(hover:none) and (pointer:coarse)');
@@ -169,6 +176,7 @@
       }
     });
     var saved = preference();
+    delete window.__sovaEarlyConsent;
     if (saved === "accepted") {
       hideDialog();
       startAnalytics();
