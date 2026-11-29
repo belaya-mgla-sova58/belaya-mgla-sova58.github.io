@@ -52,11 +52,25 @@ for(const name of names){
   }catch(e){rows.push({page:name,device:mode,error:String(e).slice(0,200)})}
  }
 }
-const summary={generatedAt:new Date().toISOString(),
+const repeats=[];
+for(const filename of ['home-mobile.json','home-mobile-repeat-2.json','home-mobile-repeat-3.json']){
+ try{
+  const d=JSON.parse(fs.readFileSync(path.join(dir,filename),'utf8'));
+  const get=id=>d.audits?.[id]?.numericValue??null;
+  const score=d.categories?.performance?.score;
+  if(!Number.isFinite(score))throw Error('Missing score');
+  repeats.push({filename,score:Math.round(score*100),fcp:get('first-contentful-paint'),lcp:get('largest-contentful-paint'),tbt:get('total-blocking-time'),cls:get('cumulative-layout-shift')});
+ }catch(e){console.error('LIGHTHOUSE_REPEAT_MISSING',filename,String(e))}
+}
+const median=key=>{const values=repeats.map(x=>x[key]).filter(Number.isFinite).sort((a,b)=>a-b);return values.length===3?values[1]:null};
+const mobileHomeRepeat={samples:repeats,median:{score:median('score'),fcp:median('fcp'),lcp:median('lcp'),tbt:median('tbt'),cls:median('cls')}};
+console.log('LIGHTHOUSE_HOME_MEDIAN '+JSON.stringify(mobileHomeRepeat));
+if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Mobile home: 3 measurements\\n\\n'+JSON.stringify(mobileHomeRepeat)+'\\n');
+const summary={mobileHomeRepeat,generatedAt:new Date().toISOString(),
  method:'Lighthouse lab data on GitHub Actions runner; scores vary with runner/network',
  checked:rows.length,valid:rows.filter(x=>Number.isInteger(x.performanceScore)).length,
  pages:rows};
 fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(summary,null,2));
 console.log('LIGHTHOUSE_TOTAL '+JSON.stringify({checks:summary.checked,valid:summary.valid}));
-if(summary.valid!==names.length*modes.length)process.exitCode=1;
+if(summary.valid!==names.length*modes.length||repeats.length!==3)process.exitCode=1;

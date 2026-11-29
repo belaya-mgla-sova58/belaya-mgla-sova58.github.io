@@ -15,7 +15,7 @@ on:
       - 'security/**'
       - 'sitemap*.xml'
       - 'robots.txt'
-      - 'tools/sovcontrol-static.py'
+      - 'tools/sovcontrol-*'
       - '.github/workflows/sovcontrol.yml'
   schedule:
     - cron: '15 5 * * 1'
@@ -110,21 +110,109 @@ jobs:
           path: sovcontrol-report/security/
           if-no-files-found: warn
           retention-days: 14
+  content:
+    name: "СовЭксперт, СовРедактор, СовПоиск"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit content, data and search index
+        run: python3 tools/sovcontrol-content.py
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f sovcontrol-report/content/summary.md ]; then cat sovcontrol-report/content/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sovcontrol-content
+          path: sovcontrol-report/content/
+          if-no-files-found: warn
+          retention-days: 14
+  compatibility:
+    name: "СовПоиск и интерфейс — ${{ matrix.engine }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install chosen engine
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sova-compat" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/sova-compat/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}
+      - name: Run local compatibility and search checks
+        env:
+          NODE_PATH: ${{ runner.temp }}/sova-compat/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sova-compat.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node tools/sovcontrol-compatibility.cjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sovcontrol-compatibility-${{ matrix.engine }}
+          path: sovcontrol-report/compatibility/
+          if-no-files-found: warn
+          retention-days: 14
+  mail-security:
+    name: "СовСтраж — изолированная база почты"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: local-only-test
+          POSTGRES_DB: sovcontrol_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U qa -d sovcontrol_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Verify permissions against disposable database
+        env:
+          PGPASSWORD: local-only-test
+        run: |
+          set -o pipefail
+          mkdir -p sovcontrol-report/mail
+          psql -h 127.0.0.1 -U qa -d sovcontrol_test -X -f tools/sovcontrol-mail-security.sql | tee sovcontrol-report/mail/results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sovcontrol-mail-security
+          path: sovcontrol-report/mail/
+          if-no-files-found: warn
+          retention-days: 14
   modules:
     runs-on: ubuntu-24.04
     steps:
       - name: Link to all existing checks
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
-          ## 🦉 СовКонтроль — все модули
-          | Проверка | Отчёты |
+          ## 🦉 СовКонтроль — восемь направлений
+          | Модуль | Проверки и отчёты |
           |---|---|
-          | Все страницы и JavaScript | [Full portal audit](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/full-site-audit-20261122.yml) |
-          | Дизайн, контраст, сравнение скриншотов | [Сова-дизайнер](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-visual-audit.yml) |
-          | Адаптивность | [Responsive matrix](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/responsive-matrix-20261122.yml) |
-          | Калькуляторы | [Ревизор Совы](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-calculator-tests.yml) |
-          | Скорость, Lighthouse | [Lighthouse](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/lighthouse-audit-20261122.yml) |
-          | SEO, ссылки, изображения, секреты | Артефакт sovcontrol-technical |
-          | PWA, интерфейс и контрольные игровые данные | Артефакт sovcontrol-interface-data-pwa |
-          | Зависимости и защита счётчиков | Артефакт sovcontrol-security |
+          | СовРевизор | [Полный обход](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/full-site-audit-20261122.yml), sovcontrol-technical, запрет старых мини-игр |
+          | СовДизайнер | [Визуальный аудит](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-visual-audit.yml), [адаптивность](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/responsive-matrix-20261122.yml) |
+          | СовМатематик | [Калькуляторы](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/sova-calculator-tests.yml), контрольные суммы и неотрицательные стоимости |
+          | СовЭксперт | sovcontrol-content: структура, источники, неподтверждённые в RU записи |
+          | СовРедактор | sovcontrol-content: язык, кодировка, повторы, черновики; редакторская проверка отдельно |
+          | СовПоиск | sovcontrol-content, sovcontrol-compatibility: индекс, ссылки, категории, синонимы, опечатки |
+          | СовУскоритель | [Lighthouse](https://github.com/belaya-mgla-sova58/belaya-mgla-sova58.github.io/actions/workflows/lighthouse-audit-20261122.yml): 3 замера мобильной главной |
+          | СовСтраж | sovcontrol-security, sovcontrol-mail-security: счётчики, зависимости, изолированные RLS/ограничения почты |
+          PWA: артефакт sovcontrol-interface-data-pwa. Совместимость проверяется на движках Chromium, Firefox, WebKit; это не физические устройства и не проверка всех фирменных браузеров. RU-сверка и безопасность реальной базы требуют отдельной проверки.
           EOF
