@@ -50,3 +50,13 @@ html body.sova-guide-pair-v1:is(.is-heroes-route,.is-gear-route) main#appMain .r
 
 /* Match the concrete section nodes despite legacy route-specific overrides. */
 html body.modern-v424.sova-guide-pair-v1:is(.is-heroes-route,.is-gear-route) main#appMain#appMain > .route-page.active .pair-layout section.guide-section.guide-fold-v414{background-color:#2d2a2e!important;background-image:none!important;border-color:#6f6051!important;font-size:16px!important}
+
+/* Touch landscape uses the same collapsible contents as tablets. */
+@media(min-width:921px) and (max-width:1099px) and (pointer:coarse){
+ html:not(.force-desktop-root) body.sova-guide-pair-v1 main#appMain .pair-layout{display:flex!important;flex-direction:column!important;gap:12px!important}
+ html:not(.force-desktop-root) body.sova-guide-pair-v1 main#appMain .pair-toc{order:-1;position:static!important;max-height:none!important;overflow:visible!important}
+ html:not(.force-desktop-root) body.sova-guide-pair-v1 main#appMain .pair-toc>h2{display:none!important}
+ html:not(.force-desktop-root) body.sova-guide-pair-v1 main#appMain .pair-toc-toggle{display:block!important;width:100%!important;padding:10px!important;border:1px solid var(--pair-border)!important;border-radius:8px!important;background:#343035!important;color:var(--pair-gold)!important;font:600 16px/1.4 system-ui,sans-serif!important;text-align:left!important}
+ html:not(.force-desktop-root) body.sova-guide-pair-v1 main#appMain .pair-toc:not(.is-open) :is(.pair-toc-links,.pair-extra){display:none!important}
+ html:not(.force-desktop-root) body.sova-guide-pair-v1 main#appMain .pair-toc.is-open .pair-toc-links{margin-top:10px!important;max-height:45vh!important;overflow-y:auto!important}
+}
