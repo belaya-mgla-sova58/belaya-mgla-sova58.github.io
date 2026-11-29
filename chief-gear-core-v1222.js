@@ -6,11 +6,11 @@ const C=BM_DATA.records.filter(r=>r.kind==='charm').map(r=>({label:r.label_ru,gu
 if(G.length!==150||C.length!==75)throw new Error('Не удалось выполнить расчёт.');
 const gearSlots=[['cap','◈','Головной убор','Копейщики'],['watch','◷','Часы','Копейщики'],['coat','▣','Верхняя одежда','Пехота'],['pants','▥','Штаны','Пехота'],['ring','◉','Кольцо','Стрелки'],['weapon','⚔','Оружие','Стрелки']];
 const gearImages={cap:'Cap',watch:'Watch',coat:'Coat',pants:'Pants',ring:'Ring',weapon:'Weapon'};
-const catalogGearImages={pants:'assets/sova-chief-pants-v1223.webp',cap:'assets/sova-chief-cap-v1223.png',watch:'assets/sova-chief-watch-v1223.png',coat:'assets/sova-chief-coat-v1223.png',ring:'assets/sova-chief-ring-v1223.png',weapon:'assets/sova-chief-weapon-v1223.png'};
+const catalogGearImages={pants:'assets/sova-chief-pants-v1223.webp',cap:'assets/sova-chief-cap-v1223-sovcontrol-v1.webp',watch:'assets/sova-chief-watch-v1223-sovcontrol-v1.webp',coat:'assets/sova-chief-coat-v1223-sovcontrol-v1.webp',ring:'assets/sova-chief-ring-v1223-sovcontrol-v1.webp',weapon:'assets/sova-chief-weapon-v1223-sovcontrol-v1.webp'};
 const gearImage=(id)=>catalogGearImages[id]||'';
 const charmSlots=gearSlots.flatMap(([id,,name,troop])=>[1,2,3].map(n=>[`${id}-${n}`,'💎',`${name} · ${n}`,troop]));
 const mats={alloy:'Упроченный сплав',polish:'Полировочный раствор',plans:'Проектные планы',amber:'Лунный янтарь',guides:'Руководство талисмана',designs:'Чертёж талисмана',secrets:'Секреты самоцветов'};
-const materialIcons={"alloy":"assets/sova-chief-alloy-v1223.png","polish":"assets/sova-chief-polish-v1223.png","plans":"assets/sova-chief-plans-v1223.png","amber":"assets/sova-chief-amber-v1223.png","designs":"assets/sova-chief-designs-v1223.png","guides":"assets/sova-chief-guides-v1223.png","secrets":"assets/sova-chief-secrets-v1223.png"};
+const materialIcons={"alloy":"assets/sova-chief-alloy-v1223-sovcontrol-v1.webp","polish":"assets/sova-chief-polish-v1223-sovcontrol-v1.webp","plans":"assets/sova-chief-plans-v1223-sovcontrol-v1.webp","amber":"assets/sova-chief-amber-v1223-sovcontrol-v1.webp","designs":"assets/sova-chief-designs-v1223-sovcontrol-v1.webp","guides":"assets/sova-chief-guides-v1223-sovcontrol-v1.webp","secrets":"assets/sova-chief-secrets-v1223-sovcontrol-v1.webp"};
 function materialHeading(id,name,tag='div'){
  const wrap=document.createElement(tag);wrap.className='material-title';
  if(materialIcons[id]){const img=document.createElement('img');img.src=materialIcons[id];img.alt='';img.className='material-icon';img.loading='lazy';wrap.append(img)}

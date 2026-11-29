@@ -1,0 +1,335 @@
+[
+  {
+    "source": "assets/bear-hunt-cosmic-v1195.png",
+    "new": "assets/bear-hunt-cosmic-v1195-sovcontrol-v1.webp",
+    "references": 3,
+    "before": 2862670,
+    "after": 2119576,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/catalog-mythril.png",
+    "new": "assets/catalog-mythril-sovcontrol-v1.webp",
+    "references": 1,
+    "before": 1350227,
+    "after": 1028982,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/cosmic-nebula-frame-v438.png",
+    "new": "assets/cosmic-nebula-frame-v438-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 2205408,
+    "after": 1686400,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/elena-autumn-maple-banner.png",
+    "new": "assets/elena-autumn-maple-banner-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 1250726,
+    "after": 1025634,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/home-hero-official-v406.png",
+    "new": "assets/home-hero-official-v406-sovcontrol-v1.webp",
+    "references": 20,
+    "before": 2162722,
+    "after": 1633436,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/tundra-trade-route-approved-2172x724.png",
+    "new": "assets/tundra-trade-route-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 2942796,
+    "after": 2337670,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-alloy-v1223.png",
+    "new": "assets/sova-chief-alloy-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 9761,
+    "after": 5754,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-amber-v1223.png",
+    "new": "assets/sova-chief-amber-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 16675,
+    "after": 12890,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-cap-v1223.png",
+    "new": "assets/sova-chief-cap-v1223-sovcontrol-v1.webp",
+    "references": 1,
+    "before": 76862,
+    "after": 58684,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-coat-v1223.png",
+    "new": "assets/sova-chief-coat-v1223-sovcontrol-v1.webp",
+    "references": 1,
+    "before": 82432,
+    "after": 62740,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-designs-v1223.png",
+    "new": "assets/sova-chief-designs-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 13248,
+    "after": 9412,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-guides-v1223.png",
+    "new": "assets/sova-chief-guides-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 14021,
+    "after": 10498,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-plans-v1223.png",
+    "new": "assets/sova-chief-plans-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 14149,
+    "after": 10120,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-polish-v1223.png",
+    "new": "assets/sova-chief-polish-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 15187,
+    "after": 10372,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-ring-v1223.png",
+    "new": "assets/sova-chief-ring-v1223-sovcontrol-v1.webp",
+    "references": 1,
+    "before": 68693,
+    "after": 50544,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-secrets-v1223.png",
+    "new": "assets/sova-chief-secrets-v1223-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 213131,
+    "after": 151598,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-watch-v1223.png",
+    "new": "assets/sova-chief-watch-v1223-sovcontrol-v1.webp",
+    "references": 1,
+    "before": 83108,
+    "after": 62850,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/sova-chief-weapon-v1223.png",
+    "new": "assets/sova-chief-weapon-v1223-sovcontrol-v1.webp",
+    "references": 1,
+    "before": 62457,
+    "after": 48700,
+    "pixel_equal": true,
+    "psnr": 99
+  },
+  {
+    "source": "assets/alliance-championship-cosmic-v1198.jpg",
+    "new": "assets/alliance-championship-cosmic-v1198-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 722486,
+    "after": 452110,
+    "pixel_equal": false,
+    "psnr": 39.26
+  },
+  {
+    "source": "assets/alliance-mobilization-cosmic-v1199.jpg",
+    "new": "assets/alliance-mobilization-cosmic-v1199-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 909996,
+    "after": 465058,
+    "pixel_equal": false,
+    "psnr": 40.29
+  },
+  {
+    "source": "assets/brothers-in-arms-cosmic-v1205.jpg",
+    "new": "assets/brothers-in-arms-cosmic-v1205-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 1197025,
+    "after": 365888,
+    "pixel_equal": false,
+    "psnr": 40.1
+  },
+  {
+    "source": "assets/canyon-clash-cosmic-v1208.jpg",
+    "new": "assets/canyon-clash-cosmic-v1208-sovcontrol-v1.webp",
+    "references": 3,
+    "before": 651675,
+    "after": 461538,
+    "pixel_equal": false,
+    "psnr": 39.86
+  },
+  {
+    "source": "assets/castle-cosmic-v1206.jpg",
+    "new": "assets/castle-cosmic-v1206-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 960505,
+    "after": 557904,
+    "pixel_equal": false,
+    "psnr": 38.34
+  },
+  {
+    "source": "assets/creative-corner-art-v330.jpg",
+    "new": "assets/creative-corner-art-v330-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 966955,
+    "after": 564418,
+    "pixel_equal": false,
+    "psnr": 38.51
+  },
+  {
+    "source": "assets/dreams-approved-2172x724.webp",
+    "new": "assets/dreams-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 543580,
+    "after": 427970,
+    "pixel_equal": false,
+    "psnr": 39.57
+  },
+  {
+    "source": "assets/endless-trial-approved-2172x724.jpg",
+    "new": "assets/endless-trial-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 550358,
+    "after": 338808,
+    "pixel_equal": false,
+    "psnr": 38.8
+  },
+  {
+    "source": "assets/fishing-tournament-approved-2172x724.webp",
+    "new": "assets/fishing-tournament-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 842750,
+    "after": 671654,
+    "pixel_equal": false,
+    "psnr": 37.82
+  },
+  {
+    "source": "assets/forts-cosmic-v1204.jpg",
+    "new": "assets/forts-cosmic-v1204-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 923819,
+    "after": 552238,
+    "pixel_equal": false,
+    "psnr": 39.79
+  },
+  {
+    "source": "assets/foundry-cosmic-v1203.jpg",
+    "new": "assets/foundry-cosmic-v1203-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 872196,
+    "after": 506816,
+    "pixel_equal": false,
+    "psnr": 39.76
+  },
+  {
+    "source": "assets/frostfire-mine-cosmic-v1200.jpg",
+    "new": "assets/frostfire-mine-cosmic-v1200-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 722920,
+    "after": 435276,
+    "pixel_equal": false,
+    "psnr": 40.37
+  },
+  {
+    "source": "assets/gina-revenge-cosmic-v1209.jpg",
+    "new": "assets/gina-revenge-cosmic-v1209-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 956309,
+    "after": 579558,
+    "pixel_equal": false,
+    "psnr": 38.82
+  },
+  {
+    "source": "assets/mercenary-prestige-cosmic-v1210.jpg",
+    "new": "assets/mercenary-prestige-cosmic-v1210-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 716420,
+    "after": 378618,
+    "pixel_equal": false,
+    "psnr": 39.43
+  },
+  {
+    "source": "assets/snowplow-approved-2172x724.webp",
+    "new": "assets/snowplow-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 516554,
+    "after": 386148,
+    "pixel_equal": false,
+    "psnr": 40.8
+  },
+  {
+    "source": "assets/state-power-approved-2172x724.webp",
+    "new": "assets/state-power-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 537048,
+    "after": 415408,
+    "pixel_equal": false,
+    "psnr": 40.35
+  },
+  {
+    "source": "assets/svs-battle-siege-approved-2172x724.webp",
+    "new": "assets/svs-battle-siege-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 782670,
+    "after": 609042,
+    "pixel_equal": false,
+    "psnr": 36.97
+  },
+  {
+    "source": "assets/svs-prep-approved-2172x724.webp",
+    "new": "assets/svs-prep-approved-2172x724-sovcontrol-v1.webp",
+    "references": 2,
+    "before": 528786,
+    "after": 410198,
+    "pixel_equal": false,
+    "psnr": 40.26
+  },
+  {
+    "source": "assets/winter-siege-cosmic-v1207.jpg",
+    "new": "assets/winter-siege-cosmic-v1207-sovcontrol-v1.webp",
+    "references": 3,
+    "before": 966209,
+    "after": 510786,
+    "pixel_equal": false,
+    "psnr": 39.63
+  }
+]
