@@ -1,0 +1,9 @@
+# Owner-only game administration
+
+Direct quiz table and internal function access is restricted to database administration (postgres). The anon, authenticated and service_role roles have no schema/table/internal function access. Public leaderboard RPC is read-only. Gameplay start/action are disabled until server-backed client release. Future grants must be limited to those two gameplay RPCs; no direct access, no public administrative endpoint. Review new migrations and permissions after every change.
+
+Owner must verify GitHub collaborators and Supabase organization membership, enable MFA and remove any unwanted write/admin access. Main branch reported protected; draft branch reported unprotected; branch-protection details and collaborator listing could not be inspected with current integration. Review repository Settings > Collaborators and Settings > Rules. Do not change unrelated repository permissions without owner review. Any automated deployment credentials with admin-level access also need review.
+
+Public browser code cannot be made immutable on a visitor's device. Only server-verified outcomes count. Before publication remove client answer bank and client-side scoring from the ranked release; the existing public draft/history may already expose old answers, so removing the file alone is not secrecy. Keep all scoring and official achievements server-authoritative, verify player identity and session ownership, and never trust a nickname as administrator identity. No administrator control based on localStorage, URL or JavaScript flags.
+
+Existing mail schema untouched. Tests after migration confirmed no private schema/table/internal RPC access for anon, authenticated or service_role; postgres retains access. Public leaderboard query under anon succeeded and returned zero results. Game start RPC remains disabled.
