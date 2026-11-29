@@ -1,0 +1,90 @@
+name: "🦉 СовКонтроль — кандидаты оптимизации изображений"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sovcontrol-image-review.yml'
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Produce image candidates without modifying portal assets
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageDraw, ImageChops
+          out=Path('image-review'); out.mkdir(exist_ok=True)
+          tracked=[Path(x) for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x]
+          targets={p for p in tracked if p.is_file() and p.suffix.lower() in ('.png','.jpg','.jpeg','.webp') and p.stat().st_size>500*1024}
+          priority=['assets/madam-ugu-branch-v682.webp','assets/creative-corner-header-v447.webp','assets/news-ru-selected-optimized.webp','assets/site-updates-banner-v1036.jpg','assets/whitefox-news-header-v447.webp','assets/snowy-owl-feather-v44.webp']
+          targets.update(Path(p) for p in priority if Path(p).is_file())
+          targets.update(p for p in tracked if p.is_file() and p.name.startswith('sova-chief-') and p.name.endswith('-v1223.png'))
+          results=[]
+          for p in sorted(targets):
+              rec={'source':str(p),'original_bytes':p.stat().st_size}
+              try:
+                  with Image.open(p) as src:
+                      if getattr(src,'n_frames',1)!=1: raise ValueError('animated file; review separately')
+                      im=ImageOps.exif_transpose(src).convert('RGBA')
+                      icc=src.info.get('icc_profile')
+                  rec['size']=list(im.size)
+                  # Keep the original file and its dimensions. Exact decoded RGBA is required for lossless candidates.
+                  dest=out/'candidates'/p.with_suffix('.review.webp')
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  options={'lossless':True,'method':5,'exact':True}
+                  if icc: options['icc_profile']=icc
+                  im.save(dest,'WEBP',**options)
+                  with Image.open(dest) as check:
+                      equal=ImageChops.difference(im,check.convert('RGBA')).getbbox(alpha_only=False) is None
+                  if not equal or dest.stat().st_size>=p.stat().st_size:
+                      dest.unlink()
+                      # A high-quality lossy preview is only a candidate, not an automatic replacement.
+                      options={'quality':92,'method':5,'alpha_quality':100,'exact':True}
+                      if icc: options['icc_profile']=icc
+                      im.save(dest,'WEBP',**options)
+                      rec['method']='quality-92-review-required'
+                  else: rec['method']='lossless-pixel-identical'
+                  rec['candidate_bytes']=dest.stat().st_size
+                  if rec['candidate_bytes']>=rec['original_bytes']:
+                      dest.unlink(); rec['status']='no-saving'; results.append(rec); continue
+                  rec['candidate']=str(dest.relative_to(out))
+                  rec['saving_percent']=round(100*(1-rec['candidate_bytes']/rec['original_bytes']),1)
+                  rec['status']='candidate'
+                  with Image.open(dest) as candidate:
+                      before=im.copy(); after=candidate.convert('RGBA')
+                      before.thumbnail((460,300));after.thumbnail((460,300))
+                      canvas=Image.new('RGB',(960,344),'#343035')
+                      for x,img in [(10,before),(490,after)]:
+                          canvas.paste(img,(x+(460-img.width)//2,32+(300-img.height)//2),img)
+                      draw=ImageDraw.Draw(canvas);draw.text((10,8),f'Original: {rec["original_bytes"]//1024} KiB',fill='white');draw.text((490,8),f'Candidate: {rec["candidate_bytes"]//1024} KiB',fill='white')
+                      prev=out/'previews'/p.with_suffix('.jpg');prev.parent.mkdir(parents=True,exist_ok=True);canvas.save(prev,quality=90)
+                      rec['preview']=str(prev.relative_to(out))
+              except Exception as e: rec.update(status='review',error=str(e))
+              results.append(rec)
+          (out/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
+          good=[r for r in results if r.get('status')=='candidate']
+          print('IMAGE_REVIEW',len(results),'candidates',len(good),'saved_bytes',sum(r['original_bytes']-r['candidate_bytes'] for r in good))
+          import html, os
+          rows=[]
+          for r in good:
+              rows.append('<h2>'+html.escape(r['source'])+'</h2><p>'+html.escape(r['method'])+' | '+str(r['saving_percent'])+'% saved</p><img loading="lazy" style="max-width:100%" src="'+html.escape(r['preview'],quote=True)+'">')
+          (out/'review.html').write_text('<meta charset="utf-8"><title>Image review</title><body style="background:#222;color:#fff;font:16px system-ui"><h1>SovControl: image review, no published assets changed</h1>'+''.join(rows),encoding='utf-8')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## Image optimization review\n\n'+str(len(good))+' candidates. No portal assets were changed.\n\n| Image | Saving | Method |\n|---|---:|---|\n'+'\n'.join('| '+r['source']+' | '+str(r['saving_percent'])+'% | '+r['method']+' |' for r in good)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sovcontrol-image-review
+          path: image-review/
+          retention-days: 14
