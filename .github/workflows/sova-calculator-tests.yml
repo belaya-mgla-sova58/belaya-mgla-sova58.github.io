@@ -41,6 +41,8 @@ jobs:
           rows = []
           def number(page, selector):
               reveal(page, selector)
+              page.locator(selector).scroll_into_view_if_needed()
+              expect(page.locator(selector)).to_have_text(re.compile(r"^[\s+]*\d[\d\s]*$"))
               raw = page.locator(selector).inner_text().strip()
               normalized = re.sub(r"[\s+]", "", raw)
               assert re.fullmatch(r"\d+", normalized), f"{selector}: expected integer, got {raw!r}"
@@ -84,7 +86,9 @@ jobs:
               for selector in ["#curEmbassy","#curResearch","#curInfantry","#curMarksman","#curLancer"]:
                   choose(page,selector,20)
               expect(page.locator("#totalMeat")).not_to_have_text("0")
-              assert page.locator("#calcSteps").inner_text().strip()
+              reveal(page, "#calcSteps")
+              page.locator("#calcSteps").scroll_into_view_if_needed()
+              expect(page.locator("#calcSteps")).not_to_have_text("")
               page.reload()
               expect(page.locator("#calcFrom")).to_have_value("20")
               expect(page.locator("#calcTo")).to_have_value("21")

@@ -46,7 +46,9 @@ async function gold(page,ctx,rec){
   rec.details.push('8 независимых контрольных значений; источник Whiteout Data, сверка 29.11.2026');
 }
 async function quiz(page){
-  const correct=async()=>await page.evaluate(()=>rounds[current].name);
+  // Match the visible portrait source to the existing game catalogue.
+  const catalogue=Object.fromEntries([...fs.readFileSync('guess-hero.html','utf8').matchAll(/name:'([^']+)',img:'([^']+)'/g)].map(m=>[m[2],m[1]]));
+  const correct=async()=>{const src=await page.locator('#portrait').getAttribute('src');assert(catalogue[src],'Unknown portrait '+src);return catalogue[src];};
   await page.locator('#answers button').filter({hasText:await correct()}).first().click();
   assert.equal((await page.locator('#score').innerText()).trim(),'100');
   await page.locator('#next').click();await page.locator('#hint').click();
