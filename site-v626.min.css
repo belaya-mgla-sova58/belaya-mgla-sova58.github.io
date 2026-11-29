@@ -2211,3 +2211,14 @@ html body.luxury-chronicle main#appMain,
 html body.luxury-chronicle .route-page.active{
   background-image:none!important;
 }
+
+/* SovControl 20261129: touch navigation readable at 320px and landscape. */
+@media(max-width:1099px) and (pointer:coarse){
+ html:not(.force-desktop-root) body.modern-v424 nav.mobile-bottom-v424>a>b{font:700 11px/1.2 system-ui,sans-serif!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;text-align:center!important;max-width:100%!important}
+ html:not(.force-desktop-root) body.modern-v424 nav.mobile-bottom-v424>a{min-width:0!important;height:auto!important;min-height:44px!important}
+ html:not(.force-desktop-root) body.modern-v424 #appMain{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(min-width:821px) and (max-width:1099px) and (pointer:coarse){
+ html:not(.force-desktop-root) body.modern-v424 #appMain :is(.transfer-toc,.pair-toc){position:static!important;inset:auto!important;max-height:none!important;overflow:visible!important}
+ html:not(.force-desktop-root) body.modern-v424 #appMain :is(.transfer-toc-links,.pair-toc-links){max-height:45vh!important;overflow-y:auto!important;overscroll-behavior:contain}
+}
