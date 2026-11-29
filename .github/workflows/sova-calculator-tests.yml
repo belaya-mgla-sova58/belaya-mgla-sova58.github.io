@@ -40,13 +40,26 @@ jobs:
           REPORT = Path("sova-test-report")
           rows = []
           def number(page, selector):
+              reveal(page, selector)
               raw = page.locator(selector).inner_text().strip()
               normalized = re.sub(r"[\s+]", "", raw)
               assert re.fullmatch(r"\d+", normalized), f"{selector}: expected integer, got {raw!r}"
               return int(normalized)
+          def reveal(page, selector):
+              # Open nested disclosures through their real UI, not forced DOM changes.
+              loc=page.locator(selector)
+              while not loc.is_visible():
+                  closed=loc.locator("xpath=ancestor::details[not(@open)]").all()
+                  if not closed: break
+                  outer=next((d for d in closed if d.locator(":scope > summary").is_visible()),None)
+                  if outer is None: break
+                  outer.locator(":scope > summary").click()
+              expect(loc).to_be_visible()
           def choose(page, selector, value):
+              reveal(page, selector)
               page.locator(selector).select_option(str(value))
           def fill(page, selector, value):
+              reveal(page, selector)
               page.locator(selector).fill(str(value))
           def bear(page):
               page.locator('[data-mode="troops"]').click()
@@ -85,7 +98,8 @@ jobs:
               assert number(page,"#fRefined")==0
               choose(page,"#fireTo",50)
               assert number(page,"#fRefined")>0
-              assert number(page,"#refineNeed")>0
+              choose(page,"#refineBasis","route")
+              assert number(page,"#refineNeed")==number(page,"#fRefined")
               fill(page,"#refineOwned",1000000)
               assert number(page,"#refineNeed")==0
           def chief(page):
@@ -101,8 +115,7 @@ jobs:
               expect(page.locator("#charmTab")).to_have_attribute("aria-selected","true")
               assert page.locator("#slots button").count()==18
           def essence(page):
-              # Expand collapsed sections before interacting.
-              page.locator("#ecXpGoldFrom").evaluate("(el) => { for(let p=el.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS') p.open=true; }")
+              # Disclosures are opened via their summary by reveal().
               choose(page,"#ecXpQuantity",1)
               choose(page,"#ecXpGoldFrom",0)
               choose(page,"#ecXpGoldTo",100)
@@ -153,6 +166,7 @@ jobs:
                       except Exception:
                           row["status"]="FAIL"
                           row["notes"].append(traceback.format_exc())
+                          print(row["notes"][-1], flush=True)
                       finally:
                           if errors: row["javascript_errors"]=errors
                           try: page.screenshot(path=str(REPORT/f"{name}-{device}.png"),full_page=True,timeout=10000)
