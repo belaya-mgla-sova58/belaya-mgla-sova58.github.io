@@ -17,7 +17,7 @@ async function req(path,body,extra={}){
 function pass(name,status){checks.push({name,status})}
 const settings=await req('/auth/v1/settings');
 assert.equal(settings.status,200,'Auth settings unavailable');
-assert.equal(settings.data.external?.anonymous,true,'Anonymous sign-in not enabled');
+assert.equal(settings.data.external?.anonymous_users??settings.data.anonymous_users,true,'Anonymous sign-in not enabled');
 pass('Live anonymous provider enabled',settings.status);
 const board=await req('/rest/v1/rpc/millionaire_leaderboard',{p_mode:'newbie',p_limit:1});
 assert.equal(board.status,200,'Leaderboard read unavailable');assert.ok(Array.isArray(board.data),'Invalid leaderboard');
