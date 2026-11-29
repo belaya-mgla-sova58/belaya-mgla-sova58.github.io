@@ -5,8 +5,8 @@ const base='http://127.0.0.1:8765';
 const out='sovcontrol-report/browser';fs.mkdirSync(out,{recursive:true});
 const rows=[];
 async function run(browser,device,name,file,fn,serviceWorkers='block'){
-  const mobile=device==='mobile';
-  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1366,height:900},isMobile:mobile,hasTouch:mobile,serviceWorkers,reducedMotion:'reduce'});
+  const mobile=device==='mobile'||device==='tablet';
+  const context=await browser.newContext({viewport:device==='tablet'?{width:768,height:1024}:mobile?{width:390,height:844}:{width:1366,height:900},isMobile:mobile,hasTouch:mobile,serviceWorkers,reducedMotion:'reduce'});
   const page=await context.newPage();page.setDefaultTimeout(7000);
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
@@ -125,6 +125,46 @@ async function consent(page,ctx,rec){
   }finally{if(release)release();await early.close();}
   rec.details.push('Consent visible before its JS; early decline saved; normal accept/decline and reload checked; no live analytics traffic.');
 }
+async function dismissConsent(page){
+  const decline=page.locator('#sova-metrika-decline');
+  if(await decline.isVisible())await decline.click();
+}
+async function giftAndMenu(page,ctx,rec){
+  await dismissConsent(page);
+  const gift=page.locator('#sovaSupportTrigger'),modal=page.locator('#sovaSupportLayer');
+  await gift.click();await modal.waitFor({state:'visible'});
+  assert.equal(await modal.evaluate(el=>el.matches(':modal')),true,'gift must be in browser top layer');
+  await modal.locator('.sova-support-close').click();
+  await modal.waitFor({state:'hidden'});
+  assert.equal(await gift.getAttribute('aria-expanded'),'false');
+  await gift.click();await modal.waitFor({state:'visible'});
+  await page.keyboard.press('Escape');await modal.waitFor({state:'hidden'});
+  const toggle=page.locator('#mobileMenuToggle');
+  if(await toggle.isVisible()){
+    await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    await page.locator('#sovaMobileCloseV986').click();
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  }
+  rec.details.push('Gift opens in native top layer; real close button, Escape, reopen, mobile drawer after gift.');
+}
+async function heroNav(page,ctx,rec){
+  await dismissConsent(page);
+  const nav=page.locator('.jero-nav');await nav.waitFor({state:'visible'});
+  await nav.scrollIntoViewIfNeeded();
+  await nav.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  await page.waitForTimeout(300);
+  const result=await nav.evaluate(el=>{
+    const bar=document.querySelector('nav.mobile-bottom-v424'),br=bar.getBoundingClientRect();
+    const r=el.getBoundingClientRect();
+    const links=[...el.querySelectorAll('a[href^="#"]')].map(a=>{const b=a.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,hit=document.elementFromPoint(x,y);return {href:a.getAttribute('href'),visible:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,hit:!!hit&&a.contains(hit),target:!!document.getElementById(a.hash.slice(1))};});
+    return {navBottom:r.bottom,barTop:br.top,position:getComputedStyle(el).position,links};
+  });
+  assert.equal(result.position,'relative','guide navigation must be in flow on tablet');
+  assert(result.links.filter(x=>x.visible).length>0,'no visible guide links');
+  assert(result.links.every(x=>x.target&&(!x.visible||x.hit)),JSON.stringify(result));
+  assert(result.navBottom<=result.barTop,'guide navigation overlaps bottom bar after scrolling');
+  rec.details.push(JSON.stringify(result));
+}
 async function pwa(page,ctx,rec){
   const cdp=await ctx.newCDPSession(page);
   const info=await cdp.send('Page.getAppManifest');
@@ -152,8 +192,10 @@ async function pwa(page,ctx,rec){
     for(const device of ['mobile','desktop']){
       for(const [name,file,fn] of [['hero-xp','essence-mithril-calculator.html',gold],['guess-hero','guess-hero.html',quiz],['card-duel','card-duel-58.html',cards],['owl-cafe','owl-cafe.html',cafe]])await run(browser,device,name,file,fn);
       await run(browser,device,'consent','index.html',consent);
+      await run(browser,device,'gift-menu','index.html',giftAndMenu);
       await run(browser,device,'pwa','index.html',pwa,'allow');
     }
+    for(const n of ['hervor','karol','eleonora','ligeia'])await run(browser,'tablet','hero-nav-'+n,'hero-'+n+'.html',heroNav);
   }finally{await browser.close()}
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(rows,null,2));
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## 🦉 PWA, игры, данные\n\n| Тест | Устройство | Результат |\n|---|---|---|\n'+rows.map(r=>'| '+r.name+' | '+r.device+' | '+r.status+' |').join('\n')+'\n');
