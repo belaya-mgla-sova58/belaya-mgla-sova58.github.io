@@ -106,6 +106,7 @@
       "#sova-metrika-open{position:fixed;left:9px;bottom:9px;z-index:2147482999;background:#10283de0;color:#e9f3ff;border:1px solid #50708a;border-radius:8px;padding:5px 8px;font:11px system-ui,Arial,sans-serif;cursor:pointer;opacity:.75}",
       "#sova-metrika-open:focus-visible,#sova-metrika-actions button:focus-visible{outline:3px solid #ffd775;outline-offset:3px}",
       "@media(max-width:1099px),(hover:none) and (pointer:coarse){#sova-metrika-open{left:9px!important;bottom:calc(106px + env(safe-area-inset-bottom,0px))!important;}#sova-metrika-consent{bottom:calc(110px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 145px)!important;overflow-y:auto!important;}}"
+      ,"#sova-metrika-consent details{margin:0 0 9px;color:#d4e0ed}\n#sova-metrika-consent details summary{cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:2px}\n#sova-metrika-consent details p{margin:6px 0 1px}\n#sova-metrika-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}\n#sova-metrika-actions :is(#sova-metrika-accept,#sova-metrika-decline){box-sizing:border-box;width:100%;margin:0;min-height:44px;padding:7px 4px;border:1px solid #9fb8c9!important;background:#1f3850!important;color:#fff!important;font-size:13px;white-space:normal}\n#sova-metrika-consent :is(summary,button):focus-visible{outline:2px solid #ffd775;outline-offset:2px}\nhtml:not([data-sova-consent-known]) body:has(#sova-metrika-consent:not([hidden])) :is(#madamUguLauncherV720,#madamUguCloseLauncherV720,#sovaSupportTrigger){visibility:hidden!important;pointer-events:none!important}\n@media(max-width:820px),(hover:none) and (pointer:coarse){html body #sova-metrika-consent:not([hidden]){padding:10px 12px!important;font:14px/1.34 system-ui,sans-serif!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 105px)!important;overflow-y:auto!important}#sova-metrika-consent strong{margin-bottom:5px;font-size:16px}#sova-metrika-consent > p{margin-bottom:7px}}"
     ].join("\n");
     document.head.appendChild(style);
 
@@ -115,10 +116,7 @@
     dialog.setAttribute("aria-label", "Настройки аналитики");
     dialog.hidden = true;
     dialog.innerHTML =
-      '<strong>Сова немного любопытствует! 🦉</strong>' +
-      '<p>С твоего разрешения Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. ' +
-      'Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается; имена и игровые ники не запрашиваются. ' +
-      'Аналитика включается только после «Разрешить». Отказ не ограничивает доступ к порталу.</p>' +
+      "<strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details>" +
       '<div id="sova-metrika-actions">' +
       '<button type="button" id="sova-metrika-accept">Разрешить</button>' +
       '<button type="button" id="sova-metrika-decline">Нет, спасибо</button>' +

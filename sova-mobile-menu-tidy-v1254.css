@@ -137,3 +137,53 @@
  }
  html:not(.force-desktop-root) body.modern-v424 nav.mobile-bottom-v424 > a b {font-size:9px!important;}
 }
+
+/* SovControl: place the mobile menu control beside search, in normal flow. */
+@media screen and (max-width:820px) {
+  html:not(.force-desktop-root) body.modern-v424 main#appMain > .site-search-v426.sova-search-with-menu-v1257 {
+    display:grid!important;
+    grid-template-columns:auto minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:7px!important;
+  }
+  html:not(.force-desktop-root) body.modern-v424 main#appMain > .site-search-v426.sova-search-with-menu-v1257 > .site-search-box-v426 {
+    width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;
+  }
+  html:not(.force-desktop-root) body.modern-v424 #mobileTopbar:has(> #mobileMenuToggle) {
+    display:flex!important;position:relative!important;inset:auto!important;
+    justify-content:flex-start!important;align-items:center!important;
+    min-height:44px!important;height:auto!important; margin:4px 8px 8px!important;
+    padding:0!important;transform:none!important;overflow:visible!important;
+    width:auto!important;max-width:none!important;visibility:visible!important;
+  }
+  html:not(.force-desktop-root) body.modern-v424 #mobileTopbar:has(> #mobileMenuToggle) > :not(#mobileMenuToggle) {
+    display:none!important;
+  }
+  html:not(.force-desktop-root) body.modern-v424 #mobileMenuToggle:is(.sova-inline-menu-v1257, #mobileTopbar > #mobileMenuToggle) {
+    position:static!important;inset:auto!important;transform:none!important;writing-mode:horizontal-tb!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+    width:auto!important;min-width:54px!important;max-width:75px!important;
+    height:44px!important;min-height:44px!important;max-height:none!important;
+    box-sizing:border-box!important;margin:0!important;padding:0 8px!important;
+    font-size:0!important;line-height:1!important;letter-spacing:normal!important;text-indent:0!important;
+    border-radius:11px!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
+  }
+  html:not(.force-desktop-root) body.modern-v424 #mobileMenuToggle:is(.sova-inline-menu-v1257,#mobileTopbar > #mobileMenuToggle)::before {content:none!important;display:none!important;}
+  html:not(.force-desktop-root) body.modern-v424 #mobileMenuToggle:is(.sova-inline-menu-v1257,#mobileTopbar > #mobileMenuToggle)::after {
+    content:"Меню"!important;display:inline!important;position:static!important;inset:auto!important;
+    width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+    transform:none!important;writing-mode:horizontal-tb!important;
+    font:700 12px/1.1 system-ui,sans-serif!important;letter-spacing:normal!important;color:inherit!important;
+  }
+  html:not(.force-desktop-root) body.modern-v424 #mobileMenuToggle:focus-visible {outline:2px solid #ffe3ac!important;outline-offset:2px!important;}
+}
+/* SovControl: calmer desktop reading. */
+@media screen and (min-width:1100px) and (hover:hover) and (pointer:fine) {
+  html body.modern-v424:not(.is-calculators-route) main#appMain :is(.guide-fold-body-v414,.section-content,.intro-card,.sp-intro,.guide-section,.article-body) > p {
+    max-inline-size:76ch!important;
+  }
+  html body.modern-v424:not(.is-calculators-route) main#appMain :is(.guide-fold-body-v414,.section-content,.guide-section) :is(.mini-card,.sp-role,.guide-callout) {
+    font-size:max(16px,1em)!important;
+    line-height:1.55!important;
+  }
+}
