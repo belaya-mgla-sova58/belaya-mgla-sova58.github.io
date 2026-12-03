@@ -80,6 +80,23 @@ html body main#appMain summary>.guide-fold-action-v414[data-sova-fold-label]>spa
 details[open]>summary>[data-sova-fold-label]>[data-fold-closed],
 details:not([open])>summary>[data-sova-fold-label]>[data-fold-open]{display:none!important}
 </style>
+<style id="sova-mobile-label-fit-v1">
+@media(max-width:420px){
+ html:not(.force-desktop-root) body.is-resources-route main#appMain#appMain details[data-guide-fold="11"]>summary.guide-fold-summary-v414{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px 10px!important;
+ }
+ html:not(.force-desktop-root) body.is-resources-route main#appMain#appMain details[data-guide-fold="11"]>summary>#section-11{
+  grid-column:1!important;grid-row:1!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;
+ }
+ html:not(.force-desktop-root) body.is-resources-route main#appMain#appMain details[data-guide-fold="11"]>summary>.catalog-icon-strip{
+  grid-column:1/-1!important;grid-row:2!important;min-width:0!important;max-width:100%!important;
+  justify-content:flex-start!important;flex-wrap:wrap!important;margin:0!important;
+ }
+ html:not(.force-desktop-root) body.is-resources-route main#appMain#appMain details[data-guide-fold="11"]>summary>[data-sova-fold-label]{
+  grid-column:2!important;grid-row:1!important;justify-self:end!important;margin:0!important;
+ }
+}
+</style>
 </head><body class="bm-knowledge-graphite-v1236 is-resources-route site-hq-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444 bm-ice-encyclopedia-v1134" data-static-route="resources"><a class="bm-skip-to-content-v1184" href="#appMain">Перейти к содержимому</a><div aria-hidden="true" class="site-cosmic-background-v442"></div>
 <div aria-label="Мобильная навигация" class="mobile-topbar" id="mobileTopbar">
 <button aria-expanded="false" aria-label="Открыть меню" id="mobileMenuToggle" type="button">☰</button>
