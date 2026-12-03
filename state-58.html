@@ -30,13 +30,19 @@ body[data-static-route="state58"] #presidents .president-invader-label{grid-area
 body[data-static-route="state58"] .state58-history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin:16px 0 0}
 body[data-static-route="state58"] .state58-history-card em{font-style:normal;color:var(--st58-gold);font-weight:700;margin-top:auto}
 body[data-static-route="state58"] .state58-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin-top:14px}
-@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+@media(min-width:1100px){
  body[data-static-route="state58"].modern-v424 > .nav-wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;box-sizing:border-box!important;padding:16px 12px!important;gap:12px!important}
  body[data-static-route="state58"].modern-v424 > .nav-wrap > .sidebar-exact-logo{position:static!important;inset:auto!important;display:block!important;float:none!important;transform:none!important;flex:0 0 auto!important;align-self:center!important;width:166px!important;max-width:100%!important;height:70px!important;object-fit:contain!important;margin:0 auto 2px!important}
  body[data-static-route="state58"].modern-v424 > .nav-wrap > nav{position:static!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;float:none!important;gap:5px!important;margin:0!important;padding:0!important}
  body[data-static-route="state58"].modern-v424 > .nav-wrap > nav > a{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;margin:0!important}
 }
 @media(max-width:720px){
+ html:not(.force-desktop-root) body.modern-v424[data-static-route="state58"] main#appMain#appMain .state58-wrap .state58-grid{
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424[data-static-route="state58"] main#appMain#appMain .state58-wrap :is(.state58-card,.state58-history-card,.state58-links a){
+   background:#302a2d!important;background-image:none!important;border-color:#74604f!important;
+ }
  body[data-static-route="state58"] .state58-grid,
  body[data-static-route="state58"] #presidents .president-timeline{grid-template-columns:minmax(0,1fr)}
  body[data-static-route="state58"] .state58-grid{gap:9px;margin:12px 0 16px}
