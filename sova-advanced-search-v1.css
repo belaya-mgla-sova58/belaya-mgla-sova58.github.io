@@ -17,3 +17,12 @@
 .sova-search-hits small{font-size:11px;color:#d4bfa7}
 .sova-search-muted{font-size:12px;color:#dac4aa;margin:10px 0}
 @media(max-width:700px){.sova-search-panel{padding:11px}.sova-search-options>label{flex:1 1 120px}.sova-search-switches{gap:8px}}
+/* Whole-row focus and stable inputs when the mobile Menu shares the search grid. */
+.sova-search-panel{grid-column:1/-1;min-width:0}
+.sova-search-category-line{font-size:11px;color:#edc894}
+.sova-search-hits a:is(.is-picked,:focus-visible){outline:2px solid #ffdc9e;outline-offset:-2px;background:#423539}
+.sova-search-result-count{font-size:12px;color:#e9bd78;font-weight:800;margin:10px 0}
+.sova-search-result-count:empty{display:none}
+@media(max-width:820px){
+ body:has(.sova-search-visible) :is(#madamUguLauncherV720,#madamUguCloseLauncherV720){visibility:hidden!important;pointer-events:none!important}
+}
