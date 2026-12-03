@@ -179,8 +179,8 @@
 }
 /* SovControl: calmer desktop reading. */
 @media screen and (min-width:1100px) and (hover:hover) and (pointer:fine) {
-  html body.modern-v424:not(.is-calculators-route) main#appMain :is(.guide-fold-body-v414,.section-content,.intro-card,.sp-intro,.guide-section,.article-body) > p {
-    max-inline-size:76ch!important;
+  html body.modern-v424:not(.is-calculators-route) main#appMain#appMain .route-page.active :is(.guide-fold-body-v414,.section-content,.intro-card,.sp-intro,.guide-section,.article-body) > p {
+    max-width:76ch!important;max-inline-size:76ch!important;
   }
   html body.modern-v424:not(.is-calculators-route) main#appMain :is(.guide-fold-body-v414,.section-content,.guide-section) :is(.mini-card,.sp-role,.guide-callout) {
     font-size:max(16px,1em)!important;
