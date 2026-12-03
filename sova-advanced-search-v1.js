@@ -207,8 +207,14 @@ function init(root){
  if(clear)clear.addEventListener("click",()=>setTimeout(update,0));
  control.addEventListener("change",update);
  root.addEventListener("keydown",ev=>{
-  if(ev.target!==input||!control.classList.contains("sova-search-visible"))return;
-  if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();close(true);return}
+  if(!control.classList.contains("sova-search-visible"))return;
+  if(ev.key==="Escape"){
+   ev.preventDefault();ev.stopPropagation();
+   // Restore focus while the panel is still open, so focus does not reopen it.
+   if(ev.target!==input)input.focus({preventScroll:true});
+   close(true);return;
+  }
+  if(ev.target!==input)return;
   if(!nav.length&&ev.key!=="Enter")return;
   if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();choose(ev.key==="ArrowDown"?pick+1:pick<0?-1:pick-1)}
   if(ev.key==="Enter"&&input.value.trim()){
