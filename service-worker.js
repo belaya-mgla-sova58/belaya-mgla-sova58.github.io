@@ -1,8 +1,6 @@
-/* Белая мгла: обновление 22.11.2026.
+/* Белая мгла: обновление 03.12.2026.
    No stale offline snapshots. HTML, CSS, JS and JSON are network-fresh.
    Player progress in localStorage/IndexedDB is never touched. */
-const CACHE_NAME='belaya-mgla-v1226';
-
 self.addEventListener('install',function(event){
   // Release the previous worker immediately.
   self.skipWaiting();
@@ -24,9 +22,10 @@ self.addEventListener('fetch',function(event){
   if(request.method!=='GET')return;
   const url=new URL(request.url);
   if(url.origin!==self.location.origin)return;
-  // Navigation and UI code must never fall back to a previous release.
+  // Always validate navigation and UI code with the server. An unchanged
+  // file can reuse its HTTP-cached bytes after a conditional response.
   if(request.mode==='navigate' || /\.(?:html|css|js|json|webmanifest)$/i.test(url.pathname)){
-    event.respondWith(fetch(request,{cache:'no-store'}));
+    event.respondWith(fetch(request,{cache:'no-cache'}));
   }
   // Images and media retain native browser caching to save bandwidth.
 });
