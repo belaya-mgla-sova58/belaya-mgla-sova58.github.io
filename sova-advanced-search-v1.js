@@ -136,7 +136,12 @@ function init(root){
   control.classList.add("sova-search-visible");root.classList.add("sova-advanced-active");
   input.setAttribute("aria-expanded","true");
  }
- function close(){
+ function close(dismissNative=false){
+  clearTimeout(timer);
+  if(dismissNative){
+   native.classList.remove("open");
+   native.replaceChildren();
+  }
   root.classList.remove("sova-advanced-active");control.classList.remove("sova-search-visible");
   input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
   if(native.id)input.setAttribute("aria-controls",native.id);clearPick();counter++;
@@ -203,7 +208,7 @@ function init(root){
  control.addEventListener("change",update);
  root.addEventListener("keydown",ev=>{
   if(ev.target!==input||!control.classList.contains("sova-search-visible"))return;
-  if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();close();return}
+  if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();close(true);return}
   if(!nav.length&&ev.key!=="Enter")return;
   if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();choose(ev.key==="ArrowDown"?pick+1:pick<0?-1:pick-1)}
   if(ev.key==="Enter"&&input.value.trim()){
