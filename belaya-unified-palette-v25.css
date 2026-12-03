@@ -487,3 +487,131 @@ html body.luxury-chronicle .route-page.active{
 @media screen and (min-width:1201px) and (hover:hover) and (pointer:fine){
  html:not(.force-desktop-root) body.modern-v424{--desktop-sidebar:250px!important;}
 }
+
+/* Common portal chrome. Section artwork and functional accents stay local. */
+:root {
+  --sova-chrome:#242026;
+  --sova-chrome-edge:#655040;
+  --sova-chrome-text:#f8eee5;
+  --sova-chrome-gold:#f0d19f;
+}
+html:root body.modern-v424[data-static-route].star-glass-v436
+:is(.nav-wrap,.mobile-bottom-v424,.mobile-topbar,.nav-wrap::before,.nav-wrap::after) {
+  background-color:var(--sova-chrome)!important;
+  background-image:linear-gradient(160deg,#332a31,#1c1a20)!important;
+  border-color:var(--sova-chrome-edge)!important;
+  color:var(--sova-chrome-text)!important;
+}
+html:root body.modern-v424[data-static-route].star-glass-v436
+:is(.nav-wrap nav a.route-link,.mobile-bottom-v424 > a) {
+  background-color:#322a30!important;
+  background-image:linear-gradient(140deg,#3b3035,#28232a)!important;
+  border-color:#665142!important;
+  color:var(--sova-chrome-text)!important;
+}
+html:root body.modern-v424[data-static-route].star-glass-v436
+:is(.nav-wrap nav a.route-link,.mobile-bottom-v424 > a):is([aria-current="page"],.active,:hover,:focus-visible) {
+  background-color:#483732!important;
+  background-image:linear-gradient(140deg,#514036,#33292d)!important;
+  border-color:#d6ad75!important;
+  color:#fff5e3!important;
+}
+html:root body.modern-v424[data-static-route].star-glass-v436
+:is(.site-search-v426,.site-search-box-v426,.site-search-input-v426,.site-search-results-v426) {
+  background-color:#211d23!important;
+  background-image:none!important;
+  border-color:#655040!important;
+  color:var(--sova-chrome-text)!important;
+}
+html:root body.modern-v424[data-static-route].star-glass-v436 #mobileMenuToggle {
+  background:#3a2f34!important;
+  border-color:#8c6c51!important;
+  color:#fff1dc!important;
+}
+html:root body.modern-v424[data-static-route].star-glass-v436
+main#appMain :is(.breadcrumbs-v409,.page-heading-v424.frost-header-v431) {
+  color:var(--sova-chrome-text);
+}
+html:root body.modern-v424[data-static-route].star-glass-v436
+main#appMain :is(.page-heading-v424,.cheats-hero-v582) h1 {
+  font-family:Forum,Georgia,serif!important;
+  color:var(--sova-chrome-gold)!important;
+}
+@media (min-width:1100px) {
+  html:root body.modern-v424[data-static-route].star-glass-v436 > .nav-wrap:has(> .sidebar-exact-logo) {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    box-sizing:border-box!important;
+    padding:16px 12px!important;
+    gap:12px!important;
+  }
+  html:root body.modern-v424[data-static-route].star-glass-v436 > .nav-wrap > .sidebar-exact-logo {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    display:block!important;
+    float:none!important;
+    width:166px!important;
+    max-width:100%!important;
+    height:70px!important;
+    object-fit:contain!important;
+    align-self:center!important;
+    flex:0 0 auto!important;
+    margin:0 auto 2px!important;
+  }
+  html:root body.modern-v424[data-static-route].star-glass-v436 > .nav-wrap:has(> .sidebar-exact-logo) > nav {
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    max-width:none!important;
+    float:none!important;
+    gap:5px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html:root body.modern-v424[data-static-route].star-glass-v436 > .nav-wrap:has(> .sidebar-exact-logo) > nav > a {
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+}
+/* Keep older event-guild layouts, with the same colors as the newer chrome. */
+html:root body.luxury-chronicle :is(.bm-guide-nav,.bear-page-links) {
+  background-color:var(--sova-chrome)!important;
+  background-image:linear-gradient(160deg,#332a31,#1c1a20)!important;
+  border-color:var(--sova-chrome-edge)!important;
+}
+html:root body.luxury-chronicle :is(.bm-guide-nav,.bear-page-links) a {
+  background-color:#322a30!important;
+  background-image:linear-gradient(140deg,#3b3035,#28232a)!important;
+  border-color:#665142!important;
+  color:var(--sova-chrome-text)!important;
+}
+html:root body.luxury-chronicle :is(.bm-guide-nav,.bear-page-links)
+a:is([aria-current="page"],:hover,:focus-visible) {
+  background:#483732!important;
+  border-color:#d6ad75!important;
+  color:#fff5e3!important;
+}
+/* Cheats: harmonize panel surfaces without changing category badges or interactions. */
+html:root body.modern-v424.is-cheats-route main#appMain
+:is(.cheat-group-v641,.cheats-hero-v582) {
+  background-color:#2d272e!important;
+  background-image:linear-gradient(145deg,#392f36,#252128)!important;
+  border-color:#79604e!important;
+}
+@media screen and (min-width:1201px) and (hover:hover) and (pointer:fine) {
+  html:root:not(.force-desktop-root) body.modern-v424[data-static-route].star-glass-v436
+  > .nav-wrap:has(> .sidebar-exact-logo) {
+    width:var(--desktop-sidebar,250px)!important;
+    min-width:var(--desktop-sidebar,250px)!important;
+    max-width:var(--desktop-sidebar,250px)!important;
+  }
+}
