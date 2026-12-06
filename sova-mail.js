@@ -61,7 +61,7 @@ async function renderThread(t){
  const msgs=check(await db.from('sova_messages').select('*').eq('ticket_id',t.id).order('created_at').limit(300));if(active!==t.id)return;
  const frag=document.createDocumentFragment();
  for(const m of msgs){
- const fromAdmin=m.sender_id!==t.owner_id,b=el('article');b.className='msg'+(fromAdmin?' admin':'');b.append(el('b',fromAdmin?'SOVA · Администратор':t.nick),el('p',m.body),el('small',new Date(m.created_at).toLocaleString('ru-RU')));
+ const fromAdmin=m.sender_id!==t.owner_id,b=el('article');b.className='msg'+(fromAdmin?' admin':'');b.append(el('b',fromAdmin?'White Owl · Администратор':t.nick),el('p',m.body),el('small',new Date(m.created_at).toLocaleString('ru-RU')));
  for(const path of m.attachments||[]){
  const result=await db.storage.from('sova-mail').createSignedUrl(path,300);
  if(!result.error&&result.data?.signedUrl){const a=el('a','Открыть скриншот');a.href=result.data.signedUrl;a.target='_blank';a.rel='noopener noreferrer';const img=el('img');img.src=result.data.signedUrl;img.alt='Прикреплённый скриншот';img.loading='lazy';a.append(img);b.append(a)}else b.append(el('small','Вложение недоступно.'));
@@ -78,7 +78,7 @@ $('newForm').onsubmit=async e=>{e.preventDefault();if(busy||isAdmin)return;setBu
 $('replyForm').onsubmit=async e=>{e.preventDefault();if(busy||!active)return;setBusy(true);try{const body=$('replyBody').value.trim();if(!body)throw Error('empty');await send(active,body,fileList('replyFiles'));$('replyBody').value='';$('replyFiles').value='';$('replyPreview').replaceChildren();say('Сообщение отправлено.');await refresh()}catch(e){error(e)}finally{setBusy(false)}};
 $('ticketStatus').onchange=async()=>{if(busy||!isAdmin||!active)return;setBusy(true);try{check(await db.from('sova_tickets').update({status:$('ticketStatus').value}).eq('id',active));await refresh();say('Статус обновлён.')}catch(e){error(e)}finally{setBusy(false)}};
 async function init(){
- if(adminMode){$('heading').textContent='Кабинет SOVA';$('subtitle').textContent='Закрытые обращения и ответы игрокам';$('loginTitle').textContent='Вход администратора';show('playerHint',false);show('adminFields');$('email').required=true;$('password').required=true;$('loginButton').textContent='Войти';show('adminLink');$('adminLink').href='sova-mail.html';$('adminLink').textContent='Почта игрока'}
+ if(adminMode){$('heading').textContent='Кабинет White Owl';$('subtitle').textContent='Закрытые обращения и ответы игрокам';$('loginTitle').textContent='Вход администратора';show('playerHint',false);show('adminFields');$('email').required=true;$('password').required=true;$('loginButton').textContent='Войти';show('adminLink');$('adminLink').href='sova-mail.html';$('adminLink').textContent='Почта игрока'}
  if(!cfg.enabled||!cfg.url||!cfg.publishableKey||!cfg.turnstileSiteKey){say('Совина почта ещё не подключена к базе данных.');return}
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url)||cfg.publishableKey.startsWith('sb_secret_'))throw Error('Unsafe config');
  await script('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:adminMode?'sova-mail-admin-v1':'sova-mail-player-v1',persistSession:true,autoRefreshToken:true}});
