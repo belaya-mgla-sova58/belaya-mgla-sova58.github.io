@@ -1,0 +1,64 @@
+/* Shared opening for the event guides. Scoped so the full guides keep their own styling. */
+.main .guide-quick {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: clamp(16px, 2.7vw, 25px) 0;
+  padding: clamp(15px, 3vw, 24px);
+  border: 1px solid #827057;
+  border-radius: 14px;
+  background: #2a2527;
+  color: #f2ece4;
+}
+.main .guide-quick h2 {
+  margin: 0 0 12px;
+  color: #f3d9a1;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  line-height: 1.25;
+}
+.main .guide-quick-steps {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0 0 0 1.45em;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.main .guide-quick .guide-quick-steps > li { margin: 0; padding: 0; }
+.main .guide-quick-steps li::marker { color: #efd39a; font-weight: 700; }
+.main .guide-quick-steps strong { color: #fbecd2; }
+.main .guide-quick-jumps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.main .guide-quick .guide-quick-jumps ul > li { margin: 0; padding: 0; min-width: 0; }
+.main .guide-quick-jumps a {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border: 1px solid #8a7355;
+  border-radius: 8px;
+  background: #393033;
+  color: #f4dfb6;
+  line-height: 1.25;
+  font-size: .94rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.main .guide-quick-jumps a:hover { background: #494037; text-decoration: underline; }
+.main .guide-quick a:focus-visible { outline: 2px solid #f5d490; outline-offset: 3px; }
+.main .guide-quick-check {
+  border-top: 1px solid #695a53;
+  padding: 10px 0 0;
+  margin: 0;
+  color: #dbcfc4;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.main .guide-quick-check a { color: #f2d8a6; text-decoration: underline; }

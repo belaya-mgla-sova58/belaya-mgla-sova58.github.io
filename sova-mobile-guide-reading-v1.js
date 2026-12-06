@@ -14,7 +14,7 @@
   document.body.classList.add("sova-mobile-reading-v1");
   // Reading accordions are expanded, but interactive quizzes/forms retain their behavior.
   main.querySelectorAll("details").forEach(function(d){
-   if(d.closest("form,[data-quiz],[data-calculator],.interactive-question,.quiz,.calc-panel"))return;
+   if(d.hasAttribute("data-guide-toc")||d.closest("form,[data-quiz],[data-calculator],.interactive-question,.quiz,.calc-panel"))return;
    if(d.querySelector("input,select,textarea,[contenteditable],button[data-action]"))return;
    d.open=true;
   });
