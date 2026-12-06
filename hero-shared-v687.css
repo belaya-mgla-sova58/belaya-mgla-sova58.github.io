@@ -179,3 +179,5 @@ html body.is-heroes-route #appMain .jero-page .jero-verdict h3{color:var(--hero-
 html body.is-heroes-route #appMain .jero-page .jero-skill small{color:var(--hero-amethyst)!important;-webkit-text-fill-color:var(--hero-amethyst)!important}
 html body.is-heroes-route #appMain .jero-page .jero-priority .jero-rank{background:linear-gradient(145deg,#bd9254,#61472d)!important;border-color:#e7c68e!important;box-shadow:0 2px 10px #0005!important}
 @media(max-width:620px){html body.is-heroes-route #appMain .jero-page .jero-section#player-opinions .jero-skill-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+html body.is-heroes-route #appMain .jero-page .jero-chip.rarity{background:#4b3822!important;border-color:#cba46a!important;color:#ffe1a3!important;-webkit-text-fill-color:#ffe1a3!important}
