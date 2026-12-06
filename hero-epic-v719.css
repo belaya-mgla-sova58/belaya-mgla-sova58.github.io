@@ -142,3 +142,6 @@ html body.is-heroes-route #appMain .epic-page :is(.epic-source-link,.epic-back,.
 html body.is-heroes-route #appMain .epic-page :is(.epic-source-link,.epic-back,.epic-sources a):is(:hover,:focus-visible){background:#59442d!important;border-color:#f4d49b!important}
 
 @media(max-width:620px){html body.is-heroes-route #appMain .epic-page .epic-section#player-opinions .epic-skill-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+html body.is-heroes-route #appMain .epic-page:has(.epic-hero img[src*="/rare/"]) #skills .epic-skill:nth-child(n+3){--section-accent:var(--hero-jade);--section-tint:#293f34}
+html body.is-heroes-route #appMain .epic-page:has(.epic-hero img[src*="/rare/"]) #skills .epic-skill:nth-child(n+3) h3{color:var(--hero-jade)!important;-webkit-text-fill-color:var(--hero-jade)!important}
