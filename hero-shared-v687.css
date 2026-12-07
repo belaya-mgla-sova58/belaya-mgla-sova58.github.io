@@ -185,23 +185,23 @@ html body.is-heroes-route #appMain .jero-page .jero-chip.rarity{background:#4b38
 /* SOVA58: shared wide desktop layout for all individual hero dossiers.
    Size against the actual workspace, not the viewport/sidebar. Mobile is unchanged. */
 @media(min-width:1100px){
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .jero-page{
+  html body.is-heroes-route :is(main#appMain#appMain,main) .jero-page{
     box-sizing:border-box!important;
     width:calc(100% - clamp(24px,2.4vw,48px))!important;
     max-width:none!important;
     min-width:0!important;
     margin-inline:auto!important;
   }
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .jero-page > :is(.jero-crumbs,.polar-masthead,.jero-hero,.jero-nav,.jero-section,.jero-foot){
+  html body.is-heroes-route :is(main#appMain#appMain,main) .jero-page > :is(.jero-crumbs,.polar-masthead,.jero-hero,.jero-nav,.jero-section,.jero-foot){
     box-sizing:border-box!important;
     width:100%!important;
     max-width:100%!important;
     min-width:0!important;
   }
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .jero-page > .jero-hero{
+  html body.is-heroes-route :is(main#appMain#appMain,main) .jero-page > .jero-hero{
     grid-template-columns:clamp(240px,32%,420px) minmax(0,1fr)!important;
     gap:clamp(22px,2vw,34px)!important;
   }
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .jero-page > .jero-hero > *{min-width:0!important}
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .jero-page > .jero-section{padding:clamp(20px,1.8vw,30px)!important}
+  html body.is-heroes-route :is(main#appMain#appMain,main) .jero-page > .jero-hero > *{min-width:0!important}
+  html body.is-heroes-route :is(main#appMain#appMain,main) .jero-page > .jero-section{padding:clamp(20px,1.8vw,30px)!important}
 }
