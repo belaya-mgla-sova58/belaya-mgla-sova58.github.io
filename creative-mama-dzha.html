@@ -55,8 +55,8 @@ html body.news-top-creative #appMain .creative-song-player-v396 audio{position:r
 <span aria-hidden="true" class="creative-song-disc-v396">♪</span>
 <div><strong>Мама Джа</strong><small>[KSV]꧁༺ЛОДОЧНИК༻꧂ · 3:54</small></div>
 </div>
-<div class="cc-play-tools"><button class="cc-play-button" type="button" aria-pressed="false">▶ Слушать песню</button><a class="cc-play-direct" href="assets/mama-dzha.mp3?v=2" target="_blank" rel="noopener">Открыть MP3 напрямую ↗</a></div><audio class="creative-song-audio-v396" controls="" preload="none" playsinline src="assets/mama-dzha.mp3?v=2">
-<source src="assets/mama-dzha.mp3" type="audio/mpeg"/>
+<div class="cc-play-tools"><button class="cc-play-button" type="button" aria-pressed="false">▶ Слушать песню</button><a class="cc-play-direct" href="assets/%D0%9C%D0%B0%D0%BC%D0%B0%20%D0%94%D0%B6%D0%B0.mp3?v=2" target="_blank" rel="noopener">Открыть MP3 напрямую ↗</a></div><audio class="creative-song-audio-v396" controls="" preload="metadata" playsinline src="assets/%D0%9C%D0%B0%D0%BC%D0%B0%20%D0%94%D0%B6%D0%B0.mp3?v=2">
+<source src="assets/%D0%9C%D0%B0%D0%BC%D0%B0%20%D0%94%D0%B6%D0%B0.mp3" type="audio/mpeg"/>
         Ваш браузер не поддерживает воспроизведение аудио.
       </audio><p class="cc-play-status" role="status" aria-live="polite"></p>
 </section>
@@ -136,7 +136,7 @@ var audio=panel.querySelector('audio'),btn=panel.querySelector('.cc-play-button'
 if(!audio||!btn||!status)return;
 function setStatus(s){status.textContent=s}
 function sync(){btn.textContent=audio.paused?'▶ Слушать песню':'❚❚ Пауза';btn.setAttribute('aria-pressed',String(!audio.paused))}
-function failure(){sync();setStatus('Аудиофайл пока недоступен. Попробуйте открыть песню после загрузки файла на портал.')}
+function failure(){sync();setStatus('Не удалось запустить песню. Нажмите ещё раз или откройте MP3 напрямую.')}
 btn.addEventListener('click',function(){
  if(!audio.paused){audio.pause();return}
  if(audio.error||audio.networkState===3){audio.load()}
