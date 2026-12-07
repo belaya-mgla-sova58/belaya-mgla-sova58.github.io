@@ -149,23 +149,23 @@ html body.is-heroes-route #appMain .epic-page:has(.epic-hero img[src*="/rare/"])
 /* SOVA58: shared wide desktop layout for all individual hero dossiers.
    Size against the actual workspace, not the viewport/sidebar. Mobile is unchanged. */
 @media(min-width:1100px){
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .epic-page{
+  html body.is-heroes-route :is(main#appMain#appMain,main) .epic-page{
     box-sizing:border-box!important;
     width:calc(100% - clamp(24px,2.4vw,48px))!important;
     max-width:none!important;
     min-width:0!important;
     margin-inline:auto!important;
   }
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .epic-page > :is(.epic-crumbs,.polar-masthead,.epic-hero,.epic-nav,.epic-section,.epic-foot){
+  html body.is-heroes-route :is(main#appMain#appMain,main) .epic-page > :is(.epic-crumbs,.polar-masthead,.epic-hero,.epic-nav,.epic-section,.epic-foot){
     box-sizing:border-box!important;
     width:100%!important;
     max-width:100%!important;
     min-width:0!important;
   }
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .epic-page > .epic-hero{
+  html body.is-heroes-route :is(main#appMain#appMain,main) .epic-page > .epic-hero{
     grid-template-columns:clamp(240px,32%,420px) minmax(0,1fr)!important;
     gap:clamp(22px,2vw,34px)!important;
   }
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .epic-page > .epic-hero > *{min-width:0!important}
-  html body.is-heroes-route main#appMain#appMain > .route-page.active > .epic-page > .epic-section{padding:clamp(20px,1.8vw,30px)!important}
+  html body.is-heroes-route :is(main#appMain#appMain,main) .epic-page > .epic-hero > *{min-width:0!important}
+  html body.is-heroes-route :is(main#appMain#appMain,main) .epic-page > .epic-section{padding:clamp(20px,1.8vw,30px)!important}
 }
