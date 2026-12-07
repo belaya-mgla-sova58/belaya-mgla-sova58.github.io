@@ -96,3 +96,43 @@ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-masth
 html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-crumbs{background:#f0f2ef!important;border:1px solid #b8c2c0!important;border-radius:6px;padding:8px 12px;color:#344247!important;-webkit-text-fill-color:#344247!important}
 html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-crumbs a{color:#344247!important;-webkit-text-fill-color:#344247!important}
 html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-foot{color:#344247!important;-webkit-text-fill-color:#344247!important;background:#f0f2ef!important;border-radius:6px;padding:8px 12px}
+
+/* SOVA58: polar station ornaments, 2026-12-07. Vector decorations; no remote assets. */
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-masthead{position:relative;isolation:isolate;overflow:hidden;gap:12px!important;background:linear-gradient(115deg,#283236,#48575a 52%,#263033)!important;background-color:#30383b!important;border-color:#879596!important;box-shadow:inset 0 1px 0 #f5faf94d,inset 0 -3px 0 #171f2240!important;padding:12px 18px!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-masthead::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(120deg,transparent 0 38px,#e6f1ef0c 39px 40px,transparent 41px 78px)}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-brand,html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-file-id{display:flex;align-items:center;gap:12px;min-width:0}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-brand{flex:1 1 270px}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-brand strong{letter-spacing:.11em!important;font-size:clamp(15px,1.8vw,22px)!important;line-height:1.2}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-brand small{display:block;color:#dbe5e4!important;-webkit-text-fill-color:#dbe5e4!important;font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.15em;margin-top:3px}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-owl-emblem{display:block;flex:0 0 55px;width:55px;height:55px;color:#e3eae8;filter:drop-shadow(0 1px 1px #0005)}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-file-id{flex:0 1 auto;justify-content:flex-end;letter-spacing:.08em}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-specialty-mark{display:block;width:40px;height:40px;flex:0 0 40px;color:#e1e9e7;border:1px solid #dfece76e;border-radius:50%;padding:5px;background:#1f29294d}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-hero{position:relative;isolation:isolate}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-compass-watermark{position:absolute!important;z-index:-1!important;pointer-events:none;top:10px;right:12px;width:clamp(120px,20vw,245px);height:auto;color:#536969;opacity:.075}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-hero > div:not(.epic-portrait-wrap){position:relative;z-index:1;min-width:0}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap{box-shadow:inset 0 0 0 5px #f7faf9,inset 0 0 0 6px #b8c5c366!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-frost{position:absolute!important;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;color:#faffff;filter:drop-shadow(0 1px 1px #687d7c66);opacity:.88}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-portrait-clip{position:absolute;top:3px;left:15px;width:17px;height:45px;border:2px solid #7e8d90;border-radius:9px;box-shadow:1px 1px 2px #3a454b44,inset 0 0 0 1px #e6eceb;z-index:4;transform:rotate(-12deg);pointer-events:none}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-portrait-clip::after{content:"";position:absolute;top:7px;left:3px;width:7px;height:29px;border:1px solid #7c898c;border-top:0;border-radius:0 0 5px 5px}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section{position:relative;isolation:isolate}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section .polar-section-code{display:flex!important;align-items:center;gap:10px;letter-spacing:.12em!important;color:#526063!important;-webkit-text-fill-color:#526063!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-section-code::after{content:"";flex:1;min-width:10px;height:1px;background:linear-gradient(90deg,#9aa9a8,#cbd5d3 65%,transparent)}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-section-code::before{content:"";display:inline-block;width:17px;height:17px;flex:0 0 17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23748488' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10l4.1-1.1L6.6 4.8M20.4 14l-4.1 1.1 1.1 4.1M6.6 19.2l1.1-4.1L3.6 14M17.4 4.8l-1.1 4.1 4.1 1.1'/%3E%3C/svg%3E") center/contain no-repeat}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-archive-divider{display:flex;align-items:center;gap:12px;margin:17px 0 13px;color:#788b8b;pointer-events:none}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-archive-divider::before,html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-archive-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#9aa9a8)}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-archive-divider::after{transform:scaleX(-1)}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-archive-divider svg{width:26px;height:26px;flex:0 0 26px}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #player-opinions .epic-skill::after{content:"";position:absolute;right:9px;top:8px;width:15px;height:15px;border-top:1px solid #d1c7b5;border-right:1px solid #d1c7b5;pointer-events:none}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #player-opinions .polar-section-code{color:#675b49!important;-webkit-text-fill-color:#675b49!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-signoff{position:relative}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-signoff .polar-owl-emblem{width:33px;height:33px;flex-basis:33px;color:#6b7b7b;filter:none}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-signature{display:flex;align-items:center;gap:9px}
+@media(max-width:620px){
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-masthead{gap:9px!important;padding:10px 12px!important}
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-brand{flex:1 1 100%;gap:9px}
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-owl-emblem{width:42px;height:42px;flex-basis:42px}
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-file-id{width:100%;justify-content:flex-start;padding-top:7px;border-top:1px solid #c9d8d737;font-size:10px}
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-specialty-mark{width:27px;height:27px;flex-basis:27px;padding:3px}
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-compass-watermark{width:125px;opacity:.055}
+ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section .polar-section-code{font-size:10px!important;letter-spacing:.06em!important;gap:7px}
+}
