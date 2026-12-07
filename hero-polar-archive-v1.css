@@ -72,3 +72,27 @@ html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-stamp s
 html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance p{font-size:14px!important;line-height:1.55!important;color:#30383b!important;-webkit-text-fill-color:#30383b!important;margin:8px 0!important}
 html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance p b{color:#30383b!important;-webkit-text-fill-color:#30383b!important}
 html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance a{color:#36564b!important;-webkit-text-fill-color:#36564b!important;text-decoration:underline!important;text-underline-offset:3px;font-size:12px!important}
+
+/* 2026-12-07: isolate light archive cards from legacy gemstone specificity. */
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section{--section-accent:#354747;--section-tint:#eff2ef;--section-border:#aebbb7;color:#252c30!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section :is(.epic-skill,.epic-box,.epic-note,.epic-mode,.epic-priority>div,.epic-gear-skill){background:#ffffff!important;background-image:none!important;border:1px solid #c4cfcc!important;border-inline-start:3px solid #899e99!important;color:#252c30!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section :is(.epic-skill h3,.epic-box h3,.epic-box strong,.epic-mode b,.epic-priority b,.epic-gear-skill b){color:#344b49!important;-webkit-text-fill-color:#344b49!important;text-shadow:none!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-section :is(.epic-skill p,.epic-skill p strong,.epic-box p,.epic-box li,.epic-section-lead,.epic-stat span){color:#252c30!important;-webkit-text-fill-color:#252c30!important;text-shadow:none!important;opacity:1!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #skills .epic-skill:nth-child(-n+2){background:#f0edf4!important;background-image:none!important;border-color:#b9aec9!important;border-inline-start:3px solid #817093!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #skills .epic-skill:nth-child(-n+2) h3{color:#59466e!important;-webkit-text-fill-color:#59466e!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #skills .epic-skill:nth-child(n+3){--section-accent:#365b46;--section-tint:#e7efea;background:#e7efea!important;background-image:none!important;border-color:#a1b5a7!important;border-inline-start:3px solid #789987!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #skills .epic-skill:nth-child(n+3) h3{color:#365b46!important;-webkit-text-fill-color:#365b46!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #usage .epic-box{background:#e7efea!important;background-image:none!important;border-color:#a1b5a7!important;border-inline-start:3px solid #789987!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #source .epic-box{background:#fff!important;background-image:none!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #player-opinions .epic-skill{background:#fffdf8!important;background-image:none!important;border:1px solid #c7bca9!important;border-inline-start:4px solid var(--op-accent)!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #player-opinions .epic-skill h3{color:#473d30!important;-webkit-text-fill-color:#473d30!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #player-opinions .epic-skill p{color:#393a36!important;-webkit-text-fill-color:#393a36!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #player-opinions .epic-source-link{background:#f0ece3!important;background-image:none!important;color:#54483b!important;-webkit-text-fill-color:#54483b!important;border-color:#bdb29e!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive #commission .epic-box{background:#fff!important;background-image:none!important;border-inline-start:4px solid #a4252e!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-chip.rarity{background:#e2e8e5!important;background-image:none!important;color:#374347!important;-webkit-text-fill-color:#374347!important;border-color:#aab7b4!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-quick>div{background:#fff!important;background-image:none!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-masthead strong{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-masthead span{color:#e4e9e7!important;-webkit-text-fill-color:#e4e9e7!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-crumbs{background:#f0f2ef!important;border:1px solid #b8c2c0!important;border-radius:6px;padding:8px 12px;color:#344247!important;-webkit-text-fill-color:#344247!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-crumbs a{color:#344247!important;-webkit-text-fill-color:#344247!important}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-foot{color:#344247!important;-webkit-text-fill-color:#344247!important;background:#f0f2ef!important;border-radius:6px;padding:8px 12px}
