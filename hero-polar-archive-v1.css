@@ -64,3 +64,11 @@ html body.is-heroes-route #appMain .epic-page.polar-archive .polar-stamp span{fo
 html body.is-heroes-route #appMain .epic-page.polar-archive #player-opinions .epic-skill-grid{grid-template-columns:minmax(0,1fr)!important}
 html body.is-heroes-route #appMain .epic-page.polar-archive .epic-section h2{font-size:clamp(23px,6vw,29px)!important;overflow-wrap:break-word}
 }
+
+/* Additional rally clearance, separate from portrait specialization stamp. */
+html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance{margin-top:16px;padding:14px 16px;border:1px solid #bdc9c5;border-inline-start:4px solid #a4252e;border-radius:7px;background:#fff!important;box-shadow:none;min-width:0;overflow-wrap:anywhere}
+html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-stamp{display:inline-block;max-width:100%;padding:7px 12px;border:3px double #a4252e;border-radius:2px;color:#a4252e!important;-webkit-text-fill-color:#a4252e!important;font-size:clamp(15px,2vw,20px);line-height:1.2;font-weight:900;letter-spacing:.04em;text-align:center;transform:rotate(-2deg);margin:2px 0 8px;box-sizing:border-box}
+html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-stamp small{display:block;color:inherit!important;-webkit-text-fill-color:inherit!important;font-size:11px;letter-spacing:.08em;margin-top:3px}
+html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance p{font-size:14px!important;line-height:1.55!important;color:#30383b!important;-webkit-text-fill-color:#30383b!important;margin:8px 0!important}
+html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance p b{color:#30383b!important;-webkit-text-fill-color:#30383b!important}
+html body.is-heroes-route #appMain .epic-page.polar-archive .polar-rally-clearance a{color:#36564b!important;-webkit-text-fill-color:#36564b!important;text-decoration:underline!important;text-underline-offset:3px;font-size:12px!important}
