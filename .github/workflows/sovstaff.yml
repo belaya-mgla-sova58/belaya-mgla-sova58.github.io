@@ -1,0 +1,77 @@
+name: "🦉 СовШтаб SOVA58 — координация и лаборатория"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/sovstaff/**'
+      - '.github/workflows/sovstaff.yml'
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '35 6 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sovstaff-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  staff:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and run the read-only headquarters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile .github/sovstaff/audit.py
+          python3 .github/sovstaff/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sovstaff-report
+          path: sovstaff-report/
+          if-no-files-found: warn
+          retention-days: 14
+  laboratory:
+    if: github.event_name == 'pull_request'
+    name: "СовЛаборатория — проверка до публикации"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing static reference checks against proposed changes
+        run: node scripts/static-links-audit-20261122.cjs
+      - name: Install local browser testing tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sova-lab" --no-audit --no-fund --ignore-scripts playwright@1.51.1
+          "$RUNNER_TEMP/sova-lab/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Existing compatibility scenarios against the proposed local site
+        env:
+          NODE_PATH: ${{ runner.temp }}/sova-lab/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sovstaff-lab.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node tools/sovcontrol-compatibility.cjs chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sovstaff-laboratory
+          path: |
+            static-links-audit-output/
+            sovcontrol-report/compatibility/
+          if-no-files-found: warn
+          retention-days: 14
