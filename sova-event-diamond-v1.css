@@ -1,0 +1,64 @@
+html:root body.event-diamond-v1 {
+ --ed-back:#101012;--ed-panel:#222225;--ed-raised:#2b292a;--ed-line:#514b48;
+ --ed-ink:#f6eee7;--ed-sub:#cfc4bd;--ed-amber:#dfb478;
+ background:#101012!important;color:var(--ed-ink)!important;
+}
+html:root body.event-diamond-v1 :is(#appMain,.main,.route-page.active,.guide-page-v69) {
+ background-color:transparent!important;
+}
+html:root body.event-diamond-v1 :is(.mobile-bottom-v424,.aside-guide,.bm-guide-nav,.site-footer-v256,.breadcrumbs-v409) {
+ background-color:#19191c!important;border-color:var(--ed-line)!important;box-shadow:none!important;
+}
+html:root body.event-diamond-v1 :is(.mobile-bottom-v424,.breadcrumbs-v409,.bm-guide-nav,.aside-guide,.site-footer-v256) {
+ background-image:none!important;
+}
+html:root body.event-diamond-v1 :is(#backToTop,#toTop,#sova-metrika-open,.site-search-v426,.site-search-box-v426,.site-search-input-v426) {
+ background:#202023!important;border-color:#514b48!important;color:var(--ed-ink)!important;box-shadow:none!important;
+}
+html:root body.event-diamond-v1 :is(a,button,summary,input):focus-visible {
+ outline:2px solid #dfb478!important;outline-offset:2px;
+}
+/* Overview: keep every poster and card image, paint only their surrounds. */
+html:root body.event-diamond-v1.is-events-route #appMain#appMain :is(.event-group-v522,.guide-fold-v414,.guide-fold-summary-v414,.guide-fold-body-v414,.event-jump-nav-v1,.page-toc-v409,.related-guides-v625,.mini-card) {
+ background:#222225!important;border-color:#514b48!important;box-shadow:none!important;color:#f6eee7!important;
+}
+html:root body.event-diamond-v1.is-events-route #appMain#appMain .event-group-v522 {
+ background:linear-gradient(155deg,#292729,#222225 52%,#202023)!important;border-top-color:#a68761!important;
+}
+html:root body.event-diamond-v1.is-events-route #appMain#appMain :is(.event-group-head-v522,.event-jump-nav-v1,.guide-fold-summary-v414) {
+ color:#f6eee7!important;border-bottom-color:#594d42!important;
+}
+html:root body.event-diamond-v1.is-events-route #appMain#appMain :is(.event-group-head-v522,.event-group-copy-v522,.event-jump-nav-v1) :is(p,small) {color:#cfc4bd!important}
+html:root body.event-diamond-v1.is-events-route #appMain#appMain .event-jump-links-v1 a {
+ background:#2f2a25!important;color:#f4dfc3!important;border-color:#78674f!important;box-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route #appMain#appMain .event-group-head-v522 :is(h2,h3) {
+ color:var(--ed-ink)!important;-webkit-text-fill-color:var(--ed-ink)!important;text-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route #appMain#appMain .guide-nav-card {
+ border-color:#71604c!important;box-shadow:none!important;
+}
+/* Guides share their reading treatments, but their covers and image assets remain unchanged. */
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.intro-card,.guide-quick,.section-frame,.battle-fact,.siege-step,.rule,.footnote,#mobileToc,details[data-guide-toc]){
+ background:#222225!important;color:#f6eee7!important;border-color:#514b48!important;box-shadow:none!important;
+}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.intro-card,.guide-quick,.section-frame){
+ background:linear-gradient(150deg,#2c2a2a,#222225 60%,#1d1d20)!important;
+}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.intro-card,.guide-quick) {
+ border-top-color:#a68761!important;
+}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.guide-quick,.section-frame) :is(h2,h3,.summary-title) {
+ color:#f6eee7!important;-webkit-text-fill-color:#f6eee7!important;text-shadow:none!important;
+}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.guide-quick,.section-content,.intro-card) :is(p,li) {color:#f6eee7!important;}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.summary-kicker,.battle-fact b,.guide-quick-check) {color:#dfb478!important;}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary) {
+ background:#312a25!important;color:#f6dfc1!important;border-color:#77614a!important;box-shadow:none!important;
+}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.section-frame,.intro-card,.guide-quick)::before,
+html:root body.event-diamond-v1.luxury-chronicle .main :is(.section-frame,.intro-card,.guide-quick)::after {
+ box-shadow:none!important;
+}
+html:root body.event-diamond-v1.luxury-chronicle .main :is(table,th,td) {background:#232326!important;border-color:#514b48!important;color:#f6eee7!important;}
+html:root body.event-diamond-v1.luxury-chronicle .main th {background:#38302a!important;color:#ffdfb6!important;}
