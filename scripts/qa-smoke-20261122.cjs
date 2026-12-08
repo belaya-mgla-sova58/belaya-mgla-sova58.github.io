@@ -61,16 +61,17 @@ async function scenario(page,pathName,mode,record){
       return 'No PostHog scripts before consent';
     });
     await task('home_search',async()=>{
-      const field=page.locator('input.site-search-input-v426').first();
-      if(!(await field.count()))throw Error('Search input missing');
+      const field=page.locator('input.site-search-input-v426:visible').first();
+      await field.waitFor({state:'visible',timeout:8000});
+      const root=page.locator('[data-site-search]').filter({has:field});
       await field.fill('медведь');
-      await page.waitForTimeout(1200);
-      const results=page.locator('.site-search-results-v426').first();
-      const text=await results.textContent().catch(()=>'');
+      const hit=root.locator('.sova-search-output a[href$="bear.html"]:visible, .site-search-results-v426 a[href$="bear.html"]:visible').first();
+      await hit.waitFor({state:'visible',timeout:10000});
+      if(!/медвед/i.test(await hit.textContent()||''))throw Error('Bear guide result has incorrect label');
+      await field.press('Escape');
+      if(await root.locator('.sova-search-panel.sova-search-visible').count())throw Error('Search panel remains open after Escape');
       await field.fill('');
       await field.press('Escape');
-      if(await page.locator('.sova-search-panel.sova-search-visible').count())throw Error('Search panel remains open after Escape');
-      if(!/медвед/i.test(text||''))throw Error('No matching search text for медведь: '+String(text).slice(0,140));
       return 'Search finds медведь';
     });
     await task('donate_owl_popup',async()=>{
@@ -136,7 +137,7 @@ async function scenario(page,pathName,mode,record){
       await launcher.waitFor({state:'attached',timeout:8500});
       if(mode==='android'){
         await launcher.waitFor({state:'visible',timeout:8500});
-        const close=page.locator('#bmOwlDismissV1097');
+        const close=page.locator('#bmOwlDismissV1097:visible, #madamUguCloseLauncherV720:visible').first();
         const restore=page.locator('#bmOwlRestoreV1097');
         try{await close.waitFor({state:'visible',timeout:7000})}
         catch(e){
@@ -158,7 +159,7 @@ async function scenario(page,pathName,mode,record){
         }
         const geometry=await page.evaluate(()=>{
           const owl=document.getElementById('madamUguLauncherV720');
-          const close=document.getElementById('bmOwlDismissV1097');
+          const close=document.getElementById('bmOwlDismissV1097')||document.getElementById('madamUguCloseLauncherV720');
           const img=owl?.querySelector('img');
           if(!owl||!close||!img)return null;
           const a=img.getBoundingClientRect(),b=close.getBoundingClientRect(),o=owl.getBoundingClientRect();
@@ -174,7 +175,7 @@ async function scenario(page,pathName,mode,record){
         if(await restore.count() && await restore.isVisible())throw Error('Removed restore control unexpectedly visible');
         await page.reload({waitUntil:'domcontentloaded'});
         await page.locator('#madamUguLauncherV720').waitFor({state:'visible',timeout:9500});
-        await page.locator('#bmOwlDismissV1097').waitFor({state:'visible',timeout:9500});
+        await page.locator('#bmOwlDismissV1097:visible, #madamUguCloseLauncherV720:visible').first().waitFor({state:'visible',timeout:9500});
         return 'Mobile owl closes until reload, no restore button, and returns on reload';
       }
       const toggle=page.locator('#madamUguCloseLauncherV720');
