@@ -111,3 +111,23 @@
   .home-diamond-v1 .home-more-title-v1025 {border-color:#5b4851!important}
   .home-diamond-v1 .home-more-title-v1025 svg {filter:grayscale(1)!important}
 }
+/* Neutral graphite for the homepage footer and its utilities. */
+@layer homeDiamond {
+  .home-diamond-v1 :is(.site-footer-v256,.modern-home-footer-v424) {
+    background:#1b1b1e!important;border-color:#49464b!important;box-shadow:none!important;
+    color:var(--diamond-text)!important;
+  }
+  .home-diamond-v1 :is(.site-footer-copy strong,.site-footer-copy span,.modern-home-footer-v424) {
+    color:var(--diamond-text)!important;-webkit-text-fill-color:var(--diamond-text)!important;
+  }
+  .home-diamond-v1 :is(.site-footer-top,#backToTop,#sova-metrika-open) {
+    background:#262529!important;border-color:#565156!important;box-shadow:none!important;
+    color:#f4eff0!important;-webkit-text-fill-color:#f4eff0!important;
+  }
+  .home-diamond-v1 :is(.site-footer-top,#backToTop,#sova-metrika-open):hover {background:#373337!important}
+  .home-diamond-v1 :is(.site-footer-top,#backToTop,#sova-metrika-open):focus-visible {
+    outline:2px solid #ffc279!important;outline-offset:2px!important;
+  }
+  .home-diamond-v1 #home-extra-content-v1 .bm-heading-medallion-v1076 {background:#252427!important;border-color:#565156!important;box-shadow:none!important}
+  .home-diamond-v1 #home-extra-content-v1 .bm-heading-medallion-v1076 svg {filter:grayscale(1)!important}
+}
