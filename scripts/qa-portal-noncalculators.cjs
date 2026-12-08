@@ -119,9 +119,9 @@ const wait=ms=>new Promise(done=>setTimeout(done,ms));
        const field=page.locator('input.site-search-input-v426').first();
        if(await field.count()){
         await field.fill('медведь');
-        await page.waitForTimeout(650);
-        const results=(await page.locator('.site-search-results-v426').first().textContent().catch(()=>''))||'';
-        if(!/медвед/i.test(results))entry.errors.push('Search does not find медведь');
+        const result=page.locator('[data-site-search] .sova-search-hits a[href="bear.html"]:visible, [data-site-search] .site-search-results-v426 a[href="bear.html"]:visible').first();
+        const found=await result.waitFor({state:'visible',timeout:8000}).then(()=>true).catch(()=>false);
+        if(!found)entry.errors.push('Search does not find медведь');
         await field.press('Escape');
        }else entry.errors.push('Search input missing');
       }
@@ -152,9 +152,9 @@ const wait=ms=>new Promise(done=>setTimeout(done,ms));
        const search=page.locator('input.site-search-input-v426').first();
        if(await search.count()){
         await search.fill('медведь');
-        await page.waitForTimeout(650);
-        const results=(await page.locator('.site-search-results-v426').first().textContent().catch(()=>''))||'';
-        if(!/медвед/i.test(results))entry.errors.push('Mobile portal search does not find медведь');
+        const result=page.locator('[data-site-search] .sova-search-hits a[href="bear.html"]:visible, [data-site-search] .site-search-results-v426 a[href="bear.html"]:visible').first();
+        const found=await result.waitFor({state:'visible',timeout:8000}).then(()=>true).catch(()=>false);
+        if(!found)entry.errors.push('Mobile portal search does not find медведь');
         await search.press('Escape');
        }else entry.errors.push('Mobile portal search input missing');
       }
