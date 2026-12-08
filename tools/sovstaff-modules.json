@@ -1,0 +1,122 @@
+[
+  {
+    "name": "СовАрхитектор",
+    "task": "Структура и дубли",
+    "source": "local:architecture"
+  },
+  {
+    "name": "СовОптимизатор",
+    "task": "Вес и качество изображений",
+    "source": "sovcontrol-decor-quality.yml"
+  },
+  {
+    "name": "СовДетектив",
+    "task": "Ошибки взаимодействия",
+    "source": "qa-smoke-20261122.yml"
+  },
+  {
+    "name": "СовЧистильщик",
+    "task": "Неиспользуемые ресурсы (кандидаты)",
+    "source": "local:unused"
+  },
+  {
+    "name": "СовСтраж",
+    "task": "Безопасность",
+    "source": "sovcontrol.yml"
+  },
+  {
+    "name": "СовАрхивариус",
+    "task": "История и контрольные суммы",
+    "source": "local:archive"
+  },
+  {
+    "name": "СовЛаборатория",
+    "task": "Предварительная проверка",
+    "source": "local:preflight"
+  },
+  {
+    "name": "СовМобильник",
+    "task": "Семь ширин",
+    "source": "responsive-matrix-20261122.yml"
+  },
+  {
+    "name": "СовНавигатор",
+    "task": "Меню и переходы",
+    "source": "portal-quality.yml"
+  },
+  {
+    "name": "СовРадар",
+    "task": "Свежесть локальных новостей",
+    "source": "local:radar"
+  },
+  {
+    "name": "СовФактчекер",
+    "task": "Инвентарь источников отзывов",
+    "source": "local:facts"
+  },
+  {
+    "name": "СовНаблюдатель",
+    "task": "Сравнение снимков",
+    "source": "sova-visual-audit.yml"
+  },
+  {
+    "name": "СовАналитик",
+    "task": "Покрытие и вес страниц",
+    "source": "local:analytics"
+  },
+  {
+    "name": "СовСинхронизатор",
+    "task": "Соответствие CSS исходникам",
+    "source": "local:sync"
+  },
+  {
+    "name": "СовКомфорт",
+    "task": "Доступность",
+    "source": "sova-visual-audit.yml"
+  },
+  {
+    "name": "СовРевизор",
+    "task": "Регрессии",
+    "source": "full-site-audit-20261122.yml"
+  },
+  {
+    "name": "СовКоординатор",
+    "task": "Статусы по версии",
+    "source": "local:coordinator"
+  },
+  {
+    "name": "СовДизайнер",
+    "task": "Визуальный аудит",
+    "source": "sova-visual-audit.yml"
+  },
+  {
+    "name": "СовРедактор",
+    "task": "Редакторские замечания",
+    "source": "sovcontrol.yml"
+  },
+  {
+    "name": "СовЭксперт",
+    "task": "Игровые данные",
+    "source": "sovcontrol.yml"
+  },
+  {
+    "name": "СовПоиск",
+    "task": "Поисковый индекс",
+    "source": "sovcontrol.yml"
+  },
+  {
+    "name": "СовТест",
+    "task": "Сценарии",
+    "source": "qa-smoke-20261122.yml"
+  },
+  {
+    "name": "СовМатематик",
+    "task": "Калькуляторы",
+    "source": "sova-calculator-tests.yml"
+  },
+  {
+    "name": "СовУскоритель",
+    "task": "Lighthouse",
+    "source": "lighthouse-audit-20261122.yml"
+  }
+]
