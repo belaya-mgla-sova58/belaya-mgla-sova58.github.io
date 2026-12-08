@@ -165,6 +165,25 @@ try:
         seen.add(target)
     for name in sorted(public-seen):add('СовПоиск','review',name,'index-coverage','Нет отдельной записи в индексе')
 except Exception as e:add('СовПоиск','error','search-index.json','invalid-index',e)
+# The enhanced UI uses a separate catalogue; every curated supplement destination must be present there.
+try:
+    advanced=json.loads(Path('sova-search-catalog-v2.json').read_text(encoding='utf-8'))['items']
+    supplement=json.loads(Path('search-index-supplement.json').read_text(encoding='utf-8'))['items']
+    advanced_urls=[r.get('url') for r in advanced]
+    counts=collections.Counter(advanced_urls)
+    for url,count in counts.items():
+        if count>1:add('СовПоиск','error','sova-search-catalog-v2.json','advanced-duplicate',url)
+    for item in supplement:
+        if item.get('url') not in counts:add('СовПоиск','error','sova-search-catalog-v2.json','supplement-missing',item.get('url'))
+    for url in advanced_urls:
+        u=urlsplit(url or '');target=unquote(u.path).lstrip('/')
+        if not target or target not in tracked or target in banned:
+            add('СовПоиск','error','sova-search-catalog-v2.json','advanced-missing',url)
+        elif u.fragment:
+            if target not in pages:pages[target]=read_page(target)
+            if unquote(u.fragment) not in pages[target].ids:
+                add('СовПоиск','review','sova-search-catalog-v2.json','advanced-anchor',url)
+except Exception as e:add('СовПоиск','error','sova-search-catalog-v2.json','invalid-advanced-index',e)
 summary={'pages':len(pages),'errors':sum(x['level']=='error' for x in findings),'review':sum(x['level']=='review' for x in findings),'modules':dict(collections.Counter(x['module'] for x in findings))}
 (OUT/'results.json').write_text(json.dumps({'summary':summary,'findings':findings},ensure_ascii=False,indent=2),encoding='utf-8')
 lines=['# СовКонтроль: данные, тексты, поиск','',f"Страниц: {summary['pages']}; ошибок: {summary['errors']}; на ручную проверку: {summary['review']}.",'','Замечания review не означают ошибку игры; RU-сверка и орфография требуют редактора.','']
@@ -175,4 +194,5 @@ for x in findings[:100]:lines.append(f"- [{x['level']}] {x['module']} / {x['file
 print('CONTENT_TOTAL',json.dumps(summary,ensure_ascii=False))
 for x in findings:
     if x['level']=='error':print('CONTENT_ERROR',json.dumps(x,ensure_ascii=False))
+    elif x['level']=='review':print('CONTENT_REVIEW',json.dumps(x,ensure_ascii=False))
 if summary['errors']:raise SystemExit(1)
