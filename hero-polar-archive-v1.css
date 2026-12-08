@@ -207,3 +207,35 @@ html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portra
   html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-stamp b{font-size:20px!important}
   html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-stamp span{font-size:11px!important}
 }
+
+/* Signed ink stamp on rare hero portraits only. */
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-stamp.polar-ink-seal{
+  --seal-ink:#a11721;
+  position:absolute!important;z-index:10!important;
+  top:67%!important;bottom:auto!important;left:50%!important;right:auto!important;
+  width:78%!important;max-width:245px!important;
+  padding:6px 6px 7px!important;border:0!important;border-radius:0!important;
+  background:#fff6e8ed!important;box-shadow:none!important;
+  color:var(--seal-ink)!important;
+  transform:translate(-50%,-50%) rotate(-14deg)!important;
+  opacity:1!important;filter:none!important;mask:none!important;-webkit-mask:none!important;
+  text-align:center!important;pointer-events:none;
+}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .polar-ink-seal::before{
+  content:"";position:absolute;inset:0;border:3px solid var(--seal-ink);pointer-events:none;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='49' height='23'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H49V23H0Z M2 1L4 .2 6 1.4 4 2.3Z M15 .2L18 .6 17 2.2 12.5 2.8 14 1.8Z M28 0L32 .6 34.8 1.2 32.6 2.4 30 1.2Z M41 2L44 .1 46 1.1 45 2.7Z M0 4L2.3 5.2 1.2 7.8 0 7Z M47 11L48.4 9 49 10 49 13 47.8 13.8Z M16 20L19 20.5 18 23 14 23 15.4 21Z M33 22L37 20.2 40 22.8Z M4 22L7 20 9 21 9 23 4 23Z M0 15L2 14 3 15.7 0 18Z M26 6L27 5 28 6 27 7Z M43 15L44 14 45 15.5 44 17Z'/%3E%3C/svg%3E");
+  mask-repeat:repeat;
+}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-ink-seal :is(b,span){
+  color:var(--seal-ink)!important;-webkit-text-fill-color:var(--seal-ink)!important;text-shadow:none!important;
+}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-ink-seal b{
+  font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(19px,2.1vw,28px)!important;
+  font-weight:900!important;letter-spacing:.065em;line-height:1!important;margin-bottom:4px;
+}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-ink-seal span{
+  font:800 clamp(10px,1vw,12px)/1.13 Arial,sans-serif!important;letter-spacing:.055em!important;margin:0!important;
+}
+html body.is-heroes-route #appMain#appMain .epic-page.polar-archive .epic-portrait-wrap .polar-ink-seal .polar-seal-signature{
+  margin-top:3px!important;font-weight:900!important;letter-spacing:.17em!important;
+}
