@@ -245,6 +245,17 @@ function report(){
     comparePair();report();
     const totals={};for(const r of results)for(const f of r.findings)totals[f.code]=(totals[f.code]||0)+1;
     console.log('VISUAL_TOTAL',JSON.stringify({device,pages:results.length,total:Object.values(totals).reduce((a,b)=>a+b,0),categories:totals}));
+    // Keep an actionable, compact log even when full screenshot artifacts cannot be opened.
+    const groups=new Map();
+    for(const row of results)for(const finding of row.findings){
+      if(finding.code==='visual-change')continue;
+      const key=finding.code+'|'+String(finding.target||'').replace(/:nth-of-type\(\d+\)/g,'');
+      if(!groups.has(key))groups.set(key,{code:finding.code,severity:finding.severity,target:finding.target,message:finding.message,count:0,examples:[]});
+      const g=groups.get(key);g.count++;
+      if(g.examples.length<3)g.examples.push({page:row.url,text:String(finding.text||'').slice(0,120)});
+    }
+    const actionable=[...groups.values()].sort((a,b)=>Number(b.severity==='error')-Number(a.severity==='error')||b.count-a.count);
+    for(const item of actionable.slice(0,60))console.log('VISUAL_FINDING',JSON.stringify(item));
     if(!results.some(r=>r.status==='incomplete')){fs.rmSync(baseline,{recursive:true,force:true});fs.renameSync(current,baseline);}
     if(results.some(r=>r.status==='incomplete'))process.exitCode=1;
   }finally{await browser.close()}
