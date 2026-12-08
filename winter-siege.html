@@ -36,6 +36,11 @@ html body.winter-siege-chronicle :is(#toc,#mobileToc) a img.section-snowflake{an
 html body.winter-siege-chronicle :is(#toc,#mobileToc) a:nth-child(even) img.section-snowflake{animation-direction:reverse,normal!important}
 html body.winter-siege-chronicle :is(#toc,#mobileToc) a:is(:hover,.active) img.section-snowflake{animation-duration:8s,1.8s!important}
 @media(prefers-reduced-motion:reduce){html body.winter-siege-chronicle :is(#toc,#mobileToc) a img.section-snowflake{animation:none!important}}
+/* Keep the phone's contents in the reading flow, not on top of it. */
+@media(max-width:920px){
+ html body.winter-siege-chronicle #bm-sticky-contents-v1{display:none!important}
+ html body.winter-siege-chronicle .mobile-guide{display:block!important}
+}
 </style>
 <link rel="stylesheet" href="guide-quick-start-v1.css"/>
 </head>
