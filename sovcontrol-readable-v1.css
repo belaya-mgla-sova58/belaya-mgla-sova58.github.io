@@ -44,3 +44,32 @@ html body #appMain .hero-mini-caption strong .catalog-term{font-size:12px!import
  html body #appMain .pet-card-words{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
  html body #chat-view nav.ogonek-progress{flex-wrap:wrap!important;max-width:100%!important}
 }
+
+
+/* SovControl: actual small-screen findings from visual report, 2026-12-08.
+   Preserve palette, icons, and desktop layout. */
+@media(max-width:820px),(hover:none) and (pointer:coarse){
+ html:not(.force-desktop-root) body.modern-v424.modern-v424 nav.mobile-bottom-v424>a{
+   min-height:58px!important;height:auto!important;min-width:0!important;
+   padding-block:4px!important;gap:2px!important;overflow:visible!important;
+ }
+ html:not(.force-desktop-root) body.modern-v424.modern-v424 nav.mobile-bottom-v424>a>b{
+   font-size:11px!important;line-height:1.15!important;letter-spacing:0!important;
+   white-space:normal!important;overflow-wrap:normal!important;min-width:0!important;
+   max-width:100%!important;max-height:none!important;height:auto!important;flex-shrink:0!important;
+ }
+ html:not(.force-desktop-root) body:is(.is-home-route,.is-alliance-route).modern-v424 #backToTop{
+   left:auto!important;right:12px!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+html body.creative-emerald-v2.creative-emerald-v2 footer.site-footer-v256 .site-footer-copy>strong{
+ color:#ead3a3!important;-webkit-text-fill-color:#ead3a3!important;
+}
+@media(max-width:820px){
+ html body[data-static-route="creative-corner"] main#appMain #ccMagazine #ccFullWidthEdition :is(.mag-masthead,.mag-cover-footer,.mag-section-top,.mag-colophon,.mag-kicker,.mag-work-kicker){
+   font-size:11px!important;line-height:1.45!important;letter-spacing:.07em!important;
+ }
+ html body[data-static-route="creative-corner"] main#appMain #ccMagazine #ccFullWidthEdition :is(.mag-masthead,.mag-cover-footer,.mag-section-top,.mag-colophon)>span{
+   font-size:11px!important;line-height:1.45!important;white-space:normal!important;
+ }
+}
