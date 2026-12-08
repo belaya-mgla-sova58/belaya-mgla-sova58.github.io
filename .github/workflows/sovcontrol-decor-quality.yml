@@ -1,0 +1,115 @@
+name: "🦉 СовКонтроль — качество декоративных изображений"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sovcontrol-decor-quality.yml'
+permissions:
+  contents: read
+jobs:
+  decor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Compare original and compressed WebP at actual display sizes
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageStat, ImageDraw
+          root=Path('decor-review')
+          root.mkdir(exist_ok=True)
+          assets={
+              'assets/madam-ugu-branch-v682-qa4-400.webp':(82,132),
+              'assets/snowy-owl-feather-v44.webp':(185,450),
+              'assets/silver-branch-left-v44.webp':(72,420),
+              'assets/silver-branch-right-v44.webp':(80,420),
+          }
+          backgrounds=('#0b0b0d','#252126','#f4f0e9')
+          def composite(im,bg,width):
+              a=im.copy()
+              if width<a.width:
+                  a=a.resize((width,max(1,round(a.height*width/a.width))),Image.Resampling.LANCZOS)
+              surface=Image.new('RGBA',a.size,bg)
+              return Image.alpha_composite(surface,a).convert('RGB'),a.getchannel('A').getbbox()
+          def metrics(a,b,base):
+              widths=sorted(set([a.width]+[min(a.width,w*d) for w in base for d in (1,2,3)]))
+              scores=[]
+              worst_large=0.0
+              for width in widths:
+                  for bg in backgrounds:
+                      before,box=composite(a,bg,width)
+                      after,_=composite(b,bg,width)
+                      if not box:continue
+                      delta=ImageChops.difference(before.crop(box),after.crop(box))
+                      rms=ImageStat.Stat(delta).rms
+                      mse=sum(x*x for x in rms)/3
+                      psnr=99 if mse==0 else 10*math.log10(255*255/mse)
+                      channels=delta.split()
+                      worst=ImageChops.lighter(ImageChops.lighter(channels[0],channels[1]),channels[2])
+                      hist=worst.histogram()
+                      worst_large=max(worst_large,sum(hist[21:])/max(1,sum(hist)))
+                      scores.append(psnr)
+              return min(scores,default=99),worst_large
+          records=[]
+          for name,base in assets.items():
+              p=Path(name)
+              assert p.is_file(),name
+              with Image.open(p) as raw:
+                  assert getattr(raw,'n_frames',1)==1,name
+                  original=raw.convert('RGBA')
+                  icc=raw.info.get('icc_profile')
+              before=p.stat().st_size
+              winner=None
+              attempts=[]
+              for quality in ('lossless',98,96,94,92,90):
+                  tmp=root/(p.stem+'-try-'+str(quality)+'.webp')
+                  opts={'method':6,'exact':True}
+                  if icc:opts['icc_profile']=icc
+                  if quality=='lossless':opts['lossless']=True
+                  else:opts.update(quality=quality,alpha_quality=100)
+                  original.save(tmp,'WEBP',**opts)
+                  with Image.open(tmp) as raw: converted=raw.convert('RGBA')
+                  alpha_exact=original.size==converted.size and not ImageChops.difference(original.getchannel('A'),converted.getchannel('A')).getbbox()
+                  psnr,large=metrics(original,converted,base) if alpha_exact else (0,1)
+                  n=tmp.stat().st_size
+                  saving=1-n/before
+                  ok=alpha_exact and psnr>=40 and large<=0.005 and saving>=0.10
+                  attempts.append({'quality':quality,'bytes':n,'alpha_exact':alpha_exact,'min_composite_psnr_db':round(psnr,2),'large_error_fraction':round(large,6),'accepted':ok})
+                  if ok and (winner is None or n<winner[0]):
+                      winner=(n,tmp,quality,psnr,large)
+              rec={'source':name,'dimensions':list(original.size),'before':before,'attempts':attempts,'status':'keep-original'}
+              if winner:
+                  n,tmp,quality,psnr,large=winner
+                  dst=root/(p.stem+'-sovcontrol-decor-v1.webp')
+                  tmp.rename(dst)
+                  rec.update(status='candidate',candidate=dst.name,after=n,saving_percent=round(100*(1-n/before),1),quality=quality,alpha_exact=True,min_composite_psnr_db=round(psnr,2),large_error_fraction=round(large,6))
+                  with Image.open(dst) as raw: converted=raw.convert('RGBA')
+                  width=min(original.width,max(base))
+                  left,_=composite(original,backgrounds[0],width)
+                  right,_=composite(converted,backgrounds[0],width)
+                  preview=Image.new('RGB',(width*2+30,left.height+50),backgrounds[0])
+                  preview.paste(left,(10,35));preview.paste(right,(width+20,35))
+                  draw=ImageDraw.Draw(preview)
+                  draw.text((10,8),'Original',fill='white')
+                  draw.text((width+20,8),'Candidate',fill='white')
+                  preview.save(root/(p.stem+'-comparison.png'))
+              for attempt in root.glob(p.stem+'-try-*.webp'):attempt.unlink()
+              records.append(rec)
+              print('DECOR_CANDIDATE',json.dumps({k:v for k,v in rec.items() if k!='attempts'},ensure_ascii=False),flush=True)
+          (root/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('DECOR_TOTAL',json.dumps({'tested':len(records),'accepted':sum(r['status']=='candidate' for r in records),'before':sum(r['before'] for r in records),'candidate_total':sum(r.get('after',r['before']) for r in records)}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sovcontrol-decor-quality
+          path: decor-review/
+          retention-days: 14
