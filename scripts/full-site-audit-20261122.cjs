@@ -31,7 +31,7 @@ function save(){
  },null,2));
 }
 async function visit(browser,filename,mode){
- const rec={file:filename,mode,legacyOrTest:legacy(filename),status:null,title:'',h1:0,description:false,overflow:0,visibleImages:0,brokenImages:[],missingLocal:[],httpAssetFailures:[],jsErrors:[],links:0,missingAlt:0,durationMs:0,issues:[]};
+ const rec={file:filename,mode,legacyOrTest:legacy(filename),status:null,title:'',h1:0,description:false,noindex:false,heroHeader:null,overflow:0,visibleImages:0,brokenImages:[],missingLocal:[],httpAssetFailures:[],jsErrors:[],links:0,missingAlt:0,durationMs:0,issues:[]};
  const context=await browser.newContext(mode==='android'
    ? {...devices['Pixel 7'],serviceWorkers:'block',reducedMotion:'reduce'}
    : {viewport:{width:1440,height:900},deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce'});
@@ -64,6 +64,8 @@ async function visit(browser,filename,mode){
    return {
      title:document.title,h1:document.querySelectorAll('h1').length,
      description:!!document.querySelector('meta[name="description"][content]'),
+     noindex:/\bnoindex\b/i.test(document.querySelector('meta[name="robots"]')?.content||""),
+     heroHeader:(()=>{const root=document.querySelector(".jero-page, .epic-page");if(!root)return null;return {heading:root.querySelector("h1")?.textContent.trim()||"",mobile:document.querySelector(".mobile-topbar-title small")?.textContent.trim()||"",icons:root.querySelectorAll(".jero-kicker .jero-chip img,.epic-kicker .epic-chip img").length}})(),
      overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
      visibleImages:shown.length,
      brokenImages:shown.filter(el=>el.hasAttribute('src')&&el.getAttribute('src')&&el.complete&&el.naturalWidth===0).map(el=>el.currentSrc||el.src).slice(0,20),
@@ -73,7 +75,7 @@ async function visit(browser,filename,mode){
      }))
    };
   });
-  rec.title=info.title;rec.h1=info.h1;rec.description=info.description;rec.overflow=info.overflow;
+  rec.title=info.title;rec.h1=info.h1;rec.description=info.description;rec.noindex=info.noindex;rec.heroHeader=info.heroHeader;rec.overflow=info.overflow;
   rec.visibleImages=info.visibleImages;rec.brokenImages=info.brokenImages;
   rec.missingAlt=info.missingAlt;
   rec.links=info.links.filter(x=>x.tag==='A').length;
@@ -94,8 +96,9 @@ async function visit(browser,filename,mode){
  if(rec.missingLocal.length)rec.issues.push('Missing local link/asset: '+rec.missingLocal.length);
  if(rec.httpAssetFailures.length)rec.issues.push('Failed local asset requests: '+rec.httpAssetFailures.length);
  if(rec.jsErrors.length)rec.issues.push('JS exceptions: '+rec.jsErrors.length);
- if(!rec.title)rec.issues.push('Missing document title');
- if(!rec.description&&!rec.legacyOrTest)rec.issues.push('Missing SEO description');
+ if(!rec.title&&!rec.legacyOrTest)rec.issues.push('Missing document title');
+ if(!rec.description&&!rec.legacyOrTest&&!rec.noindex)rec.issues.push('Missing SEO description');
+ if(rec.heroHeader){if(rec.heroHeader.icons)rec.issues.push('Unexpected dossier header icons: '+rec.heroHeader.icons);if(rec.heroHeader.heading!==rec.heroHeader.mobile)rec.issues.push('Incorrect hero mobile heading: '+rec.heroHeader.mobile+' / '+rec.heroHeader.heading);}
  if(!rec.h1&&!rec.legacyOrTest)rec.issues.push('Missing h1');
  if(rec.missingAlt)rec.issues.push('Images without alt: '+rec.missingAlt);
  if(rec.issues.length&&screenshots<16){
@@ -134,7 +137,10 @@ async function visit(browser,filename,mode){
   brokenImages:publicChecks.filter(x=>x.brokenImages.length).length,
   overflow:publicChecks.filter(x=>x.overflow>8).length,
   javascriptErrors:publicChecks.filter(x=>x.jsErrors.length).length,
-  missingSEODescription:publicChecks.filter(x=>!x.description).length,
+  missingSEODescription:publicChecks.filter(x=>!x.description&&!x.noindex).length,
+  noindexChecks:publicChecks.filter(x=>x.noindex).length,
+  heroHeaderChecks:publicChecks.filter(x=>x.heroHeader).length,
+  heroHeaderIssues:publicChecks.filter(x=>x.heroHeader&&(x.heroHeader.icons||x.heroHeader.heading!==x.heroHeader.mobile)).length,
   missingH1:publicChecks.filter(x=>!x.h1).length,
   durationSeconds:Math.round((Date.now()-start)/1000)
  };
