@@ -111,7 +111,34 @@ for row in git('ls-tree','-r','-z','HEAD').split('\0'):
     meta,name=row.split('\t',1)
     if name in assets:groups[meta.split()[-1]].append(name)
 duplicates=[v for v in groups.values() if len(v)>1]
-dump('cleaner.json',{'unreferenced_candidates':orphans,'byte_identical_groups':duplicates,'warning':'Кандидаты, не разрешение на удаление. Динамические ссылки и резервные оригиналы могут быть нужны.'})
+# Recheck tentative orphan and duplicate names literally, including URL-encoded paths.
+# Report exact reference locations rather than assuming byte-identical assets are interchangeable.
+watch=set(orphans)|{p for group in duplicates for p in group}
+watch_names={Path(p).name for p in watch}
+literal=re.compile(r'(?<![\w.-])(?:'+ '|'.join(re.escape(n) for n in sorted(watch_names,key=len,reverse=True))+r')(?![\w.-])') if watch_names else None
+reference_files=collections.defaultdict(set)
+for name in sorted(tracked):
+    p=Path(name)
+    if p.suffix.lower() not in ('.html','.css','.js','.json','.mjs','.cjs','.webmanifest','.xml','.md','.py','.yml','.yaml'):continue
+    try:
+        if p.stat().st_size>8_000_000:continue
+        s=urllib.parse.unquote(p.read_text(encoding='utf-8'))
+    except (OSError,UnicodeError):continue
+    if literal:
+        for m in literal.finditer(s):reference_files[m.group()].add(name)
+confirmed_references=[p for p in orphans if reference_files[Path(p).name]]
+orphans=[p for p in orphans if not reference_files[Path(p).name]]
+protected=[]
+candidates=[]
+for p in orphans:
+    name=Path(p).name
+    # Originals and old artwork are rollback candidates, not garbage.
+    if name.startswith(('silver-branch-','owl-silver-','winter-reference-','winter-siege-section-icon-','calc-chief-gear-','calc-fire-furnace-','gos58-vs64-cover','k-vam-ogonek-banner','cosmic-nebula-','space-purple-nebula-')):
+        protected.append({'path':p,'bytes':Path(p).stat().st_size,'reason':'Резервная иллюстрация или предыдущая версия оформления; сохранить до отдельного решения'})
+    else:candidates.append({'path':p,'bytes':Path(p).stat().st_size,'reason':'Литеральная ссылка не найдена; динамические обращения не исключены'})
+duplicate_details=[{'files':[{'path':p,'bytes':Path(p).stat().st_size,'reference_files':sorted(reference_files[Path(p).name])} for p in group],'action':'keep; identical bytes do not prove interchangeable public URLs'} for group in duplicates]
+dump('cleaner.json',{'unreferenced_candidates':orphans,'byte_identical_groups':duplicates,'literal_reference_recovered':confirmed_references,'protected_rollback_assets':protected,'manual_review_candidates':candidates,'duplicate_details':duplicate_details,'automatic_deletion':False,'candidate_bytes':sum(Path(p).stat().st_size for p in orphans),'warning':'Кандидаты, не разрешение на удаление. Динамические ссылки и резервные оригиналы могут быть нужны.'})
+print('SOVCLEAN_TOTAL',json.dumps({'candidates':len(orphans),'protected':len(protected),'manual_review':len(candidates),'literal_reference_recovered':len(confirmed_references),'duplicate_groups':len(duplicates)},ensure_ascii=False),flush=True)
 # Recovery inventory, not a second off-site backup.
 manifest={}
 for name in sorted(tracked):
