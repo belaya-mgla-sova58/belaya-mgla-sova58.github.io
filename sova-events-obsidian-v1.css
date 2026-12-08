@@ -1,0 +1,41 @@
+/* An obsidian reading surface for the Events overview only. */
+html:root body.event-diamond-v1.is-events-route.modern-v424.bm-ice-encyclopedia-v1134[data-static-route="events"] {
+  --events-obsidian:#080809;
+  --events-surface:#151516;
+  --events-edge:#3b3733;
+  --events-brass:#a78558;
+  --events-gold:#e5c498;
+  --events-ink:#f6eee7;
+  background:var(--events-obsidian)!important;
+}
+html:root body.event-diamond-v1.is-events-route.modern-v424.bm-ice-encyclopedia-v1134[data-static-route="events"] :is(.site-cosmic-background-v442,#appMain#appMain,.route-page.active[data-route="events"],.guide-page-v69) {
+  background:var(--events-obsidian)!important;
+  box-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route.modern-v424[data-static-route="events"] #appMain#appMain .route-page.active[data-route="events"] :is(.event-jump-nav-v1,.guide-fold-v414,.guide-fold-summary-v414,.guide-fold-body-v414,.guide-fold-toolbar-v414,.related-guides-v625) {
+  background:var(--events-surface)!important;
+  border-color:var(--events-edge)!important;
+  color:var(--events-ink)!important;
+  box-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route.modern-v424[data-static-route="events"] #appMain#appMain .route-page.active[data-route="events"] .events-groups-v522 .event-group-v522 {
+  background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;
+  border-color:var(--events-edge)!important;
+  border-top:1px solid var(--events-brass)!important;
+  box-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route.modern-v424[data-static-route="events"] #appMain#appMain .route-page.active[data-route="events"] .event-group-v522 .event-group-head-v522 {
+  border-color:#373331!important;
+  box-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route.modern-v424[data-static-route="events"] #appMain#appMain .route-page.active[data-route="events"] .guide-page-v69 .event-jump-links-v1 a {
+  background:#191715!important;
+  color:var(--events-gold)!important;
+  -webkit-text-fill-color:var(--events-gold)!important;
+  border-color:#685640!important;
+  box-shadow:none!important;
+}
+html:root body.event-diamond-v1.is-events-route.modern-v424[data-static-route="events"] #appMain#appMain .route-page.active[data-route="events"] .guide-page-v69 .event-jump-links-v1 a:is(:hover,:focus-visible) {
+  background:#29211a!important;
+  border-color:var(--events-brass)!important;
+}
