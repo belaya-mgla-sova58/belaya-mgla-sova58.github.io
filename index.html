@@ -1831,4 +1831,28 @@ html:not(.force-desktop-root) body.is-home-route #sovaSmartPanel input{
 }
 }
 </style>
+<style id="sovcontrol-touch-landscape-owl-v1">
+/* Keep the existing phone spacing on touch tablets in landscape.
+   Desktop, phone and forced desktop view remain unchanged. */
+@media (min-width:821px) and (max-width:1199px) and (pointer:coarse){
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 > #madamUguLauncherV720{
+  position:fixed!important;top:auto!important;left:auto!important;right:10px!important;
+  bottom:216px!important;width:82px!important;height:82px!important;max-width:82px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 > #madamUguLauncherV720 img{
+  width:82px!important;height:82px!important;object-fit:contain!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 > #madamUguCloseLauncherV720{
+  position:fixed!important;top:auto!important;left:auto!important;right:9px!important;
+  bottom:302px!important;width:26px!important;height:26px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 #backToTop{
+  left:auto!important;right:12px!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+@media (min-width:821px) and (max-width:1199px) and (pointer:coarse) and (max-height:570px){
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 > #madamUguLauncherV720{bottom:165px!important}
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 > #madamUguCloseLauncherV720{bottom:251px!important}
+}
+</style>
 </body></html>
