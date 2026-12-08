@@ -61,14 +61,6 @@
   .home-diamond-v1 :is(.home-tools-grid-v1016,.home-portal-links-v1016,.home-index-links-v1016)>a::after {display:none!important}
   .home-diamond-v1 :is(.home-tools-grid-v1016,.home-portal-links-v1016,.home-index-links-v1016)>a:focus-visible {outline:2px solid #f3eadf!important;outline-offset:1px!important}
   .home-diamond-v1 .ogonek-news-feature,.home-diamond-v1 .ogonek-news-caption {background:#17181d!important;border-color:#33343b!important}
-  .home-diamond-v1 .home-portal-hero-v1016 {border:0!important;box-shadow:none!important;background:transparent!important}
-  @media screen and (min-width:1100px) and (hover:hover) and (pointer:fine) {
-    .home-diamond-v1 .modern-home-v424.home-portal-v1016 {grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)!important;row-gap:22px!important}
-    .home-diamond-v1 .modern-home-v424>.home-portal-hero-v1016 {grid-column:1/-1!important;grid-row:1!important}
-    .home-diamond-v1 .home-portal-hero-v1016 .home-stamped-img-v441 {mask-image:linear-gradient(#000 89%,transparent)!important}
-    .home-diamond-v1 .home-portal-grid-v1016>.home-portal-aside-v1016 {grid-row:2!important}
-  }
-
   .home-diamond-v1 .site-search-icon-v426 {background:transparent!important}
   .home-diamond-v1 .site-search-icon-v426::before,.home-diamond-v1 .site-search-icon-v426::after {display:none!important}
   .home-diamond-v1 :is(.home-tools-grid-v1016,.home-portal-links-v1016)>a :is(b,span:not([aria-hidden])) {background:transparent!important}
