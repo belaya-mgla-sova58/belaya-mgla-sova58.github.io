@@ -57,3 +57,24 @@ html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portra
 html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap .elite-ink-seal::before{opacity:.94;mix-blend-mode:multiply}
 html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap .elite-ink-seal::after{opacity:.54}
 html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap .elite-ink-seal b{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+
+/* Elite dossier v2: critical layout must survive the shared theme. */
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-masthead{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px 24px!important;flex-wrap:wrap!important;box-sizing:border-box!important;width:100%!important;padding:16px 22px!important;background:#1a191c!important;border:1px solid #73604d!important;border-bottom:2px solid #8a333e!important;border-radius:4px 4px 0 0!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-masthead strong,html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-masthead span{display:block!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-hero{align-items:start!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap{display:block!important;position:relative!important;align-self:start!important;justify-self:start!important;width:min(100%,420px)!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:5px!important;overflow:hidden!important;isolation:isolate!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap>.jero-portrait{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center top!important;margin:0!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap>.elite-ink-seal{display:block!important;position:absolute!important;inset:auto!important;left:50%!important;top:68%!important;width:86%!important;max-width:275px!important;height:auto!important;aspect-ratio:360/105!important;transform:translate(-50%,-50%) rotate(-14.7deg)!important;overflow:visible!important;z-index:10!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-specialty{display:block!important;box-sizing:border-box!important;margin-top:14px!important;padding:12px 15px!important;border:1px solid #75535a!important;border-inline-start:3px solid #ac5863!important;background:#33272c!important;color:#f0e5df!important;-webkit-text-fill-color:#f0e5df!important;line-height:1.55!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-specialty b{display:block!important;margin-bottom:4px!important;color:#f2b5b4!important;-webkit-text-fill-color:#f2b5b4!important}
+html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-section-code{display:flex!important}
+@media(min-width:901px){
+ html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-hero{grid-template-columns:clamp(240px,32%,420px) minmax(0,1fr)!important;gap:clamp(18px,2vw,34px)!important}
+}
+@media(max-width:900px){
+ html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-hero{grid-template-columns:minmax(0,1fr)!important}
+ html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .jero-portrait-wrap{justify-self:center!important;width:min(100%,360px)!important;margin:0 auto!important}
+}
+@media(max-width:620px){
+ html body.is-heroes-route #appMain#appMain .jero-page.elite-dossier .elite-masthead{padding:12px 14px!important}
+}
