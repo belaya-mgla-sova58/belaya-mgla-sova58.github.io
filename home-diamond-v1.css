@@ -76,3 +76,38 @@
     }
   }
 }
+/* Continue the same treatment below the fold without adding nested neon frames. */
+@layer homeDiamond {
+  .home-diamond-v1 :is(.home-svs-prep-v1128,.home-join58-v1,.home-more-visible-v1025) {
+    position:relative!important;
+    background:linear-gradient(146deg,#25262b,#191a1e 54%,#121316)!important;
+    border:1px solid #44454a!important;box-shadow:none!important;
+  }
+  .home-diamond-v1 .home-svs-prep-v1128 {--lower-light:#d9ffed;--lower-color:#82e9b7;--lower-border:#638674}
+  .home-diamond-v1 .home-join58-v1 {--lower-light:#fff0d9;--lower-color:#ffc279;--lower-border:#8b7158}
+  .home-diamond-v1 .home-more-visible-v1025 {--lower-light:#ffe6e9;--lower-color:#f6a0ad;--lower-border:#84616a}
+  .home-diamond-v1 :is(.home-svs-prep-v1128,.home-join58-v1,.home-more-visible-v1025)::before {
+    content:""!important;display:block!important;position:absolute!important;
+    inset:1px auto auto 12px!important;width:48%!important;max-width:350px!important;height:2px!important;
+    background:linear-gradient(90deg,transparent,var(--lower-light) 7%,var(--lower-color) 45%,transparent)!important;
+    border:0!important;transform:none!important;opacity:1!important;pointer-events:none!important;z-index:2!important;
+    filter:drop-shadow(0 0 3px var(--lower-color))!important;
+  }
+  .home-diamond-v1 :is(.home-svs-prep-v1128,.home-join58-v1,.home-more-visible-v1025)::after {display:none!important}
+  .home-diamond-v1 :is(.home-svs-stage-v1128,.home-extra-toggle-v1,#home-extra-content-v1 .modern-topic-card-v424,#home-extra-content-v1 .modern-panel-v424,#home-extra-content-v1 .modern-list-v424>a) {
+    background:#212226!important;border-color:#404147!important;box-shadow:none!important;
+  }
+  .home-diamond-v1 :is(.home-svs-emblem-v1128,.home-svs-guide-v1128,.home-svs-days-v1128 button,.home-join58-emblem) {
+    background:#27282c!important;border-color:#52535b!important;box-shadow:none!important;
+  }
+  .home-diamond-v1 .home-svs-days-v1128 button[aria-pressed="true"],.home-diamond-v1 #home-svs-stage-tag-v1128 {
+    background:#263c33!important;color:#dcffeb!important;-webkit-text-fill-color:#dcffeb!important;border-color:#749383!important;box-shadow:none!important;
+  }
+  .home-diamond-v1 :is(.home-svs-name-v1128 h2,.home-svs-stage-heading-v1128 strong,.home-join58-copy b,.home-more-title-v1025) {
+    color:var(--diamond-text)!important;-webkit-text-fill-color:var(--diamond-text)!important;text-shadow:none!important;
+  }
+  .home-diamond-v1 :is(.home-svs-guide-v1128,.home-svs-eyebrow-v1128,.home-svs-footer-v1128>span) {color:#b9e8d0!important;-webkit-text-fill-color:#b9e8d0!important}
+  .home-diamond-v1 :is(.home-join58-emblem,.home-join58-arrow) {color:#ffe0b9!important;-webkit-text-fill-color:#ffe0b9!important;border-color:#8b7158!important}
+  .home-diamond-v1 .home-more-title-v1025 {border-color:#5b4851!important}
+  .home-diamond-v1 .home-more-title-v1025 svg {filter:grayscale(1)!important}
+}
