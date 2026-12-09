@@ -75,3 +75,36 @@ html:root body.sova-reference-obsidian-v1.sova-guide-compact-v1.modern-v424[data
 html:root body.sova-reference-obsidian-v1.sova-guide-compact-v1.modern-v424[data-static-route] main#appMain#appMain>.route-page.active .pair-layout .guide-fold-summary-v414{
  background:var(--ro-field)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
 }
+
+/* Final reference pages: battle report checklist and guide-specific panels. */
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .page-heading-v424{
+ background:var(--ro-hero)!important;color:var(--ro-ink)!important;border-color:var(--ro-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .page-heading-v424 h1{
+ color:var(--ro-ink)!important;-webkit-text-fill-color:var(--ro-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .mp-page :is(.mp-lead,.mp-contents,.mp-group,.mp-check,.mp-more){
+ background:var(--ro-panel)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .mp-page :is(.mp-nav-grid a,.mp-lead-actions a,#mp-reset,.mp-progress-track){
+ background:var(--ro-field)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .mp-page :is(#mp-progress,.mp-number){
+ color:var(--ro-amber)!important;
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .mp-page #mp-progress-bar{
+ background:var(--ro-amber)!important;
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="mails"] main#appMain#appMain .route-page.active .mp-check-input{
+ accent-color:var(--ro-amber);
+}
+html:root body.sova-reference-obsidian-v1[data-static-route="gear"] main#appMain#appMain .route-page.active .gear-calc-panel-v1,
+html:root body.sova-reference-obsidian-v1[data-static-route="governor-orders"] main#appMain#appMain .route-page.active .pair-layout .guide-fold-body-v414 :is(.strike-card-v382,.strike-warning-v382,.strike-tip-v382,.orders-swap-v374>div,.combo-chain-v374){
+ background:var(--ro-panel)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1.is-gear-route.modern-v424[data-static-route="gear"] main#appMain#appMain>.route-page.active .pair-layout :is(section.guide-section.guide-fold-v414,.guide-fold-body-v414){
+ background:var(--ro-panel)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1.is-gear-route.modern-v424[data-static-route="gear"] main#appMain#appMain>.route-page.active .pair-layout .guide-fold-summary-v414{
+ background:var(--ro-field)!important;border-color:var(--ro-edge)!important;box-shadow:none!important;
+}
