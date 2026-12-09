@@ -1,0 +1,53 @@
+/* Black Diamond · the two hero directory pages only. Keep the generation artwork and role colours. */
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route[data-static-route="heroes"] {
+ --ho-bg:#080809;--ho-panel:#151516;--ho-field:#101012;--ho-edge:#494745;--ho-amber:#dfb478;
+ --ho-ink:#f6eee7;--ho-muted:#cfc4bd;--ho-hero:linear-gradient(133deg,#222224,#101012);
+ background:var(--ho-bg)!important;color:var(--ho-ink)!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain,
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active{
+ background:var(--ho-bg)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route :is(.site-cosmic-background-v442,.winter-site-background-v1){opacity:0!important}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active :is(.pair-heading,.gen-hub-hero){
+ background:var(--ho-hero)!important;color:var(--ho-ink)!important;border-color:var(--ho-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active :is(.pair-heading,.gen-hub-hero) h1{
+ color:var(--ho-ink)!important;-webkit-text-fill-color:var(--ho-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active :is(.pair-heading,.gen-hub-hero) p{
+ color:var(--ho-muted)!important;-webkit-text-fill-color:var(--ho-muted)!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.sova-guide-pair-v1.is-heroes-route main#appMain#appMain>.route-page.active .pair-layout :is(.guide-page-v69,section.guide-section.guide-fold-v414,.guide-fold-body-v414,.guide-callout,.copy-block-v409,.pair-toc,.pair-toc-links){
+ background:var(--ho-panel)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.sova-guide-pair-v1.is-heroes-route main#appMain#appMain>.route-page.active :is(.guide-fold-summary-v414,.pair-toc-toggle,.pair-toc-links a){
+ background:var(--ho-field)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-generations-entry>a{
+ background:var(--ho-hero)!important;border-color:#967651!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-generations-entry .hero-generations-cta{
+ background:#2b231a!important;border-color:#967651!important;color:var(--ho-amber)!important;-webkit-text-fill-color:var(--ho-amber)!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.gen-gear-approved-v79.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.gen-acc,.gen-panel,.gen-direct-pages-v1048,.gen-note){
+ background:var(--ho-panel)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.gen-gear-approved-v79.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.hero-mini-caption,.gen-direct-pages-v1048 a,.gen-back){
+ background:var(--ho-field)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active :is(.related-guides-v625,.related-guide-card-v625,.next-guide-v452){
+ background:var(--ho-panel)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .next-guide-link-v452{
+ background:var(--ho-field)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .next-guide-label-v452{color:var(--ho-amber)!important}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .next-guide-link-v452 small{color:var(--ho-muted)!important}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route :is(#backToTop,#sova-metrika-open,.footer button,.footer .to-top){
+ background:var(--ho-panel)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route :is(.footer,.footer strong,.footer b){color:var(--ho-muted)!important}
+html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain :is(a,button,summary,input):focus-visible{
+ outline:2px solid var(--ho-amber)!important;outline-offset:2px;
+}
