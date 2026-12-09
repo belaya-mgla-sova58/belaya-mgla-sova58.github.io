@@ -1,0 +1,28 @@
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] {
+ --nw-black:#080809;--nw-panel:#151516;--nw-paper:#f6eee7;--nw-sub:#cfc4bd;--nw-edge:#3b3733;--nw-brass:#a78558;--nw-gold:#e5c498;
+ background:var(--nw-black)!important;color:var(--nw-paper)!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] :is(#appMain#appMain,.site-cosmic-background-v442,.route-page.active.news-page,.news-shell) {
+ background:var(--nw-black)!important;box-shadow:none!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-shell :is(.news-page-heading,.news-categories-heading-v1,.news-quick-nav-v20261122) {
+ background:var(--nw-panel)!important;border-color:var(--nw-edge)!important;color:var(--nw-paper)!important;box-shadow:none!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-shell .news-categories-heading-v1 {
+ border-top:1px solid var(--nw-brass)!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-shell .news-category-card {
+ border-color:#564939!important;box-shadow:none!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-shell .news-categories-heading-v1 h3 {
+ color:var(--nw-paper)!important;-webkit-text-fill-color:var(--nw-paper)!important;text-shadow:none!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-shell .news-categories-heading-v1 p {
+ color:var(--nw-sub)!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-quick-nav-v20261122 a {
+ background:#191715!important;border-color:#685640!important;color:var(--nw-gold)!important;-webkit-text-fill-color:var(--nw-gold)!important;box-shadow:none!important;
+}
+html:root body.sova-news-obsidian-v1.is-news-route.modern-v424[data-static-route="news"] #appMain#appMain .news-quick-nav-v20261122 a:is(:hover,:focus-visible) {
+ background:#29211a!important;border-color:var(--nw-brass)!important;
+}
