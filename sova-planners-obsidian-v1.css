@@ -1,0 +1,89 @@
+/* Black Diamond palette for the three standalone planners. Keep artwork and layout. */
+html:root body[data-sova-planner] {
+  --po-bg:#080809; --po-panel:#151516; --po-field:#101012;
+  --po-edge:#494745; --po-ink:#f6eee7; --po-muted:#cfc4bd;
+  --po-mint:#a0dbbb; --po-active:#20332a;
+  --po-hero:linear-gradient(133deg,#222224,#101012);
+  background:var(--po-bg)!important;color:var(--po-ink)!important;
+}
+html:root body[data-sova-planner="kopilka"] {
+  --bg:var(--po-bg); --paper:var(--po-panel); --surface:var(--po-field);
+  --line:var(--po-edge); --text:var(--po-ink); --muted:var(--po-muted);
+  --gold:var(--po-mint);
+  background:linear-gradient(154deg,#222224 0,var(--po-bg) 265px)!important;
+}
+html:root body[data-sova-planner="kopilka"] :is(.panel,.owl-talk,.mobileDock) {
+  background:var(--po-panel)!important;border-color:var(--po-edge)!important;box-shadow:none!important;
+}
+html:root body[data-sova-planner="kopilka"] :is(.item,.day,.chip,.targetInput,.value-field input,.extra-select select,.row-head,.reco,.explain) {
+  background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;
+}
+html:root body[data-sova-planner="kopilka"] :is(.dockInfo strong,.owl-talk-bubble strong,.eyebrow,.portal-back:hover) {
+  color:var(--po-mint)!important;
+}
+html:root body[data-sova-planner="kopilka"] :is(.day[aria-pressed=true],.chip[aria-pressed=true],.item.filled,.dockBtn) {
+  background:var(--po-active)!important;border-color:var(--po-mint)!important;color:var(--po-mint)!important;
+}
+
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] {
+  --text:var(--po-ink);--muted:var(--po-muted);--edge:var(--po-edge);
+  --glow:var(--po-mint);--violet:var(--po-muted);--surface:var(--po-panel);--surface2:var(--po-field);
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap .hero {
+  background:var(--po-hero)!important;border-color:var(--po-edge)!important;box-shadow:none!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(.card,.step,.details,.tool-panel,.setpanel,.bulk-panel,.optimizer,.selection-result,.illustration-note,.bigTotal,.empty-selected,.result-note,.detailbody,.compare,.opt-result,.miniResult,.nothing,.need,.stock,.metric,.setstat,.slot,.segmented,.compareItem,.opt-step),
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] .confirm-dialog {
+  background:var(--po-panel)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(select,input:not([type=checkbox],[type=radio]),.site-back-nav a,.btn:not(.primary,.danger),.chief-simple-more>summary) {
+  background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;-webkit-text-fill-color:var(--po-ink)!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] :is(main.wrap .slot.active,main.wrap .slot.active:after,main.wrap .segmented button.active,main.wrap .bulk-panel button.active,main.wrap .btn.primary,.confirm-dialog .btn.primary) {
+  background:var(--po-active)!important;border-color:var(--po-mint)!important;color:var(--po-mint)!important;-webkit-text-fill-color:var(--po-mint)!important;box-shadow:none!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(.eyebrow,.step b,.bigTotal strong,.metric.accent strong) {
+  color:var(--po-mint)!important;-webkit-text-fill-color:var(--po-mint)!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(.lead,.hint,.subnote,.slot small:not(.ready),.bigTotal .kicker) {
+  color:var(--po-muted)!important;-webkit-text-fill-color:var(--po-muted)!important;
+}
+
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] :is(#appMain,.route-page.active,.site-cosmic-background-v442,.winter-site-background-v1) {
+  background:var(--po-bg)!important;
+}
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp .ec-hero {
+  background:var(--po-hero)!important;border-color:var(--po-edge)!important;box-shadow:none!important;
+}
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp :is(.ec-panel,.ec-item,.ec-result,.ec-status,.ec-step-card,.ec-knowledge,.ec-table-wrap,.ec-fold,.ec-note,.ec-notice,.ec-stock-grid label,.ec-simple-steps span,.ec-simple-hint,.ec-field-title,.ec-pair-head,.ec-chip,.ec-table th,.ec-table td,.ec-xp-value) {
+  background:var(--po-panel)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp :is(input,select,option,.ec-secondary,.ec-fold>summary,.ec-item-extra>summary,.ec-info-details>summary) {
+  background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;-webkit-text-fill-color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp :is(.ec-primary,.ec-fold[open]>summary,.ec-fold>summary::before,.ec-fold>summary:hover) {
+  background:var(--po-active)!important;border-color:var(--po-mint)!important;color:var(--po-mint)!important;-webkit-text-fill-color:var(--po-mint)!important;
+}
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp :is(.ec-kicker,.ec-result .ec-ok,.ec-fold>summary::after) {
+  color:var(--po-mint)!important;-webkit-text-fill-color:var(--po-mint)!important;
+}
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp :is(.ec-hero p,.ec-item-note,.ec-subtle-note,.ec-result small,.ec-step-card p,.ec-step-card ul) {
+  color:var(--po-muted)!important;-webkit-text-fill-color:var(--po-muted)!important;
+}
+html:root body[data-sova-planner="kopilka"] main :is(button,input,select,a,summary):focus-visible,
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(button,input,select,a,summary):focus-visible,
+html:root body.is-essence-mithril-calc-route[data-sova-planner="essence"] #ecApp :is(button,input,select,a,summary):focus-visible {
+  outline:2px solid var(--po-mint)!important;outline-offset:2px;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(.mast,.site-back-nav,.segmented button:not(.active),.tinytag) {
+  background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap :is(.number,.slot.active::after) {
+  background:var(--po-active)!important;border-color:var(--po-mint)!important;color:var(--po-mint)!important;
+}
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap .hero h1 span {
+  color:var(--po-ink)!important;-webkit-text-fill-color:var(--po-ink)!important;
+}
+html:root body.is-essence-mithril-calc-route.bm-calc-jewel-v89[data-sova-planner="essence"] #appMain #ecApp.ec-shell :is(input,select,option,.ec-secondary,.ec-fold:not([open])>summary,.ec-item-extra>summary,.ec-info-details>summary) {
+  background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;-webkit-text-fill-color:var(--po-ink)!important;
+}
