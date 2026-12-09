@@ -65,34 +65,34 @@ html:root body.event-diamond-v1.luxury-chronicle .main :is(table,th,td) {backgro
 html:root body.event-diamond-v1.luxury-chronicle .main th {background:#38302a!important;color:#ffdfb6!important;}
 
 /* Match the Events overview: obsidian canvas, quiet graphite and a fine brass edge. */
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) {
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) {
  --ed-obsidian:#080809;
  --ed-graphite:#151516;
  --ed-brass:#a78558;
  --ed-muted-edge:#3b3733;
  background:var(--ed-obsidian)!important;
 }
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) main.page,
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) main .main {
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) main.page,
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) main .main {
  background-color:transparent!important;
 }
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) main .main :is(.intro-card,.guide-quick,.section-frame){
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) main .main :is(.intro-card,.guide-quick,.section-frame){
  background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;
  border-color:var(--ed-muted-edge)!important;
  border-top-color:var(--ed-brass)!important;
  box-shadow:none!important;
 }
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) main .main :is(.battle-fact,.siege-step,.rule,.footnote,#mobileToc,details[data-guide-toc]){
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) main .main :is(.battle-fact,.siege-step,.rule,.footnote,#mobileToc,details[data-guide-toc]){
  background:var(--ed-graphite)!important;
  border-color:var(--ed-muted-edge)!important;
  box-shadow:none!important;
 }
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) main .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary){
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) main .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary){
  background:#191715!important;
  color:#e5c498!important;
  border-color:#685640!important;
 }
-html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle) main .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary):is(:hover,:focus-visible){
+html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicle,.winter-siege-chronicle,.event-obsidian-v1) main .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary):is(:hover,:focus-visible){
  background:#29211a!important;
  border-color:var(--ed-brass)!important;
 }
