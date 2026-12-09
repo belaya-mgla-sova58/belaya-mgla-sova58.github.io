@@ -1,0 +1,47 @@
+html:root body.sova-calc-obsidian-v1:is(.is-calculators-route.modern-v424[data-static-route="calculators"],.bm-calc-jewel-v89) {
+ --co-black:#080809;--co-panel:#151516;--co-field:#101012;--co-ink:#f6eee7;--co-muted:#cfc4bd;--co-border:#494745;--co-mint:#a0dbbb;
+ background:var(--co-black)!important;color:var(--co-ink)!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] :is(#appMain#appMain,.site-cosmic-background-v442,.winter-site-background-v1,.route-page.active,#calculatorsHub) {
+ background:var(--co-black)!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub :is(.calc-hub-group,.calc-hub-card) {
+ background:var(--co-panel)!important;border-color:var(--co-border)!important;color:var(--co-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub .calc-hub-card::before,
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub .calc-hub-card::after {
+ background:none!important;box-shadow:none!important;filter:none!important;opacity:0!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub .calc-hub-card>svg.calc-ref-neon-v88 {
+ opacity:0!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub .calc-hub-copy small {
+ color:var(--co-muted)!important;-webkit-text-fill-color:var(--co-muted)!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub .calc-hub-open {
+ background:#1b201d!important;border-color:#485b50!important;color:var(--co-mint)!important;-webkit-text-fill-color:var(--co-mint)!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.is-calculators-route[data-static-route="calculators"] #appMain#appMain #calculatorsHub .calc-hub-card:is(:hover,:focus-visible) {
+ border-color:#79ad92!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(.card,.out,.priority-box,.owned-wrap,.rank-item,.calc-helper-explanation) {
+ background:var(--co-panel)!important;border-color:var(--co-border)!important;color:var(--co-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(input:not([type=checkbox]),select,button) {
+ background:var(--co-field)!important;border-color:#5b5855!important;color:var(--co-ink)!important;-webkit-text-fill-color:var(--co-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(button.active,button.primary) {
+ background:#24372f!important;border-color:#80b49a!important;color:#d9f9e6!important;-webkit-text-fill-color:#d9f9e6!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(input,select,button):focus-visible {
+ outline:2px solid var(--co-mint)!important;outline-offset:2px;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(.card,.out) :is(.section-head,.step-dot) {
+ border-color:var(--co-border)!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(.card,.out) .step-dot {
+ background:#202022!important;color:var(--co-ink)!important;-webkit-text-fill-color:var(--co-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap .field>label {
+ background:transparent!important;color:var(--co-muted)!important;-webkit-text-fill-color:var(--co-muted)!important;
+}
