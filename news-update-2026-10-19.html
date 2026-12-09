@@ -453,6 +453,40 @@ html body.is-news-route #appMain .update-news-20261019 .update-note :is(strong,b
  }
 }
 </style>
+<style id="sova-oct-update-justus-v1">
+html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero{
+ isolation:isolate;min-height:clamp(290px,32vw,440px);
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ padding:clamp(24px,3vw,42px)!important;
+ background:#101012!important;
+}
+html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero .update-justus-cover-v1{
+ display:block!important;position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;object-position:center;z-index:-2;pointer-events:none;mask-image:linear-gradient(#000 84%,transparent);
+}
+html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero::before{
+ content:""!important;display:block!important;position:absolute;inset:0;
+ transform:none;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,10,.88),rgba(8,8,10,.80) 31%,rgba(8,8,10,.28) 51%,transparent 72%);
+}
+html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero .update-lead{
+ max-width:32ch;color:#f6eee7!important;-webkit-text-fill-color:#f6eee7!important;
+}
+html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero .update-meta{
+ max-width:min(100%,400px);
+}
+@media(max-width:720px){
+ html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero{
+  --justus-band:clamp(110px,34vw,220px);min-height:0;
+  padding:calc(var(--justus-band) + 18px) 16px 18px!important;
+ }
+ html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero .update-justus-cover-v1{
+  width:100%;height:var(--justus-band);object-position:70% 50%;
+ }
+ html:root body[data-static-route="news-update-2026-10-19"].is-news-route.news-subpage #appMain .update-news-20261019 .update-hero::before{
+  inset:0 0 auto;height:var(--justus-band);background:linear-gradient(0deg,#101012,transparent 23%);
+ }
+}
+</style>
 </head>
 <body class="is-news-route news-subpage site-hq-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="news-update-2026-10-19">
 <div aria-hidden="true" class="site-cosmic-background-v442"></div>
@@ -469,6 +503,7 @@ html body.is-news-route #appMain .update-news-20261019 .update-note :is(strong,b
 <nav aria-label="Хлебные крошки" class="breadcrumbs-v409"><a href="index.html">Главная</a><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><a href="news.html">Новости</a><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><a href="news-ru.html">Обновления RU</a><span aria-current="page">Обновление 19 октября 2026</span></nav>
 <article class="update-news-20261019">
 <header class="update-hero">
+<img class="update-justus-cover-v1" src="assets/update-2026-10-19-justus-v1.webp" alt="" width="2172" height="724" fetchpriority="high" decoding="async">
 <div class="update-kicker"><span class="update-kicker-badge">📰 НОВОСТИ</span><span>Белая мгла</span></div>
 <h1>Большое обновление<br/>19 октября 2026</h1>
 <p class="update-lead">Новые функции, события, эксперты и важные изменения обновления Белая мгла.</p>
