@@ -49,3 +49,29 @@ html:root body.sova-reference-obsidian-v1[data-static-route] :is(.footer,.footer
 html:root body.sova-reference-obsidian-v1[data-static-route] main#appMain :is(a,button,summary,input):focus-visible{
  outline:2px solid var(--ro-amber)!important;outline-offset:2px;
 }
+
+/* Classic two-column guides: the same palette, without changing fold or sidebar layout. */
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1[data-static-route] main#appMain#appMain .route-page.active .pair-heading{
+ background:var(--ro-hero)!important;color:var(--ro-ink)!important;border-color:var(--ro-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1[data-static-route] main#appMain#appMain .route-page.active .pair-heading h1{
+ color:var(--ro-ink)!important;-webkit-text-fill-color:var(--ro-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1[data-static-route] main#appMain#appMain .route-page.active .pair-heading p{
+ color:var(--ro-muted)!important;-webkit-text-fill-color:var(--ro-muted)!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1[data-static-route] main#appMain#appMain .route-page.active :is(.pair-toc,.pair-toc-links,.guide-note){
+ background:var(--ro-panel)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1[data-static-route] main#appMain#appMain .route-page.active :is(.pair-toc-toggle,.pair-toc-links a){
+ background:var(--ro-field)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-pair-v1[data-static-route] main#appMain#appMain .route-page.active :is(.pair-toc-links a:hover,.pair-toc-links a:focus-visible){
+ border-color:var(--ro-amber)!important;color:var(--ro-amber)!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-compact-v1.modern-v424[data-static-route] main#appMain#appMain>.route-page.active .pair-layout :is(section.guide-section.guide-fold-v414,.guide-fold-body-v414,.guide-note){
+ background:var(--ro-panel)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-reference-obsidian-v1.sova-guide-compact-v1.modern-v424[data-static-route] main#appMain#appMain>.route-page.active .pair-layout .guide-fold-summary-v414{
+ background:var(--ro-field)!important;border-color:var(--ro-edge)!important;color:var(--ro-ink)!important;box-shadow:none!important;
+}
