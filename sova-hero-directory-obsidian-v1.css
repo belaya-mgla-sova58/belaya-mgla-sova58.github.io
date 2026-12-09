@@ -51,3 +51,26 @@ html:root body.sova-hero-directory-obsidian-v1.is-heroes-route :is(.footer,.foot
 html:root body.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain :is(a,button,summary,input):focus-visible{
  outline:2px solid var(--ho-amber)!important;outline-offset:2px;
 }
+
+/* Generation landing pages: only paint the frame around the original portraits. */
+html:root body.sova-hero-generation-obsidian-v1.sova-hero-directory-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page .gen-page-hero{
+ background:var(--ho-hero)!important;color:var(--ho-ink)!important;border-color:var(--ho-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-generation-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.gen-page-hero h1,.gen-hero-body h2,.gen-info-strip b){
+ color:var(--ho-ink)!important;-webkit-text-fill-color:var(--ho-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-hero-generation-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.gen-page-hero p,.gen-hero-body p,.gen-info-strip span){
+ color:var(--ho-muted)!important;-webkit-text-fill-color:var(--ho-muted)!important;
+}
+html:root body.sova-hero-generation-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.gen-hero-card,.gen-info-strip){
+ background:var(--ho-panel)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-generation-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page .gen-back{
+ background:var(--ho-field)!important;border-color:var(--ho-edge)!important;color:var(--ho-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-generation-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.gen-hero-body>span,.gen-hero-body b){
+ color:var(--ho-amber)!important;-webkit-text-fill-color:var(--ho-amber)!important;
+}
+html:root body.sova-hero-generation-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active .hero-gens-page :is(.gen-hero-card,.gen-back):is(:hover,:focus-visible){
+ border-color:var(--ho-amber)!important;
+}
