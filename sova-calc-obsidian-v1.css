@@ -45,3 +45,25 @@ html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap :is(.card,.out) .st
 html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89 .wrap .field>label {
  background:transparent!important;color:var(--co-muted)!important;-webkit-text-fill-color:var(--co-muted)!important;
 }
+
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) :is(#appMain#appMain,.site-cosmic-background-v442,.route-page.active,.furnace-calc-v379) {
+ background:#080809!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) #appMain#appMain .page-heading-v424 {
+ background:linear-gradient(125deg,#222224,#171719 58%,#101012)!important;border-color:#4d4b4d!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) #appMain#appMain .furnace-calc-v379 :is(.calc-select-v378,.calc-buildings-v379,.calc-total-v378,.calc-route-v378,.fire-per-building-v1,.calc-step-v378,.calc-note-v378) {
+ background:#151516!important;border-color:#494745!important;color:#f6eee7!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) #appMain#appMain .furnace-calc-v379 :is(.calc-res-grid-v378>div,.fire-building-result,.fire-building-sum,.calc-step-res-v378>span,.simple-furnace-details>summary,.simple-furnace-route>summary) {
+ background:#1b1b1d!important;border-color:#494745!important;color:#f6eee7!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) #appMain#appMain .furnace-calc-v379 :is(input:not([type=checkbox]), select) {
+ background:#101012!important;border-color:#5b5855!important;color:#f6eee7!important;-webkit-text-fill-color:#f6eee7!important;box-shadow:none!important;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) #appMain#appMain .furnace-calc-v379 :is(input:not([type=checkbox]), select, summary):focus-visible {
+ outline:2px solid #a0dbbb!important;outline-offset:2px;
+}
+html:root body.sova-calc-obsidian-v1.bm-calc-jewel-v89.modern-v424:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"]) #appMain#appMain .furnace-calc-v379 :is(.simple-furnace-details,.simple-furnace-route)[open]>summary {
+ background:#24372f!important;border-color:#80b49a!important;color:#d9f9e6!important;-webkit-text-fill-color:#d9f9e6!important;
+}
