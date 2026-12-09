@@ -1,0 +1,52 @@
+html:root body.sova-news-article-obsidian-v1:is(.aurora-news-article-v1,.is-news-route.modern-v424[data-static-route]) {
+ --na-black:#080809;--na-paper:#f6eee7;--na-sub:#cfc4bd;--na-panel:#151516;--na-edge:#3b3733;--na-brass:#a78558;--na-gold:#e5c498;
+ background:var(--na-black)!important;color:var(--na-paper)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route[data-static-route] :is(#appMain#appMain,.site-cosmic-background-v442,.route-page.active,.update-news-20261019) {
+ background:var(--na-black)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route.news-subpage[data-static-route="news-update-2026-10-19"] #appMain#appMain .update-news-20261019 :is(.update-overview,.update-article-card) {
+ background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;
+ border-color:var(--na-edge)!important;border-top-color:var(--na-brass)!important;box-shadow:none!important;
+ color:var(--na-paper)!important;-webkit-text-fill-color:var(--na-paper)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route.news-subpage[data-static-route="news-update-2026-10-19"] #appMain#appMain .update-news-20261019 :is(.overview-card,.update-note,.overview-trust,.overview-action,.overview-toc a) {
+ background:var(--na-panel)!important;border-color:var(--na-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route.news-subpage[data-static-route="news-update-2026-10-19"] #appMain#appMain .update-news-20261019 :is(.overview-card-text b,.overview-action,.overview-toc a,.update-section-number) {
+ color:var(--na-gold)!important;-webkit-text-fill-color:var(--na-gold)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route[data-static-route="news-halloween-2026"] #appMain#appMain :is(.event,.cards>.card,.notice-grid>.notice) {
+ background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;
+ border-color:var(--na-edge)!important;border-top-color:var(--na-brass)!important;box-shadow:none!important;
+ color:var(--na-paper)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route[data-static-route="news-halloween-2026"] #appMain#appMain .sticky {
+ background:#101012!important;border-color:var(--na-edge)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route[data-static-route="news-halloween-2026"] #appMain#appMain :is(.sticky a,.notice-grid>.notice>b) {
+ color:var(--na-gold)!important;-webkit-text-fill-color:var(--na-gold)!important;
+}
+html:root body.sova-news-article-obsidian-v1.is-news-route[data-static-route="news-halloween-2026"] #appMain#appMain .sticky a {
+ background:#191715!important;border-color:#685640!important;
+}
+html:root body.sova-news-article-obsidian-v1.aurora-news-article-v1 .wrap>.section {
+ background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;
+ border-color:var(--na-edge)!important;border-top-color:var(--na-brass)!important;box-shadow:none!important;
+ color:var(--na-paper)!important;
+}
+html:root body.sova-news-article-obsidian-v1.aurora-news-article-v1 .wrap>.section :is(.event-card,.notice,.wiki-photo,th) {
+ background:var(--na-panel)!important;border-color:var(--na-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-news-article-obsidian-v1.aurora-news-article-v1 .wrap>.section :is(h2,h3,th,a) {
+ color:var(--na-gold)!important;
+}
+html:root body.sova-news-article-obsidian-v1.aurora-news-article-v1 .wrap>.section :is(p,li,td,.notice) {
+ color:var(--na-paper)!important;
+}
+html:root body.sova-news-article-obsidian-v1.aurora-news-article-v1 .wrap>.quicknav a {
+ background:#191715!important;color:var(--na-gold)!important;border-color:#685640!important;
+}
+html:root body.sova-news-article-obsidian-v1 :is(.overview-toc,.sticky,.quicknav) a:focus-visible {
+ outline:2px solid #dfb478;outline-offset:2px;
+}
