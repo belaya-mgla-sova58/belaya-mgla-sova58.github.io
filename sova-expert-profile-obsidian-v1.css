@@ -1,0 +1,59 @@
+/* Black Diamond · opt-in expert profiles. Preserve artwork, layout, and skill values. */
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"]{
+ --xp-bg:#080809;--xp-panel:#151516;--xp-field:#101012;--xp-edge:#494745;
+ --xp-ink:#f6eee7;--xp-muted:#cfc4bd;--xp-amber:#dfb478;
+ --xp-hero:linear-gradient(133deg,#222224,#101012);
+ background:var(--xp-bg)!important;color:var(--xp-ink)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain,
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active{
+ background:var(--xp-bg)!important;box-shadow:none!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag,.cy,.hg,.rm){
+ background-color:var(--xp-bg)!important;color:var(--xp-ink)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-hero,.cy-hero,.hg-hero,.rm-hero){
+ background:var(--xp-hero)!important;border-color:var(--xp-edge)!important;color:var(--xp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-photo,.cy-photo,.hg-photo,.rm-photo){
+ background:radial-gradient(ellipse at 50% 45%,#353335,#151516 67%)!important;border-color:var(--xp-edge)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-copy,.cy-copy,.hg-copy,.rm-copy){
+ background:transparent!important;color:var(--xp-ink)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-name,.cy-name,.hg-name,.rm-name,h2){
+ color:var(--xp-ink)!important;-webkit-text-fill-color:var(--xp-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-sec,.cy-sec,.hg-sec,.rm-sec,.next-guide-v452){
+ background:var(--xp-panel)!important;border-color:var(--xp-edge)!important;color:var(--xp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-sec,.cy-sec,.hg-sec,.rm-sec)::before{
+ background:linear-gradient(90deg,#967651,transparent)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-quick div,.cy-quick div,.hg-quick div,.rm-quick div,.skill,.costs div,.steps span,.milestone,.source-card,.reward,.priority-card,.research-card,.ag-badge,.cy-badge,.hg-badge,.rm-badge,.ag-back,.cy-back,.hg-back,.rm-back,.next-guide-link-v452){
+ background:var(--xp-field)!important;border-color:var(--xp-edge)!important;color:var(--xp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-quick div,.cy-quick div,.hg-quick div,.rm-quick div)::before{
+ background:#967651!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active .skill::after{
+ background:radial-gradient(circle,#dfb47812,transparent 70%)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-sub,.cy-sub,.hg-sub,.rm-sub,.note,.source-card span,.skill-title small,.next-guide-link-v452 small){
+ color:var(--xp-muted)!important;-webkit-text-fill-color:var(--xp-muted)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.costs .total,.milestone.max,.ag-back,.cy-back,.hg-back,.rm-back,.next-guide-label-v452){
+ color:var(--xp-amber)!important;-webkit-text-fill-color:var(--xp-amber)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] .nav-wrap nav a.route-link,
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] .mobile-bottom-v424 a,
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] :is(#backToTop,#sova-metrika-open,#mobileMenuToggle){
+ background:var(--xp-panel)!important;border-color:var(--xp-edge)!important;color:var(--xp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] .nav-wrap nav a.route-link:is(.active,:hover,:focus-visible),
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] .mobile-bottom-v424 a:is(.active,:hover,:focus-visible){
+ border-color:#967651!important;color:var(--xp-amber)!important;
+}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain :is(a,button,summary,input):focus-visible{
+ outline:2px solid var(--xp-amber)!important;outline-offset:2px;
+}
