@@ -1,0 +1,47 @@
+/* Black Diamond · buildings and furnace guides. No change to layout or icon assets. */
+html:root body.sova-building-obsidian-v1[data-static-route] {
+ --bo-bg:#080809;--bo-panel:#151516;--bo-field:#101012;--bo-edge:#494745;--bo-amber:#dfb478;
+ --bo-ink:#f6eee7;--bo-muted:#cfc4bd;--bo-hero:linear-gradient(133deg,#222224,#101012);
+ background:var(--bo-bg)!important;color:var(--bo-ink)!important;
+}
+html:root body.sova-building-obsidian-v1 main#appMain#appMain,
+html:root body.sova-building-obsidian-v1 main#appMain#appMain .route-page.active{
+ background:var(--bo-bg)!important;box-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1 :is(.site-cosmic-background-v442,.winter-site-background-v1){opacity:0!important}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.pair-heading,.furnace-compact-heading){
+ background:var(--bo-hero)!important;color:var(--bo-ink)!important;border-color:var(--bo-edge)!important;box-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.pair-heading,.furnace-compact-heading) h1{
+ color:var(--bo-ink)!important;-webkit-text-fill-color:var(--bo-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.intro-card,.building-group,.building-card,.building-info-card,.guide-section,.guide-fold-body-v414,.legacy-reading,.pair-toc,.related-guides-v625,.related-guide-card-v625,.fc15-step,.fc510-step,.extra-note,.savebox,table,td,th){
+ background-color:var(--bo-panel)!important;background-image:none!important;
+ border-color:var(--bo-edge)!important;color:var(--bo-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.f130-tab,.fc15-tab,.fc510-tab,.guide-back-link,.pair-toc-toggle,.guide-fold-summary-v414,.building-open){
+ background:var(--bo-field)!important;
+ border-color:var(--bo-edge)!important;color:var(--bo-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.f130-tab.active,.fc15-tab.active,.fc510-tab.active){
+ background:#2b231a!important;border-color:#967651!important;color:var(--bo-amber)!important;-webkit-text-fill-color:var(--bo-amber)!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.building-group h2,.building-open,.guide-fold-title-v414,th,.next-guide-label-v452){
+ color:var(--bo-amber)!important;-webkit-text-fill-color:var(--bo-amber)!important;text-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.pair-heading p,.furnace-compact-heading p,.building-card p,.next-guide-link-v452 small){
+ color:var(--bo-muted)!important;-webkit-text-fill-color:var(--bo-muted)!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active :is(.next-guide-v452,.next-guide-link-v452){
+ background:var(--bo-panel)!important;border-color:var(--bo-edge)!important;color:var(--bo-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain#appMain .route-page.active a.next-guide-link-v452{
+ background:var(--bo-field)!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] :is(#backToTop,#sova-metrika-open,.footer button,.footer .to-top){
+ background:var(--bo-panel)!important;border-color:var(--bo-edge)!important;color:var(--bo-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-building-obsidian-v1[data-static-route] :is(.footer,.footer strong,.footer b){color:var(--bo-muted)!important}
+html:root body.sova-building-obsidian-v1[data-static-route] main#appMain :is(a,button,summary,input):focus-visible{
+ outline:2px solid var(--bo-amber)!important;outline-offset:2px;
+}
