@@ -1,0 +1,11 @@
+/* Desktop width for the expert catalogue and its ten dossier pages. */
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine){
+ html body.is-experts-route main#appMain .experts-clean {
+   width: calc(100% - 28px)!important;
+   max-width: 1760px!important;
+ }
+ html body.sova-expert-profile-obsidian-v1.is-experts-route main#appMain .route-page.active > :is(.ag,.cy,.hg,.rm,.va,.ba,.fa,.ka,.ro,.ga) {
+   width: min(1500px, calc(100% - 28px))!important;
+   max-width: 1500px!important;
+ }
+}
