@@ -1,0 +1,38 @@
+/* Black Diamond · the pets directory. Preserve the stage artwork, portraits and chevrons. */
+html:root body.sova-pets-obsidian-v1.is-pets-route.winter-site-reference-v1[data-static-route="pets"]{
+ --po-bg:#080809;--po-panel:#151516;--po-field:#101012;--po-edge:#494745;
+ --po-ink:#f6eee7;--po-muted:#cfc4bd;--po-amber:#dfb478;
+ background:var(--po-bg)!important;color:var(--po-ink)!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain,
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active{
+ background:var(--po-bg)!important;box-shadow:none!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] :is(.site-cosmic-background-v442,.winter-site-background-v1){opacity:0!important}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active .pets-redesign-head{
+ background:linear-gradient(133deg,#222224,#101012)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active .pets-redesign-head h1{
+ color:var(--po-ink)!important;-webkit-text-fill-color:var(--po-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active :is(.pets-redesign-head p,.pets-inline-note,.pets-tip,.pet-card-body p,.next-guide-link-v452 small){
+ color:var(--po-muted)!important;-webkit-text-fill-color:var(--po-muted)!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active :is(.pet-redesign-section,.pet-stage,.pet-stage-inner,.pet-catalog-card,.pet-card-body,.pet-feature,.pets-chain,.pets-inline-note,.pets-tip,.pets-source,.related-guides-v625,.related-guide-card-v625,.next-guide-v452){
+ background:var(--po-panel)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active :is(.pet-catalog-card>summary,.pets-index a,.pet-detail-open,.next-guide-link-v452){
+ background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active :is(.pet-section-heading h2,.pet-detail-open,.next-guide-label-v452){
+ color:var(--po-amber)!important;-webkit-text-fill-color:var(--po-amber)!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active :is(.pet-catalog-card,.pets-index a,.pet-detail-open):is(:hover,:focus-visible){
+ border-color:#967651!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] :is(#backToTop,#sova-metrika-open){
+ background:var(--po-field)!important;border-color:var(--po-edge)!important;color:var(--po-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-pets-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain :is(a,button,summary,input):focus-visible{
+ outline:2px solid var(--po-amber)!important;outline-offset:2px;
+}
