@@ -36,3 +36,40 @@ html:root body.state-obsidian-v1.modern-v424[data-static-route="state-positions"
   content:none!important;box-shadow:none!important;
  }
 }
+
+html:root body.state-obsidian-v1:is(.luxury-chronicle.bear-chronicle.state-power-chronicle,.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"]) {
+ --st-black:#080809;--st-ink:#f6eee7;--st-muted:#cfc4bd;--st-panel:#151516;--st-line:#40363b;--st-edge:#a77585;--st-rose:#d9a8b0;
+ background:var(--st-black)!important;
+}
+html:root body.state-obsidian-v1[data-static-route="president-guide"] :is(#appMain#appMain,.site-cosmic-background-v442,.route-page.active,.pair-layout,.guide-page-v69) {
+ background:var(--st-black)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.join58-royal[data-static-route="state58"] #appMain#appMain .join58 :is(.join58-panel,.join58-grid article,.join58-links a) {
+ background:var(--st-panel)!important;border-color:var(--st-line)!important;border-top-color:var(--st-edge)!important;color:var(--st-ink)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.join58-royal[data-static-route="state58"] #appMain#appMain .join58-panel .join58-kicker {
+ color:var(--st-rose)!important;-webkit-text-fill-color:var(--st-rose)!important;
+}
+html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle.state-power-chronicle main .main {
+ background-color:transparent!important;
+}
+html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle.state-power-chronicle main .main :is(.guide-quick,.section-frame) {
+ background:linear-gradient(145deg,#1d1b1e,#121214)!important;border-color:var(--st-line)!important;border-top-color:var(--st-edge)!important;color:var(--st-ink)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle.state-power-chronicle main .main .guide-quick-jumps a {
+ background:#1b171a!important;border-color:#604853!important;color:var(--st-rose)!important;-webkit-text-fill-color:var(--st-rose)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"] #appMain#appMain .route-page.active :is(.guide-section,.pair-toc,.related-guides-v625) {
+ background:linear-gradient(145deg,#1d1b1e,#121214)!important;border-color:var(--st-line)!important;border-top-color:var(--st-edge)!important;color:var(--st-ink)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"] #appMain#appMain .route-page.active :is(.guide-fold-body-v414,.guide-fold-summary-v414,.guide-callout) {
+ background:var(--st-panel)!important;border-color:var(--st-line)!important;color:var(--st-ink)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"] #appMain#appMain .route-page.active :is(.pair-toc-toggle,.pair-toc-links a) {
+ background:#1b171a!important;border-color:#604853!important;color:var(--st-rose)!important;-webkit-text-fill-color:var(--st-rose)!important;box-shadow:none!important;
+}
+@media(max-width:820px) {
+ html:root body.state-obsidian-v1.modern-v424[data-static-route="president-guide"] #appMain#appMain .guide-fold-title-v414::before {
+  content:none!important;box-shadow:none!important;
+ }
+}
