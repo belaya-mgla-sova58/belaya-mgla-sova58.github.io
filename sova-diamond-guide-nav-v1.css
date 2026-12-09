@@ -1,0 +1,19 @@
+/* Match legacy portal navigation to the neutral Black Diamond panel. */
+html:root body aside.left-space nav.bm-guide-nav[aria-label] {
+ background:#121213!important;border-color:#494440!important;color:#f6eee7!important;box-shadow:none!important;
+}
+html:root body aside.left-space nav.bm-guide-nav[aria-label] .bm-guide-nav-title {color:#e4d7c6!important}
+html:root body aside.left-space nav.bm-guide-nav[aria-label] a,
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap nav.site-back-nav[aria-label] a {
+ background:#1b1b1c!important;border-color:#494440!important;color:#f6eee7!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:root body aside.left-space nav.bm-guide-nav[aria-label] a[aria-current] {
+ background:#2b2724!important;border-color:#a69582!important;box-shadow:inset 3px 0 #d9c8b4!important;
+}
+html:root body aside.left-space nav.bm-guide-nav[aria-label] a:hover:not([aria-current]),
+html:root body.bm-calc-jewel-v89[data-sova-planner="chief"] main.wrap nav.site-back-nav[aria-label] a:hover {
+ background:#242222!important;border-color:#7c7167!important;
+}
+html:root body :is(nav.bm-guide-nav,nav.site-back-nav) a:focus-visible {
+ outline:2px solid #e4d7c6!important;outline-offset:2px;
+}
