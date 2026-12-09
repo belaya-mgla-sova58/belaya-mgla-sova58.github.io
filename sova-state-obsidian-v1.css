@@ -37,7 +37,7 @@ html:root body.state-obsidian-v1.modern-v424[data-static-route="state-positions"
  }
 }
 
-html:root body.state-obsidian-v1:is(.luxury-chronicle.bear-chronicle.state-power-chronicle,.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"]) {
+html:root body.state-obsidian-v1:is(.luxury-chronicle.bear-chronicle:is(.state-power-chronicle,.svs-prep-chronicle,.svs-chronicle),.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"]) {
  --st-black:#080809;--st-ink:#f6eee7;--st-muted:#cfc4bd;--st-panel:#151516;--st-line:#40363b;--st-edge:#a77585;--st-rose:#d9a8b0;
  background:var(--st-black)!important;
 }
@@ -50,13 +50,13 @@ html:root body.state-obsidian-v1.join58-royal[data-static-route="state58"] #appM
 html:root body.state-obsidian-v1.join58-royal[data-static-route="state58"] #appMain#appMain .join58-panel .join58-kicker {
  color:var(--st-rose)!important;-webkit-text-fill-color:var(--st-rose)!important;
 }
-html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle.state-power-chronicle main .main {
+html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle:is(.state-power-chronicle,.svs-prep-chronicle,.svs-chronicle) main .main {
  background-color:transparent!important;
 }
-html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle.state-power-chronicle main .main :is(.guide-quick,.section-frame) {
+html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle:is(.state-power-chronicle,.svs-prep-chronicle,.svs-chronicle) main .main :is(.guide-quick,.section-frame) {
  background:linear-gradient(145deg,#1d1b1e,#121214)!important;border-color:var(--st-line)!important;border-top-color:var(--st-edge)!important;color:var(--st-ink)!important;box-shadow:none!important;
 }
-html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle.state-power-chronicle main .main .guide-quick-jumps a {
+html:root body.state-obsidian-v1.luxury-chronicle.bear-chronicle:is(.state-power-chronicle,.svs-prep-chronicle,.svs-chronicle) main .main .guide-quick-jumps a {
  background:#1b171a!important;border-color:#604853!important;color:var(--st-rose)!important;-webkit-text-fill-color:var(--st-rose)!important;box-shadow:none!important;
 }
 html:root body.state-obsidian-v1.sova-guide-pair-v1.modern-v424[data-static-route="president-guide"] #appMain#appMain .route-page.active :is(.guide-section,.pair-toc,.related-guides-v625) {
@@ -70,6 +70,31 @@ html:root body.state-obsidian-v1.sova-guide-pair-v1.modern-v424[data-static-rout
 }
 @media(max-width:820px) {
  html:root body.state-obsidian-v1.modern-v424[data-static-route="president-guide"] #appMain#appMain .guide-fold-title-v414::before {
+  content:none!important;box-shadow:none!important;
+ }
+}
+
+html:root body.state-obsidian-v1.is-state-transfer-route.modern-v424[data-static-route="state-transfer"] {
+ --st-black:#080809;--st-ink:#f6eee7;--st-muted:#cfc4bd;--st-panel:#151516;--st-line:#40363b;--st-edge:#a77585;--st-rose:#d9a8b0;
+ background:var(--st-black)!important;
+}
+html:root body.state-obsidian-v1.is-state-transfer-route.modern-v424[data-static-route="state-transfer"] :is(#appMain#appMain,.site-cosmic-background-v442,.route-page.active,.transfer-reading,.guide-page-v69) {
+ background:var(--st-black)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.is-state-transfer-route[data-static-route="state-transfer"] #appMain#appMain .transfer-reading :is(.guide-section,.transfer-toc) {
+ background:linear-gradient(145deg,#1d1b1e,#121214)!important;border-color:var(--st-line)!important;border-top-color:var(--st-edge)!important;color:var(--st-ink)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.is-state-transfer-route[data-static-route="state-transfer"] #appMain#appMain .transfer-reading :is(.guide-fold-summary-v414,.guide-callout,.mini-card,.guide-faq-v409) {
+ background:var(--st-panel)!important;border-color:var(--st-line)!important;color:var(--st-ink)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.is-state-transfer-route[data-static-route="state-transfer"] #appMain#appMain .transfer-reading :is(.transfer-toc nav a,.transfer-toc-toggle,.page-toc-links-v409 a) {
+ background:#1b171a!important;border-color:#604853!important;color:var(--st-rose)!important;-webkit-text-fill-color:var(--st-rose)!important;box-shadow:none!important;
+}
+html:root body.state-obsidian-v1.is-state-transfer-route[data-static-route="state-transfer"] #appMain#appMain .transfer-reading .transfer-toc nav a:is(:hover,:focus-visible,[aria-current="location"]) {
+ background:#292025!important;border-color:var(--st-edge)!important;
+}
+@media(max-width:820px) {
+ html:root body.state-obsidian-v1.is-state-transfer-route.modern-v424[data-static-route="state-transfer"] #appMain#appMain .guide-fold-title-v414::before {
   content:none!important;box-shadow:none!important;
  }
 }
