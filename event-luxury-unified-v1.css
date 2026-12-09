@@ -192,3 +192,37 @@ body.luxury-chronicle.bear-chronicle .bear-page-links a {
     max-width:100%;
   }
 }
+
+/* Events palette for the remaining six chronicle guides only. */
+
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) {
+ --ed-obsidian:#080809;
+ --ed-graphite:#151516;
+ --ed-brass:#a78558;
+ --ed-muted-edge:#3b3733;
+ background:var(--ed-obsidian)!important;
+}
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) main.page,
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) main .main {
+ background-color:transparent!important;
+}
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) main .main :is(.intro-card,.guide-quick,.section-frame){
+ background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;
+ border-color:var(--ed-muted-edge)!important;
+ border-top-color:var(--ed-brass)!important;
+ box-shadow:none!important;
+}
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) main .main :is(.battle-fact,.siege-step,.rule,.footnote,#mobileToc,details[data-guide-toc]){
+ background:var(--ed-graphite)!important;
+ border-color:var(--ed-muted-edge)!important;
+ box-shadow:none!important;
+}
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) main .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary){
+ background:#191715!important;
+ color:#e5c498!important;
+ border-color:#685640!important;
+}
+html:root body.luxury-chronicle.bear-chronicle:is(.gina-chronicle,.mercenary-prestige-chronicle,.endless-trial-chronicle,.fishing-chronicle,.snowplow-chronicle,.dreams-chronicle) main .main :is(.guide-quick-jumps a,.bear-secondary-link,details[data-guide-toc] summary):is(:hover,:focus-visible){
+ background:#29211a!important;
+ border-color:var(--ed-brass)!important;
+}

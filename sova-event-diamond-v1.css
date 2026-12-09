@@ -96,3 +96,11 @@ html:root body.event-diamond-v1.luxury-chronicle.bear-chronicle:is(.joe-chronicl
  background:#29211a!important;
  border-color:var(--ed-brass)!important;
 }
+
+/* Two paired-layout event guides; keep the hero heading and game assets untouched. */
+html:root body.event-obsidian-v1.sova-guide-pair-v1.modern-v424:is(.is-arena-route,.is-armament-competition-route)[data-static-route]{background:#080809!important;color:#f6eee7!important}
+html:root body.event-obsidian-v1.sova-guide-pair-v1.modern-v424:is(.is-arena-route,.is-armament-competition-route)[data-static-route] :is(#appMain#appMain,.site-cosmic-background-v442,.route-page.active,.pair-layout,.guide-page-v69){background:#080809!important;box-shadow:none!important}
+html:root body.event-obsidian-v1.sova-guide-pair-v1.modern-v424:is(.is-arena-route,.is-armament-competition-route)[data-static-route] #appMain#appMain .route-page.active :is(.guide-section,.guide-fold-v414,.pair-toc){background:linear-gradient(155deg,#19191a,#111112 70%,#0d0d0e)!important;border-color:#3b3733!important;border-top-color:#a78558!important;color:#f6eee7!important;box-shadow:none!important}
+html:root body.event-obsidian-v1.sova-guide-pair-v1.modern-v424:is(.is-arena-route,.is-armament-competition-route)[data-static-route] #appMain#appMain .route-page.active :is(.guide-fold-body-v414,.guide-fold-summary-v414,.guide-callout){background:#151516!important;border-color:#3b3733!important;color:#f6eee7!important;box-shadow:none!important}
+html:root body.event-obsidian-v1.sova-guide-pair-v1.modern-v424:is(.is-arena-route,.is-armament-competition-route)[data-static-route] #appMain#appMain .route-page.active :is(.pair-toc-toggle,.pair-toc-links a){background:#191715!important;border-color:#685640!important;color:#e5c498!important;-webkit-text-fill-color:#e5c498!important;box-shadow:none!important}
+html:root body.event-obsidian-v1.sova-guide-pair-v1.modern-v424:is(.is-arena-route,.is-armament-competition-route)[data-static-route] #appMain#appMain .route-page.active :is(.pair-toc-toggle,.pair-toc-links a):focus-visible{outline:2px solid #dfb478!important;outline-offset:2px}
