@@ -1,0 +1,65 @@
+/* Black Diamond on the four opt-in rare hero profiles. Keep artwork, layout and data. */
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route[data-static-route="heroes"] {
+ --hp-bg:#080809;--hp-panel:#151516;--hp-raised:#202023;--hp-field:#101012;--hp-edge:#494745;
+ --hp-amber:#dfb478;--hp-ink:#f6eee7;--hp-muted:#cfc4bd;--hp-alert:#e7a5a9;
+ background:var(--hp-bg)!important;color:var(--hp-ink)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain,
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .route-page.active{
+ background:var(--hp-bg)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive{
+ color:var(--hp-ink)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.polar-masthead,.epic-hero,.epic-section){
+ background-color:var(--hp-panel)!important;border-color:var(--hp-edge)!important;color:var(--hp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.polar-masthead,.epic-hero){
+ background-color:var(--hp-raised)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive #player-opinions{
+ background-color:var(--hp-panel)!important;border-color:var(--hp-edge)!important;border-top-color:#967651!important;color:var(--hp-ink)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(#player-opinions .epic-skill,#skills .epic-skill,#usage .epic-box,#source .epic-box,#commission .epic-box,.epic-stat,.epic-box,.epic-quick>div,.epic-skill,.epic-note,.epic-mode,.epic-priority>div,.epic-gear-skill,.polar-rally-clearance){
+ background:var(--hp-field)!important;border-color:var(--hp-edge)!important;color:var(--hp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.polar-rally-clearance,#commission .epic-box){
+ border-inline-start-color:#a76067!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(#skills .epic-skill:nth-child(-n+2),#skills .epic-skill:nth-child(n+3)){
+ border-inline-start-color:#947552!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.epic-crumbs,.epic-foot,.epic-nav,a.epic-back,.epic-chip,#player-opinions a.epic-source-link,.epic-source-link,.epic-sources a,.epic-nav a){
+ background:var(--hp-field)!important;border-color:var(--hp-edge)!important;color:var(--hp-ink)!important;-webkit-text-fill-color:var(--hp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.epic-nav a[href="#player-opinions"],.epic-chip.rarity,.epic-source-link,.epic-back,.epic-crumbs a,.epic-hero .polar-kicker,#player-opinions .polar-section-code,.epic-section .polar-section-code){
+ color:var(--hp-amber)!important;-webkit-text-fill-color:var(--hp-amber)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.polar-brand strong,.epic-hero h1,#player-opinions h2,#player-opinions .epic-skill h3,#skills .epic-skill h3,.epic-section :is(h2,h3,b,strong),.epic-quick b,.epic-stat b){
+ color:var(--hp-ink)!important;-webkit-text-fill-color:var(--hp-ink)!important;text-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(.polar-brand small,.polar-file-id span,.epic-subtitle,.epic-lead,.epic-quick span,.polar-rally-clearance p,.epic-section-lead,.epic-section :is(p,li,.epic-stat span),#player-opinions .epic-skill p){
+ color:var(--hp-muted)!important;-webkit-text-fill-color:var(--hp-muted)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive .polar-rally-clearance p b{
+ color:var(--hp-alert)!important;-webkit-text-fill-color:var(--hp-alert)!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .epic-page.polar-archive :is(a,button):focus-visible{
+ outline:2px solid var(--hp-amber)!important;outline-offset:2px;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain :is(.next-guide-v452,.next-guide-link-v452),
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route :is(#backToTop,#sova-metrika-open){
+ background:var(--hp-field)!important;border-color:var(--hp-edge)!important;color:var(--hp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .next-guide-label-v452{color:var(--hp-amber)!important}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route main#appMain#appMain .next-guide-link-v452 small{color:var(--hp-muted)!important}
+/* The archive pages do not load the neutral shared navigation palette. Match their chrome locally. */
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route[data-static-route="heroes"] .nav-wrap nav a.route-link,
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route[data-static-route="heroes"] .mobile-bottom-v424 a,
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route[data-static-route="heroes"] :is(.site-search-box-v426,.site-search-input-v426,#mobileMenuToggle){
+ background:var(--hp-panel)!important;border-color:var(--hp-edge)!important;color:var(--hp-ink)!important;box-shadow:none!important;
+}
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route[data-static-route="heroes"] .nav-wrap nav a.route-link:is(.active,:hover,:focus-visible),
+html:root body.sova-hero-profile-obsidian-v1.is-heroes-route[data-static-route="heroes"] .mobile-bottom-v424 a:is(.active,:hover,:focus-visible){
+ border-color:#967651!important;color:var(--hp-amber)!important;
+}
