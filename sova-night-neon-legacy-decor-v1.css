@@ -1,0 +1,41 @@
+@layer nightNeonPortal {
+  /* These legacy layers are ornamental only. Leave page content and navigation intact. */
+  body[data-night-neon] > :is(.winter-photo-decor-v40, .winter-site-frame-v1, .winter-site-background-v1, .owl-top-ornaments-v44),
+  body[data-night-neon] #appMain > .owl-page-end-v44,
+  body[data-night-neon] .kb-obsidian-group-v95 > .kb-neon-corner-v95 {
+    display: none !important;
+  }
+  body[data-night-neon] #appMain > .route-page.active {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body[data-night-neon] #appMain > .route-page.active::before {
+    content: none !important;
+  }
+  body[data-night-neon] .site-footer-v256 {
+    background: transparent !important;
+    border-color: transparent !important;
+    border-top-color: var(--night-edge, #292929) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #bfbfbf !important;
+  }
+  body[data-night-neon] .site-footer-v256 :is(strong,b,span) {
+    color: inherit !important;
+  }
+  body[data-night-neon="guide"] .kb-obsidian-group-v95 {
+    background: #0b0b0b !important;
+    border-color: #292929 !important;
+    box-shadow: inset 0 2px var(--night-first) !important;
+  }
+  body[data-night-neon="guide"] .kb-obsidian-group-v95:nth-of-type(3n+2) {
+    box-shadow: inset 0 2px var(--night-second) !important;
+  }
+  body[data-night-neon="guide"] .kb-obsidian-group-v95:nth-of-type(3n) {
+    box-shadow: inset 0 2px var(--night-third) !important;
+  }
+  body[data-night-neon="guide"] .kb-obsidian-group-v95 .kb-clean-card-v920 {
+    border-color: #353535 !important;
+    box-shadow: none !important;
+  }
+}
