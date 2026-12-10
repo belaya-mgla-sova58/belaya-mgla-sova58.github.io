@@ -1,0 +1,8 @@
+@layer nightNeonPortal {
+  /* Bring the legacy hero breadcrumbs in line with Night Neon, without recoloring art. */
+  body[data-night-neon] nav.jero-crumbs {
+    background: #101010 !important;
+    border-color: #363636 !important;
+    box-shadow: inset 2px 0 var(--night-first, #96eac0) !important;
+  }
+}
