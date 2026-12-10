@@ -117,3 +117,80 @@
     text-underline-offset: .25em;
   }
 }
+
+
+/* Black chrome for the legacy templates found in the full portal audit. */
+@layer nightNeonPortal {
+  html:has(> body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79)) {
+    background-color: #000 !important;
+    background-image: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).luxury-chronicle > main.page {
+    padding-bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.next-guide-v452,.pet-section-heading,.page-toc-links-v409,.ice-knowledge-panel-v1137,
+    .cheats-footer-v582,.join58-hero,.elite-specialty,.jero-verdict,.president-entry-invader) {
+    background: #0e0e0e !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).luxury-chronicle main :is(.summary-text,.section-content,.bear-page-links,.gina-card,
+    .ac-important,.ac-warning,.ac-tip,.bia-compact,.castle-compact,.ff-skill-route,.forts-short,
+    .prestige-short,.endless-short,.tundra-compact,.note,.rule,.savebox),
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).svs-chronicle main .section-content details {
+    background: #0e0e0e !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .sova-guide-cover-v1 {
+    background-color: #0e0e0e !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-state-positions-route main .guide-fold-summary-v414,
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).sova-news-obsidian-v1 main .page-heading-v424.frost-header-v431 {
+    background: #0b0b0b !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).sova-news-article-obsidian-v1 main :is(.section,.tip,.intro,.stats) {
+    background: #0e0e0e !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).sova-expert-profile-obsidian-v1 main :is(.ag-name,.ag-sub,.ag-alert,.ba-name,.ba-sub,.ba-alert,.cy-name,.cy-sub,.cy-alert,.fa-name,.fa-sub,.fa-alert,.ga-name,.ga-sub,.ga-alert,.hg-name,.hg-sub,.hg-alert,.ka-name,.ka-sub,.ka-alert,.ro-name,.ro-sub,.ro-alert,.rm-name,.rm-sub,.rm-alert,.va-name,.va-sub,.va-alert) {
+    background: #101010 !important;
+  }
+
+  /* Keep the calculator artwork and all form controls; only the panel fills change. */
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub {
+    background: #080808 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-foot {
+    background: #0b0b0b !important;
+    border-color: #303030 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-open {
+    background: transparent !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79)[data-night-neon="tool"] :is(.simple-furnace-details,.simple-furnace-route,.calc-source-v378,
+    .simple-furnace-details > summary,.simple-furnace-route > summary,
+    #heroCount.hero-count,#ownedExtras.owned-extras,.hero-grade) {
+    background: #101010 !important;
+  }
+
+  /* Secret Archive retains its bronze accents and portraits, not the paper fill. */
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .epic-page.secret-archive {
+    color: #ede7dd !important;
+    --archive-ink: #ede7dd;
+    --archive-gold: #e5bf91;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .epic-page.secret-archive :is(.epic-hero,.epic-section,.secret-masthead,.epic-crumbs,.epic-foot,.epic-nav,
+    .epic-portrait-wrap,#player-opinions) {
+    background: #0b0b0b !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .epic-page.secret-archive :is(.epic-skill,.epic-box,.epic-stat,.epic-quick > div,.secret-duty,.epic-chip,
+    .epic-source-link,.epic-back,.epic-nav a,#skills .epic-skill,#player-opinions .epic-skill) {
+    background: #121212 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .epic-page.secret-archive :is(h1,h2,h3,p,li,span,small,th,td,b,strong,a,.secret-code,.epic-crumbs,.epic-foot,.secret-duty) {
+    color: #ede7dd !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .epic-page.secret-archive :is(h2,h3,.secret-code,.epic-kicker,.epic-quick b,.epic-stat strong,a) {
+    color: #e5bf91 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) .epic-page.secret-archive .secret-duty b {
+    color: #f5a1a1 !important;
+  }
+}
