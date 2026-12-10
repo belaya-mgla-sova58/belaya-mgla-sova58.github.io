@@ -1,0 +1,33 @@
+/* Target small reading and action text, preserving section art and form sizing. */
+html body button:is(.cheat-copy-v641, .copy-block-v409) {
+  font-size: 0.8125rem !important;
+  line-height: 1.25;
+  min-height: 36px;
+}
+body[data-sova-planner="kopilka"] :is(.unit, .day small) {
+  font-size: 0.8125rem;
+}
+body[data-sova-planner="kopilka"] .unit {
+  width: auto;
+  min-width: 2.2em;
+  white-space: nowrap;
+}
+body[data-sova-planner="chief"] :is(.helper, .illustration-note, .stock label, .material-title .material-label, .small-link) {
+  font-size: 0.875rem !important;
+  overflow-wrap: anywhere;
+}
+html body.is-pets-route main#appMain .pets-redesign .pet-card-level {
+  font-size: 0.875rem !important;
+}
+body.is-essence-mithril-calc-route #ecApp .ec-table-wrap :is(th,td) {
+  font-size: 0.875rem !important;
+}
+body .join58 .join58-small {
+  font-size: 0.9375rem;
+}
+@media (max-width: 820px) {
+  html body[data-static-route="site-updates"] #appMain .updates-day li,
+  html body.sova-author-interface-v1 .author-page-v1171 .chronicle-chapter-v1207 :is(p,li) {
+    font-size: 0.9375rem !important;
+  }
+}
