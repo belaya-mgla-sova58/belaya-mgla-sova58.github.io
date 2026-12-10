@@ -1,0 +1,23 @@
+/* Author page only: neutral black surfaces, pearl accents and untouched artwork. */
+html:root:has(>body.sova-creative-pearl-v1.author-royal-route-v1180),
+html:root body.sova-creative-pearl-v1.author-royal-route-v1180 {
+ --cp-bg:#080808;--cp-panel:#101010;--cp-field:#171717;--cp-edge:#474747;
+ --cp-ink:#f6eee7;--cp-pearl:#e4d7c6;--cp-hero:#0d0d0d;
+ background:#080808!important;
+}
+html:root body.sova-creative-pearl-v1.author-royal-route-v1180 #appMain#appMain .author-page-v1171 .author-hero-v1171{
+ position:relative!important;border-color:#5f574e!important;
+}
+html:root body.sova-creative-pearl-v1.author-royal-route-v1180 #appMain#appMain .author-page-v1171 :is(.author-identity-v1171,.chronicle-chapter-v1207,.author-card-v1171,.author-step-v1171,.author-personal-card-v1208,.sova-fact-v1209){
+ background:#171717!important;border-color:#4c4946!important;
+}
+html:root body.sova-creative-pearl-v1.author-royal-route-v1180 #appMain#appMain .author-hero-v1171 > .sova-author-pearl-corner{
+ display:block!important;position:absolute!important;z-index:6;pointer-events:none;box-sizing:border-box;
+ top:1px;right:1px;width:clamp(75px,9vw,132px);height:clamp(26px,4vw,47px);
+ border-top:2px solid #fff4e7;border-right:2px solid #d5c1a8;border-radius:0 12px 0 0;
+ box-shadow:inset -2px 2px 10px #d5c1a859,0 0 7px #d5c1a86b;
+ mask-image:radial-gradient(ellipse at 100% 0%,black 0 27%,#000e 45%,transparent 77%);
+}
+html:root body.sova-creative-pearl-v1.author-royal-route-v1180 #appMain#appMain .author-hero-v1171 > .sova-author-pearl-corner.lower{
+ top:auto;right:auto;bottom:1px;left:1px;transform:rotate(180deg);
+}
