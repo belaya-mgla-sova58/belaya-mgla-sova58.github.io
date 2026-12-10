@@ -75,7 +75,7 @@ html body.modern-v424 .nav-wrap nav > a.route-link{
 }
 html body.modern-v424 .nav-wrap nav > a.route-link > img.sidebar-color-icon[src*="ui-"][src*="-v534.webp"],
 html body.modern-v424 .mobile-bottom-v424 a img[src*="ui-"][src*="-v534.webp"]{
-  filter:url("assets/sova-neon-nav-alpha-v1.svg#remove-black") saturate(1.12) brightness(1.09)!important;
+  filter:none!important;
   background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
   object-fit:contain!important;opacity:1!important;mix-blend-mode:normal!important;
 }
@@ -101,7 +101,7 @@ html body.modern-v424:is(.is-home-route,.home-site-v407,.site-hq-v407) .nav-wrap
   width:78px!important;height:78px!important;min-width:78px!important;max-width:78px!important;
   min-height:78px!important;max-height:78px!important;flex:0 0 78px!important;
   position:static!important;padding:0!important;margin:0!important;transform:none!important;
-  object-fit:contain!important;filter:url("assets/sova-neon-nav-alpha-v1.svg#remove-black") saturate(1.12) brightness(1.09)!important;
+  object-fit:contain!important;filter:none!important;
 }
 html body.modern-v424:is(.is-home-route,.home-site-v407,.site-hq-v407) .nav-wrap>nav>a.route-link:has(>img[src*="-v534.webp"]){
   min-height:86px!important;height:auto!important;max-height:none!important;
@@ -110,3 +110,6 @@ html body.modern-v424:is(.is-home-route,.home-site-v407,.site-hq-v407) .nav-wrap
 html body.modern-v424:is(.is-home-route,.home-site-v407,.site-hq-v407) .nav-wrap>nav>a.route-link>span{
   min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;
 }
+
+/* Native alpha artwork: preserve original color and avoid clipping. */
+html body.modern-v424:is(.is-home-route,.home-site-v407,.site-hq-v407) .nav-wrap>nav>a.route-link>img.sidebar-color-icon[src*="-v534.webp"],html body.modern-v424 .mobile-bottom-v424 a img[src*="-v534.webp"]{filter:none!important;object-fit:contain!important;object-position:center!important;clip-path:none!important;overflow:visible!important;background:transparent!important;mix-blend-mode:normal!important;}
