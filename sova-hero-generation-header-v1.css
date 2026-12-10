@@ -30,3 +30,27 @@ html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMai
  html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title{column-gap:6px!important;padding-right:48px!important}
  html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title > span{font-size:11px!important;padding-inline:6px!important}
 }
+
+/* Generation catalog: neutral black surfaces; colored SVG corners and portraits stay intact. */
+html:root:has(>body.gen-gear-approved-v79[data-static-route="heroes"]),
+html:root body.gen-gear-approved-v79[data-static-route="heroes"].modern-v424,
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain,
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active {
+ background:#080808!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active :is(.gen-hub-hero,.breadcrumbs-v409,.site-search-box-v426,.site-search-input-v426) {
+ background:#111111!important;border-color:#494949!important;box-shadow:none!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary {
+ background:#0d0d0d!important;border-color:#4b4b4b!important;box-shadow:inset 0 1px #ffffff10!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > .gen-panel,
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > .gen-panel :is(.hero-mini,.hero-mini-caption) {
+ background:#121212!important;border-color:#4b4b4b!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary :is(.gen-title > span,.gen-chevron) {
+ background:#1b1b1b!important;border-color:#67615a!important;box-shadow:none!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary:is(:hover,:focus-visible){
+ border-color:#c5ab82!important;
+}
