@@ -121,4 +121,14 @@
       font-size: 13px !important;
     }
   }
+
+  /* Mobile uses the existing top menu only. */
+  @media (max-width: 980px), (hover: none) and (pointer: coarse) {
+    html body nav.mobile-bottom-v424 {
+      display: none !important;
+    }
+    html body:has(nav.mobile-bottom-v424) main#appMain {
+      padding-bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important;
+    }
+  }
 }
