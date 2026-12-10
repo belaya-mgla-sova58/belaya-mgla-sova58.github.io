@@ -343,3 +343,19 @@
     border-inline-end-color: #363636 !important;
   }
 }
+
+@layer nightNeonPortal {
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.jero-quick > div,.calc-refining-grid-v1 > div,.experts-note,.update-warning) {
+    background: #111111 !important;
+    border-block-color: #363636 !important;
+    border-inline-end-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.wave-panel .expert-row,.page-toc-links-v409 > a) {
+    background: #141414 !important;
+    border-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.wave-panel .expert-row,.page-toc-links-v409 > a):is(:hover,:focus-visible) {
+    background: #1b1b1b !important;
+    border-color: var(--night-first, #96eac0) !important;
+  }
+}
