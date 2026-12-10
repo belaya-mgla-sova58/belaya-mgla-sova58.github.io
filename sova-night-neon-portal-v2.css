@@ -280,3 +280,66 @@
     -webkit-text-fill-color: currentColor !important;
   }
 }
+
+
+/* Neutral outlines for the remaining legacy interface panels. */
+@layer nightNeonPortal {
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79):is(.luxury-chronicle,.event-obsidian-v1,.event-diamond-v1) {
+    --ed-obsidian: #080808 !important;
+    --ed-graphite: #151515 !important;
+    --ed-raised: #191919 !important;
+    --ed-line: #303030 !important;
+    --ed-brass: #454545 !important;
+    --ed-muted-edge: #303030 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.intro-card,.battle-fact,.guide-quick-check,.sova-guide-cover-v1,.sova-guide-table-scroll-v2,
+    .guide-fold-body-v414,.guide-callout,.pair-toc,.build-stage,.mini-card,.ft-reward-fold,
+    .update-hero,.update-overview,.update-article-card,.overview-trust,.overview-card,
+    .section-quick,.update-date-card,.update-note,.update-expert-top,.update-skill,.update-tip,
+    .news-quick-nav-v20261122,.news-categories-heading-v1,.state58-history-card) {
+    border-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main#appMain > .route-page.active {
+    border-color: #303030 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.related-guides-v625,.rule,.savebox,.combo-go-v374,
+    .guide-callout,.calc-refining-v1,.fire-building-card,
+    .simple-furnace-details,.simple-furnace-route,.state58-history-card) {
+    background: #101010 !important;
+    border-block-color: #363636 !important;
+    border-inline-end-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .related-guides-v625 {
+    border-inline-start-color: #363636 !important;
+    box-shadow: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.bear-primary-link,.bear-secondary-link,.guide-quick-jumps a,
+      .next-guide-link-v452,.jero-back,.jero-nav a) {
+    background: #151515 !important;
+    border-color: #3a3a3a !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.bear-primary-link,.bear-secondary-link,.guide-quick-jumps a,
+      .next-guide-link-v452,.jero-back,.jero-nav a):is(:hover,:focus-visible) {
+    background: #1b1b1b !important;
+    border-color: var(--night-first, #96eac0) !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.jero-nav,.jero-skill,.jero-gear-skill,.jero-mode,.jero-box,.jero-note) {
+    background: #111111 !important;
+    border-block-color: #363636 !important;
+    border-inline-end-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.jero-portrait-wrap,.elite-specialty,.jero-verdict) {
+    border-block-color: #363636 !important;
+    border-inline-end-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .jero-portrait-wrap {
+    background-color: #131313 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .epic-page.secret-archive :is(.secret-masthead,.epic-hero,.epic-portrait-wrap,.epic-section,.epic-nav,.epic-back,.epic-source-link) {
+    border-color: #363636 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .epic-page.secret-archive :is(.epic-skill,.epic-box,.epic-stat,.epic-quick>div,.secret-duty) {
+    border-block-color: #363636 !important;
+    border-inline-end-color: #363636 !important;
+  }
+}
