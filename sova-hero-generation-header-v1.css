@@ -1,0 +1,32 @@
+/* Only the accordion headers on hero-generations.html. */
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title {
+ display:flex!important;flex-flow:row wrap!important;justify-content:flex-start!important;
+ column-gap:9px!important;row-gap:7px!important;align-items:center!important;
+ flex:1 1 auto!important;min-width:0!important;width:100%!important;
+ padding-right:48px!important;box-sizing:border-box!important;z-index:7!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title > strong {
+ flex:0 0 100%!important;font-size:clamp(23px,2.15vw,36px)!important;
+ line-height:1.12!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title > span {
+ display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;margin:0!important;padding:4px 8px!important;white-space:nowrap!important;
+ font:600 12px/1.35 system-ui,sans-serif!important;letter-spacing:0!important;
+ color:#f1ddbd!important;-webkit-text-fill-color:#f1ddbd!important;background:#241f20!important;
+ border:1px solid #6c5a48!important;border-radius:20px!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .sova-stage-action > span {
+ padding:0!important;border:0!important;margin:0!important;background:none!important;
+ box-shadow:none!important;white-space:nowrap!important;color:inherit!important;-webkit-text-fill-color:inherit!important;
+ text-decoration:none!important;text-shadow:none!important;
+}
+@media(min-width:1451px){
+ html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title{padding-right:177px!important}
+}
+@media(max-width:1450px){
+ html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-gold-diamond-v79{display:none!important}
+}
+@media(max-width:400px){
+ html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title{column-gap:6px!important;padding-right:48px!important}
+ html:root body.gen-gear-approved-v79[data-static-route="heroes"] #appMain#appMain .route-page.active .gen-stack .gen-acc > summary .gen-title > span{font-size:11px!important;padding-inline:6px!important}
+}
