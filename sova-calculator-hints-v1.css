@@ -1,0 +1,11 @@
+/* Readable help copy; leave controls and data tables at their existing sizes. */
+main .note,
+main p.muted,
+body.bm-calc-jewel-v89 :is(.note, .owned-empty-tip, .calc-helper-explanation),
+body.is-essence-mithril-calc-route #ecApp :is(.ec-note, .ec-simple-hint, .ec-subtle-note) {
+  font-size: 0.875rem !important;
+  overflow-wrap: break-word;
+}
+main p.muted {
+  font-size: 0.9375rem !important;
+}
