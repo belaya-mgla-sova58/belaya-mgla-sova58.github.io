@@ -1,0 +1,90 @@
+/* Extend the existing home layer so its important rules can be overridden locally. */
+@layer homeDiamond {
+/* Night Neon: home only. Geometry, media, and interaction stay in the home layout. */
+html:has(> body.home-night-neon-v1),
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 {
+  background: #000 !important;
+  background-image: none !important;
+}
+html body.home-night-neon-v1.is-home-route #appMain {
+  background: transparent !important;
+  background-image: none !important;
+}
+body.home-night-neon-v1 {
+  --night-line: #272727;
+  --night-neutral: #0b0b0b;
+  --night-amber: #ffb468;
+  --night-mint: #96eac0;
+  --night-coral: #ff879a;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 :is(.nav-wrap, nav.mobile-bottom-v424, .mobile-topbar) {
+  background: #080808 !important;
+  background-image: none !important;
+  border-color: var(--night-line) !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 :is(.nav-wrap nav, nav.mobile-bottom-v424) a[aria-current="page"] {
+  background: #141414 !important;
+  background-image: none !important;
+  border-color: var(--night-amber) !important;
+  box-shadow: inset 3px 0 var(--night-amber) !important;
+  color: #fff !important;
+}
+html body.home-night-neon-v1 .nav-wrap nav a[aria-current="page"]::before {
+  background-image: none !important;
+}
+html body.home-night-neon-v1 .nav-wrap nav a:not([aria-current="page"]) {
+  background: #090909 !important;
+  background-image: none !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-news-v442 { --night-accent: var(--night-amber); }
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-portal-box-v1016 { --night-accent: var(--night-mint); }
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-portal-box-v1016 + .home-portal-box-v1016 { --night-accent: var(--night-coral); }
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-bear-calc-v780 { --night-accent: #e4dac8; }
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-svs-prep-v1128 { --night-accent: var(--night-amber); }
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain :is(.home-news-v442,.home-portal-box-v1016,.home-bear-calc-v780,.home-svs-prep-v1128) {
+  background: var(--night-neutral) !important;
+  background-image: none !important;
+  border-color: var(--night-line) !important;
+  border-radius: 9px !important;
+  clip-path: none !important;
+  box-shadow: inset 0 0 0 1px var(--night-line), inset 0 2px var(--night-accent), 0 8px 26px #0007 !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain :is(.home-news-v442,.home-portal-box-v1016,.home-bear-calc-v780,.home-svs-prep-v1128)::before {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-portal-box-v1016 :is(nav, ul) a {
+  background: #101010 !important;
+  background-image: none !important;
+  border-color: var(--night-line) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 2px 0 var(--night-accent), inset 0 0 0 1px var(--night-line) !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain :is(.home-portal-box-v1016,.home-news-v442,.home-bear-calc-v780) h2 {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-variant: normal !important;
+  text-shadow: none !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .site-search-box-v426 {
+  background: #0b0b0b !important;
+  background-image: none !important;
+  border-color: var(--night-line) !important;
+  box-shadow: inset 0 -1px var(--night-mint) !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .site-search-box-v426 input {
+  background: transparent !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-bear-calc-btn-v780 {
+  background: #121212 !important;
+  background-image: none !important;
+  border-color: var(--night-amber) !important;
+  box-shadow: inset 0 -2px var(--night-amber), 0 0 11px #ffb46838 !important;
+}
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-bear-calc-btn-v780,
+html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-bear-calc-btn-v780 * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+}
