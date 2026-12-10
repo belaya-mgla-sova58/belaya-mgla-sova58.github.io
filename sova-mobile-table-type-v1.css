@@ -1,0 +1,6 @@
+/* Raise the mobile guide table minimum without changing desktop typography. */
+@media screen and (max-width: 820px) {
+  html:not(.force-desktop-root) body.sova-mobile-reading-v1 main table {
+    font-size: clamp(14px, 3.2vw, 15px);
+  }
+}
