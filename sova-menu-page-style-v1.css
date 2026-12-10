@@ -1,0 +1,64 @@
+/* Night Neon on menu destinations. Artwork, navigation and layout are unchanged. */
+@layer nightNeonPortal {
+ html:has(> body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route]))),
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])),
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.route-page,.guide-page-v69),
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) > :is(main#appMain,.site-cosmic-background-v442) {
+  background: #000 !important;
+ }
+ html body[data-static-route='gear'],
+ html body[data-static-route='other'] {
+  --menu-page-neon: #ffb468;
+  --menu-page-glass: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22152%22%20viewBox%3D%220%200%20240%20152%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22glass%22%3E%3Cstop%20stop-color%3D%22%23ffb468%22%20stop-opacity%3D%22.68%22%2F%3E%3Cstop%20offset%3D%22.23%22%20stop-color%3D%22%23ffb468%22%20stop-opacity%3D%22.43%22%2F%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%23ffb468%22%20stop-opacity%3D%22.19%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb468%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22227%22%20cy%3D%2233%22%20rx%3D%2243%22%20ry%3D%22104%22%20transform%3D%22rotate(35%20227%2033)%22%20fill%3D%22url(%23glass)%22%2F%3E%3C%2Fsvg%3E");
+}
+ html body[data-static-route='experts'],
+ html body[data-static-route='calculators'],
+ html body[data-night-neon='utility']:not([data-static-route]) {
+  --menu-page-neon: #96eac0;
+  --menu-page-glass: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22152%22%20viewBox%3D%220%200%20240%20152%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22glass%22%3E%3Cstop%20stop-color%3D%22%2396eac0%22%20stop-opacity%3D%22.68%22%2F%3E%3Cstop%20offset%3D%22.23%22%20stop-color%3D%22%2396eac0%22%20stop-opacity%3D%22.43%22%2F%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%2396eac0%22%20stop-opacity%3D%22.19%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2396eac0%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22227%22%20cy%3D%2233%22%20rx%3D%2243%22%20ry%3D%22104%22%20transform%3D%22rotate(35%20227%2033)%22%20fill%3D%22url(%23glass)%22%2F%3E%3C%2Fsvg%3E");
+}
+ html body[data-static-route='heroes'],
+ html body[data-static-route='pets'],
+ html body.author-royal-route-v1180 {
+  --menu-page-neon: #ff879a;
+  --menu-page-glass: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22152%22%20viewBox%3D%220%200%20240%20152%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22glass%22%3E%3Cstop%20stop-color%3D%22%23ff879a%22%20stop-opacity%3D%22.68%22%2F%3E%3Cstop%20offset%3D%22.23%22%20stop-color%3D%22%23ff879a%22%20stop-opacity%3D%22.43%22%2F%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%23ff879a%22%20stop-opacity%3D%22.19%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff879a%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22227%22%20cy%3D%2233%22%20rx%3D%2243%22%20ry%3D%22104%22%20transform%3D%22rotate(35%20227%2033)%22%20fill%3D%22url(%23glass)%22%2F%3E%3C%2Fsvg%3E");
+}
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :where(.pair-quick,.guide-fold-v414,.guide-fold-summary-v414,.guide-fold-body-v414,.pair-toc,.gear-calc-panel-v1,.experts-wrap .wave,.wave-stack .wave,.wave-stack .wave>summary,.wave-stack .wave-panel,.pet-redesign-section,.pet-stage,.calc-hub-group,.kb-clean-group-v920,.author-section-v1171,.related-guides-v625,.page-toc-v409,.guide-fold-toolbar-v414,.panel) {
+  background: #0b0b0b !important;
+  border-color: #303030 !important;
+ }
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.pet-catalog-card,.calc-hub-card,.kb-clean-card-v920,.author-personal-card-v1208,.author-card-v1171,.related-guide-card-v625) {
+  background: #121212 !important;
+  border-color: #303030 !important;
+ }
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.pet-catalog-card,.calc-hub-card,.kb-clean-card-v920,.author-personal-card-v1208,.author-card-v1171,.related-guide-card-v625):is(:hover,:focus-visible) {
+  border-color: var(--menu-page-neon) !important;
+ }
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main .breadcrumbs-v409 {
+  background: #0b0b0b !important;
+  border-color: #292929 !important;
+ }
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.pair-heading,.experts-head,.pets-redesign-head,.calc-hub-head,.page-heading-v424.frost-header-v431),
+html body.author-royal-route-v1180 main .author-page-v1171 .author-section-v1171,
+html body[data-night-neon='utility']:not([data-static-route]) > main {
+  background-color: #0b0b0b !important;
+  background-image: var(--menu-page-glass) !important;
+  background-repeat: no-repeat !important;
+  background-position: right top !important;
+  background-size: min(45%,240px) 140px !important;
+  border-color: #303030 !important;
+ }
+ html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.pair-heading,.experts-head,.pets-redesign-head,.calc-hub-head,.page-heading-v424.frost-header-v431) {
+  box-shadow: inset 0 0 0 1px #303030 !important;
+ }
+ @media(max-width:760px) {
+  html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.pair-heading,.experts-head,.pets-redesign-head,.calc-hub-head,.page-heading-v424.frost-header-v431),
+html body.author-royal-route-v1180 main .author-page-v1171 .author-section-v1171,
+html body[data-night-neon='utility']:not([data-static-route]) > main { background-size: min(48%,142px) 93px !important; }
+ }
+ @media(forced-colors:active) {
+  html body:is([data-static-route='heroes'], [data-static-route='gear'], [data-static-route='experts'], [data-static-route='pets'], [data-static-route='calculators'], [data-static-route='other'], .author-royal-route-v1180, [data-night-neon='utility']:not([data-static-route])) main :is(.pair-heading,.experts-head,.pets-redesign-head,.calc-hub-head,.page-heading-v424.frost-header-v431),
+html body.author-royal-route-v1180 main .author-page-v1171 .author-section-v1171,
+html body[data-night-neon='utility']:not([data-static-route]) > main { background-image: none !important; }
+ }
+}
