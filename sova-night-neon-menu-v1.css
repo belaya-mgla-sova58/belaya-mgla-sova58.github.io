@@ -159,3 +159,43 @@
     }
   }
 }
+
+@layer nightNeonMenu {
+
+/* SOVA58: compact document ending; no reserved space for retired ornaments or hidden mobile navigation. */
+html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]):has(> main#appMain) {
+  padding-bottom:0!important;
+}
+html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]) > main#appMain {
+  min-height:0!important;
+  height:auto!important;
+  flex-grow:0!important;
+  padding-bottom:12px!important;
+  margin-bottom:0!important;
+}
+html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]) > main#appMain > .route-page.active {
+  min-height:0!important;
+  height:auto!important;
+  padding-bottom:8px!important;
+  margin-bottom:0!important;
+}
+html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]) > main#appMain > .owl-page-end-v44 {
+  display:none!important;
+  min-height:0!important;
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]) > :is(.site-footer-v256,.v69-footer) {
+  margin-top:12px!important;
+  margin-bottom:16px!important;
+}
+@media (max-width:980px), (hover:none) and (pointer:coarse) {
+  html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]) > main#appMain {
+    padding-bottom:12px!important;
+  }
+  html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-static-route="creative-corner"]):not([data-static-route="news-elena"]) > :is(.site-footer-v256,.v69-footer) {
+    margin-bottom:max(12px,env(safe-area-inset-bottom,0px))!important;
+  }
+}
+}
