@@ -1,0 +1,17 @@
+/* Brighter amber accents for the Events group panels. */
+body.is-events-route #appMain .event-group-v522.sova-event-decor-v1,
+body.is-events-route #appMain .event-group-v522.sova-event-decor-v1 .event-group-head-v522 {position:relative!important}
+body.is-events-route #appMain .event-group-v522.sova-event-decor-v1 > .sova-event-neon-corner{
+ position:absolute!important;z-index:4;display:block!important;pointer-events:none;box-sizing:border-box;
+ top:1px;right:1px;width:clamp(110px,13vw,178px);height:clamp(34px,4.4vw,63px);
+ border-top:3px solid var(--event-neon-light,#fff0c4);border-right:3px solid var(--event-neon-edge,#ffce77);border-radius:0 12px 0 0;
+ box-shadow:inset -2px 2px 12px var(--event-neon-inset,#ffae5766),0 0 8px var(--event-neon-glow,#ffae57b3);
+ mask-image:radial-gradient(ellipse at 100% 0%,black 0 28%,#000e 45%,transparent 73%);
+}
+body.is-events-route #appMain .event-group-v522.sova-event-decor-v1 > .sova-event-neon-corner.is-bottom-left{
+ top:auto;right:auto;bottom:1px;left:1px;transform:rotate(180deg);
+}
+body.is-events-route #appMain #event-pvp-v1 {--event-neon-light:#ffd6c9;--event-neon-edge:#ff8c76;--event-neon-inset:#ff705966;--event-neon-glow:#ff7059b3}
+body.is-events-route #appMain #event-pve-v1 {--event-neon-light:#d4ffeb;--event-neon-edge:#92edbf;--event-neon-inset:#62d89f66;--event-neon-glow:#62d89fb3}
+body.is-events-route #appMain #event-mini-v1 {--event-neon-light:#ffe3e9;--event-neon-edge:#f5a9bd;--event-neon-inset:#e984a066;--event-neon-glow:#e984a0b3}
+body.is-events-route #appMain #event-svs-v1 {--event-neon-light:#faf9f5;--event-neon-edge:#d6d5cc;--event-neon-inset:#c4c0af66;--event-neon-glow:#c4c0afb3}
