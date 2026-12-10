@@ -1,0 +1,119 @@
+/* Night Neon interiors. Loaded before legacy theme layers and enabled per page. */
+@layer nightNeonPortal {
+  body[data-night-neon] {
+    --night-amber: #ffb468;
+    --night-mint: #96eac0;
+    --night-coral: #ff879a;
+    --night-first: var(--night-amber);
+    --night-second: var(--night-mint);
+    --night-third: var(--night-coral);
+    --night-edge: #292929;
+    --night-panel: #0b0b0b;
+    background: #000 !important;
+  }
+  body[data-night-neon="tool"] { --night-first: var(--night-mint); --night-second: var(--night-amber); }
+  body[data-night-neon="state"] { --night-first: var(--night-coral); --night-third: var(--night-amber); }
+  body[data-night-neon="news"] { --night-second: var(--night-coral); --night-third: var(--night-mint); }
+  body[data-night-neon="guide"] { --night-first: var(--night-mint); --night-second: var(--night-coral); --night-third: var(--night-amber); }
+  body[data-night-neon="utility"] { --night-first: var(--night-coral); --night-second: var(--night-amber); --night-third: var(--night-mint); }
+
+  body[data-night-neon] > .night-neon-spectrum {
+    position: fixed !important;
+    inset: 0 0 auto !important;
+    height: 2px !important;
+    z-index: 80 !important;
+    pointer-events: none !important;
+    background: linear-gradient(90deg, var(--night-first) 0 41%, transparent 41% 42%, var(--night-second) 42% 72%, transparent 72% 73%, var(--night-third) 73%) !important;
+    box-shadow: 0 1px 5px #ffffff18 !important;
+  }
+  body[data-night-neon]::before,
+  body[data-night-neon]::after {
+    background: none !important;
+  }
+  body[data-night-neon] :is(main#appMain, main.page, .route-page) {
+    background: transparent !important;
+  }
+  body[data-night-neon] :is(.nav-wrap, nav.mobile-bottom-v424, .mobile-topbar, .mobile-topbar-v423, .bm-guide-nav, .site-back-nav) {
+    background: #080808 !important;
+    border-color: var(--night-edge) !important;
+  }
+  body[data-night-neon] :is(.nav-wrap nav, nav.mobile-bottom-v424, .bm-guide-nav) a:is([aria-current="page"], .active) {
+    background-color: #151515 !important;
+    background-image: none !important;
+    border-color: var(--night-edge) !important;
+    box-shadow: inset 2px 0 var(--night-first) !important;
+  }
+  body[data-night-neon] :is(.site-search-box-v426, .site-search-input-v426) {
+    background: #0b0b0b !important;
+    border-color: var(--night-edge) !important;
+  }
+  body[data-night-neon] .site-search-box-v426 {
+    box-shadow: inset 0 -1px var(--night-second) !important;
+  }
+  /* Keep the native masthead art; the accent is drawn inside its existing outline. */
+  body[data-night-neon] :is(.page-heading-v424,.transfer-heading,.pair-heading,.calc-hub-head,.gen-hub-hero,.gen-page-hero,.experts-head,.pet-detail-hero,.elite-masthead,.jero-hero,.author-hero-v1171,.error-404-card-v410,.guide-quick,.ka-hero,main > header.hero) {
+    border-color: var(--night-edge) !important;
+    box-shadow: inset 0 2px var(--night-first), inset 0 0 0 1px var(--night-edge) !important;
+  }
+  /* Content panels are separate from portraits, covers, and resource art. */
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.news-shell,.calc-hub-group,.author-section-v1171,main > .panel,main .layout > .panel,main > .card) {
+    background-color: var(--night-panel) !important;
+    border-color: var(--night-edge) !important;
+  }
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.calc-hub-group,.author-section-v1171,main > .panel,main > .card):nth-of-type(3n+1) {
+    box-shadow: inset 2px 0 var(--night-first) !important;
+  }
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.calc-hub-group,.author-section-v1171,main > .panel,main > .card):nth-of-type(3n+2) {
+    box-shadow: inset 2px 0 var(--night-second) !important;
+  }
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.calc-hub-group,.author-section-v1171,main > .panel,main > .card):nth-of-type(3n) {
+    box-shadow: inset 2px 0 var(--night-third) !important;
+  }
+}
+
+@layer nightNeonPortal {
+  /* Make the selected three-color treatment recognizable inside the page, not just at the viewport edge. */
+  body[data-night-neon] :is(.page-heading-v424,.transfer-heading,.pair-heading,.calc-hub-head,.gen-hub-hero,.gen-page-hero,.experts-head,.pet-detail-hero,.elite-masthead,.jero-hero,.author-hero-v1171,.error-404-card-v410,.guide-quick,.ka-hero,main > header.hero) {
+    box-shadow: inset 0 3px var(--night-first), inset 3px 0 var(--night-second), inset 0 -2px var(--night-third), inset -1px 0 var(--night-edge) !important;
+  }
+  body[data-night-neon] :is(.nav-wrap, nav.mobile-bottom-v424, .bm-guide-nav, .site-back-nav) {
+    box-shadow: inset 0 -1px var(--night-second) !important;
+  }
+  body[data-night-neon] nav.jero-crumbs {
+    border-color: #363636 !important;
+    background: #101010 !important;
+    box-shadow: inset 3px 0 var(--night-first) !important;
+  }
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.news-shell,.calc-hub-group,.author-section-v1171,main > .panel,main .layout > .panel,main > .card) {
+    --night-section: var(--night-first);
+    border-color: var(--night-edge) !important;
+    box-shadow: inset 3px 0 var(--night-section), inset 0 1px color-mix(in srgb, var(--night-section) 38%, transparent) !important;
+  }
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.calc-hub-group,.author-section-v1171,main > .panel,main > .card):nth-of-type(3n+2) {
+    --night-section: var(--night-second);
+  }
+  body[data-night-neon] :is(.section-frame,.guide-section,.pet-detail-panel,.jero-section,.ka-sec,.calc-hub-group,.author-section-v1171,main > .panel,main > .card):nth-of-type(3n) {
+    --night-section: var(--night-third);
+  }
+  /* Existing covers and portraits are not targets of these rules. */
+}
+
+@layer nightNeonPortal {
+  /* Standalone, catalog and dossier mastheads use their own original templates. */
+  body[data-night-neon] :is(.sova-guide-cover-v1,.secret-masthead,.polar-masthead,.epic-hero,.furnace-compact-heading,.kb-build-heading,.cheats-hero-v582,.ag-hero,.ec-hero,.ba-hero,.cy-hero,.fa-hero,.ga-hero,.hg-hero,.rm-hero,.ro-hero,.va-hero,.join58-hero,.update-hero,.pets-redesign-head,.wrap > .hero,main > header) {
+    box-shadow: inset 0 3px var(--night-first), inset 3px 0 var(--night-second), inset 0 -2px var(--night-third), inset -1px 0 var(--night-edge) !important;
+  }
+  body[data-night-neon] .sova-guide-cover-v1 {
+    outline: 1px solid var(--night-first) !important;
+    outline-offset: -1px !important;
+  }
+  body[data-night-neon] :is(.dayPanel,.stocksPanel,.goalPanel) {
+    box-shadow: inset 3px 0 var(--night-first) !important;
+  }
+  body[data-night-neon] .stocksPanel { box-shadow: inset 3px 0 var(--night-second) !important; }
+  body[data-night-neon] .goalPanel { box-shadow: inset 3px 0 var(--night-third) !important; }
+  body.sova-news-article-obsidian-v1[data-night-neon] main > h1 {
+    text-decoration: underline 2px var(--night-first);
+    text-underline-offset: .25em;
+  }
+}
