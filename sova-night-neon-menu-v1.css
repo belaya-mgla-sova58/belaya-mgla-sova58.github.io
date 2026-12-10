@@ -7,7 +7,7 @@
     --portal-menu-edge: #343434;
     --portal-menu-text: #f5f2ee;
     --portal-menu-active: #ffb468;
-    --portal-menu-active-bg: #201810;
+    --portal-menu-active-bg: #181818;
   }
   :is(body[data-night-neon],body.home-night-neon-v1) :is(.nav-wrap,.mobile-bottom-v424,.mobile-topbar,.mobile-topbar-v423,.bm-guide-nav,.site-back-nav) {
     background: var(--portal-menu-bg) !important;

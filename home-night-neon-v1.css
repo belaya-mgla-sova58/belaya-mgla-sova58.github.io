@@ -88,3 +88,10 @@ html body.home-night-neon-v1.is-home-route.home-diamond-v1 #appMain .home-bear-c
 }
 
 }
+
+@layer homeDiamond {
+  html body.home-night-neon-v1.is-home-route main#appMain :is(.home-more-visible-v1025,.home-index-v1016) {
+    background: #0b0b0b !important;
+    border-color: #292929 !important;
+  }
+}

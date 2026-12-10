@@ -194,3 +194,89 @@
     color: #f5a1a1 !important;
   }
 }
+
+
+/* Neutral obsidian: the glow carries color, not the resting surfaces. */
+@layer nightNeonPortal {
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) {
+    --sova-bg: #000;
+    --sova-panel: #111111;
+    --sova-panel-deep: #0b0b0b;
+    --sova-panel-light: #191919;
+    --sova-border: #303030;
+    --sova-shadow: 0 0 16px #0006;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).luxury-chronicle {
+    --bg: #000 !important;
+    --bg-2: #080808 !important;
+    --panel: #111111 !important;
+    --panel-2: #151515 !important;
+    --line: #303030 !important;
+    --line-strong: #404040 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).luxury-chronicle main .section-frame {
+    background-image: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.breadcrumbs-v409,.guide-fold-summary-v414,.event-group-v522,
+    .pet-section-heading,.summary-text,.section-content,.bear-page-links,.wave-stack .wave>summary),
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main :is(.guide-nav-card,.related-guide-card-v625):not(:hover,:focus-visible) {
+    border-color: #303030 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .breadcrumbs-v409,
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .wave-stack .wave>summary {
+    box-shadow: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .breadcrumbs-v409::before,
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .breadcrumbs-v409::after {
+    background: transparent !important;
+    border-color: #303030 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79) main .wave-stack .wave>summary::before {
+    background: #161616 !important;
+    border-color: #303030 !important;
+    box-shadow: none !important;
+  }
+
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub {
+    background: #060606 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-head,
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-group,
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-foot {
+    background-color: #0a0a0a !important;
+    border-color: #292929 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-head::before,
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-head::after {
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub :is(.calc-hub-head .calc-hub-kicker,.calc-hub-open) {
+    color: #96eac0 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-group > h2 {
+    border-color: #303030 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-group > h2::after {
+    background: linear-gradient(90deg, #96eac0, #96eac035, transparent) !important;
+    box-shadow: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-card {
+    background: #101010 !important;
+    border-color: #303030 !important;
+    box-shadow: none !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-card:is(:hover,:focus-visible) {
+    border-color: #96eac0 !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-foot {
+    color: #d6d6d6 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html body[data-night-neon]:not(.sova-hero-generation-obsidian-v1,.gen-gear-approved-v79).is-calculators-route #calculatorsHub .calc-hub-foot a {
+    color: #96eac0 !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}
