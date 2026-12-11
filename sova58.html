@@ -272,6 +272,45 @@ body.sova-author-book #appMain .sova-method-check p:last-child{margin:15px 0 0!i
  body.sova-author-book #appMain .sova-method-check{padding:14px 12px!important;border-top:4px solid #090909!important;border-radius:0 0 6px 6px!important}
 }
 }</style>
+<style>@layer sovaHeroesBook {
+body.sova-author-book #appMain .sova-profile-top .sova-method-spread{align-items:stretch!important;isolation:isolate!important}
+body.sova-author-book #appMain .sova-profile-top .sova-method-spread::before{content:none!important;display:none!important}
+body.sova-author-book #appMain .sova-profile-top .sova-method-spread::after{
+ content:""!important;display:block!important;position:absolute!important;z-index:2!important;pointer-events:none!important;
+ inset:8px auto 13px calc(50% - 13px)!important;width:26px!important;height:auto!important;transform:none!important;
+ background:linear-gradient(90deg,transparent,#ffffff16 22%,#0007 39%,#030304 50%,#0009 56%,#ffffff12 76%,transparent)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body.sova-author-book #appMain .sova-profile-top .sova-method-spread>.sova-heroes-leaf{
+ display:flex!important;flex-direction:column!important;align-self:stretch!important;
+ align-items:stretch!important;justify-content:flex-start!important;box-sizing:border-box!important;min-width:0!important;
+ padding:clamp(16px,2.1vw,30px)!important;margin:0!important;
+}
+body.sova-author-book #appMain .sova-method-spread>.sova-heroes-leaf .author-eyebrow-v1171{
+ display:block!important;width:100%!important;max-width:none!important;margin:0 0 12px!important;padding:0 0 8px!important;
+ color:var(--ab-muted)!important;-webkit-text-fill-color:var(--ab-muted)!important;letter-spacing:.11em!important;
+ font:700 11px/1.35 system-ui,sans-serif!important;letter-spacing:.11em!important;
+}
+body.sova-author-book #appMain .sova-method-spread>.sova-heroes-leaf :is(h1,h2){
+ font:700 clamp(26px,2.35vw,41px)/1.13 var(--ab-serif)!important;white-space:normal!important;text-wrap:balance;
+ letter-spacing:-.02em!important;margin:0 0 14px!important;padding:0!important;border:0!important;
+ color:var(--ab-ink)!important;-webkit-text-fill-color:var(--ab-ink)!important;text-shadow:none!important;text-align:left!important;
+}
+body.sova-author-book #appMain .sova-method-spread>.sova-heroes-leaf :is(h1,h2)::before,
+body.sova-author-book #appMain .sova-method-spread>.sova-heroes-leaf :is(h1,h2)::after{content:none!important;display:none!important}
+body.sova-author-book #appMain .sova-method-spread :is(.lead,.sova-method-check p,.sova-method-sources){
+ font:400 15px/1.6 system-ui,Arial,sans-serif!important;font-family:inherit!important;
+ color:var(--ab-muted)!important;-webkit-text-fill-color:var(--ab-muted)!important;
+}
+body.sova-author-book #appMain .sova-method-spread :is(.lead,.sova-method-check p){margin:0 0 11px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+body.sova-author-book #appMain .sova-method-spread .lead::before,
+body.sova-author-book #appMain .sova-method-spread .lead::after{content:none!important;display:none!important}
+body.sova-author-book #appMain .sova-method-spread .sova-method-check p:last-child{margin:4px 0 0!important}
+@media(max-width:820px){
+ body.sova-author-book #appMain .sova-profile-top .sova-method-spread::after{display:none!important}
+ body.sova-author-book #appMain .sova-profile-top .sova-method-spread>.sova-heroes-leaf{padding:14px 12px!important}
+}
+}</style>
 </head>
 <body class="sova-author-book sova-author-interface-v1 sova-creative-pearl-v1 site-hq-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444 author-royal-route-v1180" data-night-neon="guide"><div class="night-neon-spectrum" aria-hidden="true"></div><a class="bm-skip-to-content-v1184" href="#appMain">Перейти к содержимому</a>
 <div aria-hidden="true" class="site-cosmic-background-v442"></div>
@@ -288,7 +327,7 @@ body.sova-author-book #appMain .sova-method-check p:last-child{margin:15px 0 0!i
 <div class="sova-profile-top">
  <section class="author-hero-v1171 sova-heroes-spread sova-method-spread" aria-labelledby="author-title-v1171">
   <div class="sova-heroes-leaf sova-heroes-left">
-   <span class="author-eyebrow-v1171 sova-heroes-running">Белая Мгла · Работа над гайдами</span>
+   <span class="author-eyebrow-v1171 sova-heroes-running">01 · Источники</span>
    <h1 id="author-title-v1171">Как я ищу информацию</h1>
    <p class="lead">Данные на портале не появляются из одного источника. Обычно я собираю картину по кусочкам, а уже потом превращаю её в готовый материал.</p>
    <ul class="sova-method-sources">
@@ -299,6 +338,7 @@ body.sova-author-book #appMain .sova-method-check p:last-child{margin:15px 0 0!i
   </div>
   <div class="sova-heroes-leaf sova-heroes-right sova-method-check">
    <span class="sova-heroes-ribbon" aria-hidden="true"></span>
+   <span class="author-eyebrow-v1171 sova-heroes-running">02 · Проверка</span>
    <h2 id="verify-heading-v1171">Как я проверяю данные</h2>
   <p>Я стараюсь не переносить на портал первую найденную цифру или чужое утверждение как готовый факт. Сначала сравниваю информацию из нескольких мест, смотрю, совпадает ли она с тем, что происходит в игре, и по возможности перепроверяю механику на практике.</p>
   <p>Информация от игроков для меня часто становится отправной точкой: кто-то заметил изменение, прислал скриншот или задал вопрос. После этого я ищу подтверждение и только потом оформляю материал.</p>
