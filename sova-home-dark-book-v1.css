@@ -254,3 +254,24 @@ html body.sova-home-dark-book-v1 #appMain .sova-book-right .sova-book-tool-list>
 }
 }
 
+
+@layer sovaDarkBook{
+/* Keep the section links, without a separate printed heading. */
+html body.sova-home-dark-book-v1 #appMain .sova-book-spread .sova-book-toc{margin-top:12px!important}
+html body.sova-home-dark-book-v1.is-home-route .site-footer-top{display:none!important}
+@media(max-width:1099px),(hover:none) and (pointer:coarse){
+ html body.sova-home-dark-book-v1.is-home-route #mobileMenuToggle{
+  background:linear-gradient(155deg,#f3f1ed,#c2c1bf)!important;
+  border:1px solid #f9f7f2!important;
+  color:#141415!important;-webkit-text-fill-color:#141415!important;
+  box-shadow:inset 0 1px #fff,0 2px 6px #0009!important;
+  font-weight:800!important;
+ }
+ html body.sova-home-dark-book-v1.is-home-route #mobileMenuToggle::after{
+  color:#141415!important;-webkit-text-fill-color:#141415!important;font-weight:800!important;
+ }
+ html body.sova-home-dark-book-v1.is-home-route #mobileMenuToggle:focus-visible{
+  outline:2px solid #f7e7b6!important;outline-offset:2px!important;
+ }
+}
+}
