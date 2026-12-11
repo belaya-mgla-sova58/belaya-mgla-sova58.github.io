@@ -4,7 +4,7 @@ const BM_DATA=JSON.parse(document.getElementById('bm-game-data').textContent);
 const G=BM_DATA.records.filter(r=>r.kind==='gear').map(r=>({label:r.label_ru,alloy:r.cost.alloy,polish:r.cost.polishing_solution,plans:r.cost.design_plans,amber:r.cost.lunar_amber,power:r.power_total,score:r.upgrade_score,stat:r.stat_total_percent}));
 const C=BM_DATA.records.filter(r=>r.kind==='charm').map(r=>({label:r.label_ru,guides:r.cost.charm_guide,designs:r.cost.charm_design,secrets:r.cost.charm_secrets,power:r.power_total,score:r.upgrade_score,stat:r.stat_total_percent}));
 if(G.length!==150||C.length!==75)throw new Error('Не удалось выполнить расчёт.');
-const gearSlots=[['cap','◈','Головной убор','Копейщики'],['watch','◷','Часы','Копейщики'],['coat','▣','Верхняя одежда','Пехота'],['pants','▥','Штаны','Пехота'],['ring','◉','Кольцо','Стрелки'],['weapon','⚔','Оружие','Стрелки']];
+const gearSlots=[['cap','◈','Головной убор','Копейщики'],['watch','◷','Часы','Копейщики'],['coat','▣','Верхняя одежда','Пехота'],['pants','▥','Штаны','Пехота'],['ring','◉','Кольцо','Стрелки'],['weapon','◇','Оружие','Стрелки']];
 const gearImages={cap:'Cap',watch:'Watch',coat:'Coat',pants:'Pants',ring:'Ring',weapon:'Weapon'};
 const catalogGearImages={pants:'assets/sova-chief-pants-v1223.webp',cap:'assets/sova-chief-cap-v1223-sovcontrol-v1.webp',watch:'assets/sova-chief-watch-v1223-sovcontrol-v1.webp',coat:'assets/sova-chief-coat-v1223-sovcontrol-v1.webp',ring:'assets/sova-chief-ring-v1223-sovcontrol-v1.webp',weapon:'assets/sova-chief-weapon-v1223-sovcontrol-v1.webp'};
 const gearImage=(id)=>catalogGearImages[id]||'';
@@ -39,7 +39,7 @@ function showStorageStatus(){
  const indicator=$('storageStatus');
  if(!indicator)return;
  indicator.hidden=storageWorking;
- indicator.textContent=storageWorking?'':'⚠️ Браузер не разрешает сохранять данные. Расчёты работают, но введённые уровни и материалы могут исчезнуть после закрытия или обновления страницы.';
+ indicator.textContent=storageWorking?'':'Браузер не разрешает сохранять данные. Расчёты работают, но введённые уровни и материалы могут исчезнуть после закрытия или обновления страницы.';
 }
 function readSaved(){
  for(const storageKey of [key,backupKey]){
@@ -82,7 +82,7 @@ function renderSlots(){for(const cat of ['gear','charm']){$(cat+'Tab').classList
     const gearId=id.split('-')[0];
     const img=document.createElement('img');img.src=gearImage(gearId);img.alt='';img.loading='lazy';img.decoding='async';
     const gem=document.createElement('span');gem.className='gemmark';gem.textContent='◆ '+id.split('-')[1];
-    img.onerror=()=>{img.style.display='none';icon.textContent='💎 '+id.split('-')[1]};if(!gearImage(gearId)){img.style.display='none';icon.textContent='💎 '+id.split('-')[1];}
+    img.onerror=()=>{img.style.display='none';icon.textContent='№ '+id.split('-')[1]};if(!gearImage(gearId)){img.style.display='none';icon.textContent='№ '+id.split('-')[1];}
     icon.append(img,gem)
   }const title=document.createElement('b');title.textContent=name;const sub=document.createElement('small');sub.textContent=v.to>v.from?'✓ В плане':troop;sub.className=v.to>v.from?'ready':'';b.append(icon,title,sub);b.onclick=()=>{selected=id;renderSlots();renderSelects();renderExtras()};holder.append(b)}const item=positions(category).find(s=>s[0]===selected);$('selectioncaption').textContent=category==='gear'?`Выбрано: ${item[2]} · ${item[3]}`:`Выбран талисман ${item[2]} · ${item[3]}`}
 function renderSelects(){const v=currentSlot(),r=rows(category);for(const [id,value] of [['current',v.from],['target',v.to]]){const el=$(id);el.innerHTML='';const base=new Option('Не улучшено',-1);el.add(base);r.forEach((row,i)=>el.add(new Option(row.label,i)));el.value=String(value)}$('positionInfo').textContent='Расчёт включает все промежуточные шаги между выбранными уровнями.';renderMini()}
@@ -104,7 +104,7 @@ function renderMini(){
  }).filter(([,missing])=>missing>0);
  const warn=$('selectedWarning');warn.className='helper '+(shortfalls.length?'warn':'okhint');
  warn.textContent=shortfalls.length
-  ?'⚠️ С учётом остальных запланированных улучшений не хватает: '+shortfalls.map(([k,missing])=>mats[k]+' '+fmt(missing)).join(', ')+'. Откройте «Мои запасы материалов» или уменьшите план.'
+  ?'С учётом остальных запланированных улучшений не хватает: '+shortfalls.map(([k,missing])=>mats[k]+' '+fmt(missing)).join(', ')+'. Откройте «Мои запасы материалов» или уменьшите план.'
   :'✓ Материалов хватает с учётом всех остальных улучшений в плане.';
  for(const [id,amount] of Object.entries(required)){if(!amount)continue;const m=document.createElement('div');m.className='selected-mat';m.append(materialHeading(id,mats[id]));const val=document.createElement('strong');val.textContent=fmt(amount);m.append(val);holder.append(m)}
 }
@@ -195,7 +195,7 @@ function updateExchangeInfo(){
  const i=Number($('recipe').value)||0,limit=exchangeLimit(i);
  const note=limit===null?'Недельный лимит не задан. Сверьте ограничение в игре; пока калькулятор его не применяет.':`Недельный лимит: ${fmt(limit)} обменов. По текущему плану осталось ${fmt(Math.max(0,limit-used[i]))}.`;
  const failedText=failures.map(f=>`Шаг ${f.index+1}: ${f.reason}`).join('; ');
- $('exchangeInfo').textContent=(skipped?`⚠️ Не выполнено ${skipped} из ${state.exchanges.length} запланированных шагов (${failedText}). Результаты недоступных шагов не учитываются. `:qty?`В плане ${fmt(qty)} обменов, выполняются по порядку. `:'Обменов пока нет. ')+note;
+ $('exchangeInfo').textContent=(skipped?`Не выполнено ${skipped} из ${state.exchanges.length} запланированных шагов (${failedText}). Результаты недоступных шагов не учитываются. `:qty?`В плане ${fmt(qty)} обменов, выполняются по порядку. `:'Обменов пока нет. ')+note;
 }
 function collect(){const needs=Object.fromEntries(Object.keys(mats).map(k=>[k,0]));let power=0,gs=0,cs=0,count=0;for(const cat of ['gear','charm'])for(const [id] of positions(cat)){const v=state[cat][id],r=rows(cat);if(v.to<=v.from)continue;count++;power+=r[v.to].power-(v.from<0?0:r[v.from].power);for(let i=v.from+1;i<=v.to;i++){for(const k of Object.keys(mats))needs[k]+=r[i][k]||0;if(cat==='gear')gs+=r[i].score;else cs+=r[i].score}}return{needs,power,gs,cs,count}}
 // Matching-quality set bonuses, tracked as independent Defense (3) and Attack (6) thresholds.
@@ -269,7 +269,7 @@ function recommendation(mode){
  const exchange=exchangeBalance();
  if(exchange.skipped){
   clearOptimizerPreview();
-  $('optResult').textContent='⚠️ В цепочке есть '+exchange.skipped+' недоступных обменов. Сначала исправьте их в разделе «Обмен материалов».';
+  $('optResult').textContent='В цепочке есть '+exchange.skipped+' недоступных обменов. Сначала исправьте их в разделе «Обмен материалов».';
   return;
  }
  // Recompute from ACTUAL current levels, not previously planned targets.
@@ -397,7 +397,7 @@ function recommendation(mode){
  proposedOptimization={mode,targets:all.map(x=>({cat:x.cat,id:x.id,from:x.start,to:x.at})),initial,totalPoints,totalPower,changes,selected};
  const remainingText=Object.entries(remaining).filter(([k])=>initial[k]>0).map(([k,v])=>`${mats[k]}: ${fmt(v)}`).join(' · ');
  $('optResult').textContent=selected.length
-  ? `${mode==='svs'?'🏆 Стратегия: очки СВС':'⚔️ Стратегия: мощь'} · ${selected.length} позиций · ${changes} переходов · ${fmt(totalPoints)} очков СВС · +${fmt(totalPower)} мощности · комплект: защита +${extraDef.toLocaleString('ru-RU')} п.п., атака +${extraAtk.toLocaleString('ru-RU')} п.п. Остатки: ${remainingText||'запасы не введены'}.`
+  ? `${mode==='svs'?'Стратегия: очки СВС':'Стратегия: мощь'} · ${selected.length} позиций · ${changes} переходов · ${fmt(totalPoints)} очков СВС · +${fmt(totalPower)} мощности · комплект: защита +${extraDef.toLocaleString('ru-RU')} п.п., атака +${extraAtk.toLocaleString('ru-RU')} п.п. Остатки: ${remainingText||'запасы не введены'}.`
   :'Доступных переходов на текущие запасы не найдено. Укажите материалы или измените текущие уровни.';
  const holder=$('optList');holder.replaceChildren();
  for(const a of selected){
@@ -479,7 +479,7 @@ function renderExtras(){
  }
  opts.sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'ru'));
  $('affordableCount').textContent=invalidExchanges
-  ? '⚠️ В цепочке есть '+exchange.skipped+' недоступных обменов. Исправьте их в разделе «Обмен материалов», прежде чем подбирать дополнительные улучшения.'
+  ? 'В цепочке есть '+exchange.skipped+' недоступных обменов. Исправьте их в разделе «Обмен материалов», прежде чем подбирать дополнительные улучшения.'
   :overspent.length
   ? 'В текущем плане не хватает материалов: '+overspent.map(k=>mats[k]).join(', ')+'. Сначала исправьте план.'
   :opts.length?'Доступно дополнительных вариантов: '+opts.length+' из 24. Учтены '+state.exchanges.length+' запланированных обменов и материалы под уже выбранные улучшения. Каждый вариант рассчитан отдельно: после добавления остаток пересчитывается.':'Свободных материалов для дополнительных улучшений нет с учётом обменов и текущего плана.';
@@ -543,7 +543,7 @@ $('markDone').onclick=()=>{
  const canDeduct=balance.skipped===0&&Object.keys(mats).every(k=>p[k]>=cost[k]);
  const costText=Object.entries(cost).filter(([,n])=>n>0).map(([k,n])=>mats[k]+': '+fmt(n)).join('; ');
  const other=remainingUpgradeDeficits(category,selected,balance);
- const remainingInfo=canDeduct?(other.short.length?' ⚠️ Для остальных выбранных улучшений после списания не хватает: '+other.short.map(k=>mats[k]+' '+fmt(other.remaining[k]-other.stock[k])).join(', ')+'.':' Остальные запланированные улучшения сохранятся; на их материалы хватает.'):'';
+ const remainingInfo=canDeduct?(other.short.length?' Для остальных выбранных улучшений после списания не хватает: '+other.short.map(k=>mats[k]+' '+fmt(other.remaining[k]-other.stock[k])).join(', ')+'.':' Остальные запланированные улучшения сохранятся; на их материалы хватает.'):'';
  $('doneDescription').textContent=name+' → '+rows(category)[val.to].label+'. Расход: '+(costText||'0')+'. '+(balance.skipped?'Некоторые обмены выполнить нельзя, поэтому списание недоступно, пока план обмена не исправлен.':canDeduct?(state.exchanges.length?'Баланс учитывает '+state.exchanges.length+' запланированных обменов. При списании потребуется отдельно подтвердить, что они уже выполнены в игре.':'Вы можете списать материалы из запасов или только обновить уровень.'):'На виртуальном балансе недостаточно материалов, поэтому доступно только обновление уровня без списания.')+remainingInfo;
  $('doneDeduct').disabled=!canDeduct;
  $('doneDialog').showModal();

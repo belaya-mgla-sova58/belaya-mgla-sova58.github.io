@@ -168,42 +168,42 @@ html body.is-fire-furnace-calc-route #appMain details.calc-refining-v1,html body
 </div><div class="route-page active" data-route="fire-furnace-calculator"><nav aria-label="Хлебные крошки" class="breadcrumbs-v409"><a href="index.html">Главная</a><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><span aria-current="page">Огненная Топка • Этапы 1–10</span></nav><section class="page-heading-v424 frost-header-v431"><h1>Огненная Топка • Этапы 1–10</h1><p>Выберите текущий уровень и цель. Результат появится сразу, без заполнения дополнительных полей.</p></section>
 <div class="guide-page-v69 furnace-calc-v379 fire-calc-v380">
 <section class="calc-select-v378">
-<label><span>🔥 Моя Огненная Топка сейчас</span><select id="fireFrom"></select></label>
+<label><span> Моя Огненная Топка сейчас</span><select id="fireFrom"></select></label>
 <div aria-hidden="true" class="calc-arrow-v378">→</div>
-<label><span>🎯 Хочу</span><select id="fireTo"></select></label>
+<label><span> Хочу</span><select id="fireTo"></select></label>
 </section>
-<details class="simple-furnace-details"><summary>⚙️ Уточнить уровни зданий (необязательно)</summary><section class="calc-buildings-v379 fire-buildings-v380">
-<h2>🏘️ Где сейчас обязательные здания</h2>
+<details class="simple-furnace-details"><summary> Уточнить уровни зданий (необязательно)</summary><section class="calc-buildings-v379 fire-buildings-v380">
+<h2> Где сейчас обязательные здания</h2>
 <p>Для точного результата проверьте реальные уровни зданий. Без этого используется оценка по обязательным требованиям текущего уровня топки. Уже завершённые улучшения не должны учитываться повторно.</p>
 <div class="calc-building-grid-v379">
-<label><span>🏛️ Посольство</span><select id="fireEmbassy"></select></label>
-<label><span>🔬 Научный центр</span><select id="fireResearch"></select></label>
-<label><span>🛡️ Лагерь пехоты</span><select id="fireInfantry"></select></label>
-<label><span>🏹 Лагерь стрелков</span><select id="fireMarksman"></select></label>
-<label><span>⚔️ Лагерь копейщиков</span><select id="fireLancer"></select></label>
+<label><span> Посольство</span><select id="fireEmbassy"></select></label>
+<label><span> Научный центр</span><select id="fireResearch"></select></label>
+<label><span> Лагерь пехоты</span><select id="fireInfantry"></select></label>
+<label><span> Лагерь стрелков</span><select id="fireMarksman"></select></label>
+<label><span> Лагерь копейщиков</span><select id="fireLancer"></select></label>
 </div>
 </section></details>
-<div class="calc-note-v378">💡 <b>Простой расчёт:</b> по умолчанию учитываются только обязательные улучшения от выбранной топки до цели. Это ориентировочная сумма: если здания уже улучшены выше минимума, затраты будут меньше. Точный результат можно получить в настройке уровней зданий.</div>
+<div class="calc-note-v378"><b>Простой расчёт:</b> по умолчанию учитываются только обязательные улучшения от выбранной топки до цели. Это ориентировочная сумма: если здания уже улучшены выше минимума, затраты будут меньше. Точный результат можно получить в настройке уровней зданий.</div>
 <section class="calc-total-v378">
-<h2>📦 Всего потребуется</h2>
+<h2> Всего потребуется</h2>
 <div class="calc-res-grid-v378 fire-total-v380">
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_meat"></span><b>Мясо</b><strong id="fMeat">0</strong></div>
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_wood"></span><b>Древесина</b><strong id="fWood">0</strong></div>
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_coal"></span><b>Уголь</b><strong id="fCoal">0</strong></div>
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_iron"></span><b>Железо</b><strong id="fIron">0</strong></div>
-<div class="fire-crystal-total-v380"><span aria-hidden="true" class="catalog-game-icon ci-fire_crystal"></span><b>Огненные кристаллы</b><strong id="fCrystal">0</strong></div><div class="fire-crystal-total-v380"><span aria-hidden="true">💠</span><b>Очищенные кристаллы огня</b><strong id="fRefined">0</strong></div>
+<div class="fire-crystal-total-v380"><span aria-hidden="true" class="catalog-game-icon ci-fire_crystal"></span><b>Огненные кристаллы</b><strong id="fCrystal">0</strong></div><div class="fire-crystal-total-v380"><span aria-hidden="true"></span><b>Очищенные кристаллы огня</b><strong id="fRefined">0</strong></div>
 </div>
 </section>
 
 <section class="fire-per-building-v1 bm-route-budget-v1"><h2>Запасы и остаток для общего маршрута</h2><p>Запасы вводятся ниже, в блоке отдельных зданий. Этот итог не складывается с отдельным расчётом.</p><div id="bmRouteBudget"></div></section>
 <section class="calc-total-v378 fire-per-building-v1" id="firePerBuilding"><h2>Расчёт по каждому зданию</h2><p>Отдельно выбирайте текущий и желаемый уровень. Стоимость одного здания не включает обязательные улучшения других зданий. Общий маршрут топки выше остаётся отдельным расчётом.</p><div class="fire-building-cards" id="fireBuildingCards"></div><div class="fire-building-sum bm-stock-v1"><h3>Ваши запасы</h3><p>Введите количество в единицах, например 1000000 = 1 млн. Запасы вычитаются из общего итога, а не из каждого здания отдельно.</p><div class="bm-stock-grid"><label>Мясо<input id="bmBuildingStock0" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Древесина<input id="bmBuildingStock1" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Уголь<input id="bmBuildingStock2" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Железо<input id="bmBuildingStock3" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Огненные кристаллы<input id="bmBuildingStock4" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Очищенные кристаллы<input id="refineOwned" type="number" inputmode="numeric" min="0" step="1" max="1000000" value="0"/></label></div></div><div class="fire-building-sum" id="fireBuildingSum" aria-live="polite"></div><p class="fire-building-foot">Военная академия рассчитывается с ОТ-1 до ОТ-10 (стоимость первоначального открытия не включена), Научный центр — с 29 до 30. Медпункт и Командный центр: <a href="https://whiteoutdata.com/buildings/infirmary/" target="_blank" rel="noopener">таблица Медпункта</a>, <a href="https://whiteoutdata.com/buildings/command-center/" target="_blank" rel="noopener">таблица Командного центра</a>; <a href="https://wiki.wosforge.org/wiki/War_Academy" target="_blank" rel="noopener">таблица Академии</a>. Справочные данные международной версии, возможны отличия в RU. Время и требования других зданий не учтены.</p></section>
 <details class="calc-refining-v1">
-<summary>💠 Сколько Огненных кристаллов уйдёт на очистку?</summary>
+<summary> Сколько Огненных кристаллов уйдёт на очистку?</summary>
 <div class="calc-refining-inner-v1">
 <p>Если для построек нужны Очищенные кристаллы, их можно получать суперочисткой в Лаборатории кристаллов. <b>Результат случайный</b>, поэтому ниже показан ориентир по среднему результату и наихудшему варианту, а не гарантированная фиксированная цена.</p>
 <div class="calc-refining-controls-v1">
 <label>Что рассчитываем<select id="refineBasis"><option value="buildings">Выбранные здания</option><option value="route">Общий маршрут Топки</option></select></label>
-<label>📅 Стратегия обмена за неделю<select id="refineStrategy">
+<label> Стратегия обмена за неделю<select id="refineStrategy">
 <option value="1">7 обменов за неделю</option>
 <option value="14">20 обменов за неделю</option>
 <option value="20" selected>26 обменов за неделю</option>
@@ -224,8 +224,8 @@ html body.is-fire-furnace-calc-route #appMain details.calc-refining-v1,html body
 <p class="calc-refining-fine-v1">Бонусы и будущие игровые награды не учитываются. Суперочистка доступна только после открытия соответствующей системы в государстве. Источники: <a href="https://www.whiteoutsurvival.wiki/refinement-in-crystal-laboratory/" target="_blank" rel="noopener noreferrer">таблица суперочистки</a>, <a href="https://www.reddit.com/r/whiteoutsurvival/comments/1rr2w50/please_explain_cost_strategy_refining_fire_crystal/" target="_blank" rel="noopener noreferrer">опыт игроков</a>.</p>
 </div>
 </details>
-<details class="simple-furnace-route"><summary>🏗️ Посмотреть порядок улучшений</summary><section class="calc-route-v378">
-<div class="calc-route-head-v378"><h2>🏗️ Что улучшать по порядку</h2><span id="fireStepCount"></span></div>
+<details class="simple-furnace-route"><summary> Посмотреть порядок улучшений</summary><section class="calc-route-v378">
+<div class="calc-route-head-v378"><h2> Что улучшать по порядку</h2><span id="fireStepCount"></span></div>
 <div class="calc-steps-v378" id="fireSteps"></div>
 </section></details>
 <div class="calc-source-v378">Данные FC1–FC10 повторно проверены по WhiteoutData и WoS Atlas (таблица от 30.10.2026). Учтены пять шагов каждого этапа и обязательные здания. Очищенные кристаллы требуются начиная с перехода FC5 → FC6. Затраты на их получение обменом, время строительства, скидки и необязательные здания не входят в расчёт. Обычные ресурсы показаны по справочным таблицам: в разных источниках встречаются расхождения, особенно по Посольству. Перед крупным улучшением сверяйте стоимость со стоимостью в русской версии игры.</div>
@@ -261,7 +261,6 @@ const extraLadders={'Медпункт':[infirmary,lateInfirmary],'Командн
  // Furnace stage prerequisites: level needed before beginning each stage.
  const prereq={1:[['Посольство',0],['Научный центр',0]],2:[['Посольство',5],['Лагерь копейщиков',5]],3:[['Посольство',10],['Лагерь пехоты',10]],4:[['Посольство',15],['Лагерь стрелков',15]],5:[['Посольство',20],['Лагерь копейщиков',20]],6:[['Посольство',25],['Лагерь пехоты',25]],7:[['Посольство',30],['Лагерь стрелков',30]],8:[['Посольство',35],['Лагерь копейщиков',35]],9:[['Посольство',40],['Лагерь пехоты',40]],10:[['Посольство',45],['Лагерь стрелков',45]]};
  const ids={'Посольство':'fireEmbassy','Научный центр':'fireResearch','Лагерь пехоты':'fireInfantry','Лагерь стрелков':'fireMarksman','Лагерь копейщиков':'fireLancer'};
- const icon={'Посольство':'🏛️','Научный центр':'🔬','Лагерь пехоты':'🛡️','Лагерь стрелков':'🏹','Лагерь копейщиков':'⚔️','Огненная Топка':'🔥'};
  const table={'Посольство':embassy,'Лагерь пехоты':camp,'Лагерь стрелков':camp,'Лагерь копейщиков':camp};
  const base30={'Посольство':R(60,60,12,3,0),'Научный центр':R(120,120,24,6,0)};
  const costFor=(name,n)=>{if(name==='Посольство' && n===1)return R(13,13,2.7,.679,33);const tier=Math.ceil(n/5);if(extraLadders[name])return tier<=5?extraLadders[name][0][tier-1]:extraLadders[name][1][tier-6][(n-1)%5];if(tier<=5)return name==='Огненная Топка'?furnace[tier-1]:table[name][tier-1];return (name==='Огненная Топка'?lateFurnace:name==='Посольство'?lateEmbassy:lateCamp)[tier-6][(n-1)%5];};
@@ -333,7 +332,7 @@ function updateRefining(buildFC,buildRFC){
 }
 refineOwned.addEventListener('input',()=>updateRefining(refineBuildFC,refineBuildRFC));
 refineStrategy.addEventListener('change',()=>updateRefining(refineBuildFC,refineBuildRFC));
- const resHtml=r=>`<span><i class="catalog-game-icon ci-resource_meat" aria-hidden="true"></i>${fmt(r[0])}</span><span><i class="catalog-game-icon ci-resource_wood" aria-hidden="true"></i>${fmt(r[1])}</span><span><i class="catalog-game-icon ci-resource_coal" aria-hidden="true"></i>${fmt(r[2])}</span><span><i class="catalog-game-icon ci-resource_iron" aria-hidden="true"></i>${fmt(r[3])}</span><span class="fire-inline-v380"><i class="catalog-game-icon ci-fire_crystal" aria-hidden="true"></i>${Math.round(r[4]).toLocaleString('ru-RU')}</span>`+(r[5]>0?'<span class="fire-inline-v380">💠 '+Math.round(r[5]).toLocaleString('ru-RU')+'</span>':'');
+ const resHtml=r=>`<span><i class="catalog-game-icon ci-resource_meat" aria-hidden="true"></i>${fmt(r[0])}</span><span><i class="catalog-game-icon ci-resource_wood" aria-hidden="true"></i>${fmt(r[1])}</span><span><i class="catalog-game-icon ci-resource_coal" aria-hidden="true"></i>${fmt(r[2])}</span><span><i class="catalog-game-icon ci-resource_iron" aria-hidden="true"></i>${fmt(r[3])}</span><span class="fire-inline-v380"><i class="catalog-game-icon ci-fire_crystal" aria-hidden="true"></i>${Math.round(r[4]).toLocaleString('ru-RU')}</span>`+(r[5]>0?'<span class="fire-inline-v380">Очищенные кристаллы огня: '+Math.round(r[5]).toLocaleString('ru-RU')+'</span>':'');
  function rangeCost(name,start,target){let out=R(0,0,0,0,0);for(let n=Math.max(1,start+1);n<=target;n++)out=add(out,costFor(name,n));return out;}
  function supportCost(name,start,target){let out=R(0,0,0,0,0);if(start<0 && target>=0){out=add(out,base30[name]||R(0,0,0,0,0));start=0;}if(target>0)out=add(out,rangeCost(name,start,target));return out;}
  function calc(){let cur=+from.value,target=+to.value;if(cur>=50){target=50;to.value='50';}else if(target<=cur){target=Math.min(50,(Math.floor(cur/5)+1)*5);to.value=String(target);} [...to.options].forEach(o=>o.disabled=cur>=50?(+o.value!==50):(+o.value<=cur));
@@ -344,7 +343,7 @@ refineStrategy.addEventListener('change',()=>updateRefining(refineBuildFC,refine
    const cost=costFor('Огненная Топка',next);out.push({name:'Огненная Топка',from:furnacePos,to:next,cost,kind:'furnace'});total=add(total,cost);furnacePos=next;
   }
   document.getElementById('fMeat').textContent=fmt(total[0]);document.getElementById('fWood').textContent=fmt(total[1]);document.getElementById('fCoal').textContent=fmt(total[2]);document.getElementById('fIron').textContent=fmt(total[3]);document.getElementById('fCrystal').textContent=Math.round(total[4]).toLocaleString('ru-RU');document.getElementById('fRefined').textContent=Math.round(total[5]).toLocaleString('ru-RU');document.getElementById('fireStepCount').textContent=cur>=50?'FC10 достигнут':out.length+' шагов';routeBudget=total;refreshBudgets();
-  stepsEl.innerHTML=cur>=50?'<div class="calc-note-v378">🔥 Максимальный этап FC10 уже достигнут. Выберите более ранний уровень для нового расчёта.</div>':out.map((x,i)=>`<article class="calc-step-v378 ${x.kind==='furnace'?'is-furnace':''}"><div class="calc-step-num-v378">${i+1}</div><div class="calc-step-body-v378"><div class="calc-step-title-v378"><span>${icon[x.name]}</span><b>${x.name}</b><strong>${label(x.from)} → ${label(x.to)}</strong></div><div class="calc-step-res-v378 fire-step-res-v380">${resHtml(x.cost)}</div>${x.kind==='furnace'&&x.to%5===0?'<div class="calc-ready-v378">Этап завершён ✓</div>':''}</div></article>`).join('');
+  stepsEl.innerHTML=cur>=50?'<div class="calc-note-v378">Максимальный этап FC10 уже достигнут. Выберите более ранний уровень для нового расчёта.</div>':out.map((x,i)=>`<article class="calc-step-v378 ${x.kind==='furnace'?'is-furnace':''}"><div class="calc-step-num-v378">${i+1}</div><div class="calc-step-body-v378"><div class="calc-step-title-v378"><b>${x.name}</b><strong>${label(x.from)} → ${label(x.to)}</strong></div><div class="calc-step-res-v378 fire-step-res-v380">${resHtml(x.cost)}</div>${x.kind==='furnace'&&x.to%5===0?'<div class="calc-ready-v378">Этап завершён ✓</div>':''}</div></article>`).join('');
  }
  // Remember the player's own building levels and refining preferences on this device.
  const savedKey='sova58-fire-furnace-progress-v1';

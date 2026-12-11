@@ -683,7 +683,7 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 <nav aria-label="Хлебные крошки" class="breadcrumbs-v409"><a href="index.html">Главная</a><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><a href="calculators.html">Калькуляторы</a><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><span aria-current="page">Эссенция и Мифрил</span></nav>
 <div class="ec-shell" id="ecApp">
 <header class="ec-hero">
-<span class="ec-kicker">🦉 Простой калькулятор</span>
+<span class="ec-kicker"> Простой калькулятор</span>
 <h1>Эссенция и Мифрил</h1>
 <p>Выбери уровни, введи запас материалов и узнай, сколько нужно.</p>
 </header>
@@ -693,58 +693,58 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 <p class="ec-simple-hint">Выбери текущий уровень и цель. Если красное снаряжение пока не планируешь, оставь «Не планирую».</p>
 <div id="ecItems"></div>
 <details class="ec-fold" id="ecMoreItems">
-<summary>➕ Добавить предмет или сбросить</summary>
+<summary> Добавить предмет или сбросить</summary>
 <div class="ec-panel-actions" style="margin:12px 15px">
 <button class="ec-primary" type="button" id="ecAdd">+ Ещё предмет</button>
 <button class="ec-secondary" type="button" id="ecReset">Сбросить всё</button>
 </div>
 <p class="ec-subtle-note">Можно посчитать несколько предметов с разными уровнями.</p>
 </details>
-<details class="ec-fold"><summary>ℹ️ Что требуется для красного снаряжения?</summary>
+<details class="ec-fold"><summary> Что требуется для красного снаряжения?</summary>
 <div class="ec-note">Перед переходом в красное нужны золотое усиление +100 и Ковка 10. Для укреплений красного +20...+100 требуется Ковка 11–15. Опыт обычного усиления рассчитывается отдельно.</div></details>
 </section><section class="ec-panel" aria-labelledby="ecInventoryTitle">
 <div class="ec-panel-head"><h2 id="ecInventoryTitle">2. Что уже есть?</h2></div>
 <div class="ec-stock-grid">
-<label><span class="ec-field-title">💎 Камни эссенции</span><input type="number" inputmode="numeric" min="0" step="1" max="999999999" id="ecStockEssence" value="0"/></label>
-<label><span class="ec-field-title">🟣 Мифрил</span><input type="number" inputmode="numeric" min="0" step="1" max="999999999" id="ecStockMithril" value="0"/></label>
-<label><span class="ec-field-title">🟨 Мифическое снаряжение</span><input type="number" inputmode="numeric" min="0" step="1" max="999999999" id="ecStockMythic" value="0"/></label>
+<label><span class="ec-field-title"> Камни эссенции</span><input type="number" inputmode="numeric" min="0" step="1" max="999999999" id="ecStockEssence" value="0"/></label>
+<label><span class="ec-field-title"> Мифрил</span><input type="number" inputmode="numeric" min="0" step="1" max="999999999" id="ecStockMithril" value="0"/></label>
+<label><span class="ec-field-title"> Мифическое снаряжение</span><input type="number" inputmode="numeric" min="0" step="1" max="999999999" id="ecStockMythic" value="0"/></label>
 </div>
 </section>
 <section class="ec-panel ec-summary" aria-labelledby="ecResultTitle">
 <div class="ec-panel-head"><h2 id="ecResultTitle">3. Результат</h2><button class="ec-secondary" id="ecCopy" type="button">⧉ Скопировать расчёт</button></div>
 <div class="ec-result-grid" aria-live="polite">
-<div class="ec-result"><b>💎 Камни эссенции</b><strong id="ecNeedEssence">0</strong><small id="ecLeftEssence">Из запаса: 0</small></div>
-<div class="ec-result"><b>🟣 Мифрил</b><strong id="ecNeedMithril">0</strong><small id="ecLeftMithril">Из запаса: 0</small></div>
-<div class="ec-result"><b>🟨 Мифическое снаряжение</b><strong id="ecNeedMythic">0</strong><small id="ecLeftMythic">Из запаса: 0</small></div>
+<div class="ec-result"><b> Камни эссенции</b><strong id="ecNeedEssence">0</strong><small id="ecLeftEssence">Из запаса: 0</small></div>
+<div class="ec-result"><b> Мифрил</b><strong id="ecNeedMithril">0</strong><small id="ecLeftMithril">Из запаса: 0</small></div>
+<div class="ec-result"><b> Мифическое снаряжение</b><strong id="ecNeedMythic">0</strong><small id="ecLeftMythic">Из запаса: 0</small></div>
 </div>
 <p class="ec-status" role="status" aria-live="polite" id="ecStatus"></p>
 </section>
 
 <details class="ec-fold ec-panel-disclosure" id="ecMoreResults">
-<summary>🔍 Подробнее по каждому предмету</summary><section class="ec-panel" aria-labelledby="ecBreakdownTitle">
-<div class="ec-panel-head"><h2 id="ecBreakdownTitle">📝 По каждому предмету</h2></div>
+<summary> Подробнее по каждому предмету</summary><section class="ec-panel" aria-labelledby="ecBreakdownTitle">
+<div class="ec-panel-head"><h2 id="ecBreakdownTitle"> По каждому предмету</h2></div>
 <div id="ecBreakdown"></div>
 </section>
 
 </details>
 <details class="ec-fold ec-panel-disclosure" id="ecMithrilAdvanced">
-<summary>⚙️ Настройка первого укрепления +20</summary><section class="ec-panel" aria-labelledby="ecProfileTitle">
+<summary> Настройка первого укрепления +20</summary><section class="ec-panel" aria-labelledby="ecProfileTitle">
 <h2 id="ecProfileTitle">Настройка первого укрепления</h2>
 <p>Большинство проверенных таблиц указывает 3 мифических предмета для красного +20, но в одной базе встречается 5. Выбери число, которое показывает RU-версия твоей игры. Итог автоматически пересчитается.</p>
-<div class="ec-stock-grid"><label><span class="ec-field-title">🟨 На первое укрепление +20</span><select id="ecFirstGateMythic" aria-label="Стоимость первого укрепления в мифических предметах"><option value="3">3 мифических (основной вариант)</option><option value="5">5 мифических (альтернативный)</option></select></label></div>
+<div class="ec-stock-grid"><label><span class="ec-field-title"> На первое укрепление +20</span><select id="ecFirstGateMythic" aria-label="Стоимость первого укрепления в мифических предметах"><option value="3">3 мифических (основной вариант)</option><option value="5">5 мифических (альтернативный)</option></select></label></div>
 <div class="ec-note">Официальная справка подтверждает пять этапов укрепления, но не приводит таблицу точной стоимости каждого. <a href="https://centurygames.helpshift.com/hc/ru/64-whiteout-survival/faq/6721-what-is-gear-empowerment/" target="_blank" rel="noopener noreferrer">Проверить описание разработчика</a>.</div>
 </section>
 </details>
 <details class="ec-fold ec-panel-disclosure" id="ecExperienceAdvanced">
-<summary>⚡ Посчитать опыт усиления снаряжения</summary><section class="ec-panel" id="ecXpSection" aria-labelledby="ecXpTitle">
-<div class="ec-panel-head"><h2 id="ecXpTitle">⚡ Опыт усиления снаряжения</h2><button type="button" id="ecXpCopy" class="ec-secondary">⧉ Скопировать опыт</button></div>
+<summary> Посчитать опыт усиления снаряжения</summary><section class="ec-panel" id="ecXpSection" aria-labelledby="ecXpTitle">
+<div class="ec-panel-head"><h2 id="ecXpTitle"> Опыт усиления снаряжения</h2><button type="button" id="ecXpCopy" class="ec-secondary">⧉ Скопировать опыт</button></div>
 <p>Точный расчёт по двум опубликованным таблицам: обычное усиление <b>золотого предмета 0–100</b> и отдельное усиление <b>красного предмета 1–100</b>. Здесь считаются только очки опыта, без Камней эссенции, Мифрила и прочих материалов. Выбери реальные уровни и свой запас.</p>
 <div class="ec-xp-fields">
 <label>Сколько предметов с одинаковым планом?<select id="ecXpQuantity"></select></label>
 <label>Отдельный запас опыта (в очках)<input id="ecXpStock" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0"/></label>
 </div>
 <details class="ec-info-details" id="ecXpFeed">
-<summary>🎒 Посчитать опыт из предметов моего инвентаря</summary>
+<summary> Посчитать опыт из предметов моего инвентаря</summary>
 <p>Введи <b>количество предметов</b>, а не очков. Расчёт автоматически переведёт их в опыт и добавит к отдельному запасу выше.</p>
 <div class="ec-xp-fields">
 <label>Серое снаряжение (10 опыта)<input id="ecXpFeedCommon" type="number" inputmode="numeric" min="0" max="9999999" step="1" value="0"/></label>
@@ -756,12 +756,12 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 </div>
 <p class="ec-xp-message">Вещи остаются в инвентаре до момента использования. Калькулятор показывает их потенциальную стоимость, а не расходует их. <b>Опыт из предметов: <output id="ecXpFeedTotal">0</output>.</b></p>
 </details>
-<h3>🟡 Золотое снаряжение</h3>
+<h3> Золотое снаряжение</h3>
 <div class="ec-xp-fields">
 <label>Текущий уровень<select id="ecXpGoldFrom"></select></label>
 <label>Нужный уровень<select id="ecXpGoldTo"></select></label>
 </div>
-<h3>🔴 Красное снаряжение</h3>
+<h3> Красное снаряжение</h3>
 <div class="ec-xp-fields">
 <label>Считать усиление красного?<select id="ecXpRedEnabled"><option value="1">Да</option><option value="0">Нет</option></select></label>
 <label>Текущий уровень<select id="ecXpRedFrom"></select></label>
@@ -769,17 +769,17 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 </div>
 <p class="ec-xp-message">Первый уровень красного снаряжения выдаётся при повышении золотого. В таблице опыта расчёт начинается с уровня <b>1</b>. Переходы на +20, +40, +60, +80, +100 оплачиваются Мифрилом и мифическим снаряжением в основном блоке выше, поэтому здесь они добавляют <b>0 опыта</b>.</p>
 <div class="ec-xp-total-grid" aria-live="polite">
-<div class="ec-xp-value"><span>🟡 Опыт золотого</span><strong id="ecXpGoldNeed">0</strong></div>
-<div class="ec-xp-value"><span>🔴 Опыт красного</span><strong id="ecXpRedNeed">0</strong></div>
-<div class="ec-xp-value"><span>⚡ Всего опыта</span><strong id="ecXpTotalNeed">0</strong></div>
+<div class="ec-xp-value"><span> Опыт золотого</span><strong id="ecXpGoldNeed">0</strong></div>
+<div class="ec-xp-value"><span> Опыт красного</span><strong id="ecXpRedNeed">0</strong></div>
+<div class="ec-xp-value"><span> Всего опыта</span><strong id="ecXpTotalNeed">0</strong></div>
 </div>
 <div class="ec-xp-total-grid" aria-live="polite">
-<div class="ec-xp-value"><span>📦 Есть опыта</span><strong id="ecXpHave">0</strong></div>
-<div class="ec-xp-value"><span>📉 Не хватает</span><strong class="ec-xp-missing" id="ecXpMissing">0</strong></div>
-<div class="ec-xp-value"><span>📈 Останется после улучшения</span><strong id="ecXpSurplus">0</strong></div>
+<div class="ec-xp-value"><span> Есть опыта</span><strong id="ecXpHave">0</strong></div>
+<div class="ec-xp-value"><span> Не хватает</span><strong class="ec-xp-missing" id="ecXpMissing">0</strong></div>
+<div class="ec-xp-value"><span> Останется после улучшения</span><strong id="ecXpSurplus">0</strong></div>
 </div>
 <div class="ec-panel-actions"><button type="button" class="ec-secondary" id="ecXpReset">Сбросить расчёт опыта</button><span class="ec-status" role="status" aria-live="polite" id="ecXpStatus"></span></div>
-<details class="ec-info-details"><summary>📋 Как считается опыт и что можно использовать</summary>
+<details class="ec-info-details"><summary> Как считается опыт и что можно использовать</summary>
 <p>Золотое 0→100: <b>73 320 опыта</b>. Красное 1→100: <b>502 000 опыта</b>. Полный путь по обеим шкалам: <b>575 320 опыта</b> на один предмет (плюс отдельные материалы Ковки, повышения и укрепления).</p>
 <p>Для усиления можно использовать предметы опыта по 10 или 100 единиц, а также ненужное снаряжение: серое даёт 10, зелёное 30, синее 60, фиолетовое 150 опыта. При обычной перековке доступного золотого снаряжения возвращается 100% потраченного опыта; перековка мастерства возвращает только 50% Камней эссенции. <b>Важно:</b> по свидетельствам игроков, после повышения предмета до красного обычная перековка его опыта недоступна. Поэтому до повышения в красное проверь, правильно ли распределён опыт.</p>
 <p class="ec-source">Таблицы: <a href="https://whiteoutdata.com/data/hero-gear-xp-chart/" target="_blank" rel="noopener noreferrer">обычное усиление 1–100</a> · <a href="https://wos.h5joy-games.com/gears/hero-gears/" target="_blank" rel="noopener noreferrer">красное усиление 1–100</a> · <a href="https://www.bluestacks.com/blog/updates/white-out-survival/wos-ramadan-update-en.html" target="_blank" rel="noopener noreferrer">изменения перековки</a>.</p>
@@ -788,7 +788,7 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 </section>
 </details>
 <details class="ec-fold ec-panel-disclosure ec-knowledge" id="ecKnowledgeFold">
-<summary>📚 Гайды, RU-магазины и таблицы</summary><div class="ec-knowledge-content"><section class="ec-panel" id="ecRuShopScreenshotsV5" aria-labelledby="ecRuShopTitle">
+<summary> Гайды, RU-магазины и таблицы</summary><div class="ec-knowledge-content"><section class="ec-panel" id="ecRuShopScreenshotsV5" aria-labelledby="ecRuShopTitle">
 <h2 id="ecRuShopTitle">Где взять Камни эссенции</h2>
 
 <div class="ec-note"><b>Где найти Камни эссенции:</b> <b>Охота на медведя</b>, <b>Тайный магазин</b> и <b>Магазин литейной</b>. Другие магазины по этим кадрам не подтверждаются.</div>
@@ -798,24 +798,24 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 <tr><td>Укрепление снаряжения</td><td>1 фиолетовый материал укрепления и сопутствующие награды; ограничение 1 покупка за неделю. Название материала без карточки предмета ещё не подтверждено</td><td>449 ₽</td></tr>
 <tr><td>Карта снаряжения на неделю</td><td>7 сундуков сразу; в ежедневных наградах изображён 1 Камень эссенции и другие предметы; срок действия 7 дней</td><td>449 ₽</td></tr>
 </tbody></table></div>
-<p class="ec-source"><b>Внимание:</b> это платные и временные предложения, а не постоянные цены отдельных предметов. Надпись <b>💎 2 500</b> в карточках не является подтверждением альтернативной цены в алмазах: кнопка покупки показывает рубли. Наличие и комплектация предложений могут измениться.</p>
+<p class="ec-source"><b>Внимание:</b> это платные и временные предложения, а не постоянные цены отдельных предметов. Надпись <b>значок алмазов и число 2 500</b> в карточках не является подтверждением альтернативной цены в алмазах: кнопка покупки показывает рубли. Наличие и комплектация предложений могут измениться.</p>
 <p class="ec-source">Для проверки Мифрила: открой описание фиолетового предмета в карточке «Укрепление снаряжения» и его список «Источник». Это поможет подтвердить название и бесплатные способы получения без догадок.</p>
 </section>
 <section class="ec-panel" id="ecRuVerificationV3" aria-labelledby="ecRuVerifyTitle">
-<h2 id="ecRuVerifyTitle">🔎 Проверка для RU-версии</h2>
+<h2 id="ecRuVerifyTitle"> Проверка для RU-версии</h2>
 <p><b>Подтверждено описанием обновления российского приложения:</b> начиная с 4-го уровня мастерства улучшение разбивается на подэтапы. <b>Общая стоимость Ковки при этом не меняется</b>. В калькуляторе промежуточные шаги вычитают уже вложенные Камни эссенции, но не увеличивают итог на весь уровень. <a href="https://apps.apple.com/ru/app/%D0%B1%D0%B5%D0%BB%D0%B0%D1%8F-%D0%BC%D0%B3%D0%BB%D0%B0-%D0%B2%D1%8B%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/id6748215412" target="_blank" rel="noopener noreferrer">История обновлений российского приложения</a>.</p>
 <p><b>Подтверждено несколькими справочниками, но не отдельным скриншотом из 58-го:</b> для Ковки 11–20 стандартные полные цены 110, 120, 130, 140, 150, 160, 170, 180, 190 и 200 Камней; мифических предметов соответственно 1–10. Эти данные одинаковы у <a href="https://whiteoutdata.com/others/mastery-forging/" target="_blank" rel="noopener noreferrer">WhiteoutData</a>, <a href="https://papazot.com/hero-gear" target="_blank" rel="noopener noreferrer">PapaZot</a> и <a href="https://mobi.gg/en/tips/whiteout-survival-hero-gear-guide/" target="_blank" rel="noopener noreferrer">Mobi.gg</a>.</p>
 <p><b>Первое укрепление красного +20:</b> опубликованные русскоязычные гайды и большинство справочников указывают <b>10 Мифрила + 3 мифических предмета</b>. <a href="https://whiteoutdata.com/items/mithril/" target="_blank" rel="noopener noreferrer">Одна старая таблица от 15 июня 2024 года</a> указывает 5 предметов. Поэтому в расчёте основной вариант 3, а альтернативный 5 оставлен для сравнения. <b>Точной стоимости для государственного RU-58 без снимка игрового окна подтвердить пока нельзя.</b></p>
 <div class="ec-note"><b>Статус проверки:</b> появление подэтапов и неизменность полной стоимости подтверждены в RU. Поэтапное списание мифических предметов теперь взято из подробной таблицы сообщества и совпадает с полными расходами, но скриншот из RU-58 всё ещё не найден. Первое красное +20 по большинству источников требует 3 мифических предмета; альтернативные 5 можно выбрать выше.</div>
 </section>
 <section class="ec-panel" id="ecReforgeWarningV4" aria-labelledby="ecReforgeTitle">
-<h2 id="ecReforgeTitle">⚠️ Перед превращением золотого предмета в красный</h2>
+<h2 id="ecReforgeTitle"> Перед превращением золотого предмета в красный</h2>
 <p>Судя по нескольким независимым рассказам игроков, <b>после перехода в красное снаряжение обычная перековка с возвратом опыта недоступна</b>. Это практическое наблюдение игроков, не отдельный ответ разработчика. Если хочешь перенести опыт усиления между предметами, проверь возможность перековки <b>до повышения в красное</b>. <a href="https://www.reddit.com/r/whiteoutsurvival/comments/1tfsdyz/niche_question_when_upgrading_legendary_to_mythic/" target="_blank" rel="noopener noreferrer">Обсуждение с опытом игроков</a> · <a href="https://www.reddit.com/r/whiteoutsurvival/comments/1k7i32l/" target="_blank" rel="noopener noreferrer">Ещё одно подтверждение</a>.</p>
 <p><b>Первый рубеж +20:</b> в подробном гайде игрока и русскоязычной статье совпадают <b>Ковка 11 (110 Камней эссенции и 1 мифический предмет)</b> и отдельное укрепление <b>10 Мифрила и 3 мифических предмета</b>. Эти затраты складываются, но нельзя приписывать все четыре предмета только Мифрилу. <a href="https://www.reddit.com/r/whiteoutsurvival/comments/1fhpyqu/" target="_blank" rel="noopener noreferrer">Рассказ игрока</a> · <a href="https://app-time.ru/article/gayd-pro-snaryazhenie-geroev-i-kamni-essencii-v-whiteout-survival" target="_blank" rel="noopener noreferrer">Русскоязычный гайд</a>.</p>
 <div class="ec-note">В открытой <a href="https://github.com/chiefpansancolt/whiteout-survival-data/blob/main/src/modules/hero-gear-mastery-forging/README.md" target="_blank" rel="noopener noreferrer">таблице из 84 этапов</a> перечислены расходы на каждом шаге, включая частичную Ковку 11–20. Пример 11 → 12: один мифический предмет на 11.3 и один на 12.0. В калькуляторе теперь используется именно поэтапная схема. Она согласуется с полными ценами 110–200 камней и 1–10 мифических предметов, но ещё не подтверждена экраном из RU-58.</div>
 </section>
 <section class="ec-panel" id="ecResearchNotes" aria-labelledby="ecResearchTitle">
-<h2 id="ecResearchTitle">🦉 Что важно знать перед улучшением</h2>
+<h2 id="ecResearchTitle"> Что важно знать перед улучшением</h2>
 <p><b>Ковка и красное снаряжение:</b> Ковка доступна на мифическом снаряжении от уровня усиления +20 при Топке 20. Для превращения предмета в красный нужны уровень усиления +100, Ковка 10 и ещё 2 мифических предмета. Открытие красного снаряжения также зависит от возраста государства.</p>
 <div class="ec-chips"><span class="ec-chip">Ковка 0 → 10: 550 камней</span><span class="ec-chip">Ковка 0 → 15: 1 200 камней и 15 мифических</span><span class="ec-chip">Красное +0 → +100: 150 Мифрила</span></div>
 <p><b>Полный путь одного предмета с Ковки 0 до красного +100:</b> 1 200 Камней эссенции, 150 Мифрила и <b>50 либо 52 дополнительных мифических предмета</b>, в зависимости от расхода на первое укрепление. Для этого дополнительно нужны материалы обычного усиления сначала до +100 на золотом предмете, а затем внутри красных этапов. Эти обычные материалы калькулятор пока не считает.</p>
@@ -826,24 +826,24 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 <p class="ec-source">Подробности: <a href="https://centurygames.helpshift.com/hc/en/64-whiteout-survival/faq/6720-how-to-unlock-gear-ascension/" target="_blank" rel="noopener noreferrer">условия открытия, справка разработчика</a> · <a href="https://centurygames.helpshift.com/hc/en/64-whiteout-survival/faq/6721-what-is-gear-empowerment/" target="_blank" rel="noopener noreferrer">пять усилений, справка разработчика</a> · <a href="https://whiteoutdata.com/items/essence-stones/" target="_blank" rel="noopener noreferrer">расходы Камней эссенции</a> · <a href="https://www.whiteoutsurvival.wiki/items/mithril/" target="_blank" rel="noopener noreferrer">таблица Мифрила</a>.</p>
 <p><b>Уточнение от разработчика:</b> перекованное мифическое снаряжение разрешено использовать как материал для повышения и укрепления. <a href="https://centurygames.helpshift.com/hc/ru/64-whiteout-survival/faq/6723-can-reforged-mythic-gear-be-used-as-materials-for-gear-ascension-and-empowerment/" target="_blank" rel="noopener noreferrer">Официальный ответ</a>.</p>
 <p><b>Этапы Мифрила:</b> после перехода в красное предмет сначала усиливают обычными материалами до +19, +39, +59, +79 или +99. Мифрил и мифическое снаряжение расходуются при переходе к +20, +40, +60, +80 или +100.</p>
-<h3 style="font-size:15px;color:#cce6f5;margin:16px 0 8px">📌 Планирование Мифрила без лишних затрат</h3>
+<h3 style="font-size:15px;color:#cce6f5;margin:16px 0 8px"> Планирование Мифрила без лишних затрат</h3>
 <p><b>До красного +60:</b> на три укрепления нужно 10 + 20 + 30 = <b>60 Мифрила</b> и 3 + 5 + 5 = <b>13 мифических предметов</b> (без двух предметов на первоначальное повышение). При выборе альтернативной стоимости первого укрепления потребуется 15 мифических предметов. Ещё понадобятся нужные уровни Ковки и опыт усиления.</p>
 <p><b>От +60 до +100:</b> следующие два укрепления требуют дополнительно <b>90 Мифрила</b> и 20 мифических предметов. Поэтому игроку с ограниченным запасом стоит отдельно сравнить выгоду от первого +20 или +60 на другом важном предмете и продолжения до +100 на одном.</p>
 <p><b>Снаряжение как материал:</b> в официальных заметках об обновлении от февраля 2024 года разработчики разрешили использовать мифическое снаряжение с Ковкой <b>не выше 10</b> как материал Ковки. При перековке обычного усиления доступного золотого снаряжения возвращается весь потраченный опыт, а при перековке Ковки только 50% Камней эссенции. Для красного снаряжения игроки сообщают об отсутствии обычной перековки; возврат Мифрила также не подтверждён. <a href="https://www.bluestacks.com/blog/updates/white-out-survival/wos-ramadan-update-en.html" target="_blank" rel="noopener noreferrer">Разбор опубликованных заметок обновления</a>.</p>
 <div class="ec-note"><b>Почему числа Ковки не меняем:</b> справочники <a href="https://whiteoutdata.com/others/mastery-forging/" target="_blank" rel="noopener noreferrer">Белая мгла Data</a> и <a href="https://www.whiteoutsurvival.wiki/hero-gears/hero-gear/" target="_blank" rel="noopener noreferrer">игровая вики с пошаговой таблицей</a> дают полную стоимость уровней 1–20 по схеме 10, 20, 30 … 200 Камней. Но <a href="https://www.whiteoutsurvival-community.com/tools/wiki/hero-gear-db.html" target="_blank" rel="noopener noreferrer">другая база, обновлённая 4 ноября 2026 года</a>, приводит отличающиеся значения. Для RU-версии точное окно расхода в самой игре остаётся главным ориентиром; числовую формулу автоматически не заменяем по одному противоречивому источнику.</div>
 </section>
 <section class="ec-panel" aria-labelledby="ecRulesTitle">
-<h2 id="ecRulesTitle">📚 Таблицы расходов</h2>
+<h2 id="ecRulesTitle"> Таблицы расходов</h2>
 <p>Все цифры относятся к одному предмету. Камни эссенции расходуются на каждый следующий уровень Ковки, Мифрил только на определённых этапах усиления красного снаряжения.</p>
-<details class="ec-info-details"><summary>💎 Ковка мастерства: уровни 1–20</summary>
+<details class="ec-info-details"><summary> Ковка мастерства: уровни 1–20</summary>
 <div class="ec-table-wrap"><table class="ec-table"><thead><tr><th>Уровень Ковки</th><th>Камни</th><th>Мифические предметы</th></tr></thead><tbody id="ecEssenceTable"></tbody></table></div>
 </details>
-<details class="ec-info-details"><summary>🟣 Мифрил: этапы +20, +40, +60, +80, +100</summary>
+<details class="ec-info-details"><summary> Мифрил: этапы +20, +40, +60, +80, +100</summary>
 <div class="ec-table-wrap"><table class="ec-table"><thead><tr><th>Этап</th><th>Мифрил</th><th>Мифические предметы</th><th>Нужная Ковка</th></tr></thead><tbody id="ecMithrilTable"></tbody></table></div>
 <p class="ec-source">Переход из мифического в красное: ещё 2 мифических предмета. Они включаются в расчёт, если выбран переход в красное.</p>
 </details>
 <p class="ec-source">Источник таблиц: <a href="https://whiteoutdata.com/items/essence-stones/" target="_blank" rel="noopener noreferrer">Камни эссенции</a> и <a href="https://www.whiteoutsurvival.wiki/items/mithril/" target="_blank" rel="noopener noreferrer">Мифрил и красное снаряжение</a>. При изменении механик в RU-версии проверяй стоимость в самой игре.</p>
-<p class="ec-source">🦉 <a href="gear.html">Гайд по снаряжению</a> · <a href="calculators.html">Все калькуляторы</a></p>
+<p class="ec-source"><a href="gear.html">Гайд по снаряжению</a> · <a href="calculators.html">Все калькуляторы</a></p>
 </section></div></details>
 
 </div>
@@ -854,9 +854,9 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
  'use strict';
  const storageKey='sova58-essence-mithril-calculator-v1';
  const optionNames={
-  'inf-goggles':'🛡️ Пехота · Очки','inf-gloves':'🛡️ Пехота · Перчатки','inf-belt':'🛡️ Пехота · Пояс','inf-boots':'🛡️ Пехота · Сапоги',
-  'lan-goggles':'🔱 Копейщики · Очки','lan-gloves':'🔱 Копейщики · Перчатки','lan-belt':'🔱 Копейщики · Пояс','lan-boots':'🔱 Копейщики · Сапоги',
-  'mrk-goggles':'🏹 Стрелки · Очки','mrk-gloves':'🏹 Стрелки · Перчатки','mrk-belt':'🏹 Стрелки · Пояс','mrk-boots':'🏹 Стрелки · Сапоги'
+  'inf-goggles':'Пехота · Очки','inf-gloves':'Пехота · Перчатки','inf-belt':'Пехота · Пояс','inf-boots':'Пехота · Сапоги',
+  'lan-goggles':'Копейщики · Очки','lan-gloves':'Копейщики · Перчатки','lan-belt':'Копейщики · Пояс','lan-boots':'Копейщики · Сапоги',
+  'mrk-goggles':'Стрелки · Очки','mrk-gloves':'Стрелки · Перчатки','mrk-belt':'Стрелки · Пояс','mrk-boots':'Стрелки · Сапоги'
  };
  const gates=[
   {level:20,mithril:10,mythic:3,mastery:11},
@@ -940,14 +940,14 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
    '<div class="ec-item-top"><span class="ec-item-title">'+(state.items.length>1?'Предмет '+(i+1):'Моё снаряжение')+'</span>'+
    (state.items.length>1?'<button type="button" class="ec-remove" data-action="remove">Убрать</button>':'')+'</div>'+
    '<div class="ec-item-grid">'+
-   '<div class="ec-pair-head">💎 Ковка мастерства</div>'+
+   '<div class="ec-pair-head">Ковка мастерства</div>'+
    wrap('masteryFrom'+i,'Сейчас',chooser('masteryFrom',levelOptions(a.masteryFrom)))+
    wrap('masteryTo'+i,'Хочу',chooser('masteryTo',levelOptions(a.masteryTo)))+
-   '<div class="ec-pair-head">🟣 Красное снаряжение (Мифрил)</div>'+
+   '<div class="ec-pair-head">Красное снаряжение (Мифрил)</div>'+
    wrap('mithrilFrom'+i,'Сейчас',chooser('mithrilFrom',stageOptions(a.mithrilFrom,false)))+
    wrap('mithrilTo'+i,'Хочу',chooser('mithrilTo',stageOptions(a.mithrilTo,true)))+
    '</div>'+
-   '<details class="ec-fold ec-item-extra"'+(opened.has(i)?' open':'')+'><summary>⚙️ Ещё настройки предмета</summary>'+
+   '<details class="ec-fold ec-item-extra"'+(opened.has(i)?' open':'')+'><summary>Ещё настройки предмета</summary>'+
    '<div class="ec-item-grid ec-extra-grid">'+
    '<div class="ec-gear">'+wrap('gear'+i,'Какое снаряжение',chooser('gear',gearOptions(a.gear)))+'</div>'+
    '<label data-field-wrap="qty"><span>Сколько таких предметов</span><input type="number" min="1" max="12" step="1" inputmode="numeric" data-field="qty" value="'+a.qty+'"/></label>'+
@@ -993,12 +993,12 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
   });
   $('ecBreakdown').innerHTML=rows.map((r,i)=>{
     const q=r.item.qty,m=r.masteryGoal;
-    const labels='<span class="ec-chip">💎 '+fmt(r.total.essence)+'</span><span class="ec-chip">🟣 '+fmt(r.total.mithril)+'</span><span class="ec-chip">🟨 '+fmt(r.total.mythic)+'</span>';
+    const labels='<span class="ec-chip">'+fmt(r.total.essence)+'</span><span class="ec-chip">'+fmt(r.total.mithril)+'</span><span class="ec-chip">'+fmt(r.total.mythic)+'</span>';
     return '<article class="ec-step-card"><h3>'+(i+1)+'. '+optionNames[r.item.gear]+(q>1?' × '+q:'')+'</h3>'+
     '<p>Ковка '+r.item.masteryFrom+(r.item.masteryProgress?'.'+r.item.masteryProgress:'')+' → '+m+' · Мифрил '+mLabel(r.item.mithrilFrom)+' → '+mLabel(r.item.mithrilTo)+'</p>'+
     '<div class="ec-chips">'+labels+'</div>'+
     (r.steps.length?'<ul>'+r.steps.map(t=>'<li>'+t+(q>1?' (× '+q+' предмета)':'')+'</li>').join('')+'</ul>':'<p>Новые улучшения не выбраны.</p>')+
-    (r.forgeRows.length?'<details class="ec-info-details"><summary>💎 Посмотреть все шаги Ковки ('+r.forgeRows.length+')</summary><div class="ec-table-wrap"><table class="ec-table"><thead><tr><th>Шаг</th><th>Камни</th><th>Мифические</th></tr></thead><tbody>'+r.forgeRows.map(fr=>'<tr><td>'+fr.label+'</td><td>'+fmt(fr.essence*q)+'</td><td>'+fmt(fr.mythic*q)+'</td></tr>').join('')+'</tbody></table></div></details>':'')+
+    (r.forgeRows.length?'<details class="ec-info-details"><summary>Посмотреть все шаги Ковки ('+r.forgeRows.length+')</summary><div class="ec-table-wrap"><table class="ec-table"><thead><tr><th>Шаг</th><th>Камни</th><th>Мифические</th></tr></thead><tbody>'+r.forgeRows.map(fr=>'<tr><td>'+fr.label+'</td><td>'+fmt(fr.essence*q)+'</td><td>'+fmt(fr.mythic*q)+'</td></tr>').join('')+'</tbody></table></div></details>':'')+
     '</article>';
   }).join('');
   latest={rows,totals};

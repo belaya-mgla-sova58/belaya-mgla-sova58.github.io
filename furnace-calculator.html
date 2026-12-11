@@ -80,24 +80,24 @@ html body.is-furnace-calc-route #appMain details.simple-furnace-route[open] :is(
 </div><div class="route-page active" data-route="furnace-calculator"><nav aria-label="Хлебные крошки" class="breadcrumbs-v409"><a href="index.html">Главная</a><span aria-hidden="true" class="breadcrumbs-sep-v409">›</span><span aria-current="page">Калькулятор Топки 20–30</span></nav><section class="page-heading-v424 frost-header-v431"><h1>Калькулятор Топки 20–30</h1><p>Выберите текущий уровень и цель. Результат появится сразу, без заполнения дополнительных полей.</p></section>
 <div class="guide-page-v69 furnace-calc-v379">
 <section class="calc-select-v378">
-<label><span>🔥 Моя Топка сейчас</span><select id="calcFrom"></select></label>
+<label><span> Моя Топка сейчас</span><select id="calcFrom"></select></label>
 <div aria-hidden="true" class="calc-arrow-v378">→</div>
-<label><span>🎯 Хочу Топку</span><select id="calcTo"></select></label>
+<label><span> Хочу Топку</span><select id="calcTo"></select></label>
 </section>
-<details class="simple-furnace-details"><summary>⚙️ Уточнить уровни зданий (необязательно)</summary><section class="calc-buildings-v379">
-<h2>🏘️ Уровни ваших зданий сейчас</h2>
+<details class="simple-furnace-details"><summary> Уточнить уровни зданий (необязательно)</summary><section class="calc-buildings-v379">
+<h2> Уровни ваших зданий сейчас</h2>
 <p>Для точного результата проверьте реальные уровни зданий. Без этого используется оценка по минимальным требованиям уже достигнутой топки.</p>
 <div class="calc-building-grid-v379">
-<label><span>🏛️ Посольство</span><select id="curEmbassy"></select></label>
-<label><span>🔬 Научный центр</span><select id="curResearch"></select></label>
-<label><span>🛡️ Лагерь пехоты</span><select id="curInfantry"></select></label>
-<label><span>🏹 Лагерь стрелков</span><select id="curMarksman"></select></label>
-<label><span>⚔️ Лагерь копейщиков</span><select id="curLancer"></select></label>
+<label><span> Посольство</span><select id="curEmbassy"></select></label>
+<label><span> Научный центр</span><select id="curResearch"></select></label>
+<label><span> Лагерь пехоты</span><select id="curInfantry"></select></label>
+<label><span> Лагерь стрелков</span><select id="curMarksman"></select></label>
+<label><span> Лагерь копейщиков</span><select id="curLancer"></select></label>
 </div>
 </section></details>
-<div class="calc-note-v378">💡 <b>Простой расчёт:</b> по умолчанию учитываются только обязательные улучшения от выбранной топки до цели. Это ориентировочная сумма: если здания уже улучшены выше минимума, затраты будут меньше. Точный результат можно получить в настройке уровней зданий.</div>
+<div class="calc-note-v378"><b>Простой расчёт:</b> по умолчанию учитываются только обязательные улучшения от выбранной топки до цели. Это ориентировочная сумма: если здания уже улучшены выше минимума, затраты будут меньше. Точный результат можно получить в настройке уровней зданий.</div>
 <section class="calc-total-v378">
-<h2>📦 Всего потребуется</h2>
+<h2> Всего потребуется</h2>
 <div class="calc-res-grid-v378">
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_meat"></span><b>Мясо</b><strong id="totalMeat">0</strong></div>
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_wood"></span><b>Древесина</b><strong id="totalWood">0</strong></div>
@@ -107,8 +107,8 @@ html body.is-furnace-calc-route #appMain details.simple-furnace-route[open] :is(
 </section>
 <section class="fire-per-building-v1 bm-route-budget-v1"><h2>Запасы и остаток для общего маршрута</h2><p>Запасы вводятся ниже, в блоке отдельных зданий. Этот итог не складывается с отдельным расчётом.</p><div id="bmRouteBudget"></div></section>
 <section class="calc-total-v378 fire-per-building-v1" id="normalPerBuilding"><h2>Расчёт по каждому зданию</h2><p>Выберите текущий и желаемый уровень от 1 до 30. Стоимость других зданий не включается. Общий маршрут Топки 20–30 выше рассчитывается отдельно.</p><div class="fire-building-cards" id="normalBuildingCards"></div><div class="fire-building-sum bm-stock-v1"><h3>Ваши запасы</h3><p>Введите количество в единицах, например 1000000 = 1 млн. Запасы вычитаются из общего итога, а не из каждого здания отдельно.</p><div class="bm-stock-grid"><label>Мясо<input id="bmBuildingStock0" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Древесина<input id="bmBuildingStock1" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Уголь<input id="bmBuildingStock2" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Железо<input id="bmBuildingStock3" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label></div></div><div class="fire-building-sum" id="normalBuildingSum" aria-live="polite"></div><p class="fire-building-foot">Базовые справочные стоимости, без скидок. Уровень 1 считается уже построенным. Для Топки 27 оставлено 24 млн угля. Для лагерей на 30-м уровне источники расходятся по железу: 5,8 млн для пехоты и стрелков, 5,2 млн для копейщиков по таблицам WhiteoutData. Данные округлены источником и не подтверждены непосредственно в RU-версии.</p></section>
-<details class="simple-furnace-route"><summary>🏗️ Посмотреть порядок улучшений</summary><section class="calc-route-v378">
-<div class="calc-route-head-v378"><h2>🏗️ Что улучшать по порядку</h2><span id="calcStepCount"></span></div>
+<details class="simple-furnace-route"><summary> Посмотреть порядок улучшений</summary><section class="calc-route-v378">
+<div class="calc-route-head-v378"><h2> Что улучшать по порядку</h2><span id="calcStepCount"></span></div>
 <div class="calc-steps-v378" id="calcSteps"></div>
 </section></details>
 <div class="calc-source-v378">Источники стоимости: <a href="https://whiteoutdata.com/buildings/furnace/">WhiteoutData</a> и <a href="https://www.whiteoutsurvival.wiki/buildings/furnace/">игровая вики</a>. Справочные данные округлены; на Топку 27 оставлено 24 млн угля из-за расхождений источников. Общий маршрут доступен для уровней 20–30; отдельные здания — 1–30.</div>
@@ -131,7 +131,6 @@ html body.is-furnace-calc-route #appMain details.simple-furnace-route[open] :is(
  const req={20:['Посольство',19,'Научный центр',19],21:['Посольство',20,'Лагерь пехоты',20],22:['Посольство',21,'Лагерь стрелков',21],23:['Посольство',22,'Лагерь копейщиков',22],24:['Посольство',23,'Научный центр',23],25:['Посольство',24,'Лагерь пехоты',24],26:['Посольство',25,'Лагерь стрелков',25],27:['Посольство',26,'Лагерь копейщиков',26],28:['Посольство',27,'Научный центр',27],29:['Посольство',28,'Лагерь пехоты',28],30:['Посольство',29,'Лагерь стрелков',29]};
  const table={'Посольство':embassy,'Научный центр':research,'Лагерь пехоты':infantry,'Лагерь стрелков':marksman,'Лагерь копейщиков':lancer};
  const ids={'Посольство':'curEmbassy','Научный центр':'curResearch','Лагерь пехоты':'curInfantry','Лагерь стрелков':'curMarksman','Лагерь копейщиков':'curLancer'};
- const icon={'Посольство':'🏛️','Научный центр':'🔬','Лагерь пехоты':'🛡️','Лагерь стрелков':'🏹','Лагерь копейщиков':'⚔️','Топка':'🔥'};
  for(let n=20;n<=30;n++){from.add(new Option('Топка '+n,n));to.add(new Option('Топка '+n,n));}
  for(const [name,id] of Object.entries(ids)){const el=document.getElementById(id);const firstKnownLevel=1;for(let n=firstKnownLevel;n<=30;n++)el.add(new Option('Ур. '+n,n));}
  from.value='20';to.value='25';
@@ -159,7 +158,7 @@ html body.is-furnace-calc-route #appMain details.simple-furnace-route[open] :is(
   }
   routeBudget=total;refreshBudgets();
   document.getElementById('totalMeat').textContent=fmt(total[0]);document.getElementById('totalWood').textContent=fmt(total[1]);document.getElementById('totalCoal').textContent=fmt(total[2]);document.getElementById('totalIron').textContent=fmt(total[3]);document.getElementById('calcStepCount').textContent=a>=30?'Топка 30 достигнута':out.length+' шагов';
-  stepsEl.innerHTML=a>=30?'<div class="calc-note-v378">🔥 Максимальный обычный уровень Топки (30) уже достигнут. Для дальнейшей прокачки перейдите в <a href="fire-furnace-calculator.html">калькулятор Огненной топки</a>.</div>':out.map((x,i)=>`<article class="calc-step-v378 ${x.kind==='furnace'?'is-furnace':''}"><div class="calc-step-num-v378">${i+1}</div><div class="calc-step-body-v378"><div class="calc-step-title-v378"><span>${icon[x.name]}</span><b>${x.name}</b><strong>${x.from} → ${x.to}</strong></div><div class="calc-step-res-v378">${resHtml(x.cost)}</div>${x.kind==='furnace'?'<div class="calc-ready-v378">После обязательных зданий можно запускать Топку</div>':''}</div></article>`).join('');
+  stepsEl.innerHTML=a>=30?'<div class="calc-note-v378">Максимальный обычный уровень Топки (30) уже достигнут. Для дальнейшей прокачки перейдите в <a href="fire-furnace-calculator.html">калькулятор Огненной топки</a>.</div>':out.map((x,i)=>`<article class="calc-step-v378 ${x.kind==='furnace'?'is-furnace':''}"><div class="calc-step-num-v378">${i+1}</div><div class="calc-step-body-v378"><div class="calc-step-title-v378"><b>${x.name}</b><strong>${x.from} → ${x.to}</strong></div><div class="calc-step-res-v378">${resHtml(x.cost)}</div>${x.kind==='furnace'?'<div class="calc-ready-v378">После обязательных зданий можно запускать Топку</div>':''}</div></article>`).join('');
  }
  // Remember the chosen furnace and supporting-building levels on this device.
  const progressKey='sova58-furnace-20-30-progress-v1';
