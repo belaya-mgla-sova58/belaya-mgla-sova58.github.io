@@ -1,6 +1,115 @@
 <!DOCTYPE html>
 
-<html lang="ru"><head><style>@layer sovaDarkBook;</style>
+<html lang="ru"><head>
+<style id="sova-home-mobile-tidy-v1">
+@layer sovaHomeMobileTidyV1;
+.sova-mobile-menu-heading-v1{display:none}
+@layer sovaHomeMobileTidyV1{
+@media (max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse){
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 .nav-wrap{
+  background:#101112!important;border-inline-end:1px solid #494b4e!important;border-radius:0 12px 12px 0!important;
+  box-shadow:12px 0 32px #0009!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap .sova-mobile-menu-heading-v1{
+  display:block!important;position:absolute;inset:23px 64px auto 23px;
+  color:#f1efeb;font:650 17px/1.2 system-ui,sans-serif;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important;grid-auto-flow:row!important;gap:2px!important;padding-top:0!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav>a.route-link{
+  box-sizing:border-box!important;width:100%!important;justify-self:stretch!important;min-height:44px!important;height:auto!important;margin:0!important;
+  padding:7px 11px!important;display:flex!important;align-items:center!important;gap:11px!important;
+  background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:7px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav>a.route-link>img{
+  width:26px!important;height:26px!important;flex:0 0 26px!important;object-fit:contain!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav>a.route-link>span{
+  font:550 14px/1.25 system-ui,sans-serif!important;color:#eeedef!important;-webkit-text-fill-color:#eeedef!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav>a.route-link[aria-current="page"]{
+  background:#26272a!important;border-color:#494b51!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route .nav-wrap nav>a.route-link:focus-visible{
+  outline:2px solid #d5d9de!important;outline-offset:-2px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 .nav-wrap :is(.view-mode-v622,#sovaMobileCloseV986){
+  background:#1b1c1e!important;border-color:#484a4d!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 .nav-wrap .view-mode-v622{
+  padding:10px!important;margin-top:12px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 .nav-wrap .view-mode-v622 button:not(#mobileMenuToggle){
+  background:#222327!important;color:#eeedef!important;-webkit-text-fill-color:#eeedef!important;border-color:#4b4d51!important;box-shadow:none!important;
+  min-height:44px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route.modern-v424 .nav-wrap .view-mode-v622 button.active:not(#mobileMenuToggle){
+  background:#37383d!important;border-color:#767982!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right{
+  display:grid!important;gap:12px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right > :is(.sova-book-running,.sova-book-ribbon,.sova-book-folio){
+  display:none!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right > :is(.sova-book-news,.sova-book-tools){
+  box-sizing:border-box!important;padding:12px!important;margin:0!important;min-width:0!important;
+  background:linear-gradient(150deg,#242527,#18191b 82%)!important;border:1px solid #48494c!important;
+  border-radius:9px!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right :is(.sova-book-news-head h2,.sova-book-tools-title){
+  font:400 clamp(22px,6.1vw,27px)/1.13 Georgia,serif!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-news-head{padding-right:0!important;gap:7px!important}
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-news-head>a{white-space:nowrap!important;font-size:12px!important}
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-news-list a.sova-book-news-row{
+  grid-template-columns:clamp(62px,22vw,92px) minmax(0,1fr)!important;gap:9px!important;min-height:60px!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-news-row .sova-book-thumb{width:100%!important}
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-tool-list{gap:7px!important}
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-tool-list>a{
+  min-height:48px!important;padding:6px!important;white-space:normal!important;overflow-wrap:normal!important;
+  background:#25262a!important;border-color:#4c4e52!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix{
+  gap:12px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix-items{
+  border-radius:9px!important;border:1px solid #48494c!important;padding:11px!important;box-shadow:none!important;
+ }
+ html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix-items::after{display:none!important}
+}
+}
+.sova-mobile-owl-dock-v1{display:none}
+@layer sovaHomeMobileTidyV1{
+@media (max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse){
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1:has(>a,>button){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0;
+  min-width:0;
+ }
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1> :is(#sovaSupportTrigger,#madamUguLauncherV720){
+  position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;z-index:auto!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px;min-width:0!important;
+  box-sizing:border-box!important;width:100%!important;height:50px!important;margin:0!important;padding:4px 5px!important;
+  border:1px solid #4c4e52!important;border-radius:7px!important;background:#222327!important;
+  box-shadow:none!important;text-decoration:none!important;overflow:hidden!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1> :is(#sovaSupportTrigger,#madamUguLauncherV720)>img{
+  width:29px!important;height:33px!important;flex:0 0 29px;object-fit:contain!important;filter:none!important;
+  border:0!important;border-radius:0!important;background:none!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1 .sova-mobile-owl-label-v1{
+  color:#f1eef0!important;-webkit-text-fill-color:#f1eef0!important;font:550 12px/1.1 system-ui,sans-serif!important;
+  white-space:normal!important;text-align:left!important;
+ }
+ html:not(.force-desktop-root) body.is-home-route:has(.sova-mobile-owl-dock-v1 #madamUguLauncherV720)>#madamUguCloseLauncherV720{display:none!important}
+ html:not(.force-desktop-root) body.is-home-route:is(.mobile-menu-open,.mobile-nav-open):has(.sova-mobile-owl-dock-v1) .sova-mobile-owl-dock-v1{visibility:hidden!important}
+ html:not(.force-desktop-root) body.is-home-route:has(#sova-metrika-consent:not([hidden])) .sova-mobile-owl-dock-v1{visibility:hidden!important}
+}
+}
+</style>
+<style>@layer sovaDarkBook;</style>
 <link rel="stylesheet" href="/sova-home-bookmarks-v1.css?v=1">
 <link rel="stylesheet" href="/sova-night-neon-menu-v1.css?v=1">
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><script id="view-mode-early-v622">(function(){try{var k='sova58-view-mode-v622',m=localStorage.getItem(k);if(m==='desktop'&&(matchMedia('(hover:none)').matches||matchMedia('(pointer:coarse)').matches||Math.min(screen.width||9999,screen.height||9999)<900)){var v=document.querySelector('meta[name="viewport"]');if(v)v.setAttribute('content','width=1280, initial-scale=0.3, minimum-scale=0.1, maximum-scale=5, user-scalable=yes');document.documentElement.classList.add('force-desktop-root')}}catch(e){}})();</script><title>Белая Мгла: Выживание | Информационно-справочный портал SOVA58</title><!-- v112: events overview uses catalog icons only; decorative event-name emoji removed -->
@@ -1571,7 +1680,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 <a aria-label="На главную" href="index.html">⌂</a>
 </div>
 <div aria-hidden="true" class="mobile-nav-overlay" id="mobileNavOverlay"></div>
-<div class="nav-wrap"><img alt="Белая мгла" class="sidebar-exact-logo" src="assets/img_6dc1ef08d6ab264b.webp" width="166" height="70" decoding="async" fetchpriority="low" loading="eager"/><nav><a aria-current="page" class="route-link active" href="index.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-home-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Главная</span></a><a class="route-link" href="events.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-events-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>События</span></a><a class="route-link" href="heroes.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-heroes-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Герои</span></a><a class="route-link" href="gear.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-gear-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Снаряжение</span></a><a class="route-link" href="experts.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-experts-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Эксперты</span></a><a class="route-link" href="pets.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-pets-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Питомцы</span></a><a class="route-link route-link-calculator" href="calculators.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-calculator-v534.webp?v=glass20261211b" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Калькуляторы</span></a><a class="route-link route-link-knowledge" href="other.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-knowledge-v534.webp?v=glass20261211b" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>База знаний</span></a></nav></div>
+<div class="nav-wrap"><span class="sova-mobile-menu-heading-v1" aria-hidden="true">Разделы портала</span><img alt="Белая мгла" class="sidebar-exact-logo" src="assets/img_6dc1ef08d6ab264b.webp" width="166" height="70" decoding="async" fetchpriority="low" loading="eager"/><nav><a aria-current="page" class="route-link active" href="index.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-home-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Главная</span></a><a class="route-link" href="events.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-events-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>События</span></a><a class="route-link" href="heroes.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-heroes-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Герои</span></a><a class="route-link" href="gear.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-gear-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Снаряжение</span></a><a class="route-link" href="experts.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-experts-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Эксперты</span></a><a class="route-link" href="pets.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-pets-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Питомцы</span></a><a class="route-link route-link-calculator" href="calculators.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-calculator-v534.webp?v=glass20261211b" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Калькуляторы</span></a><a class="route-link route-link-knowledge" href="other.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-knowledge-v534.webp?v=glass20261211b" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>База знаний</span></a></nav></div>
 <main id="appMain"><div class="pc-topbar-title-v966"><strong>Портал 58-го государства</strong><span>Гайды, новости и инструменты</span></div><div class="site-search-v426" data-site-search="">
 <div class="site-search-box-v426">
 <span aria-hidden="true" class="site-search-icon-v426">⌕</span>
@@ -1620,6 +1729,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
     <a href="svs-prep.html"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Подготовка к СВС</span></a>
     <a href="farm.html"><img class="sova-book-tool-icon" src="assets/electric-home-farm.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Ферма</span></a>
    </nav>
+<div class="sova-mobile-owl-dock-v1" aria-label="Сова и Мадам Угу"></div>
 </section>
   <div class="sova-book-folio" aria-hidden="true"><span>Новости и инструменты</span><span>02</span></div>
  </div>
@@ -1863,6 +1973,38 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
  place();
  desktop.addEventListener('change',place);
+})();
+</script>
+<script id="sova-home-owl-dock-v1">
+(() => {
+ const dock=document.querySelector('.sova-mobile-owl-dock-v1');
+ if(!dock)return;
+ const narrow=matchMedia('(max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse)');
+ const supportDesktop=matchMedia('(min-width:821px)');
+ const sync=()=>{
+  const move=document.body.classList.contains('is-home-route')&&narrow.matches&&!document.documentElement.classList.contains('force-desktop-root');
+  for(const [id,title] of [['sovaSupportTrigger','Поддержать Сову'],['madamUguLauncherV720','Мадам Угу']]){
+   const el=document.getElementById(id);
+   if(!el)continue;
+   if(move){
+    if(el.parentElement!==dock)dock.append(el);
+    if(!el.querySelector('.sova-mobile-owl-label-v1')){
+     const label=document.createElement('span');label.className='sova-mobile-owl-label-v1';label.textContent=title;label.setAttribute('aria-hidden','true');el.append(label);
+    }
+   }else if(el.parentElement===dock){
+    el.querySelector('.sova-mobile-owl-label-v1')?.remove();
+    const hero=document.querySelector('.home-portal-hero-v1016');
+    (id==='sovaSupportTrigger'&&!supportDesktop.matches&&hero?hero:document.body).append(el);
+   }else if(el.parentElement!==dock){
+    el.querySelector('.sova-mobile-owl-label-v1')?.remove();
+   }
+  }
+ };
+ const schedule=()=>setTimeout(sync,0);
+ narrow.addEventListener('change',schedule);
+ supportDesktop.addEventListener('change',schedule);
+ new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
 })();
 </script>
 </body></html>
