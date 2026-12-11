@@ -46,3 +46,10 @@ html body > .sova-portal-owl-end{width:min(calc(100% - 24px),1180px)!important;m
 @media(max-width:820px){
  html body[data-sova-audit-merger] .sova-portal-footer-owl{right:49px!important}
 }
+/* Desktop guide footers end beside the floating back-to-top button.
+   Keep the embossing just to its left; the button and footer do not move. */
+@media(min-width:921px){
+ html body.sova-event-guide-book.luxury-chronicle .footnote > .sova-portal-footer-owl{
+  right:82px!important;
+ }
+}
