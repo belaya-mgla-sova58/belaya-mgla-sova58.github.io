@@ -224,3 +224,9 @@ window.addEventListener("load",init,{once:true});
  if(!document.body?.classList.contains('sova-event-guide-book')||document.querySelector('script[data-sova-audit-nav]'))return;
  const s=document.createElement('script');s.src='/sova-audit-nav-v1.js?v=1';s.defer=true;s.setAttribute('data-sova-audit-nav','');document.head.appendChild(s);
 })();
+
+/* Shared book owl: only eligible portal pages, never game embeds. */
+(function(){
+ if(document.querySelector('script[data-sova-portal-footer-owl]'))return;
+ var s=document.createElement('script');s.src='/sova-portal-footer-owl-v1.js?v=1';s.defer=true;s.setAttribute('data-sova-portal-footer-owl','');document.head.appendChild(s);
+})();

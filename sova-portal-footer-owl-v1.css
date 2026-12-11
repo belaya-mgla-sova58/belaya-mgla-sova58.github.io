@@ -1,0 +1,48 @@
+/* Approved monochrome owl. The home page keeps its already-approved original. */
+html body .sova-portal-owl-host{
+ position:relative!important;isolation:isolate;min-height:72px!important;
+}
+html body .sova-portal-owl-host:not(.site-footer-v256):not(.sova-portal-owl-end):not(#sova-settings-footer-v1){
+ box-sizing:border-box!important;padding-inline-end:max(88px, var(--sova-footer-pad,0px))!important;
+}
+html body .sova-portal-footer-owl{
+ display:block!important;position:absolute!important;inset:auto 11px 1px auto!important;
+ width:88px!important;height:68px!important;margin:0!important;padding:0!important;
+ background:url("/apple-touch-icon.png") center 46%/76px auto no-repeat!important;
+ filter:grayscale(1) contrast(1.14) brightness(.52);opacity:.65;mix-blend-mode:screen;
+ -webkit-mask-image:radial-gradient(ellipse at 57% 51%,#000 29%,#000d 47%,transparent 73%);
+ mask-image:radial-gradient(ellipse at 57% 51%,#000 29%,#000d 47%,transparent 73%);
+ pointer-events:none!important;z-index:-1;
+}
+html body .site-footer-v256 > .sova-portal-footer-owl{
+ right:clamp(120px,15vw,214px)!important;width:105px!important;background-size:84px auto!important;
+}
+html body .sova-portal-owl-host[data-sova-owl-light] > .sova-portal-footer-owl{
+ opacity:.31;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.05) brightness(.71);
+}
+html body .sova-portal-owl-end{
+ display:block!important;grid-column:1/-1!important;box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;align-self:stretch!important;
+ flex-shrink:0;min-height:69px!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+}
+html body > .sova-portal-owl-end{width:min(calc(100% - 24px),1180px)!important;max-width:none!important;margin-inline:auto!important}
+@media(max-width:820px){
+ html body .sova-portal-footer-owl,html body .site-footer-v256 > .sova-portal-footer-owl{
+  right:7px!important;width:77px!important;height:64px!important;background-size:68px auto!important;opacity:.55;
+ }
+}
+/* The existing top button keeps its label. Reserve the stamp's slot on narrow screens. */
+@media(max-width:820px){
+ html body .site-footer-v256.sova-portal-owl-host:has(.site-footer-top:not([hidden])){
+  padding-inline-end:87px!important;
+ }
+ html body .site-footer-v256.sova-portal-owl-host :is(.site-footer-copy){
+  min-width:0!important;overflow-wrap:anywhere!important;
+ }
+ html body .site-footer-v256.sova-portal-owl-host .site-footer-top{flex-shrink:0!important}
+}
+
+@media(max-width:820px){
+ html body[data-sova-audit-merger] .sova-portal-footer-owl{right:49px!important}
+}
