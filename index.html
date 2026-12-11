@@ -85,7 +85,7 @@
 @layer sovaHomeMobileTidyV1{
 @media (max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse){
  html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1:has(>a,>button){
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;
   min-width:0;
  }
  html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1> :is(#sovaSupportTrigger,#madamUguLauncherV720){
@@ -1729,8 +1729,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
     <a href="svs-prep.html"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Подготовка к СВС</span></a>
     <a href="farm.html"><img class="sova-book-tool-icon" src="assets/electric-home-farm.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Ферма</span></a>
    </nav>
-<div class="sova-mobile-owl-dock-v1" aria-label="Сова и Мадам Угу"></div>
 </section>
+<div class="sova-mobile-owl-dock-v1" role="group" aria-label="Сова и Мадам Угу"></div>
   <div class="sova-book-folio" aria-hidden="true"><span>Новости и инструменты</span><span>02</span></div>
  </div>
 </div>
