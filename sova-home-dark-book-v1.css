@@ -275,3 +275,39 @@ html body.sova-home-dark-book-v1.is-home-route .site-footer-top{display:none!imp
  }
 }
 }
+
+@layer sovaDarkBook {
+html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-menu{display:none!important}
+html body.sova-home-dark-book-v1 #appMain .sova-book-left .sova-book-folio{margin-top:16px}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+ html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-menu{
+  display:block!important;position:relative;align-self:flex-start;z-index:12;margin:0;
+ }
+ html body.sova-home-dark-book-v1 #appMain .sova-book-left .sova-book-folio{margin-top:auto}
+ .sova-book-desktop-menu summary{
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;cursor:pointer;
+  border:1px solid #f9f7f2;border-radius:8px;list-style:none;
+  background:linear-gradient(155deg,#f3f1ed,#c2c1bf);color:#141415;
+  font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 2px 6px #0008;
+ }
+ .sova-book-desktop-menu summary::-webkit-details-marker{display:none}
+ .sova-book-desktop-menu summary:focus-visible{outline:2px solid #f7e7b6;outline-offset:2px}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-menu:not([open]) .sova-book-desktop-links{display:none!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-menu[open] .sova-book-desktop-links{
+  position:absolute;z-index:1;top:calc(100% + 6px);left:0;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:345px;padding:9px;
+  max-width:min(345px,85vw);margin:0;border:1px solid #6f6b6d;border-radius:10px;
+  color:#f5efe7;background:#1a1a1b;box-shadow:0 10px 24px #000a;
+ }
+ html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-links>a{
+  display:flex!important;align-items:center;gap:7px;min-height:44px;padding:4px 7px;margin:0!important;
+  background:#232325!important;border:1px solid #49474a;border-radius:5px!important;
+  color:#f5efe7!important;-webkit-text-fill-color:#f5efe7!important;text-decoration:none!important;
+  font:700 13px/1.2 system-ui,sans-serif!important;
+ }
+ html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-links>a:is(:hover,:focus-visible){
+  background:#363637!important;outline:1px solid #a9a7a4;
+ }
+ .sova-book-desktop-links img{display:block;width:28px;height:28px;object-fit:contain;flex:0 0 28px}
+}
+}
