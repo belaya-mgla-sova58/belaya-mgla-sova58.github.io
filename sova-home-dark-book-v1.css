@@ -324,3 +324,22 @@ html body.sova-home-dark-book-v1 #appMain .sova-book-left .sova-book-folio{margi
  }
 }
 }
+
+@layer sovaDarkBook {
+/* A shorter desktop spread, without changing its width, art, or type size. */
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .route-page[data-route="home"] > .home-portal-v1016{gap:9px!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-spread .sova-book-leaf{padding-block:20px!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-desktop-menu summary{min-height:44px!important;padding-block:0!important}
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right :is(.sova-book-news,.sova-book-tools){margin:10px 0!important}
+}
+@media(min-width:1280px) and (hover:hover) and (pointer:fine){
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-news-list{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:18px!important;
+ }
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-news-list > a.sova-book-news-row{
+  grid-column:auto!important;grid-row:auto!important;
+  grid-template-columns:clamp(78px,6.6vw,124px) minmax(0,1fr)!important;gap:9px!important;
+ }
+}
+}
