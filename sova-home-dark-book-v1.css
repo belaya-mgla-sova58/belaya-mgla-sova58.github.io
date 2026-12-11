@@ -203,3 +203,54 @@ html body.sova-home-dark-book-v1 #appMain .sova-book-footer-top{display:none!imp
  html body.sova-home-dark-book-v1 #appMain .sova-book-footer-controls #sova-metrika-open[hidden]{display:none!important}
 }
 }
+
+/* Glossy collector finish */
+@layer sovaDarkBook{
+html body.sova-home-dark-book-v1.is-home-route.modern-v424{
+ background:radial-gradient(ellipse at 51% 12%,#282829 0%,#151516 54%,#0a0a0b 100%)!important;
+}
+html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-spread{
+ border:1px solid #99999c!important;border-radius:20px!important;
+ background:linear-gradient(123deg,#131314 5%,#515155 13%,#9f9fa2 14%,#252528 16%,#050506 26%,#242427 43%,#060607 65%,#77777a 76%,#373738 79%,#0a0a0b 88%)!important;
+ box-shadow:0 27px 48px #000b,0 1px 2px #000,inset 0 0 0 2px #090909,inset 0 0 0 4px #b1b1b368!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-spread .sova-book-leaf{
+ position:relative;isolation:isolate;
+ background:
+ linear-gradient(119deg,transparent 11%,#f1f1f319 17%,#f7f7f920 19%,#f7f7f90a 24%,transparent 34%),
+ radial-gradient(ellipse at 0% 12%,#3a3a3d,#19191b 48%,#101011 85%)!important;
+ box-shadow:inset 0 0 0 1px #cdccce54,inset 3px 0 7px #b0b0b232,0 2px #a5a4a8,0 3px #353536,0 4px #737376,0 6px #272729,0 7px #515153,0 9px #0e0e0f!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-spread .sova-book-right{
+ background:
+ linear-gradient(138deg,transparent 40%,#f1f1f311 54%,#f7f7f91e 56%,#f7f7f909 61%,transparent 72%),
+ radial-gradient(ellipse at right 7%,#3e3e41,#1a1a1c 53%,#101011 85%)!important;
+ box-shadow:inset 0 0 0 1px #cdccce54,inset -3px 0 7px #b0b0b232,0 2px #a5a4a8,0 3px #353536,0 4px #737376,0 6px #272729,0 7px #515153,0 9px #0e0e0f!important;
+}
+.sova-book-spread::after{
+ background:linear-gradient(90deg,transparent,#ffffff16 22%,#0007 39%,#030304 50%,#0009 56%,#ffffff12 76%,transparent)!important;
+}
+html body.sova-home-dark-book-v1 #appMain :is(.sova-book-running,.sova-book-folio){
+ border-color:#858387!important;color:#e3ded9!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-left .home-main-title-v571{
+ letter-spacing:-.03em!important;font-size:clamp(38px,4.6vw,65px)!important;
+ color:#f9f5ee!important;-webkit-text-fill-color:#f9f5ee!important;text-shadow:0 2px 6px #0006!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-ribbon{
+ background:linear-gradient(96deg,#391820,#a55768 31%,#6f3443 49%,#3d1c26 52%,#6c3644 90%)!important;
+ filter:drop-shadow(3px 3px 3px #000a);
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-left section.home-portal-hero-v1016{
+ border:1px solid #a6a4a666!important;box-shadow:0 5px 14px #0008!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-right .sova-book-thumb{box-shadow:0 3px 7px #0008,inset 0 0 0 1px #fff3}
+html body.sova-home-dark-book-v1 #appMain .sova-book-right .sova-book-tool-list>a{
+ background:linear-gradient(155deg,#3b3b3e,#1c1c1e 54%,#222223)!important;border-color:#666568!important;
+}
+@media(max-width:740px){
+ html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-spread{border-radius:13px!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-spread .sova-book-left{background:linear-gradient(130deg,#ffffff1b,transparent 35%),radial-gradient(ellipse at left top,#3b3b3e,#151516 74%)!important}
+}
+}
+
