@@ -134,19 +134,19 @@
     }
     dialog.dataset.sovaBound="1";
     document.documentElement.removeAttribute("data-sova-consent-known");
-    // Keep the settings button accessible without covering hero guide links.
-    if(document.body.classList.contains('is-heroes-route')){
-      var heroTouch=window.matchMedia('(max-width:1099px),(hover:none) and (pointer:coarse)');
-      var placeSettings=function(){
-        var useFlow=heroTouch.matches&&!document.documentElement.classList.contains('force-desktop-root');
-        if(useFlow){
-          openButton.style.setProperty('position','relative','important');
-          openButton.style.setProperty('inset','auto','important');
-          openButton.style.setProperty('margin','12px 12px calc(88px + env(safe-area-inset-bottom,0px))','important');
-        }else ['position','inset','margin'].forEach(function(prop){openButton.style.removeProperty(prop)});
-      };
-      placeSettings();if(heroTouch.addEventListener)heroTouch.addEventListener('change',placeSettings);
-      new MutationObserver(placeSettings).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    // Place the settings control after the reading area. Do not change first-visit consent.
+    if(!document.body.classList.contains('is-home-route')){
+      var settingsFooter=document.createElement('div');
+      settingsFooter.id='sova-settings-footer-v1';
+      settingsFooter.setAttribute('role','region');
+      settingsFooter.setAttribute('aria-label','Настройки сайта');
+      settingsFooter.style.cssText='display:flex;justify-content:center;clear:both;width:100%;padding:12px 12px 18px;box-sizing:border-box';
+      document.body.appendChild(settingsFooter);
+      settingsFooter.appendChild(openButton);
+      for(var entry of Object.entries({position:'static',inset:'auto',left:'auto',right:'auto',bottom:'auto',top:'auto',transform:'none',opacity:'1',margin:'0',minHeight:'40px',fontSize:'13px'})){
+        var name=entry[0].replace(/[A-Z]/g,function(m){return '-'+m.toLowerCase()});
+        openButton.style.setProperty(name,entry[1],'important');
+      }
     }
 
     function showDialog() {

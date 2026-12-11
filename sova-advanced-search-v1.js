@@ -68,6 +68,11 @@ function score(r,{q,meaning},opts){
   if(!best&&/^\d+$/.test(t))return 0;
   if(best){hits++;s+=best;if(best>=150)front++}
  }
+ // Exact navigation queries prefer the guide, not incidental mentions in other articles.
+ const merger=/^(?:(?:объединени[ея]|слияни[ея])(?:\s+(?:государств[а-я]*|госов|гос|серверов|сервер[а]?))?|state merger)$/u.test(q);
+ const transfer=/^(?:перенос|трансфер|миграция|переезд)(?:\s+(?:между\s+государствами|в\s+другой\s+гос|государств[а-я]*|госов|госа))?$/u.test(q);
+ const guideIntent=(merger&&r.url==='state-merger.html'||transfer&&r.url==='state-transfer.html')?4500:0;
+ if(guideIntent)return s+strong+aliasPhrase+guideIntent;
  if(hits===0||hits<meaning.length&&(!strong&&!aliasPhrase)&&(meaning.length===2||hits/meaning.length<.72))return 0;
  return s+strong+aliasPhrase+(hits===meaning.length?120:0)+(r.part&&front>=2?45:0)+(opts.content&&samePhrase(r.nb,q)?80:0);
 }
@@ -102,7 +107,7 @@ const fallback=e.compile(QUICK.map(([title,url])=>({title,url,desc:"Популя
 let catalogPromise, fullPromise, idCounter=0;
 function get(url){return fetch(url,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(String(r.status));return r.json()})}
 function loadCatalog(){
- if(!catalogPromise)catalogPromise=get("/sova-search-catalog-v2.json?v=2").then(d=>{
+ if(!catalogPromise)catalogPromise=get("/sova-search-catalog-v2.json?v=3").then(d=>{
    const items=e.compile(d.items);
    if(items.length<50)throw Error("catalogue incomplete");
    return items;
@@ -110,7 +115,7 @@ function loadCatalog(){
  return catalogPromise;
 }
 function loadFull(rows){
- if(!fullPromise)fullPromise=get("/search-index.json?v=1267").then(d=>{
+ if(!fullPromise)fullPromise=get("/search-index.json?v=1270").then(d=>{
   const by=new Map(rows.filter(r=>!r.part).map(r=>[r.url,r]));
   return e.compile((Array.isArray(d.items)?d.items:[]).filter(r=>by.has(r.url)).map(r=>({...by.get(r.url),text:r.text})));
  }).catch(()=>{fullPromise=null;return []});

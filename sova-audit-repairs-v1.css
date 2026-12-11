@@ -1,0 +1,29 @@
+/* Dec 11 audit: functional contrast, readable labels, and mobile controls. */
+html body:is(.is-buildings-before-fire-route,.is-buildings-after-fire-route,.is-armament-competition-route) .copy-alliance-btn{background:#242429!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #939198!important;font-size:14px!important;font-weight:650!important;line-height:1.28!important;min-height:40px!important;padding:7px 12px!important;white-space:normal!important;text-shadow:none!important}
+html body:is(.is-buildings-before-fire-route,.is-buildings-after-fire-route,.is-armament-competition-route) .copy-alliance-btn:is(:hover,:active){background:#42333e!important}
+html body.sova-hero-profile-obsidian-v1 .polar-rally-clearance a{color:#f5f2ee!important;-webkit-text-fill-color:#f5f2ee!important;background:#222624!important;border:1px solid #747d76!important;text-decoration:underline!important;text-underline-offset:.2em!important;font-size:14px!important;line-height:1.35!important}
+html body.sova-hero-profile-obsidian-v1 .polar-rally-clearance a:hover{background:#353b37!important}
+html body:is(.is-furnace-calc-route,.is-fire-furnace-calc-route) .calc-ready-v378{background:#152720!important;color:#e3f7e9!important;-webkit-text-fill-color:#e3f7e9!important;font-size:14px!important;line-height:1.4!important}
+html body.sova-news-obsidian-v1 .news-kicker{background:#24242a!important;color:#f5f2ee!important;-webkit-text-fill-color:#f5f2ee!important}
+html body :is(.copy-alliance-btn,.polar-rally-clearance a):focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+@media(max-width:820px){
+ html:not(.force-desktop-root) body.is-cheats-route :is(.cheat-answer-text-v641,.cheat-qa-v641 summary){font-size:15px!important;line-height:1.48!important}
+ html:not(.force-desktop-root) body[data-sova-audit-kopilka] :is(.item .unit,.items .unit,.item small,.reco small,.fineprint,.targetLabel){font-size:13px!important;line-height:1.32!important}
+ html:not(.force-desktop-root) body:has(#gearTab) :is(.hint,.helper,.field label,.detailbody p,.illustration-note){font-size:14px!important;line-height:1.42!important}
+ html:not(.force-desktop-root) body.is-essence-mithril-calc-route :is(.ec-simple-hint,.ec-subtle-note,.ec-xp-message,.ec-stock-grid label,.ec-result p,.ec-panel td,.ec-panel th,.ec-result label){font-size:14px!important;line-height:1.4!important}
+}
+@media(max-width:920px){
+ html:not(.force-desktop-root) body.sova-audit-inline-toc #bm-sticky-contents-v1{display:none!important}
+ html:not(.force-desktop-root) body.sova-audit-inline-toc .mobile-guide{display:block!important;position:static!important;inset:auto!important;margin-block:12px!important}
+ html:not(.force-desktop-root) body.sova-audit-inline-toc .mobile-guide details:not([open]) #mobileToc{display:none!important}
+ html:not(.force-desktop-root) body.sova-audit-inline-toc .mobile-guide details[open] #mobileToc{display:grid!important}
+}
+@media(min-width:821px){
+ html body.sova-author-book #appMain > .sova-audit-author-search{display:none!important}
+}
+@media(max-width:820px){
+ html:not(.force-desktop-root) body.sova-author-book #appMain .sova-audit-author-search #mobileMenuToggle{
+  background:linear-gradient(160deg,#fcfafb,#d3cfd3)!important;color:#181519!important;-webkit-text-fill-color:#181519!important;
+  border:1px solid #e8e4e6!important;border-radius:10px!important;min-height:43px!important;
+ }
+}

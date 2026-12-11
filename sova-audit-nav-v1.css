@@ -1,0 +1,30 @@
+/* Mobile common header for the older independent guide template. */
+#sova-audit-mobile-nav{display:none}
+@media(max-width:920px){
+ html:not(.force-desktop-root) body.sova-audit-legacy-nav > #sova-audit-mobile-nav{display:grid!important}
+ html:not(.force-desktop-root) body.sova-audit-legacy-nav > :is(.sova-guide-topnav-v1,.mobilebar){display:none!important}
+}
+#sova-audit-mobile-nav{
+ position:sticky;top:0;z-index:125;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"menu search" "drawer drawer";
+ align-items:center;gap:8px;box-sizing:border-box;width:100%;margin:0;padding:8px 12px;
+ background:#101012;border-bottom:1px solid #5a555e;color:#f5f2f4;font:14px/1.35 system-ui,sans-serif;
+}
+#sova-audit-mobile-nav *{box-sizing:border-box}
+#sova-audit-mobile-nav .audit-nav-menu{
+ grid-area:menu; min-height:43px; padding:0 10px; border:1px solid #e8e4e6;
+ background:linear-gradient(160deg,#fcfafb,#d3cfd3); color:#181519; border-radius:10px; font:700 13px/1 system-ui,sans-serif;cursor:pointer;
+}
+#sova-audit-mobile-nav .site-search-v426{grid-area:search;min-width:0;position:relative;margin:0;width:100%;font:inherit}
+#sova-audit-mobile-nav .site-search-box-v426{display:flex;align-items:center;gap:6px;min-height:43px;background:#09090b;border:1px solid #605962;border-radius:11px;padding:0 8px;color:#dedbe1;box-shadow:inset 0 -1px #845a6d}
+#sova-audit-mobile-nav .site-search-input-v426{flex:1;min-width:0;width:100%;min-height:38px;border:0;background:transparent;color:#fff;font:14px/1.3 system-ui,sans-serif;outline-offset:1px;appearance:none}
+#sova-audit-mobile-nav .site-search-input-v426::placeholder{color:#c3bec6}
+#sova-audit-mobile-nav .site-search-clear-v426{background:transparent;color:#f6f1f3;border:0;min-width:29px;min-height:33px;padding:0;cursor:pointer;font:20px/1 system-ui,sans-serif}
+#sova-audit-mobile-nav .site-search-clear-v426[hidden],#sova-audit-mobile-nav .audit-nav-drawer[hidden]{display:none!important}
+#sova-audit-mobile-nav .audit-nav-drawer{
+ grid-area:drawer;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px;background:#17171b;border:1px solid #615a64;border-radius:10px;max-height:62dvh;overflow:auto;
+}
+#sova-audit-mobile-nav .audit-nav-drawer a{display:flex;gap:7px;min-height:43px;align-items:center;color:#f5f1f3;background:#242428;border:1px solid #49454d;text-decoration:none;padding:6px 7px;border-radius:6px;font:600 13px/1.3 system-ui,sans-serif}
+#sova-audit-mobile-nav .audit-nav-drawer a[aria-current]{background:#352731;border-color:#a1788a}
+#sova-audit-mobile-nav .audit-nav-drawer img{width:24px;height:24px;flex:none;object-fit:contain}
+#sova-audit-mobile-nav .sova-search-panel{left:auto;right:0;width:min(470px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+#sova-audit-mobile-nav :is(button,input,a):focus-visible{outline:2px solid #fff;outline-offset:2px}

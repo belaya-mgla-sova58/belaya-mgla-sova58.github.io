@@ -218,3 +218,9 @@ html body.bm-unified-guides-v1 #bm-sticky-contents-v1 button{color:#f0d5a9;backg
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 window.addEventListener("load",init,{once:true});
 })();
+
+/* Bring the common menu/search to book guides. Current desktop sidebar stays intact. */
+(function(){
+ if(!document.body?.classList.contains('sova-event-guide-book')||document.querySelector('script[data-sova-audit-nav]'))return;
+ const s=document.createElement('script');s.src='/sova-audit-nav-v1.js?v=1';s.defer=true;s.setAttribute('data-sova-audit-nav','');document.head.appendChild(s);
+})();

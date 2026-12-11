@@ -1,5 +1,9 @@
 /* Share the same contents component with the older templates and the current book layers. */
 @layer nightNeonPortal;
+@import url("/sova-audit-repairs-v1.css?v=1") layer(sovaEventGuideBook);
+@import url("/sova-audit-repairs-v1.css?v=1") layer(sovaHeroesBook);
+@import url("/sova-audit-repairs-v1.css?v=1") layer(sovaLibraryBook);
+@import url("/sova-audit-repairs-v1.css?v=1") layer(nightNeonPortal);
 @import url("/sova-book-contents-v1.css?v=1") layer(sovaEventGuideBook);
 @import url("/sova-book-contents-v1.css?v=1") layer(sovaHeroesBook);
 @import url("/sova-book-contents-v1.css?v=1") layer(sovaLibraryBook);
