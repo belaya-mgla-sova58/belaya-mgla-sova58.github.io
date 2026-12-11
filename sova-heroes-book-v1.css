@@ -1,0 +1,125 @@
+@layer sovaHeroesBook {
+body.sova-heroes-book{
+ --hb-text:#f8f3ec;--hb-muted:#d1ccca;--hb-line:#747176;--hb-serif:"Forum",Georgia,serif;
+ background:radial-gradient(ellipse at 51% 12%,#282829 0%,#151516 54%,#0a0a0b 100%)!important;color:var(--hb-text)!important;
+}
+.sova-heroes-spread{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ padding:8px 10px 13px;border:1px solid #99999c;border-radius:17px;
+ background:linear-gradient(123deg,#131314 5%,#515155 13%,#9f9fa2 14%,#252528 16%,#050506 26%,#242427 43%,#060607 65%,#77777a 76%,#373738 79%,#0a0a0b 88%);
+ box-shadow:0 20px 34px #0009,inset 0 0 0 2px #090909,inset 0 0 0 4px #b1b1b368;
+}
+.sova-heroes-spread::after{
+ content:"";position:absolute;z-index:2;pointer-events:none;left:calc(50% - 13px);width:26px;top:8px;bottom:13px;
+ background:linear-gradient(90deg,transparent,#ffffff16 22%,#0007 39%,#030304 50%,#0009 56%,#ffffff12 76%,transparent);
+}
+.sova-heroes-leaf{
+ position:relative;min-width:0;padding:clamp(16px,2.1vw,32px);border-radius:8px 0 0 8px;
+ background:linear-gradient(119deg,transparent 11%,#f1f1f319 17%,#f7f7f920 19%,#f7f7f90a 24%,transparent 34%),radial-gradient(ellipse at left top,#3a3a3d,#19191b 48%,#101011 85%);
+ box-shadow:inset 0 0 0 1px #cdccce54,inset 3px 0 7px #b0b0b232,0 2px #a5a4a8,0 4px #353536,0 5px #737376,0 7px #272729;
+}
+.sova-heroes-right{
+ display:flex;align-items:center;border-radius:0 8px 8px 0;
+ background:linear-gradient(138deg,transparent 36%,#f1f1f311 53%,#f7f7f91e 56%,#f7f7f909 61%,transparent 72%),radial-gradient(ellipse at right top,#3e3e41,#1a1a1c 53%,#101011 85%);
+}
+.sova-heroes-running{display:block;color:#e3ded9;border-bottom:1px solid #858387;padding-bottom:7px;font:bold 11px/1.35 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.sova-heroes-ribbon{position:absolute;z-index:1;right:24px;top:-2px;width:18px;height:40px;background:linear-gradient(96deg,#391820,#a55768 31%,#6f3443 49%,#3d1c26 52%,#6c3644 90%);clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+
+body.sova-heroes-book #appMain,
+body.sova-heroes-book #appMain :is(.route-page[data-route="heroes"],.pair-layout,.guide-page-v69,.guide-fold-body-v414,.breadcrumbs-v409){
+ background:none!important;box-shadow:none!important;border:0!important;
+}
+body.sova-heroes-book #appMain .route-page[data-route="heroes"]{width:100%!important;max-width:none!important;margin-inline:auto!important}
+body.sova-heroes-book #appMain .pair-layout{width:100%!important;max-width:none!important;margin:20px auto 0!important}
+body.sova-heroes-book #appMain .guide-page-v69{min-width:0!important;max-width:none!important;padding:0!important;margin:0!important}
+body.sova-heroes-book #appMain .breadcrumbs-v409{padding:0 2px!important;margin-bottom:10px!important;backdrop-filter:none!important}
+body.sova-heroes-book #appMain :is(.breadcrumbs-v409,.pair-heading,.pair-quick,.hero-generations-entry>a,.guide-section,.guide-fold-summary-v414,.guide-page-v69,.pair-toc,.related-guides-v625)::before,
+body.sova-heroes-book #appMain :is(.breadcrumbs-v409,.pair-heading,.pair-quick,.hero-generations-entry>a,.guide-section,.guide-fold-summary-v414,.guide-page-v69,.pair-toc,.related-guides-v625)::after,
+body.sova-heroes-book :is(.site-cosmic-background-v442,.owl-page-end-v44,.mobile-bottom-v424){display:none!important}
+body.sova-heroes-book #appMain .sova-heroes-left .pair-heading{
+ display:block!important;position:static!important;padding:17px 0 0!important;margin:0!important;min-height:0!important;
+ background:none!important;border:0!important;box-shadow:none!important;text-align:left!important;
+}
+body.sova-heroes-book #appMain .sova-heroes-left .pair-heading h1{
+ margin:0 0 8px!important;padding:0!important;color:var(--hb-text)!important;-webkit-text-fill-color:var(--hb-text)!important;
+ font:700 clamp(38px,4.2vw,66px)/1 var(--hb-serif)!important;text-transform:none!important;letter-spacing:-.025em!important;text-shadow:0 2px 6px #0006!important;
+}
+body.sova-heroes-book #appMain .pair-heading p{max-width:45ch!important;margin:0!important;color:var(--hb-muted)!important;-webkit-text-fill-color:var(--hb-muted)!important;font-size:15px!important}
+body.sova-heroes-book #appMain .hero-generations-entry{
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;
+ border:0!important;box-shadow:none!important;
+}
+body.sova-heroes-book #appMain .hero-generations-entry>a{
+ display:flex!important;position:static!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:12px!important;
+ width:100%!important;min-height:0!important;padding:10px 0 0!important;border:0!important;outline-offset:3px!important;
+ background:none!important;box-shadow:none!important;text-decoration:none!important;transform:none!important;
+}
+body.sova-heroes-book #appMain .hero-generations-copy>strong{
+ display:block!important;color:var(--hb-text)!important;-webkit-text-fill-color:var(--hb-text)!important;font:700 clamp(23px,2.4vw,36px)/1.1 var(--hb-serif)!important;margin:4px 0 6px!important;
+}
+body.sova-heroes-book #appMain .hero-generations-copy>small{
+ display:block!important;color:var(--hb-muted)!important;-webkit-text-fill-color:var(--hb-muted)!important;
+}
+body.sova-heroes-book #appMain .hero-generations-cta{
+ background:linear-gradient(155deg,#f3f1ed,#c2c1bf)!important;border:1px solid #f9f7f2!important;
+ color:#171719!important;-webkit-text-fill-color:#171719!important;border-radius:6px!important;
+ min-height:40px!important;padding:8px 13px!important;font:700 14px/1.3 system-ui,sans-serif!important;
+ box-shadow:inset 0 1px #fff,0 2px 6px #0009!important;
+}
+body.sova-heroes-book #appMain .hero-generations-cta>span{color:#171719!important;-webkit-text-fill-color:#171719!important}
+body.sova-heroes-book #appMain .hero-generations-entry>a:hover .hero-generations-cta{background:#fff!important}
+body.sova-heroes-book #appMain :is(.guide-section,.pair-toc,.related-guides-v625){
+ min-width:0!important;padding:9px 10px 12px!important;
+ background:linear-gradient(151deg,#323234,#171719 55%,#242426)!important;border:1px solid #89868b!important;border-radius:9px!important;
+ box-shadow:inset 0 0 0 3px #0e0e0f,0 3px #49474b,0 5px #1a1a1c,0 9px 16px #0007!important;
+}
+body.sova-heroes-book #appMain .pair-toc{padding:12px!important}
+body.sova-heroes-book #appMain .guide-section{margin:0 0 15px!important}
+body.sova-heroes-book #appMain .guide-fold-summary-v414{
+ background:linear-gradient(119deg,#333336,#1b1b1d 68%)!important;border:1px solid #636164!important;
+ color:var(--hb-text)!important;box-shadow:none!important;padding:9px 11px!important;border-radius:5px!important;
+}
+body.sova-heroes-book #appMain .guide-fold-body-v414{padding:10px 14px 0!important}
+body.sova-heroes-book #appMain :is(.guide-fold-title-v414,.pair-toc h2,.related-guides-head-v625 h2){
+ color:var(--hb-text)!important;-webkit-text-fill-color:var(--hb-text)!important;
+ font-family:var(--hb-serif)!important;font-size:clamp(21px,1.8vw,30px)!important;
+ line-height:1.16!important;text-transform:none!important;letter-spacing:0!important;text-shadow:none!important;scroll-margin-top:94px;
+}
+body.sova-heroes-book #appMain :is(.guide-fold-body-v414 p,.guide-fold-body-v414 h3,.guide-fold-body-v414 figcaption,.guide-fold-body-v414 li,.guide-fold-body-v414 b,.v69-footer,.guide-callout){
+ color:var(--hb-text)!important;-webkit-text-fill-color:var(--hb-text)!important;
+}
+body.sova-heroes-book #appMain .guide-fold-body-v414 p{max-width:80ch!important}
+body.sova-heroes-book #appMain :is(.guide-callout,.pair-toc-links a,.pair-extra,.pair-toc-toggle,.related-guide-card-v625,.site-photo-card){
+ background:linear-gradient(155deg,#303033,#1a1a1c)!important;border-color:#68666a!important;
+ box-shadow:inset 0 1px #fff1!important;color:var(--hb-text)!important;-webkit-text-fill-color:var(--hb-text)!important;
+}
+body.sova-heroes-book #appMain .pair-toc-links a[aria-current="location"]{
+ border-color:#c8c3c6!important;box-shadow:inset 2px 0 #e3dfe1;background:#3a3a3d!important;
+}
+body.sova-heroes-book #appMain :is(.pair-toc-links a,.pair-extra,.hero-generations-entry>a,.pair-toc-toggle):focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
+body.sova-heroes-book #appMain :is(.pair-layout + .guide-section,.related-guides-v625){margin-block:14px!important}
+body.sova-heroes-book #appMain .site-photo-card img{filter:none!important}
+body.sova-heroes-book .site-footer-v256{background:#19191b!important;border-color:#555358!important;box-shadow:none!important}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+ body.sova-heroes-book #appMain{
+  box-sizing:border-box!important;width:calc(100% - var(--desktop-sidebar,250px))!important;max-width:none!important;
+  margin-left:var(--desktop-sidebar,250px)!important;margin-right:0!important;padding-inline:clamp(16px,2vw,32px)!important;
+ }
+ body.sova-heroes-book #appMain .pair-layout{grid-template-columns:minmax(0,1fr) minmax(210px,250px)!important;gap:16px!important}
+}
+@media(max-width:740px){
+ .sova-heroes-spread{grid-template-columns:minmax(0,1fr);padding:5px 5px 10px;border-radius:11px}
+ .sova-heroes-spread::after{display:none}
+ .sova-heroes-leaf{padding:13px 11px;border-radius:6px 6px 0 0}
+ .sova-heroes-right{padding-top:12px;border-top:4px solid #090909;border-radius:0 0 6px 6px}
+ .sova-heroes-ribbon{right:13px;width:14px;height:27px}
+ body.sova-heroes-book #appMain .pair-layout{margin-top:14px!important}
+ body.sova-heroes-book #appMain .guide-fold-body-v414{padding:9px 4px 0!important}
+ body.sova-heroes-book #appMain .hero-generations-cta{width:auto!important}
+ body.sova-heroes-book #mobileMenuToggle{
+  background:linear-gradient(155deg,#f3f1ed,#c2c1bf)!important;border:1px solid #f9f7f2!important;
+  color:#141415!important;-webkit-text-fill-color:#141415!important;box-shadow:inset 0 1px #fff,0 2px 6px #0009!important;
+ }
+ body.sova-heroes-book #mobileMenuToggle::after{color:#141415!important;-webkit-text-fill-color:#141415!important}
+}
+}
