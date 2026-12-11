@@ -1,0 +1,32 @@
+/* Approved book accents: only the home page's current menu link and footer. */
+@layer sovaDarkBook {
+ html body.is-home-route.sova-home-dark-book-v1 .nav-wrap nav a.route-link:is(.active,[aria-current="page"]){
+  position:relative!important;
+  overflow:visible!important;
+ }
+ html body.is-home-route.sova-home-dark-book-v1 .nav-wrap nav a.route-link:is(.active,[aria-current="page"])::after{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:-1px 9px auto auto!important;width:16px!important;height:39px!important;
+  margin:0!important;transform:none!important;opacity:1!important;pointer-events:none!important;z-index:4;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%)!important;
+  background:linear-gradient(90deg,#4b2331 0%,#8d4c60 18%,#9f6072 52%,#692f42 88%,#522638 100%)!important;
+  box-shadow:inset 2px 0 #e6a3b62b,inset -2px 0 #e6a3b62b!important;
+  border:0!important;border-radius:0!important;
+ }
+ html body.is-home-route.sova-home-dark-book-v1 .site-footer-v256{
+  position:relative!important;isolation:isolate;min-height:72px!important;
+ }
+ html body.is-home-route.sova-home-dark-book-v1 .site-footer-v256::after{
+  content:""!important;display:block!important;position:absolute!important;
+  inset:auto clamp(120px,15vw,214px) 1px auto!important;width:105px!important;height:68px!important;
+  background:url("/apple-touch-icon.png") center 46%/84px auto no-repeat!important;
+  filter:grayscale(1) contrast(1.14) brightness(.52);opacity:.65;mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at 57% 51%,#000 29%,#000d 47%,transparent 73%);
+  pointer-events:none!important;z-index:-1;
+ }
+ @media(max-width:820px){
+  html body.is-home-route.sova-home-dark-book-v1 .site-footer-v256::after{
+   right:7px!important;width:77px!important;height:64px!important;background-size:68px auto!important;opacity:.55;
+  }
+ }
+}
