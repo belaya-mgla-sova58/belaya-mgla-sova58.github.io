@@ -399,3 +399,96 @@ html body.sova-home-dark-book-v1 #appMain .sova-book-left .sova-book-folio{margi
  }
 }
 }
+
+@layer sovaDarkBook {
+/* Subsequent chapters and colophon share the first spread's lacquer, paper and edge. */
+html body.sova-home-dark-book-v1{
+ --book-lower-cover:linear-gradient(123deg,#171719 7%,#858589 13%,#222225 16%,#080809 26%,#242427 46%,#09090a 67%,#6a6a6e 78%,#171719 86%);
+ --book-lower-left:linear-gradient(126deg,#ffffff15 3%,transparent 34%),radial-gradient(ellipse at 0% 12%,#303033,#19191b 54%,#121213);
+ --book-lower-right:linear-gradient(138deg,transparent 41%,#ffffff15 56%,transparent 73%),radial-gradient(ellipse at 100% 12%,#333336,#19191b 53%,#121213);
+ --book-lower-edge:#777579;
+ --book-lower-lines:#565358;
+}
+html body.sova-home-dark-book-v1 #appMain :is(.sova-book-appendix,.home-more-visible-v1025){
+ position:relative!important;min-width:0!important;
+ background:var(--book-lower-cover)!important;border:1px solid var(--book-lower-edge)!important;border-radius:16px!important;
+ box-shadow:0 12px 30px #0009,inset 0 0 0 2px #090909,inset 0 0 0 4px #b1b1b348!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix{
+ padding:7px 9px 10px!important;gap:0!important;align-items:stretch!important;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items{
+ display:flex!important;flex-direction:column;gap:10px;padding:15px clamp(14px,1.4vw,25px);
+ min-width:0;background:var(--book-lower-left);
+ box-shadow:inset 0 0 0 1px #ffffff25,0 2px #555459,0 4px #28282a;
+ border-radius:8px 0 0 8px;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items:nth-child(2){
+ background:var(--book-lower-right);border-radius:0 8px 8px 0;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items::before{
+ content:"Жизнь портала";display:block;color:#dbd6d1;
+ border-bottom:1px solid var(--book-lower-lines);padding-bottom:7px;
+ font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items:nth-child(2)::before{content:"Памятки и инструменты"}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items::after{
+ content:"03";display:block;margin-top:auto;padding-top:7px;border-top:1px solid var(--book-lower-lines);
+ color:#d5cfc7;font:12px/1.15 Georgia,serif;
+}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items:nth-child(2)::after{content:"04";text-align:right}
+html body.sova-home-dark-book-v1 #appMain .sova-book-appendix::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;left:calc(50% - 13px);width:26px;top:7px;bottom:10px;
+ background:linear-gradient(90deg,transparent,#0007 40%,#050506 50%,#0007 56%,transparent);
+}
+html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain :is(.sova-book-appendix-items>.home-portal-box-v1016,.sova-book-appendix-items>.home-svs-prep-v1128,.home-bear-calc-v780,.pwa-install-v540,.home-join58-v1){
+ background:linear-gradient(150deg,#242426,#141415)!important;border-color:var(--book-lower-lines)!important;
+ box-shadow:inset 0 1px #ffffff12!important;
+}
+html body.sova-home-dark-book-v1 #appMain :is(.sova-book-appendix-items>.home-portal-box-v1016,.sova-book-appendix-items>.home-svs-prep-v1128,.home-bear-calc-v780,.home-more-visible-v1025)::before{
+ content:none!important;
+}
+html body.sova-home-dark-book-v1 #appMain :is(.sova-book-appendix-items .home-portal-block-title-v1016,#home-svs-title-v1128,.home-bear-title-icon-v1046,.home-more-title-v1025,.home-more-visible-v1025 h2){
+ font-family:Georgia,serif!important;color:#f8f3ec!important;-webkit-text-fill-color:#f8f3ec!important;
+}
+html body.sova-home-dark-book-v1 #appMain .home-join58-v1{border-radius:6px!important}
+html body.sova-home-dark-book-v1 #appMain .home-ogonek-feature-v1200{border-radius:5px!important;overflow:hidden!important;min-width:0}
+html body.sova-home-dark-book-v1 #appMain .ogonek-news-caption{
+ background:#171719!important;border-top:1px solid var(--book-lower-lines)!important;
+}
+html body.sova-home-dark-book-v1 #appMain .home-more-visible-v1025{padding:10px!important}
+html body.sova-home-dark-book-v1 #appMain .home-more-visible-v1025>.home-more-title-v1025{
+ margin:0!important;padding:10px 12px!important;background:#202021!important;border-color:var(--book-lower-lines)!important;
+ border-radius:7px 7px 0 0!important;
+}
+html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 > .modern-home-columns-v424{
+ gap:0!important;align-items:stretch!important;
+}
+html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 > .modern-home-columns-v424 > .modern-panel-v424{
+ position:relative!important;align-self:stretch!important;box-shadow:inset 0 0 0 1px #ffffff15!important;
+ background:var(--book-lower-left)!important;border-radius:0 0 0 7px!important;border-color:var(--book-lower-lines)!important;
+}
+html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 > .modern-home-columns-v424 > .modern-panel-v424:last-child{
+ background:var(--book-lower-right)!important;border-radius:0 0 7px 0!important;
+}
+html body.sova-home-dark-book-v1 #appMain #home-extra-content-v1 .modern-panel-v424::after{
+ content:"05";position:static;display:block;margin-top:8px;padding-top:6px;border-top:1px solid var(--book-lower-lines);
+ color:#d5cfc7;font:12px/1.15 Georgia,serif;
+}
+html body.sova-home-dark-book-v1 #appMain #home-extra-content-v1 .modern-panel-v424:last-child::after{content:"06";text-align:right}
+html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 :is(.modern-topic-card-v424,.modern-list-v424>a){
+ background:#222224!important;border-color:#49474a!important;box-shadow:none!important;
+}
+html body.sova-home-dark-book-v1 #appMain .modern-home-footer-v424{
+ background:linear-gradient(160deg,#2c2c2f,#131314 64%)!important;color:#e3ddd7!important;
+ border:1px solid var(--book-lower-edge)!important;border-radius:8px!important;box-shadow:inset 0 0 0 3px #09090970!important;
+ font-family:Georgia,serif!important;text-align:center!important;padding:15px 14px!important;
+}
+html body.sova-home-dark-book-v1 .site-footer-v256{background:#19191b!important;border-color:#555358!important;box-shadow:none!important}
+@media(max-width:740px){
+ html body.sova-home-dark-book-v1 #appMain .sova-book-appendix{border-radius:10px!important;padding:5px 5px 8px!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-appendix::after{display:none!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items{border-radius:6px 6px 0 0;padding:13px 10px}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-appendix-items:nth-child(2){border-radius:0 0 6px 6px;border-top:5px solid #090909}
+}
+}
