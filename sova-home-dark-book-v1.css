@@ -185,4 +185,21 @@ html body.sova-home-dark-book-v1 #appMain .sova-book-right .sova-book-tool-list>
 .sova-book-right .sova-book-news-row{text-decoration:none}
 .sova-book-right .sova-book-tools-title>svg,.sova-book-right .sova-book-unused-heading{display:none!important}
 .sova-book-right .sova-book-tool-list{margin:0!important;padding:0!important}
+
+/* Keep controls available without covering mobile content. */
+.sova-book-footer-controls{display:contents}
+html body.sova-home-dark-book-v1 #appMain .sova-book-footer-top{display:none!important}
+@media(max-width:1099px),(hover:none) and (pointer:coarse){
+ html body.sova-home-dark-book-v1 #backToTop{display:none!important}
+ html body.sova-home-dark-book-v1 #appMain .sova-book-footer-controls{
+  display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;
+ }
+ html body.sova-home-dark-book-v1 #appMain .sova-book-footer-controls :is(#sova-metrika-open:not([hidden]),.sova-book-footer-top){
+  position:static!important;inset:auto!important;margin:0!important;transform:none!important;opacity:1!important;z-index:auto!important;
+  display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:4px 11px!important;
+  background:#1b1b1d!important;border:1px solid #49474a!important;border-radius:6px!important;color:#f5eee7!important;
+  -webkit-text-fill-color:#f5eee7!important;font:600 13px/1.2 system-ui,sans-serif!important;text-decoration:none!important;
+ }
+ html body.sova-home-dark-book-v1 #appMain .sova-book-footer-controls #sova-metrika-open[hidden]{display:none!important}
+}
 }
