@@ -371,12 +371,12 @@ html body.sova-home-dark-book-v1 #appMain .sova-book-left .sova-book-folio{margi
  }
  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 :is(.v445-topic-icon,.v424-list-icon){
   display:grid!important;place-items:center!important;position:static!important;transform:none!important;
-  width:42px!important;height:42px!important;margin:0!important;grid-column:1!important;justify-self:start!important;
+  width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;grid-template-columns:1fr!important;margin:0!important;grid-column:1!important;justify-self:start!important;
  }
  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 .modern-list-v424>a>div{grid-column:2!important;margin:0!important;min-width:0!important}
  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 .modern-list-v424>a>i{grid-column:3!important;margin:0!important}
  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain #home-extra-content-v1 :is(.v445-topic-icon,.v424-list-icon)>img{
-  width:42px!important;height:42px!important;max-width:100%!important;object-fit:contain!important;position:static!important;transform:none!important;
+  width:42px!important;height:42px!important;min-width:0!important;min-height:0!important;max-width:100%!important;object-fit:contain!important;position:static!important;transform:none!important;
  }
 }
 @media(min-width:1280px) and (hover:hover) and (pointer:fine){
