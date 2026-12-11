@@ -1,0 +1,68 @@
+/* Contents only. Existing placement, disclosure and anchor behavior stay with each guide. */
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1){--sova-toc-theme:book;--sova-toc-ink:#f2f1f3;--sova-toc-paper:#101012;--sova-toc-edge:#59595f;--sova-toc-accent:#a17a86}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1.bm-open .bm-sticky-links){
+ background:linear-gradient(155deg,#fff1,transparent 58%) var(--sova-toc-paper)!important;
+ border:1px solid var(--sova-toc-edge)!important;
+ border-radius:10px!important;
+ box-shadow:inset 0 1px 0 #ffffff17,0 6px 16px #0003!important;
+ color:var(--sova-toc-ink)!important;
+ -webkit-text-fill-color:currentColor!important;
+}
+@media(min-width:921px){
+ html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1)#bm-sticky-contents-v1{
+   background:linear-gradient(155deg,#fff1,transparent 58%) var(--sova-toc-paper)!important;
+   border:1px solid var(--sova-toc-edge)!important;
+   border-radius:10px!important;
+   box-shadow:inset 0 1px 0 #ffffff17,0 6px 16px #0003!important;
+ }
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) > :is(h2,h3,summary,.pair-toc-toggle,.transfer-toc-toggle,.ag-toc-toggle,#bm-sticky-contents-v1 button){
+ color:var(--sova-toc-ink)!important;
+ -webkit-text-fill-color:currentColor!important;
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(16px,1.15vw,19px)!important;
+ font-weight:700!important;
+ letter-spacing:.015em!important;
+ line-height:1.3!important;
+ text-transform:none!important;
+ text-shadow:none!important;
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) > :is(h2,h3){
+ padding-block-end:.45rem!important;
+ border-block-end:1px solid var(--sova-toc-accent)!important;
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) :is(summary,button){
+ color:var(--sova-toc-ink)!important;
+ -webkit-text-fill-color:currentColor!important;
+ background:linear-gradient(150deg,#242427,#17171a)!important;
+ border:1px solid var(--sova-toc-edge)!important;
+ border-inline-start:3px solid var(--sova-toc-accent)!important;
+ border-radius:7px!important;
+ text-shadow:none!important;
+ box-shadow:none!important;
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) a[href^="#"]{
+ color:var(--sova-toc-ink)!important;
+ -webkit-text-fill-color:currentColor!important;
+ background:#19191c!important;
+ border:1px solid #44444a!important;
+ border-radius:6px!important;
+ box-shadow:none!important;
+ text-decoration:none!important;
+ text-shadow:none!important;
+ font-size:14px!important;
+ font-weight:550!important;
+ line-height:1.36!important;
+ letter-spacing:normal!important;
+ overflow-wrap:anywhere!important;
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) a[href^="#"]:is(:hover,.active,.is-active,[aria-current]:not([aria-current="false"])){
+ background:#2b2329!important;
+ border-color:#a17a86!important;
+ color:#fff!important;
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) :is(a[href^="#"],summary,button):focus-visible{
+ outline:2px solid #f1e4eb!important;
+ outline-offset:2px!important;
+}
+html body :is(#sova-book-contents-specificity#sova-book-contents-specificity,.pair-toc,.transfer-toc,.aside-guide:has(a[href^="#"]),.mobile-guide details[data-guide-toc],#alliance-toc-panel,.sp-contents,.mp-contents,.jero-nav,.page-toc-v409,.overview-toc,aside.sidebar.contents,#bm-sticky-contents-v1) img.section-snowflake{animation:none!important;filter:none!important}

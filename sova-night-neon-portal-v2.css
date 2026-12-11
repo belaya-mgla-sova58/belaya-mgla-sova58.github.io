@@ -1,3 +1,10 @@
+/* Share the same contents component with the older templates and the current book layers. */
+@layer nightNeonPortal;
+@import url("/sova-book-contents-v1.css?v=1") layer(sovaEventGuideBook);
+@import url("/sova-book-contents-v1.css?v=1") layer(sovaHeroesBook);
+@import url("/sova-book-contents-v1.css?v=1") layer(sovaLibraryBook);
+@import url("/sova-book-contents-v1.css?v=1") layer(nightNeonPortal);
+
 /* Night Neon interiors. Loaded before legacy theme layers and enabled per page. */
 @layer nightNeonPortal {
   body[data-night-neon] {
