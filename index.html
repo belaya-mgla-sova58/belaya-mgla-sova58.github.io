@@ -1685,6 +1685,10 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
   html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-news-slot>.sova-book-news{
    margin:0!important;
   }
+  html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-left>.home-bear-calc-v780{
+   box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:16px 0 0!important;
+  }
+  .sova-book-left>.home-bear-calc-v780{flex-wrap:wrap}
   .sova-home-ogonek-slot>.ogonek-new-marker-v1201{margin:0 0 7px!important}
   .sova-home-ogonek-slot>.home-ogonek-feature-v1200{margin:0 0 12px!important}
  }
@@ -2053,6 +2057,9 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const marker=document.querySelector('.sova-book-appendix-items > .ogonek-new-marker-v1201');
  const interview=document.querySelector('.sova-book-appendix-items > .home-ogonek-feature-v1200');
  if (!news || !newsSlot || !ogonekSlot || !marker || !interview) return;
+ const bear=document.querySelector('.home-bottom-grid-v1025 > .home-bear-calc-v780');
+ const bearHome=document.createComment('original bear helper position');
+ if (bear) bear.before(bearHome);
  const newsHome=document.createComment('original news position');
  const interviewHome=document.createComment('original interview position');
  news.before(newsHome);
@@ -2060,10 +2067,12 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const place=()=>{
   if (desktop.matches){
    newsSlot.append(news);
+   if (bear) newsSlot.after(bear);
    ogonekSlot.append(marker,interview);
    for (const slot of [newsSlot,ogonekSlot]){slot.hidden=false;slot.style.removeProperty('display');}
   } else {
    newsHome.after(news);
+   if (bear) bearHome.after(bear);
    interviewHome.after(marker,interview);
    for (const slot of [newsSlot,ogonekSlot]){slot.hidden=true;slot.style.setProperty('display','none','important');}
   }
