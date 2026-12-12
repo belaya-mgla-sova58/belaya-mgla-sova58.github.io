@@ -81,32 +81,37 @@
  html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix-items::after{display:none!important}
 }
 }
-.sova-mobile-owl-dock-v1{display:none}
+.sova-cover-owl-dock-v2{display:none}
 @layer sovaHomeMobileTidyV1{
-@media (max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse){
- html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1:has(>a,>button){
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;
+ html body.is-home-route #appMain .sova-cover-owl-dock-v2:has(>a,>button){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px auto 0;width:min(100%,460px);
   min-width:0;
  }
- html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1> :is(#sovaSupportTrigger,#madamUguLauncherV720){
+ html body.is-home-route #appMain .sova-cover-owl-dock-v2> :is(#sovaSupportTrigger,#madamUguLauncherV720){
   position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;z-index:auto!important;
-  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px;min-width:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;min-width:0!important;
   box-sizing:border-box!important;width:100%!important;height:50px!important;margin:0!important;padding:4px 5px!important;
   border:1px solid #4c4e52!important;border-radius:7px!important;background:#222327!important;
   box-shadow:none!important;text-decoration:none!important;overflow:hidden!important;
  }
- html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1> :is(#sovaSupportTrigger,#madamUguLauncherV720)>img{
+ html body.is-home-route #appMain .sova-cover-owl-dock-v2> :is(#sovaSupportTrigger,#madamUguLauncherV720)>img{
   width:29px!important;height:33px!important;flex:0 0 29px;object-fit:contain!important;filter:none!important;
   border:0!important;border-radius:0!important;background:none!important;
  }
- html:not(.force-desktop-root) body.is-home-route #appMain .sova-mobile-owl-dock-v1 .sova-mobile-owl-label-v1{
+ html body.is-home-route #appMain .sova-cover-owl-dock-v2 .sova-mobile-owl-label-v1{
   color:#f1eef0!important;-webkit-text-fill-color:#f1eef0!important;font:550 12px/1.1 system-ui,sans-serif!important;
   white-space:normal!important;text-align:left!important;
  }
- html:not(.force-desktop-root) body.is-home-route:has(.sova-mobile-owl-dock-v1 #madamUguLauncherV720)>#madamUguCloseLauncherV720{display:none!important}
- html:not(.force-desktop-root) body.is-home-route:is(.mobile-menu-open,.mobile-nav-open):has(.sova-mobile-owl-dock-v1) .sova-mobile-owl-dock-v1{visibility:hidden!important}
- html:not(.force-desktop-root) body.is-home-route:has(#sova-metrika-consent:not([hidden])) .sova-mobile-owl-dock-v1{visibility:hidden!important}
-}
+ html body.is-home-route:has(.sova-cover-owl-dock-v2 #madamUguLauncherV720)>#madamUguCloseLauncherV720{display:none!important}
+ html body.is-home-route:is(.mobile-menu-open,.mobile-nav-open):has(.sova-cover-owl-dock-v2) .sova-cover-owl-dock-v2{visibility:hidden!important}
+ html body.is-home-route:has(#sova-metrika-consent:not([hidden])) .sova-cover-owl-dock-v2{visibility:hidden!important}
+ html body.is-home-route #appMain .sova-cover-owl-dock-v2> :is(#sovaSupportTrigger,#madamUguLauncherV720):focus-visible{
+  outline:2px solid #d5bcf1!important;outline-offset:2px!important;
+ }
+ @media (max-width:400px){
+  html body.is-home-route #appMain .sova-cover-owl-dock-v2:has(>a,>button){gap:6px;margin-top:6px}
+  html body.is-home-route #appMain .sova-cover-owl-dock-v2> :is(#sovaSupportTrigger,#madamUguLauncherV720){gap:5px;height:48px!important}
+ }
 }
 </style>
 <style>@layer sovaDarkBook;</style>
@@ -1695,6 +1700,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
   <h1 class="home-main-title-v571">Белая Мгла</h1>
 <p class="independent-brand-v624">Информационно-справочный портал по игре «Белая Мгла: Выживание» от SOVA58</p>
 <section aria-label="Белая Мгла" class="modern-home-hero-v424 home-portal-hero-v1016"><img alt="Белая Мгла: информационно-справочный портал по игре «Белая Мгла: Выживание». Гайды, события, истории и жизнь игроков. Государство №58. Белая сова в зимнем лесу на развороте глянцевого журнала." class="home-stamped-img-v441" decoding="async" loading="eager" fetchpriority="high" width="2048" height="758" src="assets/bm-home-magazine-2048-v1.webp" srcset="assets/bm-home-magazine-768-v1.webp 768w, assets/bm-home-magazine-1280-v1.webp 1280w, assets/bm-home-magazine-2048-v1.webp 2048w" sizes="(max-width: 820px) calc(100vw - 20px), (min-width: 1100px) calc(55vw - 143px), (max-width: 1500px) calc(100vw - 260px), 1280px"/></section>
+<div class="sova-cover-owl-dock-v2" role="group" aria-label="Сова и Мадам Угу"></div>
 
  </div>
  <div class="sova-book-leaf sova-book-right">
@@ -1730,7 +1736,6 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
     <a href="farm.html"><img class="sova-book-tool-icon" src="assets/electric-home-farm.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Ферма</span></a>
    </nav>
 </section>
-<div class="sova-mobile-owl-dock-v1" role="group" aria-label="Сова и Мадам Угу"></div>
   <div class="sova-book-folio" aria-hidden="true"><span>Новости и инструменты</span><span>02</span></div>
  </div>
 </div>
@@ -1975,36 +1980,30 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  desktop.addEventListener('change',place);
 })();
 </script>
-<script id="sova-home-owl-dock-v1">
+<script id="sova-home-owl-dock-v2">
 (() => {
- const dock=document.querySelector('.sova-mobile-owl-dock-v1');
+ const dock=document.querySelector('.sova-cover-owl-dock-v2');
  if(!dock)return;
- const narrow=matchMedia('(max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse)');
- const supportDesktop=matchMedia('(min-width:821px)');
+ const controls=[['sovaSupportTrigger','Поддержать Сову'],['madamUguLauncherV720','Мадам Угу']];
+ const ids=new Set(controls.map(([id])=>id));
  const sync=()=>{
-  const move=document.body.classList.contains('is-home-route')&&narrow.matches&&!document.documentElement.classList.contains('force-desktop-root');
-  for(const [id,title] of [['sovaSupportTrigger','Поддержать Сову'],['madamUguLauncherV720','Мадам Угу']]){
+  for(const [id,title] of controls){
    const el=document.getElementById(id);
    if(!el)continue;
-   if(move){
-    if(el.parentElement!==dock)dock.append(el);
-    if(!el.querySelector('.sova-mobile-owl-label-v1')){
-     const label=document.createElement('span');label.className='sova-mobile-owl-label-v1';label.textContent=title;label.setAttribute('aria-hidden','true');el.append(label);
-    }
-   }else if(el.parentElement===dock){
-    el.querySelector('.sova-mobile-owl-label-v1')?.remove();
-    const hero=document.querySelector('.home-portal-hero-v1016');
-    (id==='sovaSupportTrigger'&&!supportDesktop.matches&&hero?hero:document.body).append(el);
-   }else if(el.parentElement!==dock){
-    el.querySelector('.sova-mobile-owl-label-v1')?.remove();
+   if(el.parentElement!==dock){if(id==='sovaSupportTrigger')dock.prepend(el);else dock.append(el);}
+   if(!el.querySelector('.sova-mobile-owl-label-v1')){
+    const label=document.createElement('span');
+    label.className='sova-mobile-owl-label-v1';label.textContent=title;
+    label.setAttribute('aria-hidden','true');el.append(label);
    }
   }
  };
- const schedule=()=>setTimeout(sync,0);
- narrow.addEventListener('change',schedule);
- supportDesktop.addEventListener('change',schedule);
- new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
+ // Existing launchers may mount late or move at a responsive breakpoint.
+ const observer=new MutationObserver(records=>{
+  if(records.some(r=>Array.from(r.addedNodes).some(n=>ids.has(n.id))))sync();
+ });
+ observer.observe(document.body,{childList:true,subtree:true});
+ sync();
 })();
 </script>
 </body></html>
