@@ -1749,6 +1749,34 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
+<style id="sova-home-winter-decor-v1">
+.sova-home-snow-divider-v1{display:none}
+@layer sovaHomeMobileTidyV1{
+ html body.sova-home-dark-book-v1.is-home-route #appMain .ogonek-new-marker-v1201>span{
+  display:inline-flex!important;align-items:center!important;min-height:32px!important;box-sizing:border-box!important;
+  padding:6px 24px 6px 11px!important;border:0!important;border-radius:2px 0 0 2px!important;
+  background:linear-gradient(176deg,#a26979 0%,#7d3b51 13%,#63243a 60%,#4c1b2c 100%)!important;
+  color:#fff5f5!important;-webkit-text-fill-color:#fff5f5!important;box-shadow:inset 0 1px #e6a7b27a,inset 0 -1px #da88974f!important;
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);
+  font:700 12px/1.2 system-ui,sans-serif!important;letter-spacing:.015em!important;white-space:nowrap!important;
+ }
+ @media(max-width:820px) {
+  html body.sova-home-dark-book-v1.is-home-route #appMain .ogonek-new-marker-v1201>span{min-height:28px!important}
+ }
+ @media(min-width:1100px) and (hover:hover) and (pointer:fine) {
+  html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix>.sova-home-snow-divider-v1{
+   position:absolute;display:flex!important;align-items:center;justify-content:center;gap:7px;
+   top:-9px;left:50%;width:180px;height:16px;transform:translate(-50%,-50%);z-index:3;
+   color:#d5e0ec;pointer-events:none;
+  }
+  .sova-home-snow-divider-v1::before,.sova-home-snow-divider-v1::after{
+   content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#acc1d9a8);
+  }
+  .sova-home-snow-divider-v1::after{transform:scaleX(-1)}
+  .sova-home-snow-divider-v1 svg{display:block;width:15px;height:15px;flex:none}
+ }
+}
+</style>
 </head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
@@ -1852,6 +1880,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  </div>
  <div class="home-svs-footer-v1128"><span>❄️ Главное правило: всё ценное копим к СВС.</span><small>Выбери день, чтобы увидеть подсказки</small></div>
 </section></div>
+ <div class="sova-home-snow-divider-v1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false"><defs><path id="sova-snow-arm-v1" d="M12 12V2m-3 3 3 3 3-3"/></defs><use href="#sova-snow-arm-v1"/><use href="#sova-snow-arm-v1" transform="rotate(60 12 12)"/><use href="#sova-snow-arm-v1" transform="rotate(120 12 12)"/><use href="#sova-snow-arm-v1" transform="rotate(180 12 12)"/><use href="#sova-snow-arm-v1" transform="rotate(240 12 12)"/><use href="#sova-snow-arm-v1" transform="rotate(300 12 12)"/></svg></div>
 </div>
 <div class="home-bottom-grid-v1025"><section class="home-bear-calc-v780" aria-label="Помощник для Мишки">
 <div class="home-bear-calc-copy-v780"><span class="home-bear-calc-kicker-v780">Калькулятор</span><h2 class="home-bear-title-icon-v1046"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/electric-home-bear.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" width="54" height="54"/>Помощник для Мишки</h2><p>Подбери героев, рассчитай войска по маршам и выбери подходящее соотношение.</p><div class="home-bear-calc-tags-v780"><span>Герои</span><span>Войска</span><span>Марши</span><span>Соотношение</span></div></div><a class="home-bear-calc-btn-v780" href="bear-helper.html"><span>Открыть калькулятор</span><b aria-hidden="true">›</b></a>
