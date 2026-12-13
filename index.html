@@ -1794,6 +1794,12 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    top:-9px;left:50%;width:180px;height:16px;transform:translate(-50%,-50%);z-index:3;
    color:#d5e0ec;pointer-events:none;
   }
+  html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix>.sova-book-appendix-items:first-child:not(:has(> *)){
+   display:none!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-appendix>.sova-book-appendix-items:first-child:not(:has(> *))+.sova-book-appendix-items{
+   grid-column:1/-1;
+  }
   .sova-home-snow-divider-v1::before,.sova-home-snow-divider-v1::after{
    content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#acc1d9a8);
   }
@@ -1937,13 +1943,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 <span class="ogonek-news-caption"><span><em class="ogonek-home-kicker-v1200">Рубрика интервью</em><strong>К вам на огонёк</strong><small>Новый гость: [ARM]Атаман. Все выпуски в одном месте.</small></span><span class="ogonek-news-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></span>
 </a>
 </div>
-<section class="home-portal-box-v1016" aria-labelledby="home-spotlight-v1016"><h2 id="home-spotlight-v1016" class="home-portal-block-title-v1016"><svg width="32" height="32" class="bm-heading-icon-v1076" data-bm-icon="spotlight" data-neon="gold" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bm-neon-bg-15" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172050"/><stop offset=".46" stop-color="#4a331c"/><stop offset="1" stop-color="#070c26"/></linearGradient></defs><rect x="2.4" y="2.4" width="59.2" height="59.2" rx="15" fill="url(#bm-neon-bg-15)" stroke="#ffd37a" stroke-width="2"/><path d="M9 12q11-8 27-4M53 49q-12 8-25 6" fill="none" stroke="#ffd37a" stroke-width="1.2" opacity=".38"/><path d="M10 44v3m-1.5-1.5h3M51 13v4m-2-2h4" stroke="#ffd37a" stroke-width="1" opacity=".6"/><g fill="none" stroke="#fff5d5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m32 9 6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#ffd37a"/><path d="M32 23v18M23 32h18"/></g></svg>В центре внимания</h2>
-   <nav class="home-portal-links-v1016" aria-label="Рекомендуемые материалы">
-    <a href="heroes.html"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/ui-heroes-v534.webp?v=glass20261211" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span><b>Герои</b><small>Роли, связки и приоритеты развития</small></span><i aria-hidden="true">›</i></a>
-    <a href="experts.html"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/ui-experts-v534.webp?v=glass20261211" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span><b>Эксперты</b><small>Прокачка и полезные навыки</small></span><i aria-hidden="true">›</i></a>
-    <a href="labyrinth.html"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/electric-home-labyrinth.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span><b>Лабиринт</b><small>Инструкция и рекомендации</small></span><i aria-hidden="true">›</i></a>
-   </nav>
-  </section></div>
+</div>
  <div class="sova-book-appendix-items"><section class="home-svs-prep-v1128" aria-labelledby="home-svs-title-v1128">
  <div class="home-svs-head-v1128">
   <span class="home-svs-emblem-v1128" aria-hidden="true">✦</span>
