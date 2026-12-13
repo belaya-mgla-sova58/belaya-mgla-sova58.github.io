@@ -1804,6 +1804,55 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
+<style id="bm-home-editorial-v1">
+@layer sovaHomeMobileTidyV1 {
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right :is(.bm-home-guide-links>h2,.bm-home-desktop-guide-label){
+  color:#c5e4ee!important;-webkit-text-fill-color:#c5e4ee!important;
+  font:500 clamp(24px,2.1vw,30px)/1.16 Georgia,serif!important;
+ }
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .home-portal-v1016 :is(.sova-book-left,.home-bottom-grid-v1025)>.home-bear-calc-v780{
+  border:1px solid #474950!important;background:linear-gradient(145deg,#26272b,#1a1b1e 78%)!important;
+  border-radius:9px!important;box-shadow:none!important;
+ }
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .home-portal-v1016 .home-ogonek-feature-v1200 .ogonek-news-arrow>svg{
+  display:block!important;flex:none;color:#edd09b!important;
+ }
+ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right .sova-book-tool-list>a:focus-visible{
+  outline:2px solid #c5e4ee!important;outline-offset:2px!important;
+ }
+ @media(min-width:1100px) and (hover:hover) and (pointer:fine){
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-left>.sova-home-news-slot{
+   padding:14px!important;border-radius:9px!important;border:1px solid #474950!important;box-shadow:none!important;
+   background:linear-gradient(145deg,#242529,#191a1d 82%)!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-left>.home-bear-calc-v780{
+   margin-top:12px!important;padding:14px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right>.sova-book-tools{
+   box-sizing:border-box!important;margin-block:12px!important;padding:14px!important;
+   border-radius:9px!important;border:1px solid #474950!important;box-shadow:none!important;
+   background:linear-gradient(145deg,#242529,#191a1d 82%)!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right .bm-home-desktop-guide-label{
+   display:flex!important;align-items:center;gap:12px;margin:6px 0 2px!important;padding:6px 0 0!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right .bm-home-desktop-guide-label::after{
+   content:"";height:1px;flex:1;background:linear-gradient(90deg,#718791,#424951);
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right .bm-home-desktop-guide-label~a{
+   border-color:#4e646d!important;background:#222a2e!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right .bm-home-desktop-guide-label~a:hover{
+   border-color:#8aaebd!important;background:#2c3940!important;
+  }
+ }
+ @media (max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse){
+  html:not(.force-desktop-root) body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-spread .sova-book-right>.bm-home-guide-links{
+   border-color:#536972!important;
+  }
+ }
+}
+</style>
 </head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
@@ -1874,7 +1923,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
     <a href="bear-helper.html"><img class="sova-book-tool-icon" src="assets/electric-home-bear.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span class="bm-home-tool-full">Помощник для Мишки</span><span class="bm-home-tool-short">Мишка</span></a>
     <a class="bm-home-desktop-prep" href="svs-prep.html"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Подготовка к СВС</span></a>
     <a href="farm.html"><img class="sova-book-tool-icon" src="assets/electric-home-farm.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Ферма</span></a>
-    <p class="bm-home-desktop-guide-label">Гайды</p>
+    <h3 class="bm-home-desktop-guide-label">Гайды</h3>
     <a href="bear.html"><img class="sova-book-tool-icon" src="assets/electric-home-bear.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Медведь</span></a>
     <a href="state-power.html"><img class="sova-book-tool-icon" src="assets/electric-home-state.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Мощь государства</span></a>
     <a href="svs-prep.html#s11"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Подготовка</span></a>
@@ -1891,7 +1940,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 <div class="ogonek-news-feature home-ogonek-feature-v1200">
 <a class="ogonek-feature-link" href="ogonek.html" aria-label="Рубрика интервью. К вам на огонёк. Беседы с игроками. Все выпуски в одном месте.">
 <img src="assets/k-vam-ogonek-banner-1280.webp" srcset="assets/bm-home-ogonek-768-perf2.webp 768w, assets/k-vam-ogonek-banner-1280.webp 1280w, assets/k-vam-ogonek-banner-v1.webp 2048w" sizes="(max-width:740px) calc(100vw - 26px), (max-width:1550px) calc((100vw - 280px)/2), 680px" alt="К вам на огонёк: зимний вечер, чашка чая и микрофон" width="2048" height="680" loading="lazy" fetchpriority="low" decoding="async">
-<span class="ogonek-news-caption"><span><em class="ogonek-home-kicker-v1200">Рубрика интервью</em><strong>К вам на огонёк</strong><small>Новый гость: [ARM]Атаман. Все выпуски в одном месте.</small></span><span class="ogonek-news-arrow" aria-hidden="true">↗</span></span>
+<span class="ogonek-news-caption"><span><em class="ogonek-home-kicker-v1200">Рубрика интервью</em><strong>К вам на огонёк</strong><small>Новый гость: [ARM]Атаман. Все выпуски в одном месте.</small></span><span class="ogonek-news-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></span>
 </a>
 </div>
 <section class="home-portal-box-v1016" aria-labelledby="home-spotlight-v1016"><h2 id="home-spotlight-v1016" class="home-portal-block-title-v1016"><svg width="32" height="32" class="bm-heading-icon-v1076" data-bm-icon="spotlight" data-neon="gold" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bm-neon-bg-15" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172050"/><stop offset=".46" stop-color="#4a331c"/><stop offset="1" stop-color="#070c26"/></linearGradient></defs><rect x="2.4" y="2.4" width="59.2" height="59.2" rx="15" fill="url(#bm-neon-bg-15)" stroke="#ffd37a" stroke-width="2"/><path d="M9 12q11-8 27-4M53 49q-12 8-25 6" fill="none" stroke="#ffd37a" stroke-width="1.2" opacity=".38"/><path d="M10 44v3m-1.5-1.5h3M51 13v4m-2-2h4" stroke="#ffd37a" stroke-width="1" opacity=".6"/><g fill="none" stroke="#fff5d5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m32 9 6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#ffd37a"/><path d="M32 23v18M23 32h18"/></g></svg>В центре внимания</h2>
