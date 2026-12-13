@@ -176,8 +176,9 @@ a {color:inherit}
   <h2 class="section-label">Наши интервью</h2>
   <article class="interview-card" data-ogonek-card data-ogonek-id="ataman" aria-labelledby="ataman-title">
    <a class="interview-link" href="ogonek-ataman.html" aria-label="Читать интервью с [ARM]Атаман">
+    <span class="mag-cover-kicker-v1" aria-hidden="true">К вам на огонёк</span><span class="mag-cover-mark-v1" aria-hidden="true">Интервью · Белая мгла</span>
     <span class="edition">Выпуск № 04 · Беседа у огонька</span>
-    <h2 id="ataman-title">Наш гость: [ARM]Атаман</h2>
+    <h2 id="ataman-title"><span class="mag-name-prefix-v1">Наш гость: </span>[ARM]Атаман</h2>
     <p class="description">Девять вопросов об истории альянса ARM, командной игре, запоминающихся битвах, донате и силе 58-го государства.</p>
     <p class="host">Ведущий: [VgB]HiTmaN74</p>
     <span class="open">Читать интервью <span aria-hidden="true">↗</span></span>
@@ -191,8 +192,9 @@ a {color:inherit}
   </article>
   <article class="interview-card" data-ogonek-card data-ogonek-id="mish-gun" aria-labelledby="mish-gun-title">
    <a class="interview-link" href="ogonek-mish-gun.html" aria-label="Читать интервью с [LAF]Mish_Gun">
+    <span class="mag-cover-kicker-v1" aria-hidden="true">К вам на огонёк</span><span class="mag-cover-mark-v1" aria-hidden="true">Интервью · Белая мгла</span>
     <span class="edition">Выпуск № 03 · Беседа у огонька</span>
-    <h2 id="mish-gun-title">Наш гость: [LAF]Mish_Gun</h2>
+    <h2 id="mish-gun-title"><span class="mag-name-prefix-v1">Наш гость: </span>[LAF]Mish_Gun</h2>
     <p class="description">Десять вопросов о развитии, героях, игровых ошибках, запоминающихся битвах, СВС и силе 58-го государства.</p>
     <p class="host">Ведущий: [VgB]HiTmaN74</p>
     <span class="open">Читать интервью <span aria-hidden="true">↗</span></span>
@@ -206,8 +208,9 @@ a {color:inherit}
   </article>
   <article class="interview-card" data-ogonek-card data-ogonek-id="zimbabe" aria-labelledby="zimbabe-title">
    <a class="interview-link" href="ogonek-zimbabe.html" aria-label="Читать интервью с [ZOV]zimbabe">
+    <span class="mag-cover-kicker-v1" aria-hidden="true">К вам на огонёк</span><span class="mag-cover-mark-v1" aria-hidden="true">Интервью · Белая мгла</span>
     <span class="edition">Выпуск № 02 · Беседа у огонька</span>
-    <h2 id="zimbabe-title">Наш гость: [ZOV]zimbabe</h2>
+    <h2 id="zimbabe-title"><span class="mag-name-prefix-v1">Наш гость: </span>[ZOV]zimbabe</h2>
     <p class="description">Девять вопросов о первых впечатлениях, мини-играх, донате, дружбе и жизни 58-го государства. Есть и дополнительные реплики ведущего.</p>
     <p class="host">Ведущий: [VgB]HiTmaN74</p>
     <span class="open">Читать интервью <span aria-hidden="true">↗</span></span>
@@ -221,8 +224,9 @@ a {color:inherit}
   </article>
   <article class="interview-card" data-ogonek-card data-ogonek-id="barash" aria-labelledby="barash-title">
    <a class="interview-link" href="k-vam-na-ogonek.html" aria-label="Читать интервью с [VgB]Барашем">
+    <span class="mag-cover-kicker-v1" aria-hidden="true">К вам на огонёк</span><span class="mag-cover-mark-v1" aria-hidden="true">Интервью · Белая мгла</span>
     <span class="edition">Выпуск № 01 · Беседа у огонька</span>
-    <h2 id="barash-title">Наш гость: [VgB]Бараш</h2>
+    <h2 id="barash-title"><span class="mag-name-prefix-v1">Наш гость: </span>[VgB]Бараш</h2>
     <p class="description">Шесть вопросов о героях, СВС и жизни 58-го государства. Разговор, в котором есть место и серьёзному, и улыбке.</p>
     <p class="host">Ведущий: [VgB]HiTmaN74</p>
     <span class="open">Читать интервью <span aria-hidden="true">↗</span></span>
@@ -292,6 +296,33 @@ html body #interviews .guest-invite p{color:#f3e3de!important}
 html body #interviews .guest-invite strong{border-radius:5px;background:#eed7b2!important;color:#302020!important}
 html body #interviews .endnote{margin:0 auto;color:#c1b6af!important}
 html body .footer{margin-top:24px;padding-top:16px;border-color:#55494b;color:#c9b9b1!important}
+}
+</style>
+<style id="ogonek-mag-cover-v1">.mag-cover-kicker-v1,.mag-cover-mark-v1{display:none}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+html body #interviews{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+html body #interviews .interview-card{--mag-ink:#171718;border-radius:4px!important;border-color:#a17e53!important;overflow:hidden}
+html body #interviews .interview-card[data-ogonek-id="ataman"]{--mag-cover:url("assets/ogonek-ataman-cover-sample.webp");--mag-pos:42% 60%;--mag-accent:#a85c66}
+html body #interviews .interview-card[data-ogonek-id="mish-gun"]{--mag-cover:url("assets/ogonek-mish-gun-wide-v1.webp");--mag-pos:47% 54%;--mag-accent:#85698d}
+html body #interviews .interview-card[data-ogonek-id="zimbabe"]{--mag-cover:url("assets/ogonek-zimbabe-mobile.webp");--mag-pos:37% 69%;--mag-accent:#789888}
+html body #interviews .interview-card[data-ogonek-id="barash"]{--mag-cover:url("assets/k-vam-ogonek-mobile-v1.webp");--mag-pos:28% 58%;--mag-accent:#a98057}
+html body #interviews .interview-link{
+ min-height:445px;flex:1 0 auto!important;aspect-ratio:auto;padding:16px 14px 14px!important;
+ background:linear-gradient(180deg,#121115ee 0%,#181316a1 24%,transparent 42%,#110f13ed 63%,#120d11 100%),var(--mag-cover) var(--mag-pos,center)/cover no-repeat!important;
+ box-shadow:inset 4px 0 7px #0008;
+}
+html body #interviews .mag-cover-kicker-v1{display:block;color:#ffedd2!important;font:700 clamp(20px,2.1vw,30px)/1.08 Georgia,serif;text-shadow:0 2px 6px #000;letter-spacing:-.03em}
+html body #interviews .mag-cover-mark-v1{display:block;margin:6px 0 11px;color:#fbe2b8!important;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+html body #interviews .interview-card .interview-link .edition{margin-bottom:auto!important;background:#24191fde!important;border-left:3px solid var(--mag-accent);padding:3px 6px;color:#ffead2!important;font-size:11px!important}
+html body #interviews .interview-card h2{margin:clamp(72px,8vw,112px) 0 7px!important;font-size:clamp(24px,2.25vw,34px)!important;letter-spacing:-.04em}
+html body #interviews .interview-card h2 .mag-name-prefix-v1{display:block;margin:0 0 4px;color:#f4d9b2!important;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+html body #interviews .interview-card .description{font-size:13px!important;line-height:1.42!important}
+html body #interviews .host{font-size:11px!important}
+html body #interviews .open{min-height:36px;font-size:12px!important;padding:5px 10px!important}
+html body #interviews .stats{padding:7px 14px!important}
+}
+@media(min-width:1100px) and (max-width:1270px) and (hover:hover) and (pointer:fine){
+html body #interviews .interview-link{min-height:450px;padding-inline:12px!important}
 }
 </style>
 </body>
