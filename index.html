@@ -1960,6 +1960,58 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
+<style id="bm-home-desktop-card-density-v1">
+@layer sovaHomeMobileTidyV1 {
+ @media(min-width:1100px) and (hover:hover) and (pointer:fine){
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a{
+   box-sizing:border-box!important;min-height:62px!important;justify-content:center!important;gap:10px!important;padding:8px 9px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a>img{
+   width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;max-height:38px!important;flex:0 0 38px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a>span{
+   font:650 16px/1.2 system-ui,sans-serif!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .modern-topic-card-v424{
+   min-height:72px!important;padding:9px 10px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .modern-topic-card-v424>b{
+   font:650 18px/1.16 system-ui,sans-serif!important;word-break:normal!important;overflow-wrap:normal!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .modern-topic-card-v424>small{
+   font:400 13px/1.25 system-ui,sans-serif!important;word-break:normal!important;overflow-wrap:normal!important;
+  }
+ }
+ @media(min-width:1280px) and (hover:hover) and (pointer:fine){
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .modern-topic-card-v424{
+   grid-template-columns:38px minmax(0,1fr)!important;column-gap:9px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .v445-topic-icon{
+   width:38px!important;height:38px!important;min-width:38px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .v445-topic-icon>img{
+   width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;max-height:38px!important;
+  }
+ }
+ @media(min-width:1100px) and (max-width:1279px) and (hover:hover) and (pointer:fine){
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a{
+   flex-direction:column!important;gap:4px!important;min-height:77px!important;padding:7px 5px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a>span{
+   text-align:center!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .modern-topic-card-v424{
+   grid-template-columns:28px minmax(0,1fr)!important;column-gap:6px!important;padding-inline:8px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .v445-topic-icon{
+   width:28px!important;height:28px!important;min-width:28px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-home-ogonek-slot .v445-topic-icon>img{
+   width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important;
+  }
+ }
+}
+</style>
 </head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
@@ -2327,6 +2379,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const svsPrepHome=document.createComment('original SvS preparation position');
  if (svsPrep) svsPrep.before(svsPrepHome);
  const extraSections=document.querySelector('#home-extra-content-v1 .modern-panel-wide-v424');
+ const stateIcon=extraSections?.querySelector('a[href="state-58.html"] .v445-topic-icon img');
+ const stateIconMobile=stateIcon?.getAttribute('src');
  const extraBattle=extraSections?.querySelector('.modern-topic-card-v424[href="svs.html"]');
  const extraAlliance=document.getElementById('bm-pc-extra-alliance')?.content.firstElementChild;
  const extraSectionsHome=document.createComment('original extra sections position');
@@ -2342,6 +2396,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    if (guideHome) guideHome.after(...eventGuides);
    newsSlot.append(news);
    if (bear) newsSlot.after(bear);
+   if (stateIcon) stateIcon.src='assets/bm-home-state58-snow-house-v1.webp';
    if (extraBattle?.isConnected && extraAlliance) extraBattle.replaceWith(extraAlliance);
    if (extraSections) ogonekSlot.append(extraSections);
    if (svsPrep) svsFirstPage.append(svsPrep);
@@ -2351,6 +2406,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    newsHome.after(news);
    if (bear) bearHome.after(bear);
    interviewHome.after(marker,interview);
+   if (stateIcon && stateIconMobile) stateIcon.setAttribute('src',stateIconMobile);
    if (extraAlliance?.isConnected && extraBattle) extraAlliance.replaceWith(extraBattle);
    if (extraSections) extraSectionsHome.after(extraSections);
    if (svsPrep) svsPrepHome.after(svsPrep);
