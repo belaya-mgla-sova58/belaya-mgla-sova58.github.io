@@ -13,8 +13,6 @@
   html body.sova-home-dark-book-v1.is-home-route #appMain .sova-book-right .bm-home-desktop-guide-label{display:block}
  }
  @media (max-width:740px), (max-width:1099px) and (hover:none) and (pointer:coarse){
-  html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a.bm-home-desktop-prep{display:none!important}
-  html:not(.force-desktop-root) body.is-home-route #appMain .sova-book-tools .sova-book-tool-list>a:last-child{grid-column:1/-1}
  }
 }
 @layer sovaHomeMobileTidyV1{
@@ -1921,12 +1919,12 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    <nav class="sova-book-tool-list" aria-label="Быстрые инструменты">
     <a href="calculators.html"><img class="sova-book-tool-icon" src="assets/ui-calculator-v534.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Калькуляторы</span></a>
     <a href="bear-helper.html"><img class="sova-book-tool-icon" src="assets/electric-home-bear.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span class="bm-home-tool-full">Помощник для Мишки</span><span class="bm-home-tool-short">Мишка</span></a>
-    <a class="bm-home-desktop-prep" href="svs-prep.html"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Подготовка к СВС</span></a>
+    <a href="svs-kopilka.html"><img class="sova-book-tool-icon" src="assets/electric-calc-kopilka.webp" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Копилка СВС</span></a>
     <a href="farm.html"><img class="sova-book-tool-icon" src="assets/electric-home-farm.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" fetchpriority="low" width="54" height="54"/><span>Ферма</span></a>
     <h3 class="bm-home-desktop-guide-label">Гайды</h3>
     <a href="bear.html"><img class="sova-book-tool-icon" src="assets/electric-home-bear.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Медведь</span></a>
     <a href="state-power.html"><img class="sova-book-tool-icon" src="assets/electric-home-state.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Мощь государства</span></a>
-    <a href="svs-prep.html#s11"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Подготовка</span></a>
+    <a href="svs-prep.html#s11"><img class="sova-book-tool-icon" src="assets/electric-home-prep.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Подготовка к СВС</span></a>
     <a href="svs.html"><img class="sova-book-tool-icon" src="assets/electric-home-svs.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Боевая фаза</span></a>
    </nav>
 </section>
@@ -2212,6 +2210,9 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const interview=document.querySelector('.sova-book-appendix-items > .home-ogonek-feature-v1200');
  if (!news || !newsSlot || !ogonekSlot || !marker || !interview) return;
  const bear=document.querySelector('.home-bottom-grid-v1025 > .home-bear-calc-v780');
+ const guideHome=spread.querySelector('.bm-home-desktop-guide-label');
+ const guideMobile=spread.querySelector('.bm-home-guide-links .sova-book-tool-list');
+ const eventGuides=guideHome ? Array.from(guideHome.parentElement.querySelectorAll('.bm-home-desktop-guide-label ~ a')) : [];
  const bearHome=document.createComment('original bear helper position');
  if (bear) bear.before(bearHome);
  const newsHome=document.createComment('original news position');
@@ -2220,11 +2221,13 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  marker.before(interviewHome);
  const place=()=>{
   if (desktop.matches){
+   if (guideHome) guideHome.after(...eventGuides);
    newsSlot.append(news);
    if (bear) newsSlot.after(bear);
    ogonekSlot.append(marker,interview);
    for (const slot of [newsSlot,ogonekSlot]){slot.hidden=false;slot.style.removeProperty('display');}
   } else {
+   if (guideMobile) guideMobile.append(...eventGuides);
    newsHome.after(news);
    if (bear) bearHome.after(bear);
    interviewHome.after(marker,interview);
