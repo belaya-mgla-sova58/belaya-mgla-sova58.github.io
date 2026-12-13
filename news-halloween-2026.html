@@ -78,12 +78,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style id="bm-halloween-article-panorama-v2">
 .bm-halloween-article-title-v2{display:none}
 @media (min-width:1100px) and (hover:hover) and (pointer:fine){
-html:root body #appMain#appMain#appMain .hero-banner{width:min(690px,calc(100% - 28px))!important;max-width:690px!important;margin-inline:auto!important}
-html:root body #appMain#appMain#appMain .hero-banner #halloweenHeroImage{display:block;width:100%!important;max-width:688px!important;margin-inline:auto!important;height:auto;max-height:none;aspect-ratio:3/1;object-fit:contain}
-html:root body #appMain .bm-halloween-article-title-v2{
- display:block;width:min(1120px,calc(100% - 28px));margin:15px auto 0;color:#ffefe0;
- font:700 clamp(27px,3vw,42px)/1.15 Georgia,serif;text-align:center;
-}
+html:root body #appMain#appMain#appMain .hero-banner{width:min(1120px,calc(100% - 28px))!important;max-width:1120px!important;margin-inline:auto!important;aspect-ratio:auto!important;height:auto!important}
+html:root body #appMain#appMain#appMain .hero-banner #halloweenHeroImage{display:block;width:100%!important;max-width:none!important;margin-inline:auto!important;height:auto!important;max-height:none!important;aspect-ratio:5/1!important;object-fit:contain!important;transform:none!important;scale:none!important}
+
 }
 </style>
 <script id="bm-halloween-article-panorama-switch-v2">
@@ -92,7 +89,7 @@ html:root body #appMain .bm-halloween-article-title-v2{
  if(!img)return;
  const media=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
  const original=img.getAttribute('srcset');
- function refresh(){const next=media.matches?'assets/halloween-cover-panorama-2026-v2.webp 2172w':original;if(img.getAttribute('srcset')!==next)img.setAttribute('srcset',next);}
+ function refresh(){const next=media.matches?'assets/halloween-night-street-cover-2026.webp 2200w':original;if(img.getAttribute('srcset')!==next)img.setAttribute('srcset',next);}
  media.addEventListener('change',refresh);refresh();
 })();
 </script>
