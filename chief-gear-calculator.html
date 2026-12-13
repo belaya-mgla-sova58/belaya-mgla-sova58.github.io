@@ -329,4 +329,97 @@ html:not(.force-desktop-root) body.bm-calc-jewel-v89 .wrap :is(input,select,butt
 <link rel="stylesheet" href="sova-planners-obsidian-v1.css?v=1"/>
 <link rel="stylesheet" href="/sova-diamond-guide-nav-v1.css?v=1"/>
 <script defer src="/sova-portal-footer-owl-v1.js?v=1" data-sova-portal-footer-owl></script><link rel="stylesheet" href="bm-calculator-journal-v1.css?v=1" media="screen and (min-width:1100px) and (hover:hover) and (pointer:fine)">
+<style id="bm-chief-journal-v1">
+@media screen and (min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap>header.hero{
+ border:1px solid #878b96!important;border-radius:8px!important;
+ background:linear-gradient(112deg,#2c3039,#191b21 70%)!important;
+ box-shadow:inset 0 0 0 4px #0e10155e,inset 0 0 0 5px #a0a9b546!important;
+ padding:clamp(20px,2.4vw,36px)!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap>header.hero .heroart{
+ width:clamp(70px,8vw,112px)!important;height:clamp(70px,8vw,112px)!important;
+ background:transparent url("assets/electric-calc-gear.webp") center/contain no-repeat!important;
+ border:0!important;box-shadow:none!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap>header.hero .heroart>span{display:none!important}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap>header.hero :is(h1,h1>span){
+ color:#f5f2ee!important;-webkit-text-fill-color:#f5f2ee!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap>header.hero .lead{
+ color:#d5d8de!important;-webkit-text-fill-color:#d5d8de!important;
+ font-size:clamp(15px,1.3vw,17px)!important;line-height:1.55!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap :is(.sectiontop,.resulthead){
+ padding-bottom:9px;border-bottom:1px solid #767c8566;margin-bottom:12px!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .sectiontop .number{
+ color:#161a21!important;-webkit-text-fill-color:#161a21!important;border:0!important;
+ background:#c9d1db!important;box-shadow:none!important;border-radius:2px 2px 0 0!important;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .segmented>button[aria-selected="true"]{
+ background:#d6dde5!important;color:#16202a!important;-webkit-text-fill-color:#16202a!important;border-color:#e4e9ef!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .segmented>button[aria-selected="true"] .tinytag{
+ background:#232831!important;color:#f5f7f9!important;-webkit-text-fill-color:#f5f7f9!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap :is(#slots .slot,#needs .need,.selection-result,.miniResult){
+ background:#222224!important;border-color:#626265!important;box-shadow:none!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap #slots :is(.slot.active,.slot[aria-pressed="true"],.slot[aria-selected="true"]){
+ border-color:#c3b28e!important;background:#302d27!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .selection-result{
+ border-color:#8f795c!important;border-top-color:#ccb083!important;border-radius:6px!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .selection-result .selected-meta>span,
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .side .detailHeading{
+ color:#f1d8ac!important;-webkit-text-fill-color:#f1d8ac!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .side .detailHeading{
+ font:700 clamp(19px,1.75vw,25px)/1.2 Georgia,serif!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .bm-chief-secondary-v1>summary{
+ border-color:#6b6b70!important;border-left:3px solid #aeb1b9!important;border-radius:4px!important;
+ background:#242428!important;color:#edeef1!important;-webkit-text-fill-color:#edeef1!important;
+}
+html:root body[data-sova-planner="chief"][data-bm-calc-journal] main.wrap .sova-scanner-invite{display:none!important;}
+}
+</style>
+<script id="bm-chief-quick-flow-v1">
+(()=>{
+ const root=document.querySelector('body[data-sova-planner="chief"] main.wrap');
+ if(!root)return;
+ const bulk=root.querySelector('#bulkLevel')?.closest('details');
+ const selected=root.querySelector('.selection-result');
+ const scores=root.querySelector('#svsGoalPanel')?.closest('details');
+ const materials=root.querySelector('#needs');
+ if(![bulk,selected,scores,materials].every(Boolean))return;
+ const query=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
+ const keep=[bulk,scores].map(node=>{
+   const anchor=document.createComment('layout anchor');
+   node.before(anchor);return {node,anchor};
+ });
+ let desktop=false;
+ function arrange(){
+  if(query.matches===desktop)return;
+  const active=document.activeElement;
+  desktop=query.matches;
+  if(desktop){
+   selected.after(bulk);
+   materials.after(scores);
+   bulk.classList.add('bm-chief-secondary-v1');
+   scores.classList.add('bm-chief-secondary-v1');
+  }else{
+   for(const {node,anchor} of keep)anchor.after(node);
+   bulk.classList.remove('bm-chief-secondary-v1');
+   scores.classList.remove('bm-chief-secondary-v1');
+  }
+  if(active instanceof HTMLElement&&active.isConnected&&active.getClientRects().length)active.focus({preventScroll:true});
+ }
+ query.addEventListener('change',arrange);
+ arrange();
+})();
+</script>
 </body></html>
