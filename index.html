@@ -2103,6 +2103,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 <a class="modern-topic-card-v424" href="mails.html"><span class="v445-topic-icon"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/electric-home-mails.webp?v=glass20261211c" alt="" aria-hidden="true" decoding="async" loading="lazy" width="54" height="54"/></span><b>Письма</b><small>Важные письма и отчёты</small></a>
 <a class="modern-topic-card-v424" href="labyrinth.html"><span class="v445-topic-icon"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/electric-home-labyrinth.webp?v=glass20261211b" alt="" aria-hidden="true" decoding="async" loading="lazy" width="54" height="54"/></span><b>Лабиринт</b><small>Прохождение и советы</small></a>
 <a class="modern-topic-card-v424" href="svs.html"><span class="v445-topic-icon"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/electric-home-svs.webp?v=glass20261211c" alt="" aria-hidden="true" decoding="async" loading="lazy" width="54" height="54"/></span><b>Битва СВС</b><small>Замок и правила сражения</small></a>
+<template id="bm-pc-extra-alliance"><a class="modern-topic-card-v424" href="alliance.html"><span class="v445-topic-icon"><img class="bm-premium-icon-v1100 electric-home-icon" src="assets/electric-calc-alliance.webp" alt="" aria-hidden="true" decoding="async" loading="lazy" width="54" height="54"/></span><b>Альянс</b><small>Помощь, технологии и стяги</small></a></template>
 </div>
 </section>
 <section class="modern-panel-v424 modern-panel-side-v424">
@@ -2326,6 +2327,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const svsPrepHome=document.createComment('original SvS preparation position');
  if (svsPrep) svsPrep.before(svsPrepHome);
  const extraSections=document.querySelector('#home-extra-content-v1 .modern-panel-wide-v424');
+ const extraBattle=extraSections?.querySelector('.modern-topic-card-v424[href="svs.html"]');
+ const extraAlliance=document.getElementById('bm-pc-extra-alliance')?.content.firstElementChild;
  const extraSectionsHome=document.createComment('original extra sections position');
  if (extraSections) extraSections.before(extraSectionsHome);
  const bearHome=document.createComment('original bear helper position');
@@ -2339,6 +2342,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    if (guideHome) guideHome.after(...eventGuides);
    newsSlot.append(news);
    if (bear) newsSlot.after(bear);
+   if (extraBattle?.isConnected && extraAlliance) extraBattle.replaceWith(extraAlliance);
    if (extraSections) ogonekSlot.append(extraSections);
    if (svsPrep) svsFirstPage.append(svsPrep);
    for (const slot of [newsSlot,ogonekSlot]){slot.hidden=false;slot.style.removeProperty('display');}
@@ -2347,6 +2351,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    newsHome.after(news);
    if (bear) bearHome.after(bear);
    interviewHome.after(marker,interview);
+   if (extraAlliance?.isConnected && extraBattle) extraAlliance.replaceWith(extraBattle);
    if (extraSections) extraSectionsHome.after(extraSections);
    if (svsPrep) svsPrepHome.after(svsPrep);
    for (const slot of [newsSlot,ogonekSlot]){slot.hidden=true;slot.style.setProperty('display','none','important');}
