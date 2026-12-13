@@ -129,7 +129,6 @@
  }
  html body.is-home-route:has(.sova-cover-owl-dock-v2 #madamUguLauncherV720)>#madamUguCloseLauncherV720{display:none!important}
  html body.is-home-route:is(.mobile-menu-open,.mobile-nav-open):has(.sova-cover-owl-dock-v2) .sova-cover-owl-dock-v2{visibility:hidden!important}
-@media (max-width:1099px), (hover:none), (pointer:coarse){ html body.is-home-route:has(#sova-metrika-consent:not([hidden])) .sova-cover-owl-dock-v2{visibility:hidden!important}}
  html body.is-home-route #appMain .sova-cover-owl-dock-v2> :is(#sovaSupportTrigger,#madamUguLauncherV720):focus-visible{
   outline:2px solid #d5bcf1!important;outline-offset:2px!important;
  }
@@ -858,7 +857,6 @@ body.is-events-route .guide-nav-card:hover{
 #sova-metrika-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #sova-metrika-actions :is(#sova-metrika-accept,#sova-metrika-decline){box-sizing:border-box;width:100%;margin:0;min-height:44px;padding:7px 4px;border:1px solid #9fb8c9!important;background:#1f3850!important;color:#fff!important;font-size:13px;white-space:normal}
 #sova-metrika-consent :is(summary,button):focus-visible{outline:2px solid #ffd775;outline-offset:2px}
-@media (max-width:1099px), (hover:none), (pointer:coarse){html body:has(#sova-metrika-consent:not([hidden])) :is(#madamUguLauncherV720,#madamUguCloseLauncherV720,#sovaSupportTrigger){display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}}
 @media(max-width:820px),(hover:none) and (pointer:coarse){html body #sova-metrika-consent:not([hidden]){padding:10px 12px!important;font:14px/1.34 system-ui,sans-serif!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 105px)!important;overflow-y:auto!important}#sova-metrika-consent strong{margin-bottom:5px;font-size:16px}#sova-metrika-consent > p{margin-bottom:7px}}
 html[data-sova-consent-known] #sova-metrika-consent{display:none!important}
 </style><noscript><style>#sova-metrika-consent,#sova-metrika-open{display:none!important}</style></noscript>
