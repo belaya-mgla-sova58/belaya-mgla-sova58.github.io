@@ -448,4 +448,41 @@ html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain 
  arrange();
 })();
 </script>
+<style id="bm-furnace-graphite-results-v1">
+@media screen and (min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalPerBuilding,.bm-furnace-stock-option-v1>.bm-stock-v1,.bm-furnace-stock-option-v1>.bm-route-budget-v1){
+ background:#1b1b1d!important;border-color:#626265!important;border-top-color:#969699!important;
+ border-radius:8px!important;box-shadow:inset 0 0 0 1px #ffffff08!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain #normalPerBuilding :is(.fire-building-card,.fire-building-result,.fire-building-controls label){
+ background:#232325!important;border-color:#616164!important;box-shadow:none!important;
+ color:#f0eeee!important;-webkit-text-fill-color:#f0eeee!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain #normalPerBuilding .fire-building-controls select,
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain .bm-furnace-stock-option-v1 .bm-stock-grid input{
+ background:#111113!important;border-color:#767679!important;color:#f0eeee!important;-webkit-text-fill-color:#f0eeee!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalBuildingSum,#bmRouteBudget){
+ background:#1d1d1f!important;color:#f3efeb!important;border:1px solid #707073!important;
+ border-top-color:#a0a0a3!important;border-radius:6px!important;padding:14px!important;
+ box-shadow:inset 0 0 0 1px #ffffff09!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalBuildingSum h3,.bm-furnace-stock-option-v1 .bm-route-budget-v1 h2){
+ color:#f3efeb!important;-webkit-text-fill-color:#f3efeb!important;font:700 clamp(19px,1.8vw,25px)/1.2 Georgia,serif!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalBuildingSum,#bmRouteBudget) :is(.bm-budget-table-wrap,.bm-budget-table,thead,tbody,tr){
+ background:transparent!important;box-shadow:none!important;border-color:#626265!important;outline-color:#a0a0a3!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalBuildingSum,#bmRouteBudget) .bm-budget-table :is(th,td){
+ background:#242426!important;border-color:#515154!important;color:#eeeae7!important;-webkit-text-fill-color:#eeeae7!important;
+ font-variant-numeric:tabular-nums;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalBuildingSum,#bmRouteBudget) .bm-budget-table thead th{
+ background:#323234!important;color:#f4f0ed!important;-webkit-text-fill-color:#f4f0ed!important;
+}
+html:root body[data-static-route="furnace-calculator"] #appMain#appMain#appMain :is(#normalBuildingSum,#bmRouteBudget) .bm-budget-table td:last-child{
+ color:#f3d9ac!important;-webkit-text-fill-color:#f3d9ac!important;
+}
+}
+</style>
 </body></html>
