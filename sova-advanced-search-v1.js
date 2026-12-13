@@ -123,10 +123,17 @@ function loadFull(rows){
 }
 const el=(tag,c,txt)=>{const a=document.createElement(tag);if(c)a.className=c;if(txt)a.textContent=txt;return a};
 const rowKey=r=>r.url;
+const HOME_QUESTIONS=[
+ ["Кого поставить на Мишку?","heroes.html#section-8"],
+ ["Что копить к СВС?","svs-prep.html#s3"],
+ ["Каких героев качать в начале?","heroes.html#section-7"]
+];
 function init(root){
  const input=root.querySelector(".site-search-input-v426"),native=root.querySelector(".site-search-results-v426");
  if(!input||!native||root.dataset.sovaAdvanced==="1")return;
  root.dataset.sovaAdvanced="1";
+ const homeDesktop=root.hasAttribute("data-bm-home-questions")
+   ? matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)") : null;
  const control=el("section","sova-search-panel");
  control.setAttribute("aria-label","Расширенный поиск по порталу");
  control.innerHTML='<div class="sova-search-options"><label>Раздел <select class="sova-search-category" aria-label="Поиск по разделам"></select></label><label>Сортировка <select class="sova-search-sort" aria-label="Сортировка результатов"><option value="relevance">По совпадению</option><option value="alpha">По алфавиту</option></select></label></div><div class="sova-search-switches"><label><input type="checkbox" data-option="content" checked> Внутри материалов</label><label><input type="checkbox" data-option="typos" checked> Опечатки и раскладка</label><label><input type="checkbox" data-option="synonyms" checked> Синонимы</label></div><div class="sova-search-result-count" role="status" aria-live="polite"></div><div class="sova-search-output"></div>';
@@ -147,12 +154,27 @@ function init(root){
    native.classList.remove("open");
    native.replaceChildren();
   }
-  root.classList.remove("sova-advanced-active");control.classList.remove("sova-search-visible");
+  root.classList.remove("sova-advanced-active");control.classList.remove("sova-search-visible","bm-home-questions-only");
   input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
   if(native.id)input.setAttribute("aria-controls",native.id);clearPick();counter++;
  }
- function quick(){
-  clearPick();output.replaceChildren();status.textContent="Популярное на портале";
+ function quick(q){
+  clearPick();output.replaceChildren();
+  control.classList.toggle("bm-home-questions-only",Boolean(homeDesktop?.matches));
+  if(homeDesktop?.matches){
+   if(q){status.textContent="Введите хотя бы два символа";return}
+   status.textContent="Быстрые вопросы";
+   const list=el("div","sova-search-hits bm-home-search-questions");
+   list.id=id;list.setAttribute("role","listbox");list.setAttribute("aria-label","Быстрые вопросы");
+   HOME_QUESTIONS.forEach(([title,url],i)=>{
+    const a=el("a","",title);a.id=id+"-quick-"+i;a.href=url;
+    a.setAttribute("role","option");a.setAttribute("aria-selected","false");list.appendChild(a);
+   });
+   output.appendChild(list);nav=[...list.children];
+   input.setAttribute("role","combobox");input.setAttribute("aria-controls",id);input.setAttribute("aria-autocomplete","list");
+   return;
+  }
+  status.textContent="Популярное на портале";
   const list=el("div","sova-search-quick");
   for(const [title,url] of QUICK){const a=el("a","",title);a.href=url;list.appendChild(a)}
   output.appendChild(list);
@@ -180,7 +202,8 @@ function init(root){
  async function update(){
   const n=++counter,q=input.value.trim().slice(0,200), settingsNow=settings();
   activate();
-  if(e.norm(q).length<2){quick();return}
+  if(e.norm(q).length<2){quick(q);return}
+  control.classList.remove("bm-home-questions-only");
   clearPick();output.replaceChildren();status.textContent="Ищу по порталу…";
   const rows=await loadCatalog();
   if(n!==counter)return;
@@ -222,12 +245,13 @@ function init(root){
   if(ev.target!==input)return;
   if(!nav.length&&ev.key!=="Enter")return;
   if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();choose(ev.key==="ArrowDown"?pick+1:pick<0?-1:pick-1)}
-  if(ev.key==="Enter"&&input.value.trim()){
+  if(ev.key==="Enter"&&(input.value.trim()||(control.classList.contains("bm-home-questions-only")&&nav.length))){
    ev.preventDefault();ev.stopPropagation();const a=nav[Math.max(0,pick)];if(a)a.click();
   }
  },true);
  root.addEventListener("focusout",()=>setTimeout(()=>{if(!root.contains(document.activeElement))close()},0));
  document.addEventListener("pointerdown",ev=>{if(!root.contains(ev.target))close()});
+ homeDesktop?.addEventListener("change",()=>{if(control.classList.contains("sova-search-visible"))update()});
  if(document.activeElement===input)update();
 }
 function run(){document.querySelectorAll("[data-site-search]").forEach(init)}

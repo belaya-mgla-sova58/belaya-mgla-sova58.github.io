@@ -2062,6 +2062,42 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
+<style id="bm-home-search-questions-css">
+@layer sovaHomeMobileTidyV1 {
+ @media(min-width:1100px) and (hover:hover) and (pointer:fine){
+  html body.is-home-route #appMain>[data-bm-home-questions]:has(.bm-home-questions-only){
+   position:relative!important;z-index:102!important;
+  }
+  html body.is-home-route #appMain>[data-bm-home-questions]>.sova-search-panel.bm-home-questions-only{
+   position:absolute!important;inset:calc(100% + 6px) 0 auto!important;width:100%!important;max-width:none!important;margin:0!important;
+   border-radius:8px!important;background:#202226!important;border-color:#5b626a!important;
+  }
+  html body.is-home-route #appMain .bm-home-questions-only :is(.sova-search-options,.sova-search-switches){display:none!important}
+  html body.is-home-route #appMain .bm-home-questions-only .sova-search-result-count{
+   color:#c5e4ee!important;font:650 13px/1.3 system-ui,sans-serif!important;margin:0 0 8px!important;
+  }
+  html body.is-home-route #appMain .bm-home-search-questions>a{
+   min-height:42px!important;display:flex!important;align-items:center!important;
+   background:#282c31!important;border-color:#4b5058!important;color:#f1eeea!important;font:650 14px/1.25 system-ui,sans-serif!important;
+  }
+ }
+}
+</style>
+<script id="bm-home-search-questions-boot">
+(()=>{
+ const desktop=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
+ function boot(event){
+  const root=event.target?.closest?.('[data-bm-home-questions]');
+  if(!root || !desktop.matches || document.querySelector('script[data-sova-advanced-search]'))return;
+  const script=document.createElement('script');
+  script.src='/sova-advanced-search-v1.js?v=6';
+  script.setAttribute('data-sova-advanced-search','1');
+  document.head.appendChild(script);
+ }
+ document.addEventListener('focusin',boot,true);
+ document.addEventListener('pointerdown',boot,true);
+})();
+</script>
 </head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
@@ -2073,7 +2109,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 </div>
 <div aria-hidden="true" class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 <div class="nav-wrap"><span class="sova-mobile-menu-heading-v1" aria-hidden="true">Разделы портала</span><img alt="Белая мгла" class="sidebar-exact-logo" src="assets/img_6dc1ef08d6ab264b.webp" width="166" height="70" decoding="async" fetchpriority="low" loading="eager"/><nav><a aria-current="page" class="route-link active" href="index.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-home-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Главная</span></a><a class="route-link" href="events.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-events-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>События</span></a><a class="route-link" href="heroes.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-heroes-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Герои</span></a><a class="route-link" href="gear.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-gear-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Снаряжение</span></a><a class="route-link" href="experts.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-experts-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Эксперты</span></a><a class="route-link" href="pets.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-pets-v534.webp?v=glass20261211" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Питомцы</span></a><a class="route-link route-link-calculator" href="calculators.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-calculator-v534.webp?v=glass20261211b" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>Калькуляторы</span></a><a class="route-link route-link-knowledge" href="other.html"><img width="32" height="32" alt="" aria-hidden="true" class="sidebar-color-icon home-v531-icon" decoding="async" loading="lazy" fetchpriority="low" src="assets/ui-knowledge-v534.webp?v=glass20261211b" style="display:block!important;visibility:visible!important;opacity:1!important;"/><span>База знаний</span></a></nav></div>
-<main id="appMain"><div class="pc-topbar-title-v966"><strong>Портал 58-го государства</strong><span>Гайды, новости и инструменты</span></div><div class="site-search-v426" data-site-search="">
+<main id="appMain"><div class="pc-topbar-title-v966"><strong>Портал 58-го государства</strong><span>Гайды, новости и инструменты</span></div><div class="site-search-v426" data-site-search="" data-bm-home-questions="">
 <div class="site-search-box-v426">
 <span aria-hidden="true" class="site-search-icon-v426">⌕</span>
 <input aria-expanded="false" aria-label="Поиск по порталу" autocomplete="off" class="site-search-input-v426" inputmode="search" placeholder="Поиск по порталу..." spellcheck="false" type="search"/>
