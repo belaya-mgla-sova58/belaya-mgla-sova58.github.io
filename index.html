@@ -2115,6 +2115,17 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
+<style id="bm-home-guide-mini-covers">
+@layer sovaHomeMobileTidyV1 {
+ @media(min-width:1100px) and (hover:hover) and (pointer:fine){
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-right .sova-book-tools .sova-book-tool-list>a>img.bm-guide-cover-mini{
+   object-fit:cover!important;border-radius:6px;outline:1px solid #6f7e85;outline-offset:-1px;
+  }
+  .bm-guide-cover-joe{object-position:77% center}
+  .bm-guide-cover-foundry{object-position:80% center}
+ }
+}
+</style>
 </head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
@@ -2188,6 +2199,10 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
     <a href="svs.html"><img class="sova-book-tool-icon" src="assets/electric-home-svs.webp" width="24" height="24" loading="lazy" decoding="async" alt=""/><span>Боевая фаза</span></a>
    </nav>
 </section>
+  <template id="bm-home-desktop-event-guides">
+   <a href="crazy-joe.html"><img class="sova-book-tool-icon bm-guide-cover-mini bm-guide-cover-joe" src="assets/crazy-joe-card-v462.webp" width="38" height="38" loading="lazy" decoding="async" alt=""/><span>Безумная Джо</span></a>
+   <a href="foundry.html"><img class="sova-book-tool-icon bm-guide-cover-mini bm-guide-cover-foundry" src="assets/bm-event-card-09-perf2.webp" width="38" height="38" loading="lazy" decoding="async" alt=""/><span>Битва за литейную</span></a>
+  </template>
   <template id="bm-home-desktop-tools-pair">
    <a href="furnace-calculator.html"><img class="sova-book-tool-icon" src="assets/electric-calc-furnace.webp" width="38" height="38" loading="lazy" decoding="async" alt=""/><span>Калькулятор топки</span></a>
    <a href="essence-mithril-calculator.html"><img class="sova-book-tool-icon" src="assets/electric-calc-essence.webp" width="38" height="38" loading="lazy" decoding="async" alt=""/><span>Эссенция и мифрил</span></a>
@@ -2493,6 +2508,11 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const guideHome=spread.querySelector('.bm-home-desktop-guide-label');
  const guideMobile=spread.querySelector('.bm-home-guide-links .sova-book-tool-list');
  const eventGuides=guideHome ? Array.from(guideHome.parentElement.querySelectorAll('.bm-home-desktop-guide-label ~ a')) : [];
+ const [joeGuide,foundryGuide]=Array.from(document.getElementById('bm-home-desktop-event-guides')?.content.children||[]);
+ const desktopGuides=eventGuides.map(link=>{
+  const href=link.getAttribute('href');
+  return href==='bear.html'&&joeGuide ? joeGuide : href==='svs-prep.html#s11'&&foundryGuide ? foundryGuide : link;
+ });
  const svsPrep=document.querySelector('.sova-book-appendix .home-svs-prep-v1128');
  const svsFirstPage=marker.parentElement;
  const svsPrepHome=document.createComment('original SvS preparation position');
@@ -2522,7 +2542,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  marker.before(interviewHome);
  const place=()=>{
   if (desktop.matches){
-   if (guideHome) guideHome.after(...eventGuides);
+   for (const link of eventGuides) if(!desktopGuides.includes(link)) link.remove();
+   if (guideHome) guideHome.after(...desktopGuides);
    newsSlot.append(news);
    if (bear&&bearPage) bearPage.append(bear);
    setToolCards(true);
@@ -2532,6 +2553,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    if (svsPrep) svsFirstPage.append(svsPrep);
    for (const slot of [newsSlot,ogonekSlot]){slot.hidden=false;slot.style.removeProperty('display');}
   } else {
+   for (const link of desktopGuides) if(!eventGuides.includes(link)) link.remove();
    if (guideMobile) guideMobile.append(...eventGuides);
    newsHome.after(news);
    if (bear) bearHome.after(bear);
