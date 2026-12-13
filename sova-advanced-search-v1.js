@@ -154,30 +154,23 @@ function init(root){
    native.classList.remove("open");
    native.replaceChildren();
   }
-  root.classList.remove("sova-advanced-active");control.classList.remove("sova-search-visible","bm-home-questions-only");
+  root.classList.remove("sova-advanced-active");control.classList.remove("sova-search-visible");
   input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");
   if(native.id)input.setAttribute("aria-controls",native.id);clearPick();counter++;
  }
  function quick(q){
-  clearPick();output.replaceChildren();
-  control.classList.toggle("bm-home-questions-only",Boolean(homeDesktop?.matches));
-  if(homeDesktop?.matches){
-   if(q){status.textContent="Введите хотя бы два символа";return}
-   status.textContent="Быстрые вопросы";
-   const list=el("div","sova-search-hits bm-home-search-questions");
-   list.id=id;list.setAttribute("role","listbox");list.setAttribute("aria-label","Быстрые вопросы");
-   HOME_QUESTIONS.forEach(([title,url],i)=>{
-    const a=el("a","",title);a.id=id+"-quick-"+i;a.href=url;
-    a.setAttribute("role","option");a.setAttribute("aria-selected","false");list.appendChild(a);
-   });
-   output.appendChild(list);nav=[...list.children];
-   input.setAttribute("role","combobox");input.setAttribute("aria-controls",id);input.setAttribute("aria-autocomplete","list");
-   return;
-  }
-  status.textContent="Популярное на портале";
+  clearPick();output.replaceChildren();status.textContent="Популярное на портале";
   const list=el("div","sova-search-quick");
   for(const [title,url] of QUICK){const a=el("a","",title);a.href=url;list.appendChild(a)}
   output.appendChild(list);
+  if(homeDesktop?.matches&&!q){
+   const heading=el("p","sova-search-result-count","Быстрые вопросы");
+   const questions=el("div","sova-search-quick bm-home-search-questions");
+   questions.setAttribute("role","group");
+   questions.setAttribute("aria-label","Быстрые вопросы");
+   for(const [title,url] of HOME_QUESTIONS){const a=el("a","",title);a.href=url;questions.appendChild(a)}
+   output.append(heading,questions);
+  }
  }
  function paint(ranked){
   clearPick();output.replaceChildren();
@@ -203,7 +196,6 @@ function init(root){
   const n=++counter,q=input.value.trim().slice(0,200), settingsNow=settings();
   activate();
   if(e.norm(q).length<2){quick(q);return}
-  control.classList.remove("bm-home-questions-only");
   clearPick();output.replaceChildren();status.textContent="Ищу по порталу…";
   const rows=await loadCatalog();
   if(n!==counter)return;
@@ -245,7 +237,7 @@ function init(root){
   if(ev.target!==input)return;
   if(!nav.length&&ev.key!=="Enter")return;
   if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();choose(ev.key==="ArrowDown"?pick+1:pick<0?-1:pick-1)}
-  if(ev.key==="Enter"&&(input.value.trim()||(control.classList.contains("bm-home-questions-only")&&nav.length))){
+  if(ev.key==="Enter"&&input.value.trim()){
    ev.preventDefault();ev.stopPropagation();const a=nav[Math.max(0,pick)];if(a)a.click();
   }
  },true);

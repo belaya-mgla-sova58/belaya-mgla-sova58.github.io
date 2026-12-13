@@ -2062,27 +2062,6 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
-<style id="bm-home-search-questions-css">
-@layer sovaHomeMobileTidyV1 {
- @media(min-width:1100px) and (hover:hover) and (pointer:fine){
-  html body.is-home-route #appMain>[data-bm-home-questions]:has(.bm-home-questions-only){
-   position:relative!important;z-index:102!important;
-  }
-  html body.is-home-route #appMain>[data-bm-home-questions]>.sova-search-panel.bm-home-questions-only{
-   position:absolute!important;inset:calc(100% + 6px) 0 auto!important;width:100%!important;max-width:none!important;margin:0!important;
-   border-radius:8px!important;background:#202226!important;border-color:#5b626a!important;
-  }
-  html body.is-home-route #appMain .bm-home-questions-only :is(.sova-search-options,.sova-search-switches){display:none!important}
-  html body.is-home-route #appMain .bm-home-questions-only .sova-search-result-count{
-   color:#c5e4ee!important;font:650 13px/1.3 system-ui,sans-serif!important;margin:0 0 8px!important;
-  }
-  html body.is-home-route #appMain .bm-home-search-questions>a{
-   min-height:42px!important;display:flex!important;align-items:center!important;
-   background:#282c31!important;border-color:#4b5058!important;color:#f1eeea!important;font:650 14px/1.25 system-ui,sans-serif!important;
-  }
- }
-}
-</style>
 <script id="bm-home-search-questions-boot">
 (()=>{
  const desktop=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
@@ -2090,7 +2069,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
   const root=event.target?.closest?.('[data-bm-home-questions]');
   if(!root || !desktop.matches || document.querySelector('script[data-sova-advanced-search]'))return;
   const script=document.createElement('script');
-  script.src='/sova-advanced-search-v1.js?v=6';
+  script.src='/sova-advanced-search-v1.js?v=7';
   script.setAttribute('data-sova-advanced-search','1');
   document.head.appendChild(script);
  }
