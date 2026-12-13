@@ -2126,6 +2126,25 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  }
 }
 </style>
+<style id="bm-home-ogonek-under-news-v1">
+@layer sovaHomeMobileTidyV1 {
+ @media(min-width:1100px) and (hover:hover) and (pointer:fine){
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-bare-cover-v1>.sova-book-left>.bm-home-ogonek-under-news{
+   width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:12px 0 0!important;padding:12px!important;
+   border-radius:9px!important;border:1px solid #474950!important;background:linear-gradient(145deg,#242529,#191a1d 82%)!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .bm-home-ogonek-under-news>.ogonek-new-marker-v1201{
+   margin:0 0 8px!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .bm-home-ogonek-under-news>.home-ogonek-feature-v1200{
+   box-sizing:border-box!important;width:100%!important;margin:0!important;box-shadow:none!important;
+  }
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .bm-home-ogonek-under-news .ogonek-feature-link>img{
+   max-height:190px!important;object-fit:contain!important;background:#12141a!important;
+  }
+ }
+}
+</style>
 </head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
@@ -2538,6 +2557,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  if (bear) bear.before(bearHome);
  const newsHome=document.createComment('original news position');
  const interviewHome=document.createComment('original interview position');
+ const interviewUnderNews=document.createElement('div');
+ interviewUnderNews.className='bm-home-ogonek-under-news';
  news.before(newsHome);
  marker.before(interviewHome);
  const place=()=>{
@@ -2545,6 +2566,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    for (const link of eventGuides) if(!desktopGuides.includes(link)) link.remove();
    if (guideHome) guideHome.after(...desktopGuides);
    newsSlot.append(news);
+   newsSlot.after(interviewUnderNews);
+   interviewUnderNews.append(marker,interview);
    if (bear&&bearPage) bearPage.append(bear);
    setToolCards(true);
    if (stateIcon) stateIcon.src='assets/bm-home-state58-snow-house-v1.webp';
@@ -2559,6 +2582,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    if (bear) bearHome.after(bear);
    setToolCards(false);
    interviewHome.after(marker,interview);
+   interviewUnderNews.remove();
    if (stateIcon && stateIconMobile) stateIcon.setAttribute('src',stateIconMobile);
    if (extraAlliance?.isConnected && extraBattle) extraAlliance.replaceWith(extraBattle);
    if (extraSections) extraSectionsHome.after(extraSections);
