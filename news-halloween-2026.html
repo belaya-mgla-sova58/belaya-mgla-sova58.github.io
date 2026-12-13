@@ -28,6 +28,7 @@
 <h1 class="sova58-visually-hidden-h1">Хэллоуинская вечеринка 2026</h1>
 <nav class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="news.html">Новости</a><span>›</span><a href="news-ru.html">Обновления RU</a><span>›</span>Хэллоуинская вечеринка 2026</nav>
 <div class="hero-banner"><img id="halloweenHeroImage" src="assets/halloween-header-2026-hq.webp" srcset="assets/halloween-header-2026-768.webp 768w, assets/halloween-header-2026-1280.webp 1280w, assets/halloween-header-2026-hq.webp 2172w" sizes="(max-width:820px) calc(100vw - 18px), 1280px" alt="Хэллоуинская вечеринка 2026" fetchpriority="high" decoding="async" width="2172" height="724"></div>
+<div class="bm-halloween-article-title-v2" aria-hidden="true">Хэллоуинская вечеринка 2026</div>
 <div class="stats"><div class="stats-left"><span class="chip">📅 <b>27.10–02.11</b></span><span class="chip">🎃 Белая мгла</span></div><button class="like" id="halloweenLikeV764" type="button"><span class="heart">♥</span><span id="halloweenLikeLabelV764">Нравится</span><b id="halloweenLikesV764">…</b></button></div>
 <p class="intro">Тыквенные монстры, конфетный дождь, маскировка городов, фантомы, новые облики и целая неделя хэллоуинских событий. Ниже собраны сроки, механики и детали из внутриигрового письма, Wiki и показанных интерфейсов.</p>
 <div class="notice-grid"><div class="notice"><span>🎃</span><b>Основное событие</b><p>27.10.2026 00:00 — 02.11.2026 23:59:59 МСК.</p></div><div class="notice hot"><span>⚔️</span><b>Тыквенное вторжение</b><p>Работает дольше остальных: до 03.11.2026 23:59:59 МСК.</p></div><div class="notice"><span>✨</span><b>Домик желаний Касии</b><p>Открывается 28 октября и работает до 2 ноября.</p></div></div>
@@ -74,4 +75,24 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:window.mat
 window.addEventListener('scroll',sync,{passive:true});if(mq.addEventListener)mq.addEventListener('change',sync);sync()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
 </script><link rel="stylesheet" href="/sova-diamond-nav-v1.css?v=1"/>
+<style id="bm-halloween-article-panorama-v2">
+.bm-halloween-article-title-v2{display:none}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root body #appMain .hero-banner #halloweenHeroImage{display:block;width:100%;height:auto;max-height:none;aspect-ratio:3/1;object-fit:contain}
+html:root body #appMain .bm-halloween-article-title-v2{
+ display:block;width:min(1120px,calc(100% - 28px));margin:15px auto 0;color:#ffefe0;
+ font:700 clamp(27px,3vw,42px)/1.15 Georgia,serif;text-align:center;
+}
+}
+</style>
+<script id="bm-halloween-article-panorama-switch-v2">
+(()=>{
+ const img=document.getElementById('halloweenHeroImage');
+ if(!img)return;
+ const media=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
+ const original=img.getAttribute('srcset');
+ function refresh(){const next=media.matches?'assets/halloween-cover-panorama-2026-v2.webp 2172w':original;if(img.getAttribute('srcset')!==next)img.setAttribute('srcset',next);}
+ media.addEventListener('change',refresh);refresh();
+})();
+</script>
 </body></html>
