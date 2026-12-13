@@ -214,4 +214,59 @@ $('viewResult').addEventListener('click',()=>{$('planPanel').scrollIntoView({beh
 draw();
 </script><link rel="stylesheet" href="sova-planners-obsidian-v1.css?v=1"/>
 <script defer src="/sova-portal-footer-owl-v1.js?v=1" data-sova-portal-footer-owl></script><link rel="stylesheet" href="bm-calculator-journal-v1.css?v=1" media="screen and (min-width:1100px) and (hover:hover) and (pointer:fine)">
+<style id="bm-kopilka-journal-v1">
+@media screen and (min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main>h1{
+ position:relative;margin:0!important;padding:23px 20px 4px 107px!important;
+ background:linear-gradient(99deg,#2c3039,#191b21 70%)!important;
+ border:1px solid #878b96!important;border-bottom:0!important;border-radius:8px 8px 0 0!important;
+ font-size:clamp(39px,4.1vw,59px)!important;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main>h1::before{
+ content:"";position:absolute;inset:23px auto auto 22px;width:66px;height:66px;
+ background:url("assets/electric-calc-kopilka.webp") center/contain no-repeat;pointer-events:none;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main>h1::after{width:125px;margin:.18em 0 .1em}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main>.subtitle{
+ margin:0 0 16px!important;padding:2px 20px 19px 107px!important;
+ border:1px solid #878b96!important;border-top:0!important;border-radius:0 0 8px 8px!important;
+ background:linear-gradient(99deg,#2c3039,#191b21 70%)!important;
+ color:#d5d8de!important;-webkit-text-fill-color:#d5d8de!important;font-size:16px!important;line-height:1.55!important;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main :is(.dayPanel,.stocksPanel,.goalPanel,#planPanel) h2{
+ font:700 clamp(23px,2.1vw,31px)/1.16 Georgia,serif!important;letter-spacing:-.02em;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main :is(.dayPanel,.stocksPanel,.goalPanel,#planPanel) .eyebrow{
+ display:inline-block;padding:3px 7px;margin:0 0 7px!important;border-radius:3px;
+ background:#d2d7de!important;color:#1b222a!important;-webkit-text-fill-color:#1b222a!important;
+ font-size:11px!important;letter-spacing:.11em!important;font-weight:800;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main #planPanel .eyebrow{
+ background:#eccea2!important;color:#231f1c!important;-webkit-text-fill-color:#231f1c!important
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main #days .day{
+ border-radius:4px 4px 8px 8px!important;min-height:56px!important;
+ border:1px solid #6f7885!important;background:#22262e!important;box-shadow:none!important;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main #days .day[aria-pressed="true"]{
+ background:#d6dde5!important;border-top-color:#f8fbff!important;color:#16202a!important;-webkit-text-fill-color:#16202a!important
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main #days .day[aria-pressed="true"] :is(b,small){
+ color:#16202a!important;-webkit-text-fill-color:#16202a!important
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main .item-title{font-size:15px!important;line-height:1.28!important}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main :is(.owl-talk-bubble p,#dayDescription,.item-label .muted){
+ font-size:14px!important;line-height:1.45!important;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main .goalPanel .targetInput{
+ color:#fbf2e5!important;-webkit-text-fill-color:#fbf2e5!important;font-size:26px!important;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main .goalPanel .owl-talk{
+ border-radius:5px!important;border-color:#747984!important;background:#1a1d23!important;
+}
+html:root body[data-sova-planner="kopilka"][data-bm-calc-journal] main #planPanel .metric{
+ font-size:clamp(24px,2.8vw,40px)!important;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+}
+</style>
 </body></html>
