@@ -166,6 +166,7 @@ a {color:inherit}
   <a class="back" href="index.html">← На главную</a>
  </nav>
  <header class="intro">
+  <picture><source media="(min-width:1100px) and (hover:hover) and (pointer:fine)" srcset="assets/bm-home-ogonek-two-cups-v4.webp"><img class="ogonek-archive-cover-v1" width="1536" height="512" alt="" decoding="async"></picture>
   <span class="eyebrow">Истории и беседы игроков</span>
   <h1>К вам на огонёк</h1>
   <p>За каждым игровым ником скрывается своя история. Здесь мы встречаем гостей, задаём вопросы и узнаём друг друга ближе.</p>
@@ -246,5 +247,52 @@ a {color:inherit}
 <link rel="stylesheet" href="belaya-gold-no-blue-final-v13.css?v=13" data-belaya-final-no-blue/><script defer src="analytics-metrika-v1.js?v=6"></script><link rel="stylesheet" href="belaya-unified-palette-v25.css?v=27" data-sova-unified-theme/><link rel="stylesheet" href="sova-reading-comfort-v1.css?v=1" data-sova-reading-comfort/><style id="sovcontrol-readability-qa5">
 html body #interviews .interview-card .interview-link .edition{font-size:12px!important;line-height:1.45!important;white-space:normal!important}
 </style>
-<script defer src="/sova-portal-footer-owl-v1.js?v=1" data-sova-portal-footer-owl></script></body>
+<script defer src="/sova-portal-footer-owl-v1.js?v=1" data-sova-portal-footer-owl></script><style id="ogonek-archive-journal-v1">.ogonek-archive-cover-v1{display:none}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+html body{background:#121315!important;color:#f4efe9!important}
+html body::before{display:none}
+html body .wrap{max-width:1220px!important;padding:20px 34px 42px!important}
+html body .topbar{margin:0 0 15px;min-height:44px}
+html body .brand{font-size:20px;color:#f2dcbc!important}
+html body .back{border:1px solid #62554f!important;border-radius:6px;background:#252426!important;color:#fff4e5!important}
+html body .back:hover,html body .back:focus-visible{background:#40252b!important}
+html body .intro{padding:0!important;margin:0 0 23px!important;display:grid;grid-template-columns:1fr;overflow:hidden;border:1px solid #635751;border-radius:9px;background:#222123!important}
+html body .intro>picture{grid-row:1;display:block}
+html body .ogonek-archive-cover-v1{display:block;width:100%;height:auto;grid-row:1;aspect-ratio:3;object-fit:contain}
+html body .intro h1{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+html body .intro .eyebrow{margin:13px 15px 3px;color:#f0c992!important;font-size:12px;letter-spacing:.13em}
+html body .intro p{max-width:720px;margin:0 auto 15px;padding:0 18px;font-size:15px!important;color:#e2d9d3!important}
+html body .intro .ornament{display:none}
+html body #interviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
+html body #interviews>:is(.section-label,.guest-invite,.endnote){grid-column:1/-1}
+html body #interviews .section-label{display:flex;align-items:center;gap:14px;margin:0;color:#f5e1c8!important;font:700 28px/1.2 Georgia,serif!important;letter-spacing:.01em;text-transform:none}
+html body #interviews .section-label::after{content:"";flex:1;height:1px;background:#695852}
+html body #interviews .interview-card{display:flex;flex-direction:column;min-width:0;margin:0!important;background:linear-gradient(145deg,#2c2a2a,#1c1c1e 74%)!important;border:1px solid #575152!important;border-radius:9px!important;box-shadow:0 5px 16px #0005!important}
+html body #interviews .interview-card::before{display:none}
+html body #interviews .interview-card::after{display:none}
+html body #interviews .interview-card:first-of-type{background:linear-gradient(135deg,#40272a,#2a2124 55%,#202023)!important;border-color:#94626a!important}
+html body #interviews .interview-link{display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:0;padding:19px 22px 14px!important}
+html body #interviews .interview-link:focus-visible{border-radius:8px;outline-offset:-4px}
+html body #interviews .interview-card .interview-link .edition{padding:3px 8px;border-radius:4px;background:#3c3433;color:#f2d6ae!important;letter-spacing:.035em;text-transform:none}
+html body #interviews .interview-card:first-of-type .edition{background:#672938!important;color:#fff0df!important}
+html body #interviews .interview-card h2{margin:10px 0 8px!important;color:#fff1df!important;font:700 clamp(24px,2.4vw,36px)/1.13 Georgia,serif!important}
+html body #interviews .interview-card .description{margin:0 0 10px!important;color:#e1dad5!important;font-size:15px!important;line-height:1.55!important}
+html body #interviews .host{margin:0 0 12px!important;color:#cfc0b6!important;font-size:13px!important}
+html body #interviews .open{margin-top:auto;min-height:36px;border-radius:6px;background:#eed7b2!important;border-color:#eed7b2!important;color:#2d2423!important}
+html body #interviews .interview-link:hover .open{background:#ffebc4!important}
+html body #interviews .open span[aria-hidden]{display:inline-grid;place-items:center;width:12px;height:12px;font-size:0!important;}
+html body #interviews .open span[aria-hidden]::after{content:"";width:6px;height:6px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);}
+html body #interviews .stats{padding:8px 22px!important;border-top:1px solid #504449!important;background:#1f1d20!important}
+html body #interviews .like{min-height:36px!important;border:1px solid #69565a!important;border-radius:6px;background:#33272c!important;color:#ffe9e8!important}
+html body #interviews .like:hover:not(:disabled){background:#50303b!important}
+html body #interviews .guest-invite{margin:5px 0 0!important;padding:23px!important;border-radius:9px!important;border:1px solid #935860!important;background:linear-gradient(112deg,#592a34,#36222a 75%)!important}
+html body #interviews .guest-invite::before{display:none}
+html body #interviews .guest-invite h2{color:#fff3e4!important}
+html body #interviews .guest-invite p{color:#f3e3de!important}
+html body #interviews .guest-invite strong{border-radius:5px;background:#eed7b2!important;color:#302020!important}
+html body #interviews .endnote{margin:0 auto;color:#c1b6af!important}
+html body .footer{margin-top:24px;padding-top:16px;border-color:#55494b;color:#c9b9b1!important}
+}
+</style>
+</body>
 </html>
