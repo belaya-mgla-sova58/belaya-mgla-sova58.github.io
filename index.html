@@ -2668,11 +2668,10 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
  const dock=document.querySelector('.sova-cover-owl-dock-v2');
  const join=document.querySelector('.home-join58-v1');
  if(!dock||!join)return;
- const dockHome=document.createComment('mobile owl buttons');
  const joinHome=document.createComment('original invitation position');
  const toolsSection=document.querySelector('.sova-book-bare-cover-v1 > .sova-book-right > .sova-book-tools');
- if(!toolsSection)return;
- dock.before(dockHome);
+ const news=document.querySelector('.sova-book-bare-cover-v1 .sova-book-news');
+ if(!toolsSection||!news)return;
  join.before(joinHome);
  const place=()=>{
   if(desktop.matches){
@@ -2681,7 +2680,7 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
    dock.classList.add('sova-desktop-actions-v1');
    dock.setAttribute('aria-label','Сова, Государство 58 и Мадам Угу');
   } else {
-   dockHome.after(dock);
+   news.after(dock);
    joinHome.after(join);
    dock.classList.remove('sova-desktop-actions-v1');
    dock.setAttribute('aria-label','Сова и Мадам Угу');
