@@ -366,5 +366,54 @@ html body #interviews{grid-template-columns:repeat(2,minmax(0,1fr))}
 html body #interviews>:is(.section-label,.guest-invite,.endnote){grid-column:1/-1}
 }
 </style>
+<style id="ogonek-mobile-catalog-v2">
+@media (max-width:820px), (max-width:1099px) and (hover:none){
+html body:has(#interviews){background:#161619!important;color:#f6eee7!important}
+html body:has(#interviews)::before{display:none!important}
+html body:has(#interviews) .wrap{padding:10px 12px 26px!important}
+html body:has(#interviews) .topbar{margin:0 0 10px!important;gap:8px}
+html body:has(#interviews) .topbar .back{min-height:44px;background:#282629!important;border:1px solid #625653!important;border-radius:6px;color:#faecdc!important}
+html body:has(#interviews) .intro{padding:0 0 10px!important;margin:0 0 14px!important;background:#222124!important;border:1px solid #625653;border-radius:8px}
+html body:has(#interviews) .intro picture{margin:0 0 9px!important}
+html body:has(#interviews) .intro h1{font-size:clamp(25px,6.6vw,35px)!important;margin:4px 10px 5px!important;color:#fff0dd!important}
+html body:has(#interviews) .intro .eyebrow{letter-spacing:.10em;color:#e5c4a0!important}
+html body:has(#interviews) .intro p{font-size:14px!important;line-height:1.45!important;padding:0 12px;color:#e2d7cf!important}
+html body:has(#interviews) .intro .ornament{display:none!important}
+html body #interviews{gap:12px!important}
+html body #interviews .section-label{display:flex;align-items:center;gap:11px;margin:0!important;color:#f4e3d2!important}
+html body #interviews .section-label::after{content:"";flex:1;height:1px;background:#675752}
+html body #interviews .interview-card{border-color:#6b5957!important;background:#232125!important}
+html body #interviews .interview-card:first-of-type{border-color:#97616b!important}
+html body #interviews .interview-card .interview-link{
+ --issue-art-height:clamp(91px,29vw,140px);
+ isolation:isolate;min-height:0!important;padding:calc(var(--issue-art-height) + 10px) 12px 9px!important;
+ background:#232125!important;box-shadow:none!important;
+}
+html body #interviews .interview-card .interview-link::before{
+ content:"";position:absolute;inset:0 0 auto;height:var(--issue-art-height);z-index:-1;
+ background:linear-gradient(180deg,transparent 55%,#161318b0),var(--mag-cover) var(--mag-pos,center)/cover no-repeat,#252024;
+}
+html body #interviews .interview-card :is(.mag-cover-kicker-v1,.mag-cover-mark-v1){display:none!important}
+html body #interviews .interview-card .interview-link .edition{
+ position:absolute;top:calc(var(--issue-art-height) - 30px);left:12px;max-width:calc(100% - 24px);
+ margin:0!important;font-size:11px!important;line-height:1.3!important;letter-spacing:.03em;
+}
+html body #interviews .interview-card h2{
+ margin:0 0 5px!important;font:700 clamp(23px,6vw,29px)/1.14 Georgia,serif!important;
+}
+html body #interviews .interview-card h2 .mag-name-prefix-v1{display:inline!important;margin-right:4px;letter-spacing:.04em}
+html body #interviews .interview-card .description{font-size:14px!important;line-height:1.42!important}
+html body #interviews .host{font-size:12px!important}
+html body #interviews .open{min-height:44px!important;padding:6px 12px!important}
+html body #interviews .stats{padding:4px 12px!important}
+html body #interviews .guest-invite{
+ margin:4px 0 0!important;padding:13px!important;border-radius:8px!important;
+ border:1px solid #80545e!important;background:linear-gradient(120deg,#482932,#2d2228)!important;
+}
+html body #interviews .guest-invite::before{display:none!important}
+html body #interviews .guest-invite p,html body #interviews .endnote{color:#e0d3ca!important}
+html body:has(#interviews) .footer{margin-top:20px!important;padding-top:12px!important;border-color:#55464a!important;color:#ccbeb5!important}
+}
+</style>
 </body>
 </html>
