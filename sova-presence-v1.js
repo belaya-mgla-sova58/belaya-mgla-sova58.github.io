@@ -1,0 +1,145 @@
+/* SOVA58: anonymous, live and transient portal presence; no database writes or cookies. */
+(function () {
+  'use strict';
+  if (window.__sovaPresenceV1 || window.top !== window.self || !window.WebSocket) return;
+  window.__sovaPresenceV1 = true;
+  const page = location.pathname === '/' ? 'index.html' : location.pathname.split('/').pop();
+  if (!/^[a-z0-9][a-z0-9_-]*\.html$/i.test(page) || ['404.html','sova-mail.html','mails.html'].includes(page) || /(?:admin|private|(?:-|_)test|(?:-|_)preview)/i.test(page)) return;
+  if (location.pathname !== '/' && location.pathname !== '/' + page) return;
+  const key = "sb_publishable_kKhGd7WFa3vHM5uia5AE0Q_ZDN3XbXU";
+  const endpoint = "wss://xksqvorezdcjaparkogk.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=" + encodeURIComponent(key);
+  const topic = 'realtime:sova58-portal-presence-v1';
+  const client = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
+  let socket, timer, watchdog, beatTimer, retry = 0, seq = 0, joinRef, trackRef, lastBeat;
+  let state = new Map(), pending = [], synced = false, tracking = false, stopped = false;
+  let panel, allText, pageText, dot;
+
+  function mount() {
+    const main = document.querySelector('main#appMain') || (page === 'creative-fantom456.html' ? document.querySelector('main.wrap') : null);
+    if (!main) return;
+    if (document.getElementById('sova-online-v1')) return;
+    const style = document.createElement('style');
+    style.textContent = '#sova-online-v1{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;width:fit-content;max-width:100%;margin:5px 0 12px;padding:7px 12px;border:1px solid rgba(111,153,132,.35);border-radius:8px;background:rgba(37,76,57,.15);color:inherit;font:500 12px/1.35 system-ui,sans-serif;letter-spacing:normal;grid-column:1/-1}#sova-online-v1[hidden]{display:none!important}#sova-online-v1 .sova-presence-label{display:inline-flex;align-items:center;gap:7px}#sova-online-v1 .sova-presence-dot{width:7px;height:7px;border-radius:50%;flex:none;background:#8b9b90}#sova-online-v1[data-live="yes"] .sova-presence-dot{background:#49bd83;box-shadow:0 0 5px #49bd8370}#sova-online-v1 .sova-presence-page{border-left:1px solid rgba(111,153,132,.45);padding-left:12px}#sova-online-v1 .sova-presence-page[hidden]{display:none!important}@media(max-width:480px){#sova-online-v1{gap:4px 10px;padding:6px 9px;margin-bottom:8px;font-size:11px}#sova-online-v1 .sova-presence-page{padding-left:9px}}';
+    document.head.append(style);
+    panel = document.createElement('div');
+    panel.id = 'sova-online-v1';
+    panel.hidden = true;
+    panel.title = 'Активные открытые вкладки портала. Без имён и cookies; число обновляется автоматически.';
+    const label = document.createElement('span'); label.className = 'sova-presence-label';
+    dot = document.createElement('i'); dot.className = 'sova-presence-dot'; dot.setAttribute('aria-hidden', 'true');
+    allText = document.createElement('span');
+    pageText = document.createElement('span'); pageText.className = 'sova-presence-page'; pageText.hidden = true;
+    label.append(dot, allText); panel.append(label, pageText);
+    const anchor = main.querySelector(':scope > .site-search-v426') || main.querySelector(':scope > .portal-return');
+    if (anchor) anchor.after(panel); else main.prepend(panel);
+    connect();
+  }
+  function status() {
+    if (!panel) return;
+    panel.hidden = false;
+    panel.dataset.live = 'no';
+    allText.textContent = 'Онлайн: подключение…';
+    pageText.hidden = true;
+  }
+  function update() {
+    if (!panel || !synced || !tracking || !state.has(client)) return;
+    let total = 0, here = 0;
+    for (const metas of state.values()) {
+      if (!metas.size) continue;
+      const pages = Array.from(metas.values()).map(m => m.page).filter(p => typeof p === 'string' && /^[a-z0-9][a-z0-9_-]*\.html$/i.test(p));
+      if (!pages.length) continue;
+      total++;
+      if (pages.includes(page)) here++;
+    }
+    panel.hidden = false;
+    panel.dataset.live = 'yes';
+    allText.textContent = 'Сейчас на портале: ' + total.toLocaleString('ru-RU');
+    pageText.textContent = 'Эту страницу читают: ' + here.toLocaleString('ru-RU');
+    pageText.hidden = page === 'index.html';
+    retry = 0;
+  }
+  function add(entries) {
+    for (const [id, value] of Object.entries(entries || {})) {
+      if (!value || !Array.isArray(value.metas)) continue;
+      const metas = state.get(id) || new Map();
+      for (const m of value.metas) if (m && typeof m.phx_ref === 'string') metas.set(m.phx_ref, m);
+      if (metas.size) state.set(id, metas);
+    }
+  }
+  function diff(p) {
+    add(p.joins);
+    for (const [id, value] of Object.entries(p.leaves || {})) {
+      const metas = state.get(id);
+      if (!metas || !value || !Array.isArray(value.metas)) continue;
+      for (const m of value.metas) if (m && typeof m.phx_ref === 'string') metas.delete(m.phx_ref);
+      if (!metas.size) state.delete(id);
+    }
+  }
+  function send(ws, event, payload, ref, dest = topic, jr = joinRef) {
+    if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({topic:dest,event,payload,ref,join_ref:jr}));
+  }
+  function next() { return String(++seq); }
+  function clear() { clearTimeout(timer); clearTimeout(watchdog); clearInterval(beatTimer); timer = watchdog = beatTimer = null; }
+  function eligible() { return !stopped && document.visibilityState === 'visible' && navigator.onLine !== false; }
+  function disconnect() {
+    const ws = socket; socket = null; clear();
+    state.clear(); pending = []; synced = tracking = false;
+    if (ws && ws.readyState < WebSocket.CLOSING) { try { ws.close(); } catch (_) {} }
+  }
+  function fail(ws) {
+    if (socket !== ws) return;
+    disconnect();
+    if (panel) { panel.hidden = false; panel.dataset.live = 'no'; allText.textContent = 'Онлайн: временно недоступно'; pageText.hidden = true; }
+    if (eligible()) timer = setTimeout(connect, Math.min(60000, 2000 * 2 ** Math.min(retry++, 5)) + Math.random()*1000);
+  }
+  function connect() {
+    if (!panel || !eligible() || socket) return;
+    clearTimeout(timer); timer = null; status();
+    let ws;
+    try { ws = new WebSocket(endpoint); } catch (_) { allText.textContent = 'Онлайн: временно недоступно'; return; }
+    socket = ws; state = new Map(); pending = []; synced = tracking = false; lastBeat = null;
+    watchdog = setTimeout(() => fail(ws), 18000);
+    ws.onopen = () => {
+      if (socket !== ws) return;
+      joinRef = next();
+      send(ws, 'phx_join', {config:{broadcast:{ack:false,self:false},presence:{enabled:true,key:client},postgres_changes:[],private:false}}, joinRef);
+      beatTimer = setInterval(() => {
+        if (socket !== ws) return;
+        if (lastBeat) { fail(ws); return; }
+        lastBeat = next(); send(ws, 'heartbeat', {}, lastBeat, 'phoenix', null);
+      }, 20000);
+    };
+    ws.onmessage = e => {
+      if (socket !== ws) return;
+      let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+      if (!m || typeof m !== 'object') return;
+      const p = m.payload || {};
+      if (m.topic === 'phoenix' && m.event === 'phx_reply' && m.ref === lastBeat) { lastBeat = null; return; }
+      if (m.topic !== topic) return;
+      if (m.event === 'phx_error' || m.event === 'phx_close') { fail(ws); return; }
+      if (m.event === 'phx_reply' && m.ref === joinRef) {
+        if (p.status !== 'ok') { fail(ws); return; }
+        trackRef = next();
+        send(ws, 'presence', {type:'presence',event:'track',payload:{page}}, trackRef);
+      } else if (m.event === 'phx_reply' && m.ref === trackRef) {
+        if (p.status !== 'ok') { fail(ws); return; }
+        tracking = true;
+      } else if (m.event === 'presence_state') {
+        state = new Map(); add(p); synced = true; pending.forEach(diff); pending = [];
+      } else if (m.event === 'presence_diff') {
+        if (synced) diff(p); else pending.push(p);
+      }
+      if (synced && tracking && state.has(client)) { clearTimeout(watchdog); update(); }
+    };
+    ws.onerror = () => fail(ws);
+    ws.onclose = () => fail(ws);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (eligible()) connect(); else { disconnect(); if (panel) panel.hidden = true; }
+  });
+  window.addEventListener('offline', () => { disconnect(); if (panel) { panel.hidden = false; panel.dataset.live = 'no'; allText.textContent = 'Онлайн: нет связи'; pageText.hidden = true; } });
+  window.addEventListener('online', connect);
+  window.addEventListener('pagehide', () => { stopped = true; disconnect(); });
+  window.addEventListener('pageshow', () => { stopped = false; connect(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true}); else mount();
+})();
