@@ -2191,7 +2191,7 @@ let season177=0,round177=0;const net176=false;
 const players173=(()=>{
  const key='SOVA58.localRoster.173',activeKey=key+'.current';
  let users=[],chosen='',available=true;
- if(!net176)try{users=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(users))throw Error();chosen=sessionStorage.getItem(activeKey)||''}catch{available=false;users=[]}
+ if(!net176)try{users=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(users))throw Error();chosen=localStorage.getItem(activeKey)??sessionStorage.getItem(activeKey)??''}catch{available=false;users=[]}
  const current=()=>users.find(x=>x.id===chosen),by=id=>document.getElementById(id);
  const btn=document.createElement('button');btn.id='rosterButton173';btn.className='hallGold44';btn.type='button';
  by('gameBack48').before(btn);
@@ -2213,16 +2213,16 @@ const players173=(()=>{
   <table><thead><tr><th>Игра</th><th>Место</th><th>Рекорд</th><th>Баллы</th></tr></thead><tbody id="results174"></tbody></table>
   <div class="awards174"><h3>Достижения</h3><span id="earned174"></span></div>
   <div id="badges174"></div>
-  <p class="foot174" id="foot176">Рейтинг этого браузера · ID виден только в профиле</p>
+  <p class="foot174" id="foot176">Рейтинг этого браузера</p>
  </section>
 </div>
 
  <form><label id="nickLabel176">Ник в «Белой Мгле»<input name="nick" autocomplete="off" required maxlength="40" placeholder="Как в игре"></label>
- <label>ID игрока<input name="uid" inputmode="numeric" pattern="[1-9][0-9]{0,19}" required maxlength="20" title="От 1 до 20 цифр, первая цифра не ноль" placeholder="Только цифры"></label>
+ <input name="uid" type="hidden">
  <label hidden id="pwLabel176">Пароль резиденции<input id="pass176" type="password" minlength="8" maxlength="128" placeholder="От 8 символов"><small>Придумай отдельный пароль. Не вводи пароль от игры.</small></label><label hidden id="again184">Повтори пароль<input id="repeat184" type="password" maxlength="128" minlength="8" autocomplete="new-password"></label>
 <button type="button" class="copy175" id="show184" hidden>Показать пароль</button>
 <button id="submit176"  type="submit">Создать профиль</button></form><button type="button" class="copy175" id="mode176" hidden></button>
- <div id="backup175"><button class="copy175" id="save175" type="button">Скачать копию паспорта</button><button class="copy175" id="restore175" type="button">Восстановить из файла</button><input type="file" id="file175" accept=".json,application/json" hidden><div style="text-align:center;font:12px/1.4 system-ui;color:#edce9d">В копии хранятся ник, ID, аватар и рекорды. Храни файл у себя. При восстановлении места пересчитываются.</div></div>
+ <div id="backup175"><button class="copy175" id="save175" type="button">Скачать копию паспорта</button><button class="copy175" id="restore175" type="button">Восстановить из файла</button><input type="file" id="file175" accept=".json,application/json" hidden><div style="text-align:center;font:12px/1.4 system-ui;color:#edce9d">В копии хранятся ник, аватар и рекорды. Храни файл у себя. При восстановлении места пересчитываются.</div></div>
 <button type="button" class="copy175" id="retry178" hidden></button>
 <button type="button" class="copy175" id="securityButton178" hidden></button>
 <div id="security178" hidden style="background:#092526;border:1px solid #bc9e68;border-radius:14px;padding:14px;margin:10px auto;max-width:395px">
@@ -2239,7 +2239,7 @@ const players173=(()=>{
 <div role="status" id="message178"></div></div>
 <p id="warning173" role="alert"></p><div id="pick173"></div>
  <button type="button" class="guest">Продолжить гостем</button>
- <details><summary>Как попасть в Зал славы</summary><p>Заверши партию с положительным результатом. В каждой игре сохраняется лучший результат. У Шуршика считаются звёзды за уровни, у Филина — итоговый выигрыш. Тренировки и повторы не участвуют.</p><p>На раме видно до 50 записей. В подробном списке есть все игроки с местами от 1 до 50. Первое приносит 50 баллов, второе 49 и так до одного балла. При равенстве результатов место одинаковое. Общий рейтинг складывает баллы шести игр. Для мест ниже 50-го результат и место остаются в паспорте, баллы не начисляются.</p><p id="guide176">Профили доступны всем пользователям этого браузера. ID не проверяется в игре и не виден в зале. Данные не отправляются на сервер.</p></details></div>`;
+ <details><summary>Как попасть в Зал славы</summary><p>Заверши партию с положительным результатом. В каждой игре сохраняется лучший результат. У Шуршика считаются звёзды за уровни, у Филина — итоговый выигрыш. Тренировки и повторы не участвуют.</p><p>На раме видно до 50 записей. В подробном списке есть все игроки с местами от 1 до 50. Первое приносит 50 баллов, второе 49 и так до одного балла. При равенстве результатов место одинаковое. Общий рейтинг складывает баллы шести игр. Для мест ниже 50-го результат и место остаются в паспорте, баллы не начисляются.</p><p id="guide176">Профили доступны всем пользователям этого браузера. Данные не отправляются на сервер.</p></details></div>`;
  document.body.append(sheet);sheet.onkeydown=e=>e.stopPropagation();
  const style=document.createElement('style');style.textContent=`
  #gameRoom48 #rosterButton173{margin-left:auto;max-width:29%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:7px 10px;min-height:44px}
@@ -2324,7 +2324,7 @@ const players173=(()=>{
  function update(){btn.textContent=current()?'Паспорт':'Регистрация';btn.title=current()?'Паспорт · '+current().nick:'Профиль игрока';nick51=current()?.nick||offlineGuest99.display}
  function select(id){
   if(active51)return;chosen=id;shurSession158=null;
-  if(!net176)try{sessionStorage.setItem(activeKey,id)}catch{}
+  if(!net176)try{localStorage.setItem(activeKey,id)}catch{}
   update();sheet.close();form.reset();
  }
  const sheets175=["/residence/5f3a679613d67c7bcf0c.webp", "/residence/f06f09e3d6d670cb1ed9.webp", "/residence/7abb2d5a040ec63becbd.webp"];
@@ -2333,7 +2333,7 @@ const players173=(()=>{
   const stats=tables173(users),places=stats.map(tab=>tab.find(x=>x.nick===u.nick)),all=places[6];
   const played=places.slice(0,6).filter(Boolean).length;
   const set=(id,v)=>{by(id).textContent=v};
-  set('nick174',u.nick);set('number174','ID '+u.id);
+  set('nick174',u.nick);set('number174','');
   set('place174',all?'№ '+all.rank:'—');set('points174',all?.value||0);
   const gallery=by('owls174'),switcher=by('change174'),panel=by('picker175'),group=by('group175');
   function fold(show){
@@ -2405,7 +2405,7 @@ const players173=(()=>{
   if(active51||introBusy98||sheet.open)return;
   const u=current();by('warning173').textContent=available?'':'Хранилище недоступно. Можно играть гостем.';
   by('title173').textContent=u?.nick||'Регистрация';
-  by('info173').textContent=u?'Рекорды в этом браузере · ID '+u.id:'Ник и результаты появятся в Зале славы на этом устройстве. Гости играют без рейтинга.';
+  by('info173').textContent=u?'Рекорды в этом браузере':'Ник и результаты появятся в Зале славы на этом устройстве. Гости играют без рейтинга.';
   const pick=by('pick173');pick.replaceChildren();sheet.classList.toggle('issued174',!!u);by('book174').hidden=!u;sheet.setAttribute('aria-labelledby',u?'nick174':'title173');
   by('save175').hidden=!u;by('restore175').hidden=!!u||!available;form.hidden=!!u||!available;guest.textContent=u?'Выйти из профиля':'Продолжить гостем';
   if(u){
@@ -2423,11 +2423,11 @@ const players173=(()=>{
  btn.onclick=open;guest.onclick=()=>select('');sheet.querySelector('.dismiss').onclick=()=>sheet.close();
  form.onsubmit=e=>{
   e.preventDefault();if(active51||!available)return;
-  const nick=form.elements.nick.value.normalize('NFC').trim().replace(/\s+/gu,' '),id=form.elements.uid.value.trim();
+  const nick=form.elements.nick.value.normalize('NFC').trim().replace(/\s+/gu,' '),id=Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>String(x).padStart(10,'0')).join('').replace(/^0+/,'')||'1';
   const fail=m=>by('warning173').textContent=m;
   if(!nick||[...nick].length>24||!/[\p{L}\p{N}\p{So}]/u.test(nick)||/[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(nick))return fail('Укажи ник длиной до 24 символов.');
   if(!/^[1-9]\d{0,19}$/.test(id))return fail('Проверь ID игрока.');
-  if(users.some(u=>u.id===id||nickKey175(u.nick)===nickKey175(nick)))return fail('Такой ник или ID уже есть. Выбери профиль ниже.');
+  const existing=users.find(u=>nickKey175(u.nick)===nickKey175(nick));if(existing){select(existing.id);open();return}if(users.some(u=>u.id===id))return fail('Попробуй ещё раз.');
   const next=users.concat({nick,id,best:{}});
   try{localStorage.setItem(key,JSON.stringify(next))}catch{return fail('Не удалось сохранить профиль. Проверь доступ к хранилищу.')}
   users=next;select(id);open()
