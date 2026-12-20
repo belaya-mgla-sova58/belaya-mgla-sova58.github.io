@@ -116,3 +116,34 @@ body.sova-event-guide-book .page .sova-event-guide-spread .guide-quick-check{fon
  body.sova-event-guide-book .page .sova-event-guide-spread .sova-heroes-right{border-radius:0 0 6px 6px;border-top:4px solid #090909}
 }
 }
+
+/* Keep the legacy home link as a fallback until the search header mounts. */
+@layer sovaEventGuideBook {
+ @media(max-width:920px){
+  html:not(.force-desktop-root) body.new-event-guide-v1.sova-audit-legacy-nav:has(> #sova-audit-mobile-nav) > header.header{display:none!important}
+ }
+ body.sova-event-guide-book .page .sova-event-guide-spread .sova-heroes-left{
+  min-width:0!important;box-sizing:border-box!important
+ }
+ body.sova-event-guide-book .page .intro-card .battle-facts{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(148px,calc(50% - 5px))),1fr))!important;
+  gap:10px!important;min-width:0!important;width:100%!important;box-sizing:border-box!important
+ }
+ body.sova-event-guide-book .page .intro-card .battle-facts > .battle-fact{
+  width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;
+  box-sizing:border-box!important;padding:12px 10px 12px 32px!important;align-content:center
+ }
+ body.sova-event-guide-book .page .intro-card .battle-fact::before{left:10px!important}
+ body.sova-event-guide-book .page .intro-card .battle-fact span{
+  padding:0!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important
+ }
+ body.sova-event-guide-book .page .intro-card .battle-fact :is(span,b){
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;hyphens:auto
+ }
+ @media(min-width:921px) and (max-width:1160px){
+  body.sova-event-guide-book .page .sova-event-guide-spread:has(.battle-facts){
+   grid-template-columns:minmax(0,1fr)!important
+  }
+  body.sova-event-guide-book .page .sova-event-guide-spread:has(.battle-facts)::after{display:none!important}
+ }
+}
