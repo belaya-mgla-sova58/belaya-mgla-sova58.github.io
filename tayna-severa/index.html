@@ -256,11 +256,12 @@ html:has(#enlarge[open]){overflow:hidden}
 @media(max-width:680px){.faces.secrets{grid-template-columns:repeat(2,minmax(0,1fr))}.veil strong{font-size:17px;margin-top:10px}}
 </style>
 <style id="north-cover-meta-readable-v1">
-.cover-foot-links{position:absolute;bottom:clamp(18px,3.6svh,30px);left:18px;right:18px;text-align:center;padding:0 6px}
+.cover-foot-links{position:absolute;bottom:clamp(18px,3.6svh,30px);left:18px;right:18px;text-align:center;padding:0 6px;pointer-events:none}
 .cover .cover-foot-links .meta{position:static;margin:.52rem 0 0;font-size:clamp(15px,3.8vw,22px);font-weight:600;line-height:1.26;letter-spacing:.025em;text-wrap:balance}
-.cover-heroes-link{display:inline-block;color:#fff1ce;font-size:clamp(15px,3.8vw,20px);font-weight:700;line-height:1.3;text-decoration:underline;text-underline-offset:.2em;text-shadow:0 1px 5px #000,0 1px 8px #000}
+.cover-heroes-link{display:inline-block;pointer-events:auto;color:#fff1ce;font-size:clamp(15px,3.8vw,20px);font-weight:700;line-height:1.3;text-decoration:underline;text-underline-offset:.2em;text-shadow:0 1px 5px #000,0 1px 8px #000}
 .cover-heroes-link:hover{color:#ffdc91}
 .cover-heroes-link:focus-visible{outline:2px solid #ffdc91;outline-offset:4px;border-radius:4px}
+@media(max-width:680px){#still{top:26px;bottom:auto}}
 @media print{.cover-heroes-link{display:none}}
 </style></head>
 <body class="on-cover">
