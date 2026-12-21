@@ -2,8 +2,9 @@
 
 <html lang="ru">
 <head>
-<link rel="stylesheet" href="/sova-guide-neon-v1.css?v=1" data-sova-guide-neon-v1/>
 <meta charset="utf-8"/>
+<style>@layer sovaShowdownReading;</style>
+<link rel="stylesheet" href="/sova-guide-neon-v1.css?v=1" data-sova-guide-neon-v1/>
 <style>@layer sovaEventGuideBook;</style>
 <link rel="stylesheet" href="/sova-heroes-book-v1.css?v=1"/>
 <link rel="stylesheet" href="/sova-event-guide-book-v1.css?v=1"/>
@@ -132,7 +133,62 @@ html:root body.sova-event-guide-book .page .main .ally-quick .guide-quick{backgr
 html:root body.sova-event-guide-book .page .main .ally-quick .guide-quick::before,html:root body.sova-event-guide-book .page .main .ally-quick .guide-quick::after{display:none!important;content:none!important}
 html:root body .page .main .ally-quick .guide-quick-steps{padding-inline-start:1.55em!important;margin:12px 0!important}
 html:root body .page .main .ally-quick .guide-quick-steps li+li{margin-top:5px!important}
-</style></head>
+</style><style id="sova-showdown-neon-reading">
+@layer sovaShowdownReading {
+body.showdown-chronicle :is(#s1,a[href="#s1"]){--show-accent:#f3d18b}
+body.showdown-chronicle :is(#s2,a[href="#s2"]){--show-accent:#8ddfff}
+body.showdown-chronicle :is(#s3,a[href="#s3"]){--show-accent:#b8a4ff}
+body.showdown-chronicle :is(#s4,a[href="#s4"]){--show-accent:#f7ca82}
+body.showdown-chronicle :is(#s5,a[href="#s5"]){--show-accent:#79e6d0}
+body.showdown-chronicle :is(#s6,a[href="#s6"]){--show-accent:#ff9fbd}
+body.showdown-chronicle :is(#s7,a[href="#s7"]){--show-accent:#84baff}
+body.showdown-chronicle :is(#s8,a[href="#s8"]){--show-accent:#edb0f8}
+body.showdown-chronicle .page :is(.main>.section-frame,.guide-quick,.aside-guide,.mobile-guide details){
+ background:linear-gradient(145deg,#38393c,#2c2d30 56%,#252629)!important;
+ border-color:#61656c!important;
+ color:#f9f8f6!important;
+}
+body.showdown-chronicle .page .main>.section-frame .section-content{
+ background:#303135!important;
+ color:#f9f8f6!important;
+}
+body.showdown-chronicle .page .main>.section-frame .section-heading{
+ background:#292a2d!important;
+ border-bottom:1px solid color-mix(in srgb,var(--show-accent) 65%,#393b3e)!important;
+ box-shadow:inset 3px 0 0 var(--show-accent)!important;
+}
+body.showdown-chronicle .page .section-heading :is(.summary-text,.summary-title,.summary-kicker){background:transparent!important}
+body.showdown-chronicle .page :is(.section-heading .summary-title,.section-heading .summary-kicker,.guide-quick h2,.aside-guide h2){
+ color:var(--show-accent,#e9f8ff)!important;
+ -webkit-text-fill-color:currentColor!important;
+}
+body.showdown-chronicle .page .section-heading .summary-title{
+ text-shadow:0 0 11px color-mix(in srgb,var(--show-accent) 37%,transparent)!important;
+}
+body.showdown-chronicle .page :is(.section-content,.guide-quick,.aside-guide) :is(p,li,strong,dd,.ally-task-text,.ally-icon-label,time){
+ color:#f9f8f6!important;
+ -webkit-text-fill-color:currentColor!important;
+ text-shadow:none!important;
+}
+body.showdown-chronicle .page :is(.section-content,.guide-quick-check) a{
+ color:#c6ebff!important;
+ -webkit-text-fill-color:currentColor!important;
+ text-decoration:underline!important;
+ text-underline-offset:.18em;
+}
+body.showdown-chronicle .page :is(.guide-quick-jumps,#mobileToc,#toc) a{
+ --show-edge:var(--show-accent,#b7d0dc);
+ border-color:color-mix(in srgb,var(--show-edge) 66%,#34363a)!important;
+ color:#f9f8f6!important;
+}
+body.showdown-chronicle .page :is(.guide-quick-jumps,#mobileToc,#toc) a:is(:hover,:focus-visible,.active,.is-active,[aria-current]:not([aria-current="false"])){
+ border-color:var(--show-edge)!important;
+ box-shadow:inset 2px 0 var(--show-edge),0 0 8px color-mix(in srgb,var(--show-edge) 32%,transparent)!important;
+}
+body.showdown-chronicle .page a:focus-visible{outline:2px solid #e9f8ff!important;outline-offset:2px!important}
+}
+</style>
+</head>
 <body class="sova-guide-neon-v1 sova-event-guide-book event-diamond-v1 event-obsidian-v1 luxury-chronicle bear-chronicle showdown-chronicle" data-night-neon="event"><div class="night-neon-spectrum" aria-hidden="true"></div>
 <div aria-hidden="true" class="top-progress"><span id="readProgress"></span></div>
 <header class="header">
