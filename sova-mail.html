@@ -1,4 +1,28 @@
 <!doctype html><html lang="ru"><head>
+<link rel="stylesheet" href="/sova-guide-neon-v1.css?v=1" data-sova-guide-neon-v1/>
+<style id="sova-mail-neon-reading">
+@layer sovaGuideNeon {
+body.sova-guide-neon-v1.sova-mail-reading main {
+ --txt:#fcfbf9;--muted:#eeedeb;
+ color:var(--txt)!important;
+}
+body.sova-mail-reading main :is(p,label,#empty,.ticket small,.msg small){
+ color:#eeedeb!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+body.sova-mail-reading main :is(h1 #heading,.panel h2){
+ color:var(--mail-accent,#f3d18b)!important;-webkit-text-fill-color:currentColor!important;
+ text-shadow:0 0 11px color-mix(in srgb,currentColor 30%,transparent)!important;
+}
+body.sova-mail-reading main #disabled{--mail-accent:#8ddfff}
+body.sova-mail-reading main #login{--mail-accent:#b8a4ff}
+body.sova-mail-reading main #workspace{--mail-accent:#79e6d0}
+body.sova-mail-reading main #status{
+ color:#fcfbf9!important;-webkit-text-fill-color:currentColor!important;border-left-color:#8ddfff!important;
+}
+body.sova-mail-reading main .panel{border-color:color-mix(in srgb,var(--mail-accent,#a5c9d7) 45%,#3b3b3e)!important}
+body.sova-mail-reading main :focus-visible{outline-color:#e9f8ff!important}
+}
+</style>
 <link rel="stylesheet" href="/sova-night-neon-portal-v2.css?v=2">
 <link rel="stylesheet" href="/sova-menu-page-style-v1.css?v=1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Совина почта: обратная связь с командой портала Белая Мгла."><meta name="theme-color" content="#0b0b0b"><title>Совина почта | Белая Мгла</title><link rel="icon" href="favicon.ico"><style>
@@ -16,7 +40,7 @@ input,textarea,select{background:#121212;color:#f6eee7;border-color:#77716e}
 .notice{color:#f6eee7;background:#201e1e;border-left-color:#b9a693}
 .stats div{background:#242222}
 :focus-visible{outline-color:#f1ddbd}
-</style><script src="sova-mail-config.js?v=20261128-test3"></script><script defer src="sova-mail.js?v=20261128-test3"></script></head><body data-night-neon="utility"><div class="night-neon-spectrum" aria-hidden="true"></div><main><header><a href="index.html">← Белая Мгла</a><a href="sova-mail.html" id="adminLink" hidden>Почта игрока</a></header><h1>🦉 <span id="heading">Совина почта</span></h1><p class="sub" id="subtitle">Нашёл ошибку в гайде или калькуляторе? Расскажи Сове и приложи скриншот.</p><div id="status" role="status" class="notice">Почта готовится к запуску.</div>
+</style><script src="sova-mail-config.js?v=20261128-test3"></script><script defer src="sova-mail.js?v=20261128-test3"></script></head><body class="sova-guide-neon-v1 sova-mail-reading" data-night-neon="utility"><div class="night-neon-spectrum" aria-hidden="true"></div><main><header><a href="index.html">← Белая Мгла</a><a href="sova-mail.html" id="adminLink" hidden>Почта игрока</a></header><h1>🦉 <span id="heading">Совина почта</span></h1><p class="sub" id="subtitle">Нашёл ошибку в гайде или калькуляторе? Расскажи Сове и приложи скриншот.</p><div id="status" role="status" class="notice">Почта готовится к запуску.</div>
 <section id="disabled" class="panel"><h2>Почта готовится к запуску</h2><p>Отправка пока недоступна. Сообщения и изображения не сохраняются и не отправляются.</p></section>
 <section id="login" class="panel" hidden><h2 id="loginTitle">Начать переписку</h2><p id="playerHint">Вход без регистрации. Ответы доступны в этом же браузере, пока сохранена сессия. Не очищай данные сайта, если ждёшь ответ.</p><form id="loginForm"><div id="adminFields" hidden><label>Электронная почта<input id="email" type="email" autocomplete="username"></label><label>Пароль<input id="password" type="password" autocomplete="current-password"></label></div><div id="captcha"></div><button id="loginButton" class="primary" type="submit" disabled>Открыть почту</button></form></section>
 <div id="workspace" hidden><div class="row"><button id="reload" type="button">Обновить</button><button id="newTicket" type="button">Новое обращение</button><button id="logout" type="button" hidden>Выйти</button></div><div class="stats" id="stats" hidden><div><b id="newCount">0</b>Новые</div><div><b id="workingCount">0</b>В работе</div><div><b id="resolvedCount">0</b>Решённые</div></div><div class="layout"><section class="panel"><h2>Обращения</h2><div id="tickets"></div></section><section class="panel"><form id="newForm" hidden><h2>Новое обращение</h2><label>Игровой ник<input id="nick" required maxlength="80"></label><label>Тема<select id="category"><option>Ошибка</option><option>Предложение</option><option>Вопрос</option><option>Другое</option></select></label><p class="sub" id="pageInfo"></p><label>Сообщение<textarea id="newBody" required maxlength="4000" placeholder="Что произошло?"></textarea></label><label>Скриншоты (до 3, каждый до 5 МБ)<input id="newFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><div class="preview" id="newPreview"></div><p class="sub">Не отправляй пароли, данные оплаты и личную информацию. Переписка доступна тебе и администратору портала.</p><button class="primary" type="submit">Отправить Сове</button></form><div id="thread" hidden><h2 id="threadTitle"></h2><p id="threadMeta" class="sub"></p><div id="adminStatus" hidden><label>Статус<select id="ticketStatus"><option value="new">Новое</option><option value="working">В работе</option><option value="resolved">Решено</option></select></label></div><div id="messages" aria-live="polite"></div><form id="replyForm"><label>Ответ<textarea id="replyBody" required maxlength="4000"></textarea></label><label>Скриншоты (до 3)<input id="replyFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><div class="preview" id="replyPreview"></div><button class="primary" type="submit">Отправить</button></form></div><p id="empty">Выбери обращение.</p></section></div></div></main><script defer src="/sova-portal-footer-owl-v1.js?v=1" data-sova-portal-footer-owl></script></body></html>
