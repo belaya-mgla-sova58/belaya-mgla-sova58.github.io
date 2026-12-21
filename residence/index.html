@@ -2021,6 +2021,24 @@ function loading181(failed=false){
 }
 let hallFrame149=null,hallToken149=0,hallReady149=false,hallDoc149=null,hallTimeout149=0;let hallMode150=null,forceFallback150=false;
 let hallSource191=null;
+function enlargeHallRows(page){
+ return page.replace(" d.font='500 21px system-ui';roster162[i].slice(0,50).forEach((name,j)=>{\n  d.font=(name.rank<=3?'bold':'500')+' 21px system-ui';\n  const column=Math.floor(j/25), y=171+(h-248)*(j%25)/24;\n  drawBoardPortrait190(d,parent.avatar176(name.owl),37+230*column,y-18,21);\n  d.textAlign='left';\n  d.fillText((name.nick===parent.me176()?'› ':'')+name.rank+'. '+name.nick+' · '+name.value,64+230*column,y,181)\n });",` const leaders=roster162[i].slice(0,50),wide=leaders.length<=16;
+ const rows=wide?leaders.length:Math.ceil(leaders.length/2);
+ const step=Math.min(68,(h-222)/Math.max(1,rows));
+ const size=Math.min(wide?48:34,Math.floor(step-3));
+ const font=Math.min(wide?31:24,size);
+ leaders.forEach((name,j)=>{
+  const x=wide?43:32+230*Math.floor(j/rows);
+  const y=159+step*(j%rows+.5);
+  drawBoardPortrait190(d,parent.avatar176(name.owl),x,y-size/2,size);
+  d.font=(name.rank<=3?'bold':'600')+' '+font+'px system-ui';
+  const left=x+size+(wide?13:6),right=x+(wide?426:218);
+  const score=String(name.value),scoreWidth=Math.min(wide?136:65,d.measureText(score).width+2);
+  d.textAlign='right';d.fillText(score,right,y,scoreWidth);
+  d.textAlign='left';
+  d.fillText((name.nick===parent.me176()?'› ':'')+name.rank+'. '+name.nick,left,y,right-left-scoreWidth-(wide?13:7));
+ });`);
+}
 function prepareHall191(){
  if(!hallSource191){
   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),45000);
@@ -2061,7 +2079,7 @@ function prepareRoomHtml193(html){
 async function showNewHall149(enterCorridor=false){if(!indoors44||gamesOpen48)return;removeHall149();const t=hallToken149;loading181();try{warmRoom193();
  window.refresh176().catch(()=>{});
  const page181=await prepareHall191();
-if(t!==hallToken149)return;hallDoc149=prepareRoomHtml193(page181).replace("if(parent.shared176)more.onclick();else more.hidden=true","if(parent.shared176){more.onclick();window.redraw186=()=>{if(list.isConnected&&dialog.open)draw()}}else more.hidden=true").replace("atlas176()}","atlas176();window.redraw186?.()}").replace("const rows=only184?[me]","const rows=only184&&me?[me]").replace("Общий сервер","Общий рейтинг");if(t!==hallToken149||!indoors44||gamesOpen48)return;const f=document.createElement('iframe');f.id='hallFrame149';f.title='Гостиная мадам Угу и трёхмерный Зал славы';f.allow='fullscreen';f.srcdoc=forceFallback150?hallDoc149.replace("'use strict';","'use strict';window.__forceGallery150=true;"):hallDoc149;hallDoc149=null;hallFrame149=f;
+if(t!==hallToken149)return;hallDoc149=prepareRoomHtml193(enlargeHallRows(page181)).replace("if(parent.shared176)more.onclick();else more.hidden=true","if(parent.shared176){more.onclick();window.redraw186=()=>{if(list.isConnected&&dialog.open)draw()}}else more.hidden=true").replace("atlas176()}","atlas176();window.redraw186?.()}").replace("const rows=only184?[me]","const rows=only184&&me?[me]").replace("Общий сервер","Общий рейтинг");if(t!==hallToken149||!indoors44||gamesOpen48)return;const f=document.createElement('iframe');f.id='hallFrame149';f.title='Гостиная мадам Угу и трёхмерный Зал славы';f.allow='fullscreen';f.srcdoc=forceFallback150?hallDoc149.replace("'use strict';","'use strict';window.__forceGallery150=true;"):hallDoc149;hallDoc149=null;hallFrame149=f;
  if(enterCorridor)f.addEventListener('load',()=>{if(hallFrame149===f)f.contentWindow.postMessage({type:'ugu149-open-hall'},'*')},{once:true});
  hall44.append(f);hallTimeout149=setTimeout(()=>{if(!hallReady149&&hallFrame149===f){if(!forceFallback150){forceFallback150=true;showNewHall149(enterCorridor);}else{removeHall149();loading181(true);}}},25000);}catch(e){if(t===hallToken149){removeHall149();loading181(true);console.error(e);}}}
 const origShow149=showHall44,origLeave149=leaveHall44,origGames149=openGames48,origCloseGames149=closeGames48;
