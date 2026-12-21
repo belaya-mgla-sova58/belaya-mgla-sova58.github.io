@@ -2,7 +2,76 @@
 
 <html lang="ru">
 <head><meta charset="utf-8"/>
-<style>@layer sovaEventGuideBook;</style>
+<style id="bear-frost-reading-v1">
+@layer bearFrostReading, sovaEventGuideBook;
+@layer bearFrostReading {
+ body.bear-chronicle {
+   --bear-reading-ink:#f4f3f1;
+   --bear-reading-note:#e0e0df;
+   --bear-frost:#e9f8ff;
+   --bear-frost-edge:#a5c9d7;
+   --bear-frost-glow:0 0 9px rgba(175,223,246,.23);
+ }
+ body.bear-chronicle .page :is(.intro-card p,.guide-quick-steps li,.section-content :is(p,li,dt,dd,td,th),.battle-fact span) {
+   color:var(--bear-reading-ink)!important;
+   -webkit-text-fill-color:currentColor!important;
+   text-shadow:none!important;
+ }
+ body.bear-chronicle .page :is(.guide-quick-check,.guide-quick-check a,.section-content :is(.note,.muted,.caption,.source)) {
+   color:var(--bear-reading-note)!important;
+   -webkit-text-fill-color:currentColor!important;
+   text-shadow:none!important;
+ }
+ body.bear-chronicle .page .guide-quick-check a {
+   text-decoration:underline!important;
+   text-underline-offset:.18em;
+ }
+ body.bear-chronicle .page .main>.section-frame {
+   background:linear-gradient(145deg,#2c2d30 0%,#242527 62%,#211f22 100%)!important;
+   border-color:#737a81!important;
+ }
+ body.bear-chronicle .page .section-frame .section-content {
+   background:#292a2d!important;
+ }
+ body.bear-chronicle .page .sova-event-guide-spread>.sova-heroes-leaf {
+   background:linear-gradient(152deg,#343538 0%,#28292c 58%,#232326 100%)!important;
+ }
+ body.bear-chronicle :is(.page .guide-quick h2,.page .section-frame .summary-title,.page .aside-guide h2,#bm-sticky-contents-v1 :is(h2,h3,.bm-sticky-title)) {
+   color:var(--bear-frost)!important;
+   -webkit-text-fill-color:currentColor!important;
+   text-shadow:var(--bear-frost-glow)!important;
+ }
+ body.bear-chronicle .page .section-frame .section-heading {
+   background:#232426!important;
+   border-bottom:1px solid #6c828c!important;
+ }
+ body.bear-chronicle .page .section-frame :is(.summary-text,.summary-title,.summary-kicker) {
+   background:transparent!important;
+ }
+ body.bear-chronicle .page .section-frame .summary-kicker {
+   color:#bfd5de!important;
+   -webkit-text-fill-color:currentColor!important;
+ }
+ body.bear-chronicle .page .guide-quick-check {
+   border-top-color:#74878e!important;
+ }
+ body.bear-chronicle :is(#toc,#mobileToc,#bm-sticky-contents-v1) a:is(.active,[aria-current]:not([aria-current="false"])) {
+   color:var(--bear-frost)!important;
+   -webkit-text-fill-color:currentColor!important;
+   border-color:var(--bear-frost-edge)!important;
+   outline-color:var(--bear-frost-edge)!important;
+   background:#2b3338!important;
+   box-shadow:inset 2px 0 0 #c6e5f1,0 0 9px rgba(175,223,246,.2)!important;
+ }
+ body.bear-chronicle :is(#toc,#mobileToc,#bm-sticky-contents-v1) a:focus-visible {
+   outline:2px solid #c6e5f1!important;
+   outline-offset:2px!important;
+ }
+ @media(forced-colors:active) {
+   body.bear-chronicle :is(#toc,#mobileToc,#bm-sticky-contents-v1) a:is(.active,[aria-current]:not([aria-current="false"])) {border-color:Highlight!important;outline-color:Highlight!important}
+ }
+}
+</style>
 <link rel="stylesheet" href="/sova-heroes-book-v1.css?v=1"/>
 <link rel="stylesheet" href="/sova-event-guide-book-v1.css?v=1"/>
 
