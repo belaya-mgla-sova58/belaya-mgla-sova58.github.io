@@ -2,7 +2,7 @@
 
 <html lang="ru">
 <head><meta charset="utf-8"/>
-<style id="bear-frost-reading-v1">
+<style id="bear-frost-reading-v2">
 @layer bearFrostReading, sovaEventGuideBook;
 @layer bearFrostReading {
  body.bear-chronicle {
@@ -60,12 +60,39 @@
    -webkit-text-fill-color:currentColor!important;
    border-color:var(--bear-frost-edge)!important;
    outline-color:var(--bear-frost-edge)!important;
-   background:#2b3338!important;
-   box-shadow:inset 2px 0 0 #c6e5f1,0 0 9px rgba(175,223,246,.2)!important;
+   background:color-mix(in srgb,var(--bear-frost-edge) 14%,#252527)!important;
+   box-shadow:inset 2px 0 0 var(--bear-frost-edge),0 0 10px color-mix(in srgb,var(--bear-frost-edge) 32%,transparent)!important;
  }
  body.bear-chronicle :is(#toc,#mobileToc,#bm-sticky-contents-v1) a:focus-visible {
    outline:2px solid #c6e5f1!important;
    outline-offset:2px!important;
+ }
+ /* Цвет заголовка совпадает с отметкой того же раздела в оглавлении. */
+ body.bear-chronicle :is(.section-frame#s1, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s1"]) {--bear-topic-accent:#f3d18b}
+ body.bear-chronicle :is(.section-frame#s2, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s2"]) {--bear-topic-accent:#8ddfff}
+ body.bear-chronicle :is(.section-frame#s3, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s3"]) {--bear-topic-accent:#b8a4ff}
+ body.bear-chronicle :is(.section-frame#s4, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s4"]) {--bear-topic-accent:#f7ca82}
+ body.bear-chronicle :is(.section-frame#s5, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s5"]) {--bear-topic-accent:#79e6d0}
+ body.bear-chronicle :is(.section-frame#s6, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s6"]) {--bear-topic-accent:#ff9fbd}
+ body.bear-chronicle :is(.section-frame#s7, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s7"]) {--bear-topic-accent:#84baff}
+ body.bear-chronicle :is(.section-frame#s8, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s8"]) {--bear-topic-accent:#edb0f8}
+ body.bear-chronicle :is(.section-frame#s9, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s9"]) {--bear-topic-accent:#f4cd89}
+ body.bear-chronicle :is(.section-frame#s10, :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps) a[href="#s10"]) {--bear-topic-accent:#9fe0ff}
+ body.bear-chronicle .page .section-frame {
+   --bear-frost:var(--bear-topic-accent,#e9f8ff);
+   --bear-frost-glow:0 0 11px color-mix(in srgb,var(--bear-frost) 37%,transparent);
+ }
+ body.bear-chronicle .page .section-frame .section-heading {
+   border-bottom-color:color-mix(in srgb,var(--bear-frost) 57%,#393b3e)!important;
+ }
+ body.bear-chronicle .page .section-frame .summary-kicker {
+   color:color-mix(in srgb,var(--bear-frost) 77%,#ffffff)!important;
+ }
+ body.bear-chronicle :is(#toc,#mobileToc,#bm-sticky-contents-v1) a {
+   --bear-frost-edge:var(--bear-topic-accent,#a5c9d7);
+ }
+ body.bear-chronicle .page .guide-quick-jumps a {
+   border-color:color-mix(in srgb,var(--bear-topic-accent,#a5c9d7) 59%,#333438)!important;
  }
  @media(forced-colors:active) {
    body.bear-chronicle :is(#toc,#mobileToc,#bm-sticky-contents-v1) a:is(.active,[aria-current]:not([aria-current="false"])) {border-color:Highlight!important;outline-color:Highlight!important}
