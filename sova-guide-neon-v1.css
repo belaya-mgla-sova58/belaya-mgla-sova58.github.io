@@ -1,0 +1,91 @@
+/* Белая Мгла · Контрастное чтение с цветными акцентами. Только отмеченные гайды. */
+@layer sovaGuideNeon {
+body.sova-guide-neon-v1 {
+ --guide-neon-ink:#fcfbf9;
+ --guide-neon-note:#eeedeb;
+ --guide-neon-ice:#e9f8ff;
+}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+1 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s1"],[href="#section-1"],[href="#s14"],[href="#section-14"],[href="#s27"],[href="#section-27"]){--guide-neon-accent:#f3d18b}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+2 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s2"],[href="#section-2"],[href="#s15"],[href="#section-15"],[href="#s28"],[href="#section-28"]){--guide-neon-accent:#8ddfff}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+3 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s3"],[href="#section-3"],[href="#s16"],[href="#section-16"],[href="#s29"],[href="#section-29"]){--guide-neon-accent:#b8a4ff}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+4 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s4"],[href="#section-4"],[href="#s17"],[href="#section-17"],[href="#s30"],[href="#section-30"]){--guide-neon-accent:#f7ca82}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+5 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s5"],[href="#section-5"],[href="#s18"],[href="#section-18"],[href="#s31"],[href="#section-31"]){--guide-neon-accent:#79e6d0}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+6 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s6"],[href="#section-6"],[href="#s19"],[href="#section-19"],[href="#s32"],[href="#section-32"]){--guide-neon-accent:#ff9fbd}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+7 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s7"],[href="#section-7"],[href="#s20"],[href="#section-20"],[href="#s33"],[href="#section-33"]){--guide-neon-accent:#84baff}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+8 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s8"],[href="#section-8"],[href="#s21"],[href="#section-21"],[href="#s34"],[href="#section-34"]){--guide-neon-accent:#edb0f8}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+9 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s9"],[href="#section-9"],[href="#s22"],[href="#section-22"],[href="#s35"],[href="#section-35"]){--guide-neon-accent:#f4cd89}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+10 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s10"],[href="#section-10"],[href="#s23"],[href="#section-23"],[href="#s36"],[href="#section-36"]){--guide-neon-accent:#9fe0ff}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+11 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s11"],[href="#section-11"],[href="#s24"],[href="#section-24"],[href="#s37"],[href="#section-37"]){--guide-neon-accent:#a8e2a4}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+12 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s12"],[href="#section-12"],[href="#s25"],[href="#section-25"],[href="#s38"],[href="#section-38"]){--guide-neon-accent:#ffa994}
+body.sova-guide-neon-v1 :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section):nth-child(13n+13 of :is(.section-frame,.guide-section.guide-fold-v414,.troop-group,.building-group,.faq-answer-card,main>.section)),body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is([href="#s13"],[href="#section-13"],[href="#s26"],[href="#section-26"],[href="#s39"],[href="#section-39"]){--guide-neon-accent:#f6d488}
+body.sova-guide-neon-v1 :is(.intro-card p,.guide-quick-steps li,.section-content :is(p,li,dt,dd,td,th),.battle-fact span,#appMain :is(.guide-fold-body-v414,.troop-group,.building-group,.faq-answer,.transfer-heading,.furnace-compact-heading,.pair-heading,.page-heading-v424) :is(p,li,dt,dd,td,th),#appMain :is(.troop-intro,.counter-card),main>.section :is(p,li,td,th)){
+ color:var(--guide-neon-ink)!important;
+ -webkit-text-fill-color:currentColor!important;
+ text-shadow:none!important;
+}
+body.sova-guide-neon-v1 :is(.guide-quick-check,.guide-quick-check a,.section-content :is(.note,.muted,.caption,.source),.guide-fold-body-v414 :is(.muted,.note,.caption),.faq-note,main>.section .muted){
+ color:var(--guide-neon-note)!important;
+ -webkit-text-fill-color:currentColor!important;
+ text-shadow:none!important;
+}
+body.sova-guide-neon-v1 .guide-quick-check a{
+ text-decoration:underline!important;
+ text-underline-offset:.18em;
+}
+body.sova-guide-neon-v1 .page .main>.section-frame {
+ background:linear-gradient(145deg,#2c2d30 0%,#242527 62%,#211f22 100%)!important;
+ border-color:#737a81!important;
+}
+body.sova-guide-neon-v1 :is(.page .section-frame .section-content,#appMain :is(.guide-fold-body-v414,.troop-group,.building-group,.faq-answer),main>.section){
+ background:#292a2d!important;
+ color:var(--guide-neon-ink)!important;
+}
+body.sova-guide-neon-v1 #appMain :is(.troop-card,.building-card,.counter-card){
+ background-color:#303134!important;
+ color:var(--guide-neon-ink)!important;
+}
+body.sova-guide-neon-v1 .page .sova-event-guide-spread>.sova-heroes-leaf {
+ background:linear-gradient(152deg,#343538 0%,#28292c 58%,#232326 100%)!important;
+}
+body.sova-guide-neon-v1 :is(.page .section-frame .section-heading,#appMain .guide-fold-summary-v414,#appMain .faq-answer-card>summary){
+ background:#232426!important;
+ border-bottom:1px solid color-mix(in srgb,var(--guide-neon-accent,var(--section-accent,#a5c9d7)) 57%,#393b3e)!important;
+}
+body.sova-guide-neon-v1 :is(.page .guide-quick h2,.page .section-frame .summary-title,.page .aside-guide h2,#bm-sticky-contents-v1 :is(h2,h3,.bm-sticky-title),#appMain :is(.guide-fold-title-v414,.troop-group>h2,.building-group>h2,.faq-answer-card>summary>b,.pair-heading>h1,.transfer-heading>h1,.page-heading-v424>h1,.furnace-compact-heading>h1),main>.section .chapter-heading h2){
+ color:var(--guide-neon-accent,var(--section-accent,var(--guide-neon-ice)))!important;
+ -webkit-text-fill-color:currentColor!important;
+ text-shadow:0 0 11px color-mix(in srgb,currentColor 36%,transparent)!important;
+}
+body.sova-guide-neon-v1 .page .section-frame :is(.summary-text,.summary-title,.summary-kicker){background:transparent!important}
+body.sova-guide-neon-v1 .page .section-frame .summary-kicker {
+ color:color-mix(in srgb,var(--guide-neon-accent,var(--section-accent,#a5c9d7)) 77%,#ffffff)!important;
+ -webkit-text-fill-color:currentColor!important;
+}
+body.sova-guide-neon-v1 .page .guide-quick-check {border-top-color:#74878e!important}
+body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a {
+ --guide-neon-edge:var(--guide-neon-accent,var(--section-accent,#a5c9d7));
+}
+body.sova-guide-neon-v1 .guide-quick-jumps a {
+ border-color:color-mix(in srgb,var(--guide-neon-edge) 59%,#333438)!important;
+}
+body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is(.active,.is-active,[aria-current]:not([aria-current="false"])) {
+ color:var(--guide-neon-ice)!important;
+ -webkit-text-fill-color:currentColor!important;
+ border-color:var(--guide-neon-edge)!important;
+ outline-color:var(--guide-neon-edge)!important;
+ background:color-mix(in srgb,var(--guide-neon-edge) 14%,#252527)!important;
+ box-shadow:inset 2px 0 0 var(--guide-neon-edge),0 0 10px color-mix(in srgb,var(--guide-neon-edge) 32%,transparent)!important;
+}
+body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:focus-visible {
+ outline:2px solid #c6e5f1!important;
+ outline-offset:2px!important;
+}
+body.sova-guide-neon-v1 #appMain .build-hub :is(.build-intro,.build-note,.build-stage p){color:var(--guide-neon-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+body.sova-guide-neon-v1 #appMain .build-stage:nth-child(1){--guide-neon-accent:#f3d18b}
+body.sova-guide-neon-v1 #appMain .build-stage:nth-child(2){--guide-neon-accent:#8ddfff}
+body.sova-guide-neon-v1 #appMain .build-stage:nth-child(3){--guide-neon-accent:#b8a4ff}
+body.sova-guide-neon-v1 #appMain .build-stage h2{color:var(--guide-neon-accent,var(--guide-neon-ice))!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 0 11px color-mix(in srgb,currentColor 36%,transparent)!important}
+@media(forced-colors:active) {
+ body.sova-guide-neon-v1 :is(#toc,#mobileToc,#bm-sticky-contents-v1,.guide-quick-jumps,.sova-library-jumps,.legacy-subnav,.page-toc-v409,[data-guide-toc],.guide-toc) a:is(.active,.is-active,[aria-current]:not([aria-current="false"])) {border-color:Highlight!important;outline-color:Highlight!important}
+}
+}
