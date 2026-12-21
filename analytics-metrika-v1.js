@@ -8,6 +8,36 @@
   var GOOGLE_MEASUREMENT_ID = "G-28QY51SL5D";
   var STORAGE_KEY = "sova58-analytics-consent-v4";
   var started = false;
+  var bookMode = !!(document.currentScript && document.currentScript.hasAttribute("data-sova-book-readers"));
+  var bookAllowed = false;
+  var bookObserver = null;
+
+  function startBookAnalytics() {
+    bookAllowed = true;
+    var reader = document.getElementById("reader");
+    if (!reader || started) return;
+    function sendReadingOpen() {
+      if (!bookAllowed || started || reader.hidden || document.visibilityState !== "visible") return;
+      started = true;
+      if (bookObserver) bookObserver.disconnect();
+      document.removeEventListener("visibilitychange", sendReadingOpen);
+      // One consented reading open per loaded book, not one hit per leaf.
+      window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym.l = +new Date();
+      window.ym(COUNTER_ID, "init", { defer: true, webvisor: false, clickmap: false, trackLinks: false });
+      window.ym(COUNTER_ID, "hit", "/tayna-severa/?view=reading", { title: "Тайна Севера — чтение" });
+      var tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://mc.yandex.ru/metrika/tag.js?id=" + COUNTER_ID;
+      document.head.appendChild(tag);
+    }
+    if (!bookObserver) {
+      bookObserver = new MutationObserver(sendReadingOpen);
+      bookObserver.observe(reader, { attributes: true, attributeFilter: ["hidden"] });
+      document.addEventListener("visibilitychange", sendReadingOpen);
+    }
+    sendReadingOpen();
+  }
 
   function preference() {
     if(window.__sovaEarlyConsent === "accepted" || window.__sovaEarlyConsent === "declined")return window.__sovaEarlyConsent;
@@ -53,6 +83,7 @@
   }
 
   function startAnalytics() {
+    if (bookMode) { startBookAnalytics(); return; }
     if (started) return;
     started = true;
     protectFormFields();
@@ -117,7 +148,7 @@
     dialog.setAttribute("aria-label", "Настройки аналитики");
     dialog.hidden = true;
     dialog.innerHTML =
-      "<strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details>" +
+      "<strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p><p id='sova-book-analytics-note' hidden></p></details>" +
       '<div id="sova-metrika-actions">' +
       '<button type="button" id="sova-metrika-accept">Разрешить</button>' +
       '<button type="button" id="sova-metrika-decline">Нет, спасибо</button>' +
@@ -131,6 +162,14 @@
     document.body.appendChild(dialog);
     document.body.appendChild(openButton);
 
+    }
+    if (bookMode) {
+      var description = dialog.querySelector("#sova-book-analytics-note");
+      // The choice is shared with the portal, but the book records only the opening of its text.
+      if (description) {
+        description.textContent = "В сказке учитываем только открытие текста, без записи действий.";
+        description.hidden = false;
+      }
     }
     dialog.dataset.sovaBound="1";
     document.documentElement.removeAttribute("data-sova-consent-known");
@@ -165,13 +204,15 @@
     });
     dialog.querySelector("#sova-metrika-decline").addEventListener("click", function () {
       var wasStarted = started;
+      bookAllowed = false;
       savePreference("declined");
       hideDialog();
       if (wasStarted) window.location.reload();
     });
     window.addEventListener("storage", function (event) {
-      if (event.key === STORAGE_KEY && event.newValue === "declined" && started) {
-        window.location.reload();
+      if (event.key === STORAGE_KEY && event.newValue === "declined") {
+        bookAllowed = false;
+        if (started) window.location.reload();
       }
     });
     var saved = preference();
