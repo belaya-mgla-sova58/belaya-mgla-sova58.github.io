@@ -2000,7 +2000,7 @@ positionEntrance44=function(){oldPositionEntrance112();if(enter44.hidden||!signM
 signMobile112.addEventListener('change',()=>{dirty24=true;positionEntrance44();});dirty24=true;
 
 </script>
-<script id="hallPayload149" type="application/octet-stream">/residence/hall-avatars-190.bin</script>
+<script id="hallPayload149" type="application/octet-stream">/residence/hall-fast-191.bin</script>
 <script>
 /* V149: integrated local residence; no live account or server scoring. */
 const style149=document.createElement('style');style149.textContent=`#hallFrame149{position:absolute;inset:0;width:100%;height:100%;z-index:140;border:0;background:#241622}#hallLoading149{position:absolute;inset:0;z-index:141;display:grid;place-items:center;background:#241622;color:#ffe7c0;font:20px Georgia}#hallLoading149[hidden]{display:none!important}#gamePlay51 iframe{flex:1;min-height:0;width:100%;border:0}#gamePlay51 header{flex:none}#gamePlay51 #playNick51{font-size:11px}#gameRoom48 #account52,#gameRoom48 #gameNav48 #iskrikTraining97,#gameDetail48 #gameNick51,#gameDetail48 label[for="gameNick51"],#gameDetail48 #gameNick51+label,#gamePlay51 #awardOpen58{display:none!important}#residenceEntry149{margin-top:9px;min-height:44px}#gameRoom48 #gameFooter48{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}`;document.head.append(style149);
@@ -2020,7 +2020,16 @@ function loading181(failed=false){
  hallLoad149.append(panel);hallLoad149.hidden=false
 }
 let hallFrame149=null,hallToken149=0,hallReady149=false,hallDoc149=null,hallTimeout149=0;let hallMode150=null,forceFallback150=false;
-let hallAbort181;
+let hallSource191=null;
+function prepareHall191(){
+ if(!hallSource191){
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),45000);
+  hallSource191=unpack149(document.getElementById('hallPayload149').textContent,ac.signal)
+   .catch(error=>{hallSource191=null;throw error}).finally(()=>clearTimeout(timer));
+ }
+ return hallSource191;
+}
+function prefetchHall191(){prepareHall191().catch(()=>{})}
 async function unpack149(src,signal){
  if(src.startsWith('/residence/')){
   const res=await fetch(src,{signal,credentials:'same-origin'});
@@ -2039,21 +2048,32 @@ async function unpack149(src,signal){
  }
 });
 return new Response(stream.pipeThrough(new DecompressionStream('gzip'))).text();}
-function removeHall149(){++hallToken149;hallAbort181?.abort();hallAbort181=null;hallDoc149=null;clearTimeout(hallTimeout149);hallFrame149?.remove();hallFrame149=null;hallReady149=false;hallLoad149.hidden=true;}
-async function showNewHall149(){if(!indoors44||gamesOpen48)return;removeHall149();const t=hallToken149;loading181();try{hallAbort181=new AbortController();
-const [page181]=await Promise.all([unpack149(document.getElementById('hallPayload149').textContent,hallAbort181.signal),Promise.race([window.refresh176().catch(()=>{}),new Promise(r=>setTimeout(r,1800))])]);
-if(t!==hallToken149)return;hallDoc149=page181.replace("if(parent.shared176)more.onclick();else more.hidden=true","if(parent.shared176){more.onclick();window.redraw186=()=>{if(list.isConnected&&dialog.open)draw()}}else more.hidden=true").replace("atlas176()}","atlas176();window.redraw186?.()}").replace("const rows=only184?[me]","const rows=only184&&me?[me]").replace("Общий сервер","Общий рейтинг");if(t!==hallToken149||!indoors44||gamesOpen48)return;const f=document.createElement('iframe');f.id='hallFrame149';f.title='Гостиная мадам Угу и трёхмерный Зал славы';f.allow='fullscreen';f.srcdoc=forceFallback150?hallDoc149.replace("'use strict';","'use strict';window.__forceGallery150=true;"):hallDoc149;hallDoc149=null;hallFrame149=f;hall44.append(f);hallTimeout149=setTimeout(()=>{if(!hallReady149&&hallFrame149===f){if(!forceFallback150){forceFallback150=true;showNewHall149();}else{removeHall149();loading181(true);}}},25000);}catch(e){if(t===hallToken149){removeHall149();loading181(true);console.error(e);}}}
+function removeHall149(){++hallToken149;hallDoc149=null;clearTimeout(hallTimeout149);hallFrame149?.remove();hallFrame149=null;hallReady149=false;hallLoad149.hidden=true;}
+async function showNewHall149(enterCorridor=false){if(!indoors44||gamesOpen48)return;removeHall149();const t=hallToken149;loading181();try{
+ window.refresh176().catch(()=>{});
+ const page181=await prepareHall191();
+if(t!==hallToken149)return;hallDoc149=page181.replace("if(parent.shared176)more.onclick();else more.hidden=true","if(parent.shared176){more.onclick();window.redraw186=()=>{if(list.isConnected&&dialog.open)draw()}}else more.hidden=true").replace("atlas176()}","atlas176();window.redraw186?.()}").replace("const rows=only184?[me]","const rows=only184&&me?[me]").replace("Общий сервер","Общий рейтинг");if(t!==hallToken149||!indoors44||gamesOpen48)return;const f=document.createElement('iframe');f.id='hallFrame149';f.title='Гостиная мадам Угу и трёхмерный Зал славы';f.allow='fullscreen';f.srcdoc=forceFallback150?hallDoc149.replace("'use strict';","'use strict';window.__forceGallery150=true;"):hallDoc149;hallDoc149=null;hallFrame149=f;
+ if(enterCorridor)f.addEventListener('load',()=>{if(hallFrame149===f)f.contentWindow.postMessage({type:'ugu149-open-hall'},'*')},{once:true});
+ hall44.append(f);hallTimeout149=setTimeout(()=>{if(!hallReady149&&hallFrame149===f){if(!forceFallback150){forceFallback150=true;showNewHall149(enterCorridor);}else{removeHall149();loading181(true);}}},25000);}catch(e){if(t===hallToken149){removeHall149();loading181(true);console.error(e);}}}
 const origShow149=showHall44,origLeave149=leaveHall44,origGames149=openGames48,origCloseGames149=closeGames48;
 showHall44=function(){origShow149();if(indoors44)showNewHall149();};enter44.onclick=showHall44;
 leaveHall44=function(){removeHall149();origLeave149();};$('exitHall44').onclick=leaveHall44;
 openGames48=function(){if(!indoors44||!window.gate188?.())return;removeHall149();origGames149()};
 closeGames48=function(){origCloseGames149();if(indoors44&&!gamesOpen48)showNewHall149();};$('gameBack48').onclick=closeGames48;
-$('galleryDoor44').onclick=()=>{forceFallback150=true;showNewHall149().then(()=>{const f=hallFrame149;if(f)f.addEventListener('load',()=>f.contentWindow.postMessage({type:'ugu149-open-hall'},'*'),{once:true});});};
+$('galleryDoor44').onclick=()=>showNewHall149(true);
 window.addEventListener('message',e=>{if(!hallFrame149||e.source!==hallFrame149.contentWindow)return;switch(e.data?.type){case 'ugu149-ready':hallReady149=true;hallMode150=e.data.mode||'3d';clearTimeout(hallTimeout149);hallLoad149.hidden=true;break;case 'ugu149-games':openGames48();break;case 'ugu149-plaza':leaveHall44();goSquare43();break;case 'ugu149-no-webgl':case 'ugu150-fallback':if(!forceFallback150){forceFallback150=true;showNewHall149();}break;}});
 // Direct entry is optional; the original alley, seven meetings and final letter are preserved.
 const direct149=document.createElement('button');direct149.id='residenceEntry149';direct149.type='button';direct149.textContent='Сразу в резиденцию';document.querySelector('#intro article').append(direct149);
 function directRoom149(){if(indoors44||!$('letterOverlay').hidden)return;const was=finished;finished=true;showHall44();finished=was;}
 direct149.onclick=directRoom149;
+for(const event of ['pointerenter','focusin','pointerdown'])direct149.addEventListener(event,prefetchHall191,{once:true,passive:true});
+function idleHall191(){
+ if(navigator.connection?.saveData||/^(2g|slow-2g)$/.test(navigator.connection?.effectiveType||''))return;
+ if(window.requestIdleCallback)requestIdleCallback(prefetchHall191,{timeout:3500});
+ else setTimeout(prefetchHall191,1500);
+}
+if(document.readyState==='complete')idleHall191();
+else window.addEventListener('load',idleHall191,{once:true});
 const directTop149=document.createElement('button');directTop149.textContent='В гостиную';directTop149.type='button';document.querySelector('.top .actions').append(directTop149);directTop149.onclick=directRoom149;
 // Each standalone game retains its own rules, graphics, achievements and storage.
 const oldDetail149=showGameDetail48;showGameDetail48=function(g){oldDetail149(g);article51.querySelector('.pending48').textContent=players173.current()?'Результат для Зала славы · '+players173.current().nick:'Гостевая игра без рейтинга. Для записи рекордов выбери «Регистрация» в игровой комнате.';start51.textContent='Играть';};
