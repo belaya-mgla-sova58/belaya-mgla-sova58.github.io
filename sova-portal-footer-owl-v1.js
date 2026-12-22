@@ -320,38 +320,32 @@ html[data-winter=day] body.is-home-route #appMain .sova-book-appendix-items:nth-
 html[data-winter=day] body.is-home-route #appMain .sova-book-spread::after{
  background:linear-gradient(90deg,transparent,#a895bd55,transparent)!important;box-shadow:none!important
 }
-body #sovaTheme{
- box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;padding:0!important;margin:0!important;display:inline-grid!important;place-items:center!important;
- position:relative!important;z-index:5!important;background:var(--wp-pane)!important;color:var(--wp-title)!important;border:1px solid var(--wp-accent)!important;border-radius:50%!important;cursor:pointer!important;
- box-shadow:inset 0 0 9px color-mix(in srgb,var(--wp-accent) 24%,transparent),0 0 8px color-mix(in srgb,var(--wp-accent) 25%,transparent)!important
-}
-body .site-search-box-v426 #sovaTheme{position:absolute!important;inset:calc(50% - 20px) 3px auto auto!important}
-body #sovaTheme svg{width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;pointer-events:none}
-body #sovaTheme:focus-visible{outline:3px solid var(--wp-title)!important;outline-offset:2px!important}
-body .wp-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:6px 12px;font:600 14px/1.2 system-ui}
+html[data-winter] body .site-search-box-v426{padding-inline-end:12px!important}
+html[data-winter] body .site-search-box-v426 .site-search-clear-v426{right:8px!important}
+html[data-winter] body .wp-bar{display:flex!important;justify-content:flex-end;align-items:center;gap:6px;margin:6px 12px;font:600 14px/1.2 system-ui}
+html[data-winter] body #sovaTheme{display:inline-flex!important;gap:3px;padding:3px!important;border:1px solid var(--wp-line)!important;border-radius:12px!important;background:var(--wp-paper)!important;box-shadow:0 2px 8px var(--wp-shadow)!important;flex:none}
+html[data-winter] body #sovaTheme button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;font:700 14px/1.2 system-ui!important;cursor:pointer;white-space:nowrap}
+html[data-winter] body #sovaTheme button[aria-pressed=true]{background:color-mix(in srgb,var(--wp-accent) 28%,var(--wp-pane))!important;border-color:var(--wp-accent)!important;box-shadow:inset 0 0 0 1px var(--wp-accent)!important}
+html[data-winter] body #sovaTheme svg{width:20px!important;height:20px!important;stroke:currentColor!important;fill:none!important;pointer-events:none}
+html[data-winter] body #sovaTheme button:focus-visible{outline:2px solid var(--wp-title)!important;outline-offset:2px}
+html[data-winter] body .wp-search-host{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+html[data-winter] body .wp-search-host>.site-search-box-v426{flex:1 1 240px;min-width:0}
+@media(max-width:600px){html[data-winter] body .wp-bar{margin:6px 8px}html[data-winter] body #sovaTheme button{padding:5px 10px!important}}
+
 }
 }`;
  document.head.prepend(style);
- const button=document.createElement('button');
- button.type='button';button.id='sovaTheme';
+ const button=document.createElement('div');button.id='sovaTheme';button.setAttribute('role','group');button.setAttribute('aria-label','Оформление сайта');
  const bar=document.createElement('div');bar.className='wp-bar';
- const label=document.createElement('span');
+ const choices=[['day','День','Снежная сказка','<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],['night','Ночь','Северная ночь','<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>']];
+ for(const [mode,name,title,art] of choices){const el=document.createElement('button');el.type='button';el.dataset.mode=mode;el.title=title;el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg><span>'+name+'</span>';el.addEventListener('click',e=>{e.stopPropagation();set(mode);try{localStorage.setItem(key,mode)}catch(e){}});button.append(el)}
  function set(mode){
-  const day=mode==='day';
-  root.dataset.winter=day?'day':'night';
-  label.textContent=day?'Снежная сказка':'Северная ночь';
-  button.title='Включить тему «'+(day?'Северная ночь':'Снежная сказка')+'»';
-  button.setAttribute('aria-label',button.title);
-  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(day?'<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>':'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')+'</svg>';
-  const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=day?'#eee8f5':'#100e29';
+  const day=mode==='day';root.dataset.winter=day?'day':'night';
+  for(const el of button.children)el.setAttribute('aria-pressed',String(el.dataset.mode===root.dataset.winter));
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=day?'#eee8f5':'#100e29';
  }
  function restore(){try{set(localStorage.getItem(key))}catch(e){set('night')}}
  restore();
- button.addEventListener('click',e=>{
-  e.stopPropagation();set(root.dataset.winter==='day'?'night':'day');
-  try{localStorage.setItem(key,root.dataset.winter)}catch(e){}
- });
  window.addEventListener('storage',e=>{if(e.key===key)restore()});
  window.addEventListener('pageshow',restore);
  function mount(){
@@ -373,10 +367,11 @@ body .wp-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;m
  }
  function placeButton(){
   const search=document.querySelector('.site-search-box-v426');
-  if(search&&search.getBoundingClientRect().width>180){if(button.parentElement!==search)search.append(button);bar.remove()}
-  else{
+  if(search&&search.parentElement&&search.getBoundingClientRect().width>180&&innerWidth>700){
+   const host=search.parentElement;host.classList.add('wp-search-host');if(button.parentElement!==host)search.after(button);bar.remove();
+  }else{
    const main=document.querySelector('main.page > .main,body[data-sova-audit-merger] > .wrap')||document.querySelector('main')||document.querySelector('.wrap')||document.body;
-   if(!bar.isConnected||button.parentElement!==bar){bar.append(label,button);main.prepend(bar)}
+   if(!bar.isConnected||button.parentElement!==bar){bar.append(button);main.prepend(bar)}
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
