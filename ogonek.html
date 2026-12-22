@@ -157,7 +157,16 @@ a {color:inherit}
 </style>
 <link rel="stylesheet" href="belaya-graphite-gold-ui-v1.css?v=1" data-graphite-gold-ui/>
 <link rel="stylesheet" href="belaya-no-blue-sitewide-v11.css?v=15" data-no-blue-sitewide/>
-<link href="belaya-layout-guard-v1.css?v=2" rel="stylesheet" data-layout-guard="v1"/><style id="ogonek-mobile-readable-v2">@media(max-width:600px){.host{font-size:12px!important;line-height:1.4!important}}</style></head>
+<link href="belaya-layout-guard-v1.css?v=2" rel="stylesheet" data-layout-guard="v1"/><style id="ogonek-mobile-readable-v2">@media(max-width:600px){.host{font-size:12px!important;line-height:1.4!important}}</style><style id="ogonek-preserve-photo-v2">
+@layer sovaWinterPalette{
+html[data-winter] body #interviews .interview-card .interview-link{
+background:linear-gradient(180deg,#121115ee 0%,#181316a1 24%,transparent 42%,#110f13ed 63%,#120d11 100%),var(--mag-cover) var(--mag-pos,center)/cover no-repeat!important;
+}
+html[data-winter] body #interviews .interview-card .interview-link :is(h2,p,span){color:#fff1df!important;-webkit-text-fill-color:#fff1df!important}
+html[data-winter] body #interviews .interview-card .stats{background:var(--wp-paper)!important;color:var(--wp-ink)!important}
+}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#interviews">Перейти к интервью</a>
 <div class="wrap">
