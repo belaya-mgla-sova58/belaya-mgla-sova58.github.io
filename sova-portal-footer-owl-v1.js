@@ -406,6 +406,17 @@ html[data-winter] body :is(.sova-search-hits a,.site-search-results-v426 a):focu
 @media(max-width:740px){
  html[data-winter] body :is(.sova-book-leaf,.sova-heroes-leaf,.sova-events-leaf,.sova-book-appendix-items){box-shadow:inset 0 0 0 1px var(--wp-line),0 2px 5px var(--wp-shadow)!important}
 }
+/* Reading and dialog consistency. */
+html[data-winter] body :is(.confirm-dialog,dialog,.v8-dialog-content,.sova-search-panel,.result-note,.subnote,.jero-note,.illustration-note,.footnote,.guide-callout){
+ background:var(--wp-pane)!important;color:var(--wp-ink)!important;border-color:var(--wp-line)!important
+}
+html[data-winter] body :is(.confirm-dialog,dialog,.v8-dialog-content,.result-note,.subnote,.jero-note,.illustration-note,.footnote,.guide-callout) :is(p,span,strong,label,h2,h3,small){
+ color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-winter] body :is(.guide-callout,.jero-note,.result-note,.illustration-note){border-inline-start:3px solid var(--wp-accent)!important}
+html[data-winter] body :is(.selection-result,.miniResult,.opt-result,.resulthead){background:var(--wp-paper)!important;color:var(--wp-ink)!important;border-color:var(--wp-accent)!important}
+html[data-winter] body dialog::backdrop{background:#100e2977}
+html[data-winter] body :is(.section-content,.jero-section,.guide-section) :is(p,li,td,th){overflow-wrap:break-word}
 html[data-winter] body .site-search-box-v426{padding-inline-end:12px!important}
 html[data-winter] body .site-search-box-v426 .site-search-clear-v426{right:8px!important}
 html[data-winter] body .wp-bar{display:flex!important;justify-content:flex-end;align-items:center;gap:6px;margin:6px 12px;font:600 14px/1.2 system-ui}
