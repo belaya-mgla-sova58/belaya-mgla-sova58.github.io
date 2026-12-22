@@ -320,6 +320,57 @@ html[data-winter=day] body.is-home-route #appMain .sova-book-appendix-items:nth-
 html[data-winter=day] body.is-home-route #appMain .sova-book-spread::after{
  background:linear-gradient(90deg,transparent,#a895bd55,transparent)!important;box-shadow:none!important
 }
+/* Winter gallery: shared material, section accents and restrained light. */
+html[data-winter]{
+ --wp-coral:#ff809c;--wp-lavender:#ad8cff;--wp-amber:#ffb72e;
+ --wp-rim:color-mix(in srgb,var(--wp-accent) 70%,white);
+ --wp-glow-strength:40%;
+}
+html[data-winter=day]{
+ --wp-coral:#f5c2c9;--wp-lavender:#d7c7ee;--wp-amber:#f5d6a0;
+ --wp-glow-strength:24%;
+}
+html[data-winter] body :is(.nav-wrap,.sova-book-toc,.sova-book-desktop-links,.mobile-bottom-v424) a[href*="events"]{--wp-accent:var(--wp-violet)}
+html[data-winter] body :is(.nav-wrap,.sova-book-toc,.sova-book-desktop-links,.mobile-bottom-v424) a:is([href*="heroes"],[href*="hero-"]){--wp-accent:var(--wp-rose)}
+html[data-winter] body a:is([href*="experts"],[href*="expert-"]){--wp-accent:var(--wp-gold)}
+html[data-winter] body a[href*="gear"]{--wp-accent:var(--wp-amber)}
+html[data-winter] body a[href*="pets"]{--wp-accent:var(--wp-coral)}
+html[data-winter] body a:is([href*="knowledge"],[href*="faq"],[href*="other"]){--wp-accent:var(--wp-peach)}
+html[data-winter] body a[href*="author"]{--wp-accent:var(--wp-lavender)}
+html[data-winter] body a[href*="mail"]{--wp-accent:var(--wp-blue)}
+html[data-winter] body :is(.sova-book-news,.sova-book-tools,.bm-home-whats-new,.bm-home-guide-links,.calc-hub-card,.section-frame,.pet-stage,.jero-section,.state58-card,.site-search-box-v426){
+ border-color:var(--wp-accent)!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wp-accent) 45%,transparent),inset 0 1px 0 var(--wp-highlight),0 0 9px color-mix(in srgb,var(--wp-accent) var(--wp-glow-strength),transparent),0 5px 16px var(--wp-shadow)!important
+}
+html[data-winter] body :is(.nav-wrap,.sova-book-toc,.sova-book-desktop-links,.mobile-bottom-v424) a:is(.active,[aria-current=page],:focus-visible){
+ border-color:var(--wp-accent)!important;
+ background:color-mix(in srgb,var(--wp-accent) 19%,var(--wp-pane))!important;
+ box-shadow:inset 3px 0 var(--wp-accent),0 0 8px color-mix(in srgb,var(--wp-accent) 35%,transparent)!important
+}
+html[data-winter] body :is(.guide-section,.section-content,.calc-hub,.jero-section,.pet-detail-panel) tbody tr:nth-child(even)>:is(td,th){
+ background:color-mix(in srgb,var(--wp-accent) 8%,var(--wp-paper))!important
+}
+html[data-winter] body :is(.guide-section,.section-content,.calc-hub,.jero-section,.pet-detail-panel) thead th{
+ background:color-mix(in srgb,var(--wp-accent) 20%,var(--wp-pane))!important;color:var(--wp-ink)!important
+}
+html[data-winter] body :is(.calc-total-v378,.ec-result,.calc-hub-open,.selection-result,.bigTotal){
+ border-color:var(--wp-accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wp-accent) 45%,transparent)!important
+}
+html[data-winter] body :is(.sova-book-leaf,.sova-heroes-leaf,.sova-events-leaf){
+ background:linear-gradient(145deg,var(--wp-highlight),transparent 30%),linear-gradient(135deg,var(--wp-paper),var(--wp-pane))!important;
+ border-color:var(--wp-line)!important
+}
+html[data-winter] body :is(.site-footer-v256,.modern-home-footer-v424){
+ background:linear-gradient(135deg,var(--wp-paper),var(--wp-pane))!important;color:var(--wp-ink)!important;border-color:var(--wp-line)!important
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-winter] body #sovaTheme button{transition:background-color .18s,border-color .18s}
+}
+@media(max-width:740px){
+ html[data-winter] body :is(.sova-book-news,.sova-book-tools,.bm-home-whats-new,.calc-hub-card,.section-frame,.pet-stage,.jero-section,.state58-card){
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wp-accent) 35%,transparent),0 2px 6px var(--wp-shadow)!important
+ }
+}
 html[data-winter] body .site-search-box-v426{padding-inline-end:12px!important}
 html[data-winter] body .site-search-box-v426 .site-search-clear-v426{right:8px!important}
 html[data-winter] body .wp-bar{display:flex!important;justify-content:flex-end;align-items:center;gap:6px;margin:6px 12px;font:600 14px/1.2 system-ui}
