@@ -67,3 +67,5 @@ window.addEventListener('load', updateProgress);
 toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
 
+
+;(()=>{if(document.querySelector('script[src*="sova-portal-footer-owl-v1.js"]'))return;const s=document.createElement('script');s.src='/sova-portal-footer-owl-v1.js?v=reading2212g';s.defer=true;s.setAttribute('data-sova-portal-footer-owl','');document.head.appendChild(s)})();
