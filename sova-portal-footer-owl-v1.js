@@ -291,6 +291,35 @@ html[data-winter] body.is-home-route #appMain .home-svs-days-v1128 button[aria-p
 html[data-winter] body.is-home-route :is(.nav-wrap,.nav-wrap nav){scrollbar-color:var(--wp-line) var(--wp-pane)!important}
 html[data-winter] body.is-home-route :is(.nav-wrap,.nav-wrap nav)::-webkit-scrollbar-track{background:var(--wp-pane)!important}
 html[data-winter] body.is-home-route :is(.nav-wrap,.nav-wrap nav)::-webkit-scrollbar-thumb{background:var(--wp-line)!important}
+/* Light book audit: legacy surfaces and interactive states. */
+html[data-winter=day] body.is-home-route{
+ --book-lower-cover:linear-gradient(135deg,#d9cbe8,#f9f2f8,#d4e4f6)!important;
+ --book-lower-left:linear-gradient(135deg,var(--wp-paper),var(--wp-pane))!important;
+ --book-lower-right:linear-gradient(225deg,var(--wp-paper),var(--wp-pane))!important;
+ --book-lower-edge:#a895bd!important;--book-lower-lines:var(--wp-line)!important
+}
+html[data-winter=day] body.is-home-route :is(#mobileMenuToggle,.sova-book-desktop-menu summary,.sova-book-desktop-links,.sova-book-desktop-links>a,.site-footer-v256,#appMain .modern-home-footer-v424,#appMain .home-more-visible-v1025,#appMain .home-portal-box-v1016,#appMain .pwa-install-v540,#appMain .home-more-title-v1025,#appMain #home-extra-content-v1 .modern-panel-v424,#appMain #home-extra-content-v1 .modern-topic-card-v424,#appMain #home-extra-content-v1 .modern-list-v424>a,#appMain .sova-home-ogonek-slot>.modern-panel-wide-v424){
+ background:linear-gradient(135deg,var(--wp-paper),var(--wp-pane))!important;
+ color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important;
+ border-color:var(--wp-line)!important;box-shadow:0 3px 12px var(--wp-shadow)!important
+}
+html[data-winter=day] body.is-home-route :is(#mobileMenuToggle,.sova-book-desktop-menu summary)::after{
+ color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important;background:none!important
+}
+html[data-winter=day] body.is-home-route #appMain .sova-book-toc a img{background:transparent!important}
+html[data-winter=day] body.is-home-route #appMain :is(.sova-book-toc>a,.sova-book-desktop-links>a,.modern-topic-card-v424,.modern-list-v424>a):is(:hover,:focus-visible){
+ background:color-mix(in srgb,var(--wp-accent) 25%,var(--wp-paper))!important;outline-color:var(--wp-title)!important
+}
+html[data-winter=day] body.is-home-route #appMain :is(.home-portal-block-title-v1016,#home-svs-title-v1128,.home-bear-title-icon-v1046,.home-more-title-v1025,.home-more-visible-v1025 h2,.bm-svs-spread-title,.bm-svs-calculator-leaf h3){
+ color:var(--wp-title)!important;-webkit-text-fill-color:var(--wp-title)!important;text-shadow:none!important
+}
+html[data-winter=day] body.is-home-route #appMain #home-extra-content-v1 .modern-panel-v424::after{
+ color:var(--wp-ink)!important;border-color:var(--wp-line)!important
+}
+html[data-winter=day] body.is-home-route #appMain .sova-book-appendix-items:nth-child(2){border-color:var(--wp-line)!important}
+html[data-winter=day] body.is-home-route #appMain .sova-book-spread::after{
+ background:linear-gradient(90deg,transparent,#a895bd55,transparent)!important;box-shadow:none!important
+}
 body #sovaTheme{
  box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;padding:0!important;margin:0!important;display:inline-grid!important;place-items:center!important;
  position:relative!important;z-index:5!important;background:var(--wp-pane)!important;color:var(--wp-title)!important;border:1px solid var(--wp-accent)!important;border-radius:50%!important;cursor:pointer!important;
