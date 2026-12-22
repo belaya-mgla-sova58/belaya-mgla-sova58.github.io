@@ -4,7 +4,7 @@
  if(window.self!==window.top||document.getElementById('sovaThemeStyle'))return;
  const root=document.documentElement,key='sova.portal.theme.v1';
  const path=location.pathname.split('/').pop()||'index.html';
- const tone=/^(heroes|hero-|experts|expert-)/.test(path)?'violet':/^pet/.test(path)?'rose':/calculat|helper|kopilka/.test(path)?'mint':/^build|^furnace/.test(path)?'peach':/^state|^join-/.test(path)?'blue':/event|^index|^bear|^svs/.test(path)?'ice':'gold';
+ const tone=/^(heroes|hero-)/.test(path)?'rose':/^expert/.test(path)?'gold':/^pet/.test(path)?'coral':/calculat|helper|kopilka/.test(path)?'mint':/^gear|^exclusive-gear/.test(path)?'amber':/^sova58/.test(path)?'lavender':/mail/.test(path)?'blue':/^(index|state|join-)/.test(path)?'ice':/^(other|build|furnace|troops|faq|research|resources|island|exploration|alliance\.html)/.test(path)?'peach':'violet';
  const style=document.createElement('style');
  style.id='sovaThemeStyle';
  style.textContent=`
@@ -417,6 +417,12 @@ html[data-winter] body :is(.guide-callout,.jero-note,.result-note,.illustration-
 html[data-winter] body :is(.selection-result,.miniResult,.opt-result,.resulthead){background:var(--wp-paper)!important;color:var(--wp-ink)!important;border-color:var(--wp-accent)!important}
 html[data-winter] body dialog::backdrop{background:#100e2977}
 html[data-winter] body :is(.section-content,.jero-section,.guide-section) :is(p,li,td,th){overflow-wrap:break-word}
+html[data-winter] {--wp-rare-ink:#a9d8ff;--wp-epic-ink:#e0baff;--wp-rare-line:#67b8ff;--wp-epic-line:#c998ff}
+html[data-winter=day]{--wp-rare-ink:#245b96;--wp-epic-ink:#75429a;--wp-rare-line:#84b6e8;--wp-epic-line:#c4a0e8}
+html[data-winter] body .hero-gens-page .gen-acc.rare-line{--wp-accent:var(--wp-rare-line);border-color:var(--wp-rare-line)!important}
+html[data-winter] body .hero-gens-page .gen-acc.epic-line{--wp-accent:var(--wp-epic-line);border-color:var(--wp-epic-line)!important}
+html[data-winter] body .hero-gens-page .rare-line .hero-mini-caption strong{color:var(--wp-rare-ink)!important}
+html[data-winter] body .hero-gens-page .epic-line .hero-mini-caption strong{color:var(--wp-epic-ink)!important}
 html[data-winter] body .site-search-box-v426{padding-inline-end:12px!important}
 html[data-winter] body .site-search-box-v426 .site-search-clear-v426{right:8px!important}
 html[data-winter] body .wp-bar{display:flex!important;justify-content:flex-end;align-items:center;gap:6px;margin:6px 12px;font:600 14px/1.2 system-ui}
