@@ -88,6 +88,184 @@ body[data-bm-calc-journal] :is(.ec-shell,.ec-hero,.ec-panel,.ec-panel-head,.ec-s
 body :is(.home-svs-days-v1128 button.active,.home-svs-days-v1128 button[aria-pressed=true],.ec-primary,.tabs button.active,.day.active,.chip.active,.view-mode-v622 button.active,.sova-search-switches button[aria-pressed=true]){
  background:var(--wp-accent)!important;color:#142340!important
 }
+/* Legacy sections with independent, fixed backgrounds. Keep layout and illustration layers. */
+html[data-winter] body :is(
+ #appMain>.crumbs,#appMain>.intro,#appMain>.section,#appMain>.stats,#copy>.tip,
+ #ecBreakdown>.ec-step-card,#ecItems>.ec-item,.actions>.resetAll,.ag-badges>.ag-badge,.ag-grid>.skill,
+ .ag-quick>div,.ag-sec>.ag-alert,.ag-topics>a,.ag>.ag-back,.ag>.ag-hero,
+ .ag>.ag-name,.ag>.ag-sec,.ag>.ag-sub,.alliance-toc-links>a,.alliance-toc-panel>.ag-toc-toggle,
+ .anon-comments-actions-v557>.anon-comments-submit-v557,.anon-comments-head-v557>.anon-comments-count-v557,.anon-emoji-pane-v565>.anon-emoji-btn-v565,.anon-emoji-tabs-v565>.anon-emoji-tab-v565,.answer-row>.message,
+ .art>.zoom,.author-card-v1171>.glyph,.author-cards-v1171>.author-card-v1171,.author-page-v1171>.author-copyright-v1171,.author-page-v1171>.author-section-v1171,
+ .awardplate>.awardseal,.ba-badges>.ba-badge,.ba-grid>.skill,.ba-quick>div,.ba-sec>.ba-alert,
+ .ba>.ba-back,.ba>.ba-hero,.ba>.ba-name,.ba>.ba-sec,.ba>.ba-sub,
+ .backbar>.backbutton,.ball-button>.tap,.bm-ec-stock-v1>summary,.bm-news-return-wrap-v1166>.bm-news-return-v1166,.brand>.brandmark,
+ .btnrow>#rebuild,.building-card>.building-open,.building-grid>.building-card,.building-group>.extra-note,.building-group>.fc15-tab,
+ .building-list-grid>.building-info-card,.card>.chief-simple-more,.card>.crop,.card>.help,.card>.hero-count,
+ .card>.option,.card>.status,.card>.viewer,.cc-play-tools>.cc-play-button,.certificates>.certificate,
+ .chat>.chat-toolbar,.chat>.foot,.chat>.ogonek-progress,.cheat-answer-v641>.cheat-answer-text-v641,.cheat-answer-v641>.cheat-copy-v641,
+ .cheat-card-head-v582>.cheat-card-icon-v582,.cheat-card-head-v582>.cheat-num-v641,.cheat-card-v582>.cheat-open-v582,.cheat-qa-v641>.cheat-answer-v641,.cheat-qa-v641>summary,
+ .cheats-filter-v582>button,.cheats-grid-v582>.cheat-card-v582,.cheats-hero-links-v641>a,.cheats-hero-v582>.cheats-kicker-v582,.cheats-shell-v582>.cheat-finder-v641,
+ .cheats-shell-v582>.cheats-footer-v582,.cheats-shell-v582>.cheats-hero-v582,.chief-simple-more>.result-note,.code-grid>div,.combo-chain-v374>.combo-go-v374,
+ .combo-chain-v374>div,.compare>.nothing,.costs>.total,.costs>div,.creative-amoress-figure-v365>figcaption,
+ .creative-card-stats-v367>.creative-card-like-v367,.creative-poem-like-v354>.news-like-button,.creative-song-lyrics-text-v396>.creative-song-chorus-v396,.creative-song-lyrics-v396>.creative-song-lyrics-head-v396,.creative-song-player-title-v396>.creative-song-disc-v396,
+ .creative-song-stats-v396>.news-like-button,.creative-song-tags-v396>span,.creative-v349-article>.creative-boss-text-v372,.creative-v349-article>.creative-song-head-v396,.creative-v349-article>.creative-song-lyrics-v396,
+ .creative-v349-article>.creative-song-player-v396,.creative-v349-article>.creative-v349-back,.creative-v349-article>.creative-v349-head,.creative-v349-article>.creative-v349-text,.crumbs>a,
+ .cy-badges>.cy-badge,.cy-grid>.skill,.cy-quick>div,.cy-sec>.cy-alert,.cy>.cy-back,
+ .cy>.cy-hero,.cy>.cy-name,.cy>.cy-sec,.cy>.cy-sub,.dedication>.awardplate,
+ .ec-chips>.ec-chip,.ec-fold>.ec-subtle-note,.ec-fold>summary,.ec-info-details>summary,.ec-item-grid>.ec-pair-head,
+ .ec-xp-fields>label,.editors>.shell,.emoji>.iconfallback,.entries>.entry,.epic-box>.epic-source-link,
+ .epic-kicker>.epic-chip,.epic-nav>a,.epic-page>.epic-back,.epic-page>.epic-crumbs,.epic-page>.epic-foot,
+ .epic-page>.epic-hero,.epic-page>.epic-section,.epic-page>.polar-masthead,.epic-page>.secret-masthead,.epic-quick>div,
+ .epic-section>.epic-box,.epic-skill-grid>.epic-skill,.epic-skill>.epic-source-link,.epic-stats>.epic-stat,.error-404-card-v410>.error-404-action-v410,
+ .exchange>.guest-followup,.exchange>.host-followup,.experts-clean>.experts-note,.f130-tabs>.f130-tab,.f130-wrap>.building-group,
+ .fa-badges>.fa-badge,.fa-grid>.skill,.fa-quick>div,.fa-sec>.fa-alert,.fa>.fa-back,
+ .fa>.fa-hero,.fa>.fa-name,.fa>.fa-sec,.fa>.fa-sub,.faq-card>.faq-answer,
+ .faq-card>summary,.faq-wrap>.faq-note,.faq-wrap>.owl-quick-tools,.fc15-path>.fc15-step,.fc15-tabs>.fc15-tab,
+ .fc15-wrap>.building-group,.fc510-path>.fc510-step,.fc510-tabs>.fc510-tab,.fc510-wrap>.building-group,.fire-building-cards>.fire-building-card,
+ .flaggrid>.flag,.fortune-site-nav>a,.foundry-wrap>.foundry-note,.ft-rewards>.note,.ga-badges>.ga-badge,
+ .ga-grid>.skill,.ga-quick>div,.ga-sec>.ga-alert,.ga>.ga-back,.ga>.ga-hero,
+ .ga>.ga-name,.ga>.ga-sec,.ga>.ga-sub,.gen-acc>summary,.gen-book-numbers>a,
+ .gen-book-rarity>a,.gen-info-strips>.gen-info-strip,.gen-new-tags>.gen-new-tag,.gen-page-grid>.gen-hero-card,.gen-title>.sova-stage-action,
+ .gen-title>span,.grid3>.field,.guest-head>.guest-card,.guest-invite>strong,.guide-faq-v409>div,
+ .guide-faq-v409>summary,.guide-fold-body-v414>.guide-note,.guide-fold-body-v414>.rule,.guide-fold-body-v414>.sp-picker,.guide-fold-body-v414>.strike-tip-v382,
+ .guide-fold-body-v414>.strike-warning-v382,.guide-page-v69>.guide-back-link,.guide-page-v69>.mp-contents,.guide-page-v69>.sp-contents,.guide-page-v69>.sp-intro,
+ .guide-page-v69>.sp-sources,.heading>.num,.hero-count>.calc-helper-explanation,.hero-gens-page>.gen-back,.hero-gens-page>.gen-page-hero,
+ .hero-visual>.hero-note,.hero>.book-leaf,.hg-badges>.hg-badge,.hg-grid>.skill,.hg-quick>div,
+ .hg-sec>.hg-alert,.hg>.hg-back,.hg>.hg-hero,.hg>.hg-name,.hg>.hg-sec,
+ .hg>.hg-sub,.home-join58-v1>.home-join58-emblem,.home-svs-head-v1128>.home-svs-emblem-v1128,.hp>.hero-grade,.ice-knowledge-panel-v1137>a,
+ .ice-knowledge-side-v1137>.ice-knowledge-panel-v1137,.interview-card>.interview-link,.interview-link>.edition,.interview-link>.open,.interviews>.guest-invite,
+ .interviews>.interview-card,.intro-card>.bia-compact,.intro-card>.castle-compact,.intro-card>.endless-short,.intro-card>.ff-skill-route,
+ .intro-card>.forts-short,.intro-card>.prestige-short,.intro-card>.tundra-compact,.items>.item,.items>.stockrow,
+ .jero-priority>div,.jero-sources>a,.join58-actions>.join58-btn,.join58-grid>a,.join58-grid>article,
+ .join58-panel>.join58-share,.join58>.join58-hero,.join58>.join58-panel,.justus-progression>summary,.ka-badges>.ka-badge,
+ .ka-grid>.skill,.ka-quick>div,.ka-sec>.ka-alert,.ka>.ka-back,.ka>.ka-hero,
+ .ka>.ka-name,.ka>.ka-sec,.ka>.ka-sub,.kb-clean-grid-v920>.kb-clean-card-v920,.kb-clean-v920>.kb-clean-group-v920,
+ .layout>.card,.layout>.sidebar,.left>.sova-scanner-invite,.legacy-subnav>a,.legend>.lg-bad,
+ .legend>.lg-blue,.legend>.lg-good,.legend>.lg-warn,.mag-album-copy>.mag-album-cta,.mag-edition>.mag-colophon,
+ .mag-edition>.mag-contents,.mag-edition>.mag-gallery,.mag-edition>.mag-music,.mag-edition>.mag-submit,.mag-music>.mag-album,
+ .mag-submit>a,.mag-tv-broadcast>.tv-feature-58,.mag-vinyl>span,.mag-works-grid>.mag-work,.main>.new-event-heading,
+ .materials>.material,.media-grid>.v8-media,.meta>span,.milestones>.milestone,.milestones>button,
+ .mp-check>.mp-reset,.mp-group>.mp-check,.mp-nav-grid>a,.mp-topic>.mp-more,.navigation>.nav,
+ .needgrid>.need,.news-category-grid>.bm-ru-dec21-card,.news-category-grid>.news-category-card,.news-like-wrap>.news-like-button,.news-page-heading>.news-kicker,
+ .news-shell>.creative-v349-article,.news-shell>.news-page-heading,.news-shell>.wf-new-head,.news-shell>.wf-new-note,.news-shell>.wfix-paper-ticker,
+ .ogonek-farewell-actions>.ogonek-final-like,.ogonek-farewell>.ogonek-farewell-crystal,.ogonek-new-marker-v1201>span,.ogonek-progress>.ogonek-progress-dot,.orders-swap-v374>div,
+ .overview-actions>.overview-action,.overview-grid>.overview-card,.overview-toc>a,.owl-faq-filters>button,.owl-formula>.stamp-mark,
+ .owned-box>.owned-wrap,.owned-wrap>.owned-extras,.page>.chat,.page>.guest-head,.page>.stage,
+ .page>.topbar,.pair-toc>.pair-extra,.panel>.advice,.panel>.quick,.panel>.research,
+ .panel>.result,.panel>.stockhint,.panel>.trust,.panel>.v3-tools,.panel>.v5-banner,
+ .panel>.v6-summary,.pet-card-grid>.pet-catalog-card,.pet-catalog-card>summary,.pet-detail-crumb>a,.pet-detail-page>.pet-detail-crumb,
+ .pet-explain-grid>.pet-feature,.pet-redesign-section>.pets-chain,.pet-redesign-section>.pets-tip,.pet-stage-title>.sova-stage-action,.pets-head-count>span,
+ .pets-redesign>.pets-source,.priority-grid>.priority-card,.progress-grid>.progress-card,.question-row>.message,.questions>details,
+ .quicknav>a,.reigns>.reign,.research-grid>.research-card,.research>.v3-calc,.research>.v8-media,
+ .research>.v9-callout,.result>.status,.reward-grid>.reward,.rm-badges>.rm-badge,.rm-grid>.skill,
+ .rm-quick>div,.rm>.rm-back,.rm>.rm-hero,.rm>.rm-name,.rm>.rm-sec,
+ .rm>.rm-sub,.ro-badges>.ro-badge,.ro-grid>.skill,.ro-quick>div,.ro-sec>.ro-alert,
+ .ro>.ro-back,.ro>.ro-hero,.ro>.ro-name,.ro>.ro-sec,.ro>.ro-sub,
+ .route-page>.footer,.route-page>.furnace-compact-heading,.route-page>.news-shell,.route-page>.page-heading-v424,.route-page>.pair-heading,
+ .route-page>.pair-layout,.route-page>.transfer-heading,.row>#clear,.row>#copy,.row>.field,
+ .rule-grid>.rule,.section-content>.ac-important,.section-content>.ac-tip,.section-content>.ac-warning,.section-content>.endless-short,
+ .section-content>.gina-card,.section-content>.note,.section-content>.prestige-short,.section-content>.rule,.section-content>.siege-note,
+ .section-content>.svstock,.section-head>.mini-badge,.section-quick>.section-quick-label,.section-toggle-wrap>.section-toggle,.section>.chapter-heading,
+ .sectiontitle>.row-head,.selected-needs>.empty-selected,.sender>.mark,.shell>.editor-letter,.shell>.hero,
+ .shell>.player,.siege-steps>.siege-step,.simple>#csv,.slotgrid>.slot,.source-grid>.source-card,
+ .sova-guide-cover-v1>.page-heading-v424,.sova-guide-neon-v1>.mobilebar,.sova-guide-table-scroll-v2>.justus-table,.sp-contents-links>a,.sp-links>a,
+ .sp-penalties>article,.sp-picker>.sp-answer,.sp-role-grid>.sp-role,.sp-role>.sp-stat,.sp-two>.sp-role,
+ .stage>.owl-card,.state58-links>a,.stats>.like,.stats>.stat,.step-title>.step-dot,
+ .steps>div,.steps>span,.stockgrid>.stock,.stockrow>.glyph,.strike-grid-v382>.strike-card-v382,
+ .summarygrid>.stat,.svitems>div,.svstock>div,.svtray>.svhint,.tabs>button,
+ .tier-grid>.tier-card,.toolbar>#addOne,.toolbar>#resetCrop,.toolbar>#scanAll,.toolbar>#scanCrop,
+ .topbar>.back,.topline>.resetDay,.trackbottom>.listen,.tracks>.track,.transfer-reading>.transfer-toc,
+ .transfer-toc-links>a,.transfer-toc-slot>.transfer-toc,.transfer-toc>.transfer-toc-toggle,.transport>.round,.trio>.hp,
+ .troop-grid>.troop-card,.troop-group>.counter-card,.troop-group>.troop-note,.troops-wrap>.troop-group,.troops-wrap>.troop-intro,
+ .tv-chat-head>.tv-chat-avatar,.tv-ending>.tv-back,.tv-episode>.tv-chat,.tv-eyebrow>.tv-mini-live-mic,.tv-feature-58__stats>.tv-feature-58__like,
+ .tv-feedback>.tv-feedback-like,.tv-hero>.tv-strip,.tv-pills>span,.tv-program-pages>.tv-ending,.tv-program-pages>.tv-episode,
+ .tv-reading-layout>.tv-guide,.tv-special>.tv-disclaimer,.tv-stages>a,.tv-topline>.tv-onair,.ugu-book-entries>.ugu-book-entry,
+ .update-article-card>.section-quick,.update-article-card>.update-expert-top,.update-article-card>.update-note,.update-article-card>.update-tip,.update-article-card>.update-warning,
+ .update-date-grid>.update-date-card,.update-expert-badges>.update-expert-badge,.update-kicker>.update-kicker-badge,.update-meta>span,.update-news-20261019>.update-article-card,
+ .update-news-20261019>.update-hero,.update-news-20261019>.update-overview,.update-overview>.overview-trust,.update-section-heading>.update-section-number,.update-skill-grid>.update-skill,
+ .update-source-links>a,.update-source-row>.update-source-chip,.updates-day>.updates-tag,.updates-wrap>.updates-day,.v3-letter>figure,
+ .v3-roles>article,.v3-steps>span,.v6-summary-grid>.jump,.v8-gallery>.v8-media,.v8-media>.v8-media-frame,
+ .v9-catalog>.v8-media,.va-badges>.va-badge,.va-grid>.skill,.va-quick>div,.va-sec>.va-alert,
+ .va>.va-back,.va>.va-hero,.va>.va-name,.va>.va-sec,.va>.va-sub,
+ .wave-copy>.sova-stage-action,.wave-panel>.expert-row,.wave>summary,.weekly>div,.wf-archive-top-v1039>.wf-archive-seal-v1039,
+ .wf-archive-top-v1039>span,.wf-new-body-main>.wf-new-story,.wf-new-head>.wf-new-kicker,.wf-new-nav>a,.wf-new-side>.wf-new-sidepanel,
+ .wf-new-sidepanel>a,.wf-new-story>.anon-comments-v557,.wf-new-story>.wf-new-note,.wf-new-story>.wfx-stamp,.wfx-sealbar>.wfx-edition,
+ .wfx-sealbar>.wfx-seal,.whitefox-card-stats-v557>.whitefox-card-stat-v557,.whitefox-elena-card-content>.wfx-archive-medal,.whitefox-head-stats-v557>.whitefox-head-like-v557,.whitefox-hero-cards>.whitefox-mini-card,
+ .whitefox-index-card-badges-v557>.whitefox-index-badge-q-v557,.whitefox-index-card-badges-v557>.whitefox-index-badge-r-v557,.whitefox-index>.wfix-paper-ticker,.whitefox-index>.whitefox-publication-row,.whitefox-question-list-v557>.whitefox-question-v557,
+ .whitefox-section-title>span,.whitefox-story-block>.anon-comments-v557,.whitefox-story-block>.wfx-stamp,.whitefox-story-block>.whitefox-romance-item-v557,.whitefox-story-head>.whitefox-kicker,
+ .whitefox-story>.wfix-paper-ticker,.whitefox-story>.whitefox-story-block,.whitefox-story>.whitefox-story-head,.whitefox-story>.whitefox-story-signature,.whitefox-week42-jump-v558>.romance,
+ .whitefox-week42-jump-v558>a,.wiki-gallery>.wiki-photo,.work-tabs>a,.wrap>.event,.wrap>.intro,
+ .wrap>.section,.wrap>.tip,.wrap>a,a>.gear-material-bookmark,a>.gear-upgrade-number,
+ a>.hero-generations-cta,body>.mobileDock,div>.gen-back,div>.polar-rally-clearance,div>.secret-duty,
+ div>.section-status,h1>.author-plaque,h1>.tinytag,label>.ec-field-title,main>.section,
+ main>.subtitle,nav>.current,p>.author-button-v1171,p>.mp-more,section>.reading,
+ summary>.gen-chevron
+){
+ background:linear-gradient(125deg,var(--wp-paper),color-mix(in srgb,var(--wp-accent) 9%,var(--wp-pane)))!important;
+ border-color:var(--wp-line)!important;color:var(--wp-ink)!important;
+ -webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+html[data-winter] body :is(.sova-inline-menu-v1257,#mobileMenuToggle,.site-search-v426 .site-search-icon-v426,.site-search-v426 .site-search-clear-v426){
+ background:var(--wp-pane)!important;color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--wp-line)!important
+}
+html[data-winter] body :is(.eyebrow,.jero-crumbs,.crumb,.breadcrumbs,.subtitle,main time,main dt,main dd,main mark,main figcaption,.wp-bar span,.portal-nav a,.mobilebar a,.editors footer a,.editors .flag,.mobileDock button,.sova-guide-neon-v1 .sidebar a,.site-search-v426 button:not(#sovaTheme),.v3-search,.sidebar a){color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-winter] body :is(main h1,main h1>span,.page-heading-v424>h1,.hero>h1,.hero>h1>span){color:var(--wp-title)!important;-webkit-text-fill-color:currentColor!important;background-image:none!important;text-shadow:none!important}
+html[data-winter] body :is(.sova-guide-cover-v1,.event-banner,.cover-text,.mag-cover,.tv-hero,.hero-mini-caption,.art .fallback,.author-banner-label-v1171,.event-card-caption-v1,.ogonek-news-caption,.cover-caption,.coverplay) :is(h1,h2,h3,small,span,strong,p,div,a,b),html[data-winter] body :is(.hero-mini-caption,.cover-text,.cover-caption,.author-banner-label-v1171,.art .fallback,.coverplay){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 1px 7px #000!important
+}
+html[data-winter] body :is(.cover-text,.hero-mini-caption,.cover-caption,.author-banner-label-v1171,.event-card-caption-v1,.art .fallback,.coverplay){background:linear-gradient(#091430b8,#08122af5)!important}
+html[data-winter] body :is(.wave-panel a,.expert-book-jump a,.expert-event-bookmarks a,.sidebar a,.portal-nav a,.breadcrumbs a,.wrap .primary,.toolbar button,.btnrow button,.row button,.simple button,.viewer-tip,.side-link,.v8-dialog-bar,.v8-dialog-content,.v8-note,.v8-reference,.v9-catalog,.v9-callout,.v9-name,.v9-condition,.v9-kind,.v3-filter,.v3-tools,.v3-search,.v3-calc,.entry,.detail-toggle,.slot,.selection-result,.steps>span,.steps>div,.section-heading button,.side-note,.flaggrid>*,.book-leaf,.faqtools button,.site-photo-card figcaption,.guide-quick-steps>li,.wrap .help,.crumbs a,.viewer-tip,.mobileDock,.mobileDock button,.intro-card .note,.guide-quick .guide-quick-jumps a,.chip,.hero-grade,.panel .status){
+ background:var(--wp-pane)!important;color:var(--wp-ink)!important;border-color:var(--wp-line)!important;-webkit-text-fill-color:currentColor!important
+}
+html[data-winter] body :is(.guide-quick-steps,.guide-quick-jumps,.guide-quick-jumps ul,.guide-quick-steps li,.guide-quick-jumps li,.guide-quick-jumps a,.guide-quick,.section-content,.sova-heroes-leaf){
+ min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important
+}
+html[data-winter] .new-event-guide-v1 .guide-quick-steps{display:block!important;padding-inline-start:1.55em!important}
+html[data-winter] .new-event-guide-v1 .guide-quick-steps li{white-space:normal!important;margin-bottom:.6em!important}
+html[data-winter] body :is(.guide-quick-steps li,.section-content li)::marker{color:var(--wp-title)!important}
+html[data-winter] body :is(.jero-rank,.wrap .primary,.tabs .active,.v3-filter.active,.v3-filter[aria-pressed=true],.wave[open]>summary,.slot.active,.slot.selected,.chip.active,.steps .active,.btn.primary,.pet-stage[open]>summary,.ec-chip.active,.tabs [aria-selected=true],.home-svs-days-v1128 button[aria-pressed=true],.hero-grade.active){
+ background:color-mix(in srgb,var(--wp-accent) 31%,var(--wp-pane))!important;color:var(--wp-ink)!important;box-shadow:inset 0 0 0 2px var(--wp-accent)!important
+}
+html[data-winter] body :is(.jero-rank,.hero-grade){border:1px solid var(--wp-accent)!important}
+html[data-winter] body main :is(input,textarea)::placeholder{color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;opacity:.78!important}
+html[data-winter] body :is(main,.page,.nav-wrap) :is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid var(--wp-title)!important;outline-offset:2px!important}
+html[data-winter] body main :is(p,li,td) a:not([class]){text-decoration:underline!important;text-underline-offset:.17em}
+/* Contents panels, calculator output and secondary navigation. */
+html[data-winter] body :is(#transfer-toc-links a,#alliance-toc-links a,.ag-toc-toggle,#resetDay,#resetAll,#mp-reset,#questions details,.hero .primary,.actions .primary,.update-news-20261019 figure figcaption,.gear-upgrade-book li a,.kb-book-index a,.copy .tip,.guest-invite,.sova-guide-cover-v1 .page-heading-v424,.tv-strip,.side-note,.join58-panel summary,main>div:has(>a[href$="scanner-test.html"]),.sova-mobile-owl-label-v1){
+ background:var(--wp-pane)!important;color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--wp-line)!important;text-shadow:none!important
+}
+html[data-winter] body[data-bm-calc-journal] main>header,html[data-winter] body.sova-mail-reading main,html[data-winter] body>header:has(.crumb){
+ background:var(--wp-paper)!important;color:var(--wp-ink)!important
+}
+html[data-winter] body[data-bm-calc-journal] .eyebrow{background:none!important;color:var(--wp-title)!important}
+html[data-winter] body :is(#raw,.sova-guide-cover-v1 .page-heading-v424 *,.tv-strip span,.guest-invite *,.side-note a,.mobileDock *,.awardplate blockquote,.join58-panel blockquote,.join58-panel summary,.editor-letter blockquote,header:has(.crumb) :is(a,h1,span,p,.crumb),.sova-mobile-owl-label-v1),html[data-winter] body[data-sova-audit-merger] footer,html[data-winter] body[data-sova-audit-merger] footer a{
+ color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important
+}
+html[data-winter] body .author-banner-v1171 .author-banner-label-v1171,
+html[data-winter] body .mag-cover em,html[data-winter] body .mag-sleeve :is(div,span,small,b,strong){
+ color:white!important;-webkit-text-fill-color:white!important;text-shadow:0 1px 5px #000!important
+}
+html[data-winter] body #sova-metrika-consent details,html[data-winter] body #sova-metrika-consent details :is(summary,p,a){background:var(--wp-pane)!important;color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body .guide-quick-steps li{white-space:normal!important;overflow-wrap:anywhere!important;min-inline-size:0!important;inline-size:auto!important}
+html[data-winter] body main table caption{background:var(--wp-pane)!important;color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body .wp-bar{grid-column:1/-1!important;flex-shrink:0;min-width:0}
+html[data-winter] body .new-event-heading h1{overflow-wrap:anywhere!important;white-space:normal!important}
+html[data-winter] body :is(#appMain .author-banner-label-v1171,.mag-cover i){color:white!important;-webkit-text-fill-color:white!important;text-shadow:0 1px 5px #000!important}
+html[data-winter] body .tv-hero .tv-strip :is(span,strong,b,em,i){color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-winter] body #appMain figure.author-banner-v1171 figcaption.author-banner-label-v1171{
+ background:#132141!important;color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+html[data-winter] body .goalPanel .owl-talk,html[data-winter] body .owl-talk{display:block!important;background:var(--wp-pane)!important;color:var(--wp-ink)!important}
+html[data-winter] body .owl-talk .owl-talk-bubble{width:auto!important;grid-column:1/-1!important;background:transparent!important;box-shadow:none!important}
+html[data-winter] body .chat-scroll .sender{background:var(--wp-pane)!important;color:var(--wp-ink)!important;border-radius:10px;padding:4px 8px;max-width:100%;box-sizing:border-box}
+html[data-winter] body .chat-scroll .sender span{color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body .chat-scroll .answer-row .message{background:color-mix(in srgb,var(--wp-ice) 14%,var(--wp-paper))!important}
+html[data-winter] body .sova-search-quick a,html[data-winter] body .sova-search-hits a.is-picked,html[data-winter] body .sova-search-hits a:hover{
+ background:color-mix(in srgb,var(--wp-accent) 20%,var(--wp-pane))!important;color:var(--wp-ink)!important;border-color:var(--wp-accent)!important
+}
+html[data-winter] body .sova-search-hits a.is-picked{outline:2px solid var(--wp-title)!important}
+html[data-winter] body .sova-search-panel mark{background:var(--wp-gold)!important;color:#31203d!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body .guide-fold-body-v414 a,html[data-winter] body .mobile-guide a span{transition:none!important;color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important}
 body #sovaTheme{
  box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;padding:0!important;margin:0!important;display:inline-grid!important;place-items:center!important;
  position:relative!important;z-index:5!important;background:var(--wp-pane)!important;color:var(--wp-title)!important;border:1px solid var(--wp-accent)!important;border-radius:50%!important;cursor:pointer!important;
@@ -131,21 +309,26 @@ body .wp-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;m
      background:var(--wp-pane)!important;color:var(--wp-ink)!important;border-color:var(--wp-line)!important
     }
     main{background:linear-gradient(140deg,var(--wp-paper),var(--wp-pane))!important;box-shadow:inset 0 0 0 1px var(--wp-accent)}
-    main :is(span,label,small,h1,h2,h3,a,p,b,div,strong,summary){color:var(--wp-ink)!important}
+    main :is(span,label,small,h1,h2,h3,a,p,b,div,strong,summary,dt,dd,em,li,output){color:var(--wp-ink)!important}
     nav a[aria-current]{background:var(--wp-accent)!important;color:#122541!important}
     nav a:not([aria-current]){background:var(--wp-paper)!important}
    }`;furnace.append(css);
   }
 
+  placeButton();
+ }
+ function placeButton(){
   const search=document.querySelector('.site-search-box-v426');
-  if(search&&search.getBoundingClientRect().width>180){search.append(button);bar.remove()}
+  if(search&&search.getBoundingClientRect().width>180){if(button.parentElement!==search)search.append(button);bar.remove()}
   else{
-   const main=document.querySelector('main.main,main#appMain,main.wrap,main,.wrap')||document.body;
-   bar.append(label,button);main.prepend(bar);
+   const main=document.querySelector('main.page > .main,body[data-sova-audit-merger] > .wrap')||document.querySelector('main')||document.querySelector('.wrap')||document.body;
+   if(!bar.isConnected||button.parentElement!==bar){bar.append(label,button);main.prepend(bar)}
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
- window.addEventListener('load',()=>{if(!button.isConnected||!button.offsetWidth)mount()},{once:true});
+ window.addEventListener('load',mount,{once:true});
+ let frame;
+ window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(placeButton)},{passive:true});
 })();
 /* A decorative footer stamp only. No changes to routes, controls or readings. */
 (function(){

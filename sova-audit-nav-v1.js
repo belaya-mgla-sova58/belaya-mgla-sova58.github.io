@@ -68,5 +68,5 @@
 /* Shared book owl: only eligible portal pages, never game embeds. */
 (function(){
  if(document.querySelector('script[data-sova-portal-footer-owl]'))return;
- var s=document.createElement('script');s.src='/sova-portal-footer-owl-v1.js?v=1';s.defer=true;s.setAttribute('data-sova-portal-footer-owl','');document.head.appendChild(s);
+ var s=document.createElement('script');s.src='/sova-portal-footer-owl-v1.js?v=read2212';s.defer=true;s.setAttribute('data-sova-portal-footer-owl','');document.head.appendChild(s);
 })();
