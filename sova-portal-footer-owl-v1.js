@@ -371,6 +371,41 @@ html[data-winter] body :is(.site-footer-v256,.modern-home-footer-v424){
  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wp-accent) 35%,transparent),0 2px 6px var(--wp-shadow)!important
  }
 }
+/* Winter library material details; no animated backgrounds or extra assets. */
+html[data-winter] body{
+ --wp-edge:color-mix(in srgb,var(--wp-accent) 24%,var(--wp-paper));
+ --wp-glass:color-mix(in srgb,var(--wp-pane) 94%,var(--wp-accent));
+}
+html[data-winter] body :is(.sova-book-leaf,.sova-heroes-leaf,.sova-events-leaf,.sova-book-appendix-items){
+ box-shadow:inset 0 1px var(--wp-highlight),inset 0 0 0 1px var(--wp-line),0 2px var(--wp-edge),0 4px var(--wp-line),0 7px 14px var(--wp-shadow)!important
+}
+html[data-winter] body :is(.nav-wrap,.site-search-box-v426,.site-search-results-v426,.sova-search-panel,.calc-hub-card,.calc-total-v378){
+ background:linear-gradient(145deg,var(--wp-highlight),transparent 24%),linear-gradient(135deg,var(--wp-paper),var(--wp-glass))!important;
+ border-color:var(--wp-line)!important
+}
+html[data-winter] body :is(.guide-section,.section-content,.sova-book-leaf,.sova-heroes-leaf,.sova-events-leaf) hr{
+ border:0!important;height:1px!important;background:linear-gradient(90deg,transparent,var(--wp-gold) 35%,var(--wp-ice) 65%,transparent)!important;margin-block:1.2em!important
+}
+html[data-winter] body :is(.guide-fold-toolbar-v414,.calc-hub,.home-svs-days-v1128,.view-mode-v622,.sova-search-switches,.btnrow,.toolbar,.tabs) button:not(:disabled){
+ border-color:var(--wp-line)!important;color:var(--wp-ink)!important;
+ box-shadow:inset 0 1px var(--wp-highlight),0 2px 4px var(--wp-shadow)!important
+}
+@media(hover:hover){
+ html[data-winter] body :is(.guide-fold-toolbar-v414,.calc-hub,.home-svs-days-v1128,.view-mode-v622,.sova-search-switches,.btnrow,.toolbar,.tabs) button:not(:disabled):hover{
+ background:color-mix(in srgb,var(--wp-accent) 20%,var(--wp-pane))!important;border-color:var(--wp-accent)!important
+ }
+}
+html[data-winter] body :is(.guide-fold-toolbar-v414,.calc-hub,.home-svs-days-v1128,.view-mode-v622,.sova-search-switches,.btnrow,.toolbar,.tabs) button:is(.active,[aria-pressed=true],[aria-selected=true]){
+ background:color-mix(in srgb,var(--wp-accent) 30%,var(--wp-pane))!important;border-color:var(--wp-accent)!important;color:var(--wp-ink)!important
+}
+html[data-winter] body :is(.guide-fold-toolbar-v414,.calc-hub,.home-svs-days-v1128,.view-mode-v622,.sova-search-switches,.btnrow,.toolbar,.tabs) button:disabled{
+ opacity:.65!important;cursor:not-allowed!important;box-shadow:none!important
+}
+html[data-winter] body :is(.nav-wrap,.sova-search-panel,.site-search-results-v426,.section-content,.guide-section){scrollbar-color:var(--wp-line) var(--wp-paper)}
+html[data-winter] body :is(.sova-search-hits a,.site-search-results-v426 a):focus-visible{outline:2px solid var(--wp-title)!important;outline-offset:-2px}
+@media(max-width:740px){
+ html[data-winter] body :is(.sova-book-leaf,.sova-heroes-leaf,.sova-events-leaf,.sova-book-appendix-items){box-shadow:inset 0 0 0 1px var(--wp-line),0 2px 5px var(--wp-shadow)!important}
+}
 html[data-winter] body .site-search-box-v426{padding-inline-end:12px!important}
 html[data-winter] body .site-search-box-v426 .site-search-clear-v426{right:8px!important}
 html[data-winter] body .wp-bar{display:flex!important;justify-content:flex-end;align-items:center;gap:6px;margin:6px 12px;font:600 14px/1.2 system-ui}
