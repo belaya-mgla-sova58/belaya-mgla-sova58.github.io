@@ -266,6 +266,31 @@ html[data-winter] body .sova-search-quick a,html[data-winter] body .sova-search-
 html[data-winter] body .sova-search-hits a.is-picked{outline:2px solid var(--wp-title)!important}
 html[data-winter] body .sova-search-panel mark{background:var(--wp-gold)!important;color:#31203d!important;-webkit-text-fill-color:currentColor!important}
 html[data-winter] body .guide-fold-body-v414 a,html[data-winter] body .mobile-guide a span{transition:none!important;color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important}
+/* Home book: theme-aware leaves, binding and action cards. */
+html[data-winter] body.is-home-route #appMain :is(.sova-book-appendix-items,.sova-cover-owl-dock-v2>#sovaSupportTrigger,.sova-cover-owl-dock-v2>#madamUguLauncherV720,.home-ogonek-feature-v1200 .ogonek-feature-link,.home-ogonek-feature-v1200 .ogonek-news-caption){
+ background:linear-gradient(135deg,var(--wp-paper),var(--wp-pane))!important;
+ border-color:var(--wp-line)!important;color:var(--wp-ink)!important;
+ box-shadow:0 2px 8px var(--wp-shadow)!important
+}
+html[data-winter] body.is-home-route #appMain .sova-book-appendix-items::before,
+html[data-winter] body.is-home-route #appMain .sova-book-appendix-items::after{
+ color:var(--wp-ink)!important;border-color:var(--wp-line)!important;background:none!important;text-shadow:none!important
+}
+html[data-winter] body.is-home-route #appMain .sova-book-appendix::after{
+ background:linear-gradient(90deg,transparent,var(--wp-line),transparent)!important;box-shadow:none!important
+}
+html[data-winter] body.is-home-route #appMain :is(.sova-mobile-owl-label-v1,.home-ogonek-feature-v1200 .ogonek-news-caption span,.home-ogonek-feature-v1200 .ogonek-news-caption strong,.home-ogonek-feature-v1200 .ogonek-news-caption small,.home-ogonek-feature-v1200 .ogonek-news-caption em){
+ background:transparent!important;color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important;text-shadow:none!important
+}
+html[data-winter] body.is-home-route #appMain .home-ogonek-feature-v1200 .ogonek-news-caption :is(strong,.bm-ogonek-guest-name-v1){
+ color:var(--wp-title)!important;-webkit-text-fill-color:var(--wp-title)!important
+}
+html[data-winter] body.is-home-route #appMain .home-svs-days-v1128 button[aria-pressed=true]{
+ background:color-mix(in srgb,var(--wp-accent) 35%,var(--wp-paper))!important;border-color:var(--wp-accent)!important;color:var(--wp-ink)!important
+}
+html[data-winter] body.is-home-route :is(.nav-wrap,.nav-wrap nav){scrollbar-color:var(--wp-line) var(--wp-pane)!important}
+html[data-winter] body.is-home-route :is(.nav-wrap,.nav-wrap nav)::-webkit-scrollbar-track{background:var(--wp-pane)!important}
+html[data-winter] body.is-home-route :is(.nav-wrap,.nav-wrap nav)::-webkit-scrollbar-thumb{background:var(--wp-line)!important}
 body #sovaTheme{
  box-sizing:border-box!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;padding:0!important;margin:0!important;display:inline-grid!important;place-items:center!important;
  position:relative!important;z-index:5!important;background:var(--wp-pane)!important;color:var(--wp-title)!important;border:1px solid var(--wp-accent)!important;border-radius:50%!important;cursor:pointer!important;
