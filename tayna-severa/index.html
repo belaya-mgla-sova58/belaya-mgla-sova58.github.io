@@ -293,19 +293,26 @@ html:has(#enlarge[open]){overflow:hidden}
 #oblozhka.cover{padding-bottom:115px!important}
 #oblozhka #book-reading-stats{position:relative;z-index:3;pointer-events:auto}
 </style>
+<style id="sova-book-return-v1">
+#oblozhka .book-site-return{position:absolute;top:26px;left:clamp(12px,3vw,26px);z-index:6;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid #ffdb9699;background:#051933dd;color:#fff1cb;border-radius:24px;text-decoration:none;font:600 13px/1.2 var(--sans);text-shadow:none}
+.top nav .book-site-return{white-space:nowrap;color:var(--gold);border-color:#bca16f}
+.book-site-return:focus-visible{outline:2px solid #ffdc91;outline-offset:3px}
+@media(max-width:680px){.top .top-inner{flex-wrap:wrap;padding:4px 0}.top .top-inner nav{flex-wrap:wrap;justify-content:flex-end;min-width:0;margin-inline-start:auto}.top nav .book-site-return{font-size:12px;padding-inline:6px}#oblozhka .book-site-return{top:26px;padding:7px 10px}}
+@media print{.book-site-return{display:none!important}}
+</style>
 </head>
 <body class="on-cover">
 <a class="skip sr" href="#str-2">К тексту книги</a>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
 <g id="fir" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2.2" d="M-5 2Q55 28 158 89M29 22L20 58M51 34L42 73M77 50L71 88M108 68L100 105M34 22L78 11M59 38L111 28M88 55L145 44M117 72L166 65"/><path stroke-width="1.25" d="M15 12L9 35M17 13L16 43M25 19L7 48M34 25L27 56M38 27L32 62M44 31L23 65M57 39L48 74M63 42L54 81M69 45L61 83M84 55L78 90M91 59L85 96M99 62L91 99M114 72L106 104M125 78L115 108M133 81L126 113M26 17L60 9M39 26L84 17M47 31L94 21M65 42L116 34M73 46L127 38M95 59L149 50M103 65L154 56M128 78L169 72M138 83L176 80"/></g>
 </defs></svg>
-<header class="top"><div class="top-inner"><a class="brand" href="#oblozhka">Тайна Севера</a><nav aria-label="Настройки книги"><a class="action" href="#contents">Оглавление</a><button type="button" class="action size reader-control" id="smaller" aria-label="Уменьшить шрифт">А−</button><button type="button" class="action size reader-control" id="bigger" aria-label="Увеличить шрифт">А+</button><button type="button" class="action reader-control" id="theme" aria-label="Переключить тему">Тёмная</button></nav></div><div class="top-progress" aria-hidden="true"><i id="progress"></i></div></header>
+<header class="top"><div class="top-inner"><a class="brand" href="#oblozhka">Тайна Севера</a><nav aria-label="Настройки книги"><a class="action book-site-return" href="https://belaya-mgla-sova58.github.io/" aria-label="На главную сайта Белая Мгла">← На сайт</a><a class="action" href="#contents">Оглавление</a><button type="button" class="action size reader-control" id="smaller" aria-label="Уменьшить шрифт">А−</button><button type="button" class="action size reader-control" id="bigger" aria-label="Увеличить шрифт">А+</button><button type="button" class="action reader-control" id="theme" aria-label="Переключить тему">Тёмная</button></nav></div><div class="top-progress" aria-hidden="true"><i id="progress"></i></div></header>
 <main class="main">
 <section class="cover" id="oblozhka" aria-labelledby="book-title">
 <svg class="bough left" viewBox="0 0 185 118" aria-hidden="true"><use href="#fir"/><use href="#fir" transform="translate(-13,12) rotate(25) scale(.8)"/></svg>
 <svg class="bough right" viewBox="0 0 185 118" aria-hidden="true"><use href="#fir"/><use href="#fir" transform="translate(-13,12) rotate(25) scale(.8)"/></svg>
 <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#ac5260" stroke-width="2.3" stroke-linecap="round" d="M31 17c-2-8 9-9 10-13m-8 12c-8-4-10-6-10-10"/><path d="m31 12 6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z" fill="#d8b970" stroke="#f8e4a6" stroke-width="1.2"/><path d="m31 12 1 32 12 8-3-15 11-10-15-1z" fill="#b28b4f"/></svg>
-<div id="flakes" aria-hidden="true"></div><button id="still"></button><p class="series">Тайна Севера</p><h1 id="book-title">Новогодние приключения <span>Ослика и Совы</span></h1><p class="subtitle">Зимняя сказка государства 58</p>
+<div id="flakes" aria-hidden="true"></div><a class="book-site-return" href="https://belaya-mgla-sova58.github.io/" aria-label="На главную сайта Белая Мгла">← На сайт</a><button id="still"></button><p class="series">Тайна Севера</p><h1 id="book-title">Новогодние приключения <span>Ослика и Совы</span></h1><p class="subtitle">Зимняя сказка государства 58</p>
 <div class="cover-cta"><a class="book-btn" id="read-from-start" href="#str-2">Читать</a><a class="book-btn alt" href="#contents">Оглавление</a><a class="book-btn alt" id="resume" href="#str-2" hidden>Продолжить</a></div>
 <section id="book-reading-stats" aria-label="Статистика чтения"><h2>История в цифрах</h2><div class="reading-count-grid"><div class="reading-count-tile"><b id="book-count-started">—</b><span>Начали читать</span></div><div class="reading-count-tile"><b id="book-count-midway">—</b><span>До середины</span></div><div class="reading-count-tile"><b id="book-count-finished">—</b><span>До финала</span></div></div><p class="reading-count-note">С 22 декабря · анонимно, по браузерам и по согласию</p><div class="reading-actions"><button type="button" data-reading-on>Учитывать моё чтение</button><button type="button" data-reading-off>Не учитывать</button></div></section>
 <div class="cover-foot-links"><a class="cover-heroes-link" href="#heroes">Знакомьтесь, наши герои!</a><p class="meta">Валинор · Пролог и двенадцать глав</p></div></section>
