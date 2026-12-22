@@ -133,7 +133,7 @@ html[data-winter] body :is(
  .hero-visual>.hero-note,.hero>.book-leaf,.hg-badges>.hg-badge,.hg-grid>.skill,.hg-quick>div,
  .hg-sec>.hg-alert,.hg>.hg-back,.hg>.hg-hero,.hg>.hg-name,.hg>.hg-sec,
  .hg>.hg-sub,.home-join58-v1>.home-join58-emblem,.home-svs-head-v1128>.home-svs-emblem-v1128,.hp>.hero-grade,.ice-knowledge-panel-v1137>a,
- .ice-knowledge-side-v1137>.ice-knowledge-panel-v1137,.interview-card>.interview-link,.interview-link>.edition,.interview-link>.open,.interviews>.guest-invite,
+ .ice-knowledge-side-v1137>.ice-knowledge-panel-v1137,.interview-link>.edition,.interview-link>.open,.interviews>.guest-invite,
  .interviews>.interview-card,.intro-card>.bia-compact,.intro-card>.castle-compact,.intro-card>.endless-short,.intro-card>.ff-skill-route,
  .intro-card>.forts-short,.intro-card>.prestige-short,.intro-card>.tundra-compact,.items>.item,.items>.stockrow,
  .jero-priority>div,.jero-sources>a,.join58-actions>.join58-btn,.join58-grid>a,.join58-grid>article,
@@ -267,7 +267,7 @@ html[data-winter] body .sova-search-hits a.is-picked{outline:2px solid var(--wp-
 html[data-winter] body .sova-search-panel mark{background:var(--wp-gold)!important;color:#31203d!important;-webkit-text-fill-color:currentColor!important}
 html[data-winter] body .guide-fold-body-v414 a,html[data-winter] body .mobile-guide a span{transition:none!important;color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important}
 /* Home book: theme-aware leaves, binding and action cards. */
-html[data-winter] body.is-home-route #appMain :is(.sova-book-appendix-items,.sova-cover-owl-dock-v2>#sovaSupportTrigger,.sova-cover-owl-dock-v2>#madamUguLauncherV720,.home-ogonek-feature-v1200 .ogonek-feature-link,.home-ogonek-feature-v1200 .ogonek-news-caption){
+html[data-winter] body.is-home-route #appMain :is(.sova-book-appendix-items,.sova-cover-owl-dock-v2>#sovaSupportTrigger,.sova-cover-owl-dock-v2>#madamUguLauncherV720,.home-ogonek-feature-v1200 .ogonek-news-caption){
  background:linear-gradient(135deg,var(--wp-paper),var(--wp-pane))!important;
  border-color:var(--wp-line)!important;color:var(--wp-ink)!important;
  box-shadow:0 2px 8px var(--wp-shadow)!important
@@ -437,7 +437,23 @@ html[data-winter] body .wp-search-host>.site-search-box-v426{flex:1 1 240px;min-
 
 }
 }`;
+ // Preserve existing image-backed artwork before applying palette overrides.
+ const artwork=[];
+ const candidates=document.querySelectorAll('main *,#appMain *,#interviews *,body > .wrap *,body > .page *');
+ for(const el of candidates){
+  if(el.matches('img,svg,video,canvas,script,style')||el.closest('svg'))continue;
+  const css=getComputedStyle(el);
+  if(!/url\(/i.test(css.backgroundImage))continue;
+  artwork.push([el,css.backgroundImage,css.backgroundPosition,css.backgroundSize,css.backgroundRepeat,css.backgroundColor]);
+ }
  document.head.prepend(style);
+ for(const [el,image,position,size,repeat,color] of artwork){
+  el.style.setProperty('background-image',image,'important');
+  el.style.setProperty('background-position',position,'important');
+  el.style.setProperty('background-size',size,'important');
+  el.style.setProperty('background-repeat',repeat,'important');
+  el.style.setProperty('background-color',color,'important');
+ }
  const button=document.createElement('div');button.id='sovaTheme';button.setAttribute('role','group');button.setAttribute('aria-label','Оформление сайта');
  const bar=document.createElement('div');bar.className='wp-bar';
  const choices=[['day','День','Снежная сказка','<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],['night','Ночь','Северная ночь','<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>']];
