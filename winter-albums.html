@@ -326,11 +326,7 @@ const demoAlbums=[
 {id:'demo-own',nick:'Твой альбом · демо'},
 {id:'demo-friend',nick:'Зимние воспоминания · демо'}
 ];
-const now=new Date().toISOString();
-let demoPhotos=[
-{id:'demo1',album:'demo-own',width:600,height:900,frame:'frost',caption:'Пример вертикальной фотографии',created_at:now,url:'/assets/oslik-story-600.webp',counts:{heart:3,wow:1,fire:2,snow:4},mine:null},
-{id:'demo2',album:'demo-own',width:768,height:256,frame:'gold',caption:'Пример широкого снимка',created_at:now,url:'/assets/ugu-residence-768.webp',counts:{heart:5,wow:2,fire:1,snow:3},mine:null},
-{id:'demo3',album:'demo-friend',width:760,height:1140,frame:'pine',caption:'Праздничная афиша',created_at:now,url:'/assets/sova-oslik-teaser-2026.webp',counts:{heart:4,wow:3,fire:0,snow:2},mine:null}];
+let demoPhotos=[];
 async function rpc(name,args){
  if(name==='ugu188_account')return{nick:'Твой альбом · демо',token:'demo-session'};
  if(name==='ugu188_logout')return null;
