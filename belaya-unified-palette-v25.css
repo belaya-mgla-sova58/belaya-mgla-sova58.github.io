@@ -698,3 +698,14 @@ html:root body.modern-v424[data-static-route]:not(.is-news-route):not([data-stat
   }
 }
 }
+
+/* Clear logo surround, retain the original transparent artwork in both themes. */
+html:root body.modern-v424[data-static-route] .nav-wrap > img.sidebar-exact-logo {
+  filter:none!important;
+  -webkit-filter:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  outline:0!important;
+  mix-blend-mode:normal!important;
+}
