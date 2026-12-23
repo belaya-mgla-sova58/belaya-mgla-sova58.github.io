@@ -57,3 +57,13 @@ html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-rout
 html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain :is(a,button,summary,input):focus-visible{
  outline:2px solid var(--xp-amber)!important;outline-offset:2px;
 }
+
+/* Winter day/night refinement for all eleven individual expert pages. */
+html:root[data-winter="day"] body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag,.cy,.hg,.rm,.va,.ba,.fa,.ka,.ro,.ga),html:root[data-winter="night"] body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag,.cy,.hg,.rm,.va,.ba,.fa,.ka,.ro,.ga){background:transparent!important;box-shadow:none!important}
+html:root[data-winter="day"] body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-photo,.cy-photo,.hg-photo,.rm-photo,.va-photo,.ba-photo,.fa-photo,.ka-photo,.ro-photo,.ga-photo){background:radial-gradient(ellipse at 50% 45%,#fff9f3,#e7dfef 80%)!important;border-color:#cfc4da!important}
+html:root[data-winter="night"] body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] main#appMain#appMain .route-page.active :is(.ag-photo,.cy-photo,.hg-photo,.rm-photo,.va-photo,.ba-photo,.fa-photo,.ka-photo,.ro-photo,.ga-photo){background:radial-gradient(ellipse at 50% 45%,#33466d,#162640 80%)!important;border-color:#536b99!important}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] #appMain .reveal{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;animation:none!important}
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"] #appMain :is(section,article){content-visibility:visible!important;contain-intrinsic-size:none!important}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root body.sova-expert-profile-obsidian-v1.is-experts-route[data-static-route="experts"].modern-v424.star-glass-v436 > footer.site-footer-v256{width:min(900px,calc(100% - var(--desktop-sidebar,250px) - 24px))!important;max-width:calc(100% - var(--desktop-sidebar,250px) - 24px)!important;margin-inline-start:max(calc(var(--desktop-sidebar,250px) + 12px),calc((100% - 900px + var(--desktop-sidebar,250px))/2))!important;margin-inline-end:auto!important;box-sizing:border-box!important}
+}
