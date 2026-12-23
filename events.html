@@ -320,6 +320,17 @@ html:root[data-winter="day"] body[data-static-route="events"].is-events-route.mo
 html:root[data-winter="night"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 main#appMain .route-page.active .next-guide-v452.next-guide-v452{background:#152744!important;background-image:none!important;border-color:#607d9e!important}
 html:root[data-winter="night"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 main#appMain .route-page.active .next-guide-v452 .next-guide-link-v452.next-guide-link-v452{background:#182f50!important;background-image:none!important;border-color:#7292b8!important}
 html:root[data-winter] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 main#appMain .route-page.active .event-group-v522 .event-group-head-v522.event-group-head-v522{box-shadow:inset 3px 0 0 var(--event-hall)!important}
+
+/* Events-only exception inside the original neon cascade layer. */
+@layer nightNeonPortal {
+html:root[data-winter="day"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 #appMain .next-guide-v452{background:#f8f4fb!important;border-color:#cbc5db!important}
+html:root[data-winter="day"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 #appMain .next-guide-link-v452{background:#efebf7!important;border-color:#c5bed7!important}
+html:root[data-winter="day"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 #appMain .next-guide-link-v452:is(:hover,:focus-visible){background:#e5e0f3!important;border-color:#8f82b2!important}
+html:root[data-winter="night"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 #appMain .next-guide-v452{background:#152744!important;border-color:#607d9e!important}
+html:root[data-winter="night"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 #appMain .next-guide-link-v452{background:#182f50!important;border-color:#7292b8!important}
+html:root[data-winter="night"] body[data-static-route="events"].is-events-route.modern-v424.star-glass-v436 #appMain .next-guide-link-v452:is(:hover,:focus-visible){background:#233e67!important;border-color:#9bdcf5!important}
+html:root[data-winter] body[data-static-route="events"].sova-events-book.is-events-route #appMain .event-group-v522 .event-group-head-v522{box-shadow:inset 3px 0 0 var(--event-hall)!important}
+}
 </style></head><body class="sova-events-book event-diamond-v1 bm-guide-navigation-v1169 bm-guide-reading-v1167 is-events-route site-hq-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444 bm-ice-encyclopedia-v1134" data-static-route="events" data-night-neon="event"><div class="night-neon-spectrum" aria-hidden="true"></div><a class="bm-skip-to-content-v1184" href="#appMain">Перейти к содержимому</a><div aria-hidden="true" class="site-cosmic-background-v442"></div>
 <div aria-label="Мобильная навигация" class="mobile-topbar" id="mobileTopbar">
 <button aria-expanded="false" aria-label="Открыть меню" id="mobileMenuToggle" type="button">☰</button>
