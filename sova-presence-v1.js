@@ -17,9 +17,31 @@
   // Leave the separate book readership and its tracking rules untouched.
   const browserKey = 'sova.portal.presence.browser.v2';
   const leaseMs = 15 * 60 * 1000;
+  const exclusionKey = 'sova.portal.presence.exclude-this-browser.v1';
+  let excluded = false;
+  function readExcluded() {
+    if (book) return false;
+    try { return localStorage.getItem(exclusionKey) === 'yes'; } catch (_) { return excluded; }
+  }
+  function applyPrivateLink() {
+    if (book) return false;
+    const hash = location.hash;
+    if (hash !== '#sova-exclude-this-browser' && hash !== '#sova-include-this-browser') return false;
+    const before = excluded;
+    excluded = hash === '#sova-exclude-this-browser';
+    try {
+      if (excluded) localStorage.setItem(exclusionKey, 'yes');
+      else localStorage.removeItem(exclusionKey);
+    } catch (_) {}
+    // Drop the command from the address so normal sharing and navigation stay unchanged.
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (_) {}
+    return before !== excluded;
+  }
+  excluded = readExcluded();
+  applyPrivateLink();
   let client = makeClient();
   function renewBrowserIdentity() {
-    if (book) return client;
+    if (book || excluded) return client;
     try {
       const now = Date.now();
       let record;
@@ -45,7 +67,7 @@
   let state = new Map(), pending = [], synced = false, tracking = false, stopped = false;
   let panel, allText, pageText, dot, devices, phoneText, computerText, tabletText, unknownText;
   let reader, cover, coverAnchor, bookView;
-  function wantsTracking() { return !book || bookView === 'reader'; }
+  function wantsTracking() { return book ? bookView === 'reader' : !excluded; }
   function ready() { return synced && (!wantsTracking() || (tracking && state.has(client))); }
   function syncBookView() {
     const nextView = !reader.hidden ? 'reader' : !cover.hidden ? 'cover' : null;
@@ -75,6 +97,7 @@
     document.head.append(style);
     panel = document.createElement('div');
     panel.id = 'sova-online-v1';
+    if (!book) panel.dataset.excluded = excluded ? 'yes' : 'no';
     panel.hidden = true;
     panel.title = book
       ? 'Считаются активные вкладки с открытым текстом сказки. Обложка не учитывается. Тип устройства определяется приблизительно. Без имён и cookies.'
@@ -228,12 +251,27 @@
   }
   // Resolve the rare case of two tabs starting at exactly the same instant.
   window.addEventListener('storage', e => {
-    if (book || e.key !== browserKey || !eligible()) return;
+    if (!book && e.key === exclusionKey) {
+      const nextExcluded = readExcluded();
+      if (nextExcluded !== excluded) {
+        excluded = nextExcluded;
+        if (panel) panel.dataset.excluded = excluded ? 'yes' : 'no';
+        disconnect(); connect();
+      }
+      return;
+    }
+    if (book || excluded || e.key !== browserKey || !eligible()) return;
     let record;
     try { record = JSON.parse(e.newValue || 'null'); } catch (_) {}
     if (record && typeof record.id === 'string' && /^[a-f0-9-]{32,36}$/i.test(record.id) &&
         Number.isFinite(record.until) && record.until > Date.now() && record.id !== client) {
       disconnect(); client = record.id; connect();
+    }
+  });
+  window.addEventListener('hashchange', () => {
+    if (applyPrivateLink()) {
+      if (panel) panel.dataset.excluded = excluded ? 'yes' : 'no';
+      disconnect(); connect();
     }
   });
   document.addEventListener('visibilitychange', () => {
