@@ -11,7 +11,26 @@
   const key = "sb_publishable_kKhGd7WFa3vHM5uia5AE0Q_ZDN3XbXU";
   const endpoint = "wss://xksqvorezdcjaparkogk.supabase.co/realtime/v1/websocket?vsn=1.0.0&apikey=" + encodeURIComponent(key);
   const topic = book ? 'realtime:sova58-tayna-severa-presence-v1' : 'realtime:sova58-portal-presence-v1';
-  const client = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
+  const makeClient = () => crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
+  // Anonymous per-browser lease, shared across same-origin tabs. No cookie, account,
+  // fingerprint, or permanent analytics identifier; replace after 15 min inactivity.
+  // Leave the separate book readership and its tracking rules untouched.
+  const browserKey = 'sova.portal.presence.browser.v2';
+  const leaseMs = 15 * 60 * 1000;
+  let client = makeClient();
+  function renewBrowserIdentity() {
+    if (book) return client;
+    try {
+      const now = Date.now();
+      let record;
+      try { record = JSON.parse(localStorage.getItem(browserKey) || 'null'); } catch (_) {}
+      if (record && typeof record.id === 'string' && /^[a-f0-9-]{32,36}$/i.test(record.id) &&
+          Number.isFinite(record.until) && record.until > now) client = record.id;
+      else client = makeClient();
+      localStorage.setItem(browserKey, JSON.stringify({id:client,until:now+leaseMs}));
+    } catch (_) { /* browsers blocking local storage fall back to an in-memory key */ }
+    return client;
+  }
   // Send only a broad device class, never the user-agent or screen details.
   function deviceClass() {
     const ua = navigator.userAgent || '';
@@ -59,7 +78,7 @@
     panel.hidden = true;
     panel.title = book
       ? 'Считаются активные вкладки с открытым текстом сказки. Обложка не учитывается. Тип устройства определяется приблизительно. Без имён и cookies.'
-      : 'Активные открытые вкладки портала. Тип устройства определяется браузером приблизительно. Без имён и cookies; число обновляется автоматически.';
+      : 'Активные браузеры на портале. Все открытые страницы одного браузера считаются один раз. Временный анонимный номер хранится в браузере; без имён и cookies.';
     const label = document.createElement('span'); label.className = 'sova-presence-label';
     dot = document.createElement('i'); dot.className = 'sova-presence-dot'; dot.setAttribute('aria-hidden', 'true');
     allText = document.createElement('span');
@@ -161,6 +180,7 @@
   }
   function connect() {
     if (!panel || !eligible() || socket) return;
+    renewBrowserIdentity();
     clearTimeout(timer); timer = null; status();
     let ws;
     try { ws = new WebSocket(endpoint); } catch (_) { allText.textContent = 'Онлайн: временно недоступно'; return; }
@@ -172,6 +192,9 @@
       send(ws, 'phx_join', {config:{broadcast:{ack:false,self:false},presence:{enabled:true,key:client},postgres_changes:[],private:false}}, joinRef);
       beatTimer = setInterval(() => {
         if (socket !== ws) return;
+        const previous = client;
+        renewBrowserIdentity();
+        if (previous !== client) { disconnect(); connect(); return; }
         if (lastBeat) { fail(ws); return; }
         lastBeat = next(); send(ws, 'heartbeat', {}, lastBeat, 'phoenix', null);
       }, 20000);
@@ -203,6 +226,16 @@
     ws.onerror = () => fail(ws);
     ws.onclose = () => fail(ws);
   }
+  // Resolve the rare case of two tabs starting at exactly the same instant.
+  window.addEventListener('storage', e => {
+    if (book || e.key !== browserKey || !eligible()) return;
+    let record;
+    try { record = JSON.parse(e.newValue || 'null'); } catch (_) {}
+    if (record && typeof record.id === 'string' && /^[a-f0-9-]{32,36}$/i.test(record.id) &&
+        Number.isFinite(record.until) && record.until > Date.now() && record.id !== client) {
+      disconnect(); client = record.id; connect();
+    }
+  });
   document.addEventListener('visibilitychange', () => {
     if (eligible()) connect(); else { disconnect(); if (panel) panel.hidden = true; }
   });
