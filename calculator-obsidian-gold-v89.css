@@ -83,3 +83,9 @@ body.bm-calc-jewel-v89 pre{
   max-width:100%;
  }
 }
+
+/* Seasonal portal calculators: align footer without touching form layout. */
+html[data-winter] body.bm-calc-jewel-v89:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"],[data-static-route="essence-mithril-calculator"]) #appMain .reveal{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;animation:none!important}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root[data-winter] body.bm-calc-jewel-v89.modern-v424.star-glass-v436:is([data-static-route="furnace-calculator"],[data-static-route="fire-furnace-calculator"],[data-static-route="essence-mithril-calculator"]) > footer.site-footer-v256{width:min(900px,calc(100% - var(--desktop-sidebar,250px) - 24px))!important;max-width:calc(100% - var(--desktop-sidebar,250px) - 24px)!important;margin-inline-start:max(calc(var(--desktop-sidebar,250px) + 12px),calc((100% - 900px + var(--desktop-sidebar,250px))/2))!important;margin-inline-end:auto!important;box-sizing:border-box!important}
+}
