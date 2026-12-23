@@ -288,6 +288,7 @@ input[type=file]::file-selector-button{background:#e3e9de;border:1px solid #b9c9
  .album-heading .hero{border-radius:17px 17px 0 0}
  .album-intro{grid-template-columns:1fr;padding:17px 16px;gap:12px;border-radius:0 0 17px 17px}
 }
+#upload .frame-choices img[hidden]{display:none!important}
 </style></head>
 <body><main class="wrap"><header class="topbar"><a href="/" class="pill" aria-label="На главную Белой Мглы">← <span>На сайт</span></a><span class="brand">Белая Мгла · SOVA58</span><div class="account"><span id="name" hidden></span><button id="loginBtn" class="small">Войти</button><button id="logoutBtn" class="small" hidden>Выйти</button></div></header>
 <header class="album-heading">
@@ -413,12 +414,12 @@ function drawFrames(){
  for(const [id,title] of options){
    if(id==='frost'||id==='classic-frost')root.append(make('div','frame-collection-title',id==='frost'?'Новая коллекция · 9 рамок':'Классическая коллекция · '+(options.length-9)+' рамок'));
    const btn=make('button');btn.type='button';btn.dataset.option=id;btn.setAttribute('aria-pressed',String(id===selectedFrame));btn.setAttribute('aria-label','Выбрать рамку: '+title);
-   const f=make('span','frame');f.dataset.frame=id;const inner=make('span','frame-inner');const img=make('img');img.alt='';img.src=$('previewImage').getAttribute('src')||'/assets/sova-oslik-teaser-2026.webp';inner.append(img);f.append(inner);btn.append(f,make('span','framename',title));
+   const f=make('span','frame');f.dataset.frame=id;const inner=make('span','frame-inner');const img=make('img');img.alt='';const src=$('previewImage').getAttribute('src');img.hidden=!src;if(src)img.src=src;inner.append(img);f.append(inner);btn.append(f,make('span','framename',title));
    btn.onclick=()=>{selectedFrame=id;$('previewFrame').dataset.frame=id;root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.option===id)))};
    root.append(btn)
  }
 }
-function syncFrameThumbnails(){const src=$('previewImage').getAttribute('src')||'/assets/sova-oslik-teaser-2026.webp';$('frameChoices').querySelectorAll('img').forEach(img=>img.src=src)}
+function syncFrameThumbnails(){const src=$('previewImage').getAttribute('src');$('frameChoices').querySelectorAll('img').forEach(img=>{img.hidden=!src;if(src)img.src=src;else img.removeAttribute('src')})}
 function setPreviewRatio(w,h){$('previewBox').style.setProperty('--ratio',w+'/'+h);$('previewFrame').style.setProperty('--photo-aspect',w/h)}
 function clearPreview(){const img=$('previewImage');if(uploadData?.url)URL.revokeObjectURL(uploadData.url);uploadData=null;img.removeAttribute('src');img.hidden=true;setPreviewRatio(4,3);syncFrameThumbnails()}
 async function openUpload(p=null){editPhoto=p;photoGeneration++;clearPreview();busy($('publishBtn'),false);selectedFrame=frames[p?.frame]?p.frame:'frost';$('previewFrame').dataset.frame=selectedFrame;drawFrames();$('caption').value=p?.caption||'';$('file').value='';$('consent').checked=false;$('fileLabel').hidden=!!p;$('consentLabel').hidden=!!p;$('uploadTitle').textContent=p?'Изменить рамку и подпись':'Добавить фотографию';$('publishBtn').textContent=p?'Сохранить':'Добавить фото';msg($('uploadError'),'');$('upload').showModal();
