@@ -300,7 +300,7 @@ input[type=file]::file-selector-button{background:#e3e9de;border:1px solid #b9c9
  <p>Пусть у нас появится общая коллекция зимних воспоминаний нашего 58-го государства!</p>
 </div>
 </header>
-<div class="demo-notice"><span class="demo-mark">Важно</span><span>Пока можно попробовать оформление альбома. Фото и реакции не сохраняются после обновления страницы.</span></div><div class="toolbar"><div class="section-title"><h2 id="heading">Альбомы игроков</h2><p id="albumSummary" class="section-summary" hidden></p></div><nav class="tabs" aria-label="Разделы альбомов"><button id="allBtn" aria-pressed="true">Все альбомы</button><button id="mineBtn" aria-pressed="false">Мой альбом</button></nav></div>
+<div class="toolbar"><div class="section-title"><h2 id="heading">Альбомы игроков</h2><p id="albumSummary" class="section-summary" hidden></p></div><nav class="tabs" aria-label="Разделы альбомов"><button id="allBtn" aria-pressed="true">Все альбомы</button><button id="mineBtn" aria-pressed="false">Мой альбом</button></nav></div>
 <div id="status" class="status" role="status" hidden></div>
 <section id="gallery" aria-label="Альбомы игроков"><div id="albums" class="grid albums"></div><button id="more" class="more" hidden>Показать ещё</button></section>
 <section id="detail" hidden><div class="toolbar"><button id="backBtn">← Все альбомы</button><button id="uploadBtn" class="primary" hidden>＋ Добавить фото</button></div><div id="photoCards" class="photo-grid"></div></section>
@@ -308,44 +308,30 @@ input[type=file]::file-selector-button{background:#e3e9de;border:1px solid #b9c9
 <dialog id="auth" class="dialog"><button class="close" type="button" data-close="auth" aria-label="Закрыть">×</button><h2 id="authTitle">Вход в альбом</h2><p id="authCopy" class="muted">Введи свой игровой ник и пароль или создай новый профиль.</p><form id="authForm" class="fields"><label>Игровой ник<input id="nick" required type="text" autocomplete="username" maxlength="24"></label><label>Пароль<input id="pass" required type="password" autocomplete="current-password" minlength="8" maxlength="72"></label><label id="repeatLabel" hidden>Повтори пароль<input id="repeat" type="password" autocomplete="new-password" minlength="8" maxlength="72"></label><p id="authError" class="status" role="alert" hidden></p><button id="authSubmit" type="submit" class="primary">Войти</button><button id="toggleSignup" type="button">Создать аккаунт</button></form></dialog>
 <dialog id="upload" class="dialog" style="width:min(96vw,910px)"><button class="close" type="button" data-close="upload" aria-label="Закрыть">×</button><h2 id="uploadTitle">Добавить фотографию</h2><form id="uploadForm" class="upload-layout"><div class="preview"><div class="frame" id="previewFrame" data-frame="frost"><div class="frame-inner" id="previewBox"><span class="flake">❄</span><img id="previewImage" alt="Предпросмотр фото" hidden></div></div><p class="muted" style="font-size:.82rem;text-align:center">Рамка подстраивается под снимок — без обрезки.</p></div><div class="fields"><label id="fileLabel">Выбери фото<input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif"></label><label>Подпись (необязательно)<textarea id="caption" maxlength="160" placeholder="Например, наш первый снег…"></textarea></label><div><div class="frame-picker-heading"><b>Новогодняя рамка</b><span id="frameCount" class="frame-picker-count"></span></div><p class="frame-picker-note" id="framePickerNote">Прокрути список рамок, чтобы увидеть всю коллекцию.</p><div class="frame-choices" id="frameChoices" role="group" aria-label="Все новогодние рамки" aria-describedby="framePickerNote" tabindex="0" style="margin-top:8px"></div></div><label class="consent" id="consentLabel"><input type="checkbox" id="consent"><span>Подтверждаю, что могу поделиться этой фотографией.</span></label><p class="muted" id="photoLimit" style="margin:0;font-size:.8rem">В альбом можно добавить до 12 фотографий.</p><p id="uploadError" class="status" role="alert" hidden></p><button type="submit" id="publishBtn" class="primary">Добавить фото</button></div></form></dialog>
 <dialog id="zoom" class="dialog photozoom"><button class="close" type="button" data-close="zoom" aria-label="Закрыть">×</button><h2 id="zoomTitle">Фотография</h2><div id="zoomBody" class="zoom-inner"></div></dialog>
-<dialog id="report" class="dialog"><button class="close" type="button" data-close="report" aria-label="Закрыть">×</button><h2>Пожаловаться на фото</h2><p class="muted">Пока отправка жалоб недоступна.</p><form id="reportForm" class="fields"><label>Причина<select id="reason"><option value="privacy">Фото без разрешения / личные данные</option><option value="inappropriate">Неподходящее содержание</option><option value="other">Другая причина</option></select></label><button class="primary" type="submit" id="reportSubmit">Отправить жалобу</button></form></dialog>
+<dialog id="report" class="dialog"><button class="close" type="button" data-close="report" aria-label="Закрыть">×</button><h2>Пожаловаться на фото</h2><p class="muted">Укажи причину жалобы.</p><form id="reportForm" class="fields"><label>Причина<select id="reason"><option value="privacy">Фото без разрешения / личные данные</option><option value="inappropriate">Неподходящее содержание</option><option value="other">Другая причина</option></select></label><button class="primary" type="submit" id="reportSubmit">Отправить жалобу</button></form></dialog>
 <script>(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const tokenKey='sova-winter-album-demo-session';
+const tokenKey='sova-winter-album-session';
 const frames={frost:'Морозное кружево',gold:'Золотые колокольчики',berry:'Рябина на снегу',pine:'Зимний лес',aurora:'Снеговичок',silver:'Серебряные шары',gingerbread:'Пряничная сказка',velvet:'Красный бархат',lace:'Винтажное кружево', 'classic-frost':'Морозная открытка','classic-gold':'Тёплый свет','classic-berry':'Зимние ягоды','classic-pine':'Снежные шишки','classic-aurora':'Сиреневые огоньки','classic-silver':'Жемчужная лента','classic-gingerbread':'Пряничный домик','classic-velvet':'Винтажный бант','classic-lace':'Кружевные цветы','silver-fir':'Серебряная ель'};
 const emoji={heart:'❤️',wow:'😍',fire:'🔥',snow:'❄️'};
 const errorText={login:'Войди в аккаунт и попробуй снова.',credentials:'Неверный ник или пароль.',taken:'Такой ник уже занят. Если это твой аккаунт, войди.',limit:'В альбоме уже 12 фотографий.',full:'Место для фотографий временно закончилось.',invalid:'Не получилось добавить фото. Попробуй выбрать другой снимок.',missing:'Фото больше недоступно.',consent:'Подтверди разрешение на публикацию.'};
 let token=null,me=null,activeAlbum=null,viewGeneration=0,offset=0,signup=false,afterLogin=null,uploadData=null,editPhoto=null,selectedFrame='frost',reportId=null,photoGeneration=0;
-token='demo-session';
+try{token=sessionStorage.getItem(tokenKey)}catch{}
 const make=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
 const msg=(el,t)=>{el.textContent=t||'';el.hidden=!t};
 const status=t=>msg($('status'),t);
 function busy(btn,on){btn.disabled=on;btn.setAttribute('aria-busy',String(on))}
 function sessionSave(v){token=v;try{if(v)sessionStorage.setItem(tokenKey,v);else sessionStorage.removeItem(tokenKey)}catch{}}
-const demoAlbums=[
-{id:'demo-own',nick:'Твой альбом'},
-{id:'demo-friend',nick:'Зимние воспоминания'}
-];
-let demoPhotos=[];
 async function rpc(name,args){
- if(name==='ugu188_account')return{nick:'Твой альбом',token:'demo-session'};
- if(name==='ugu188_logout')return null;
- const {action,payload:p={}}=args;let item=demoPhotos.find(x=>x.id===p.id);
- if(action==='me')return{nick:'Игрок',album:'demo-own'};
- if(action==='create')return{album:'demo-own'};
- if(action==='albums')return{mine:'demo-own',albums:demoAlbums.map(a=>{let photos=demoPhotos.filter(x=>x.album===a.id);return {...a,count:photos.length,cover_id:photos[0]?.id,cover_frame:photos[0]?.frame}}).filter(a=>a.count)};
- if(action==='photos')return{nick:demoAlbums.find(a=>a.id===p.album)?.nick,own:p.album==='demo-own',photos:demoPhotos.filter(x=>x.album===p.album)};
- if(action==='upload'){if(demoPhotos.filter(x=>x.album==='demo-own').length>=12)return{error:'limit'};let id='demo-'+crypto.randomUUID();demoPhotos.unshift({id,album:'demo-own',width:p.width,height:p.height,caption:p.caption,frame:p.frame,url:'data:image/webp;base64,'+p.data,created_at:new Date().toISOString(),counts:{heart:0,wow:0,fire:0,snow:0},mine:null});return{ok:true,album:'demo-own',id};}
- if(action==='edit'&&item?.album==='demo-own'){item.frame=p.frame;item.caption=p.caption;return{ok:true}}
- if(action==='delete'&&item?.album==='demo-own'){demoPhotos=demoPhotos.filter(x=>x.id!==p.id);return{ok:true}}
- if(action==='react'&&item){if(item.mine){item.counts[item.mine]=Math.max(0,item.counts[item.mine]-1)}if(item.mine===p.reaction){item.mine=null}else{item.mine=p.reaction;item.counts[p.reaction]++}return{ok:true}}
- if(action==='report')return{ok:true};
- return{error:'missing'}
+ const key='sb_publishable_kKhGd7WFa3vHM5uia5AE0Q_ZDN3XbXU';
+ const res=await fetch('https://xksqvorezdcjaparkogk.supabase.co/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ if(!res.ok)throw Error('Не удалось связаться с альбомом. Попробуй позже.');
+ return res.json();
 }
 async function api(action,payload={},withToken=true){let r=await rpc('sova_albums_v1',{action,ticket:withToken?token:null,payload});if(r?.error){if(r.error==='login'&&token)resetAccount();throw Object.assign(Error(errorText[r.error]||'Не удалось выполнить действие.'),{code:r.error});}return r}
 function resetAccount(){me=null;sessionSave(null);renderAccount()}
-function renderAccount(){ $('name').hidden=false;$('name').textContent='Пробная версия';$('loginBtn').hidden=true;$('logoutBtn').hidden=true;}
+function renderAccount(){ $('name').hidden=!me;$('name').textContent=me?.nick||'';$('loginBtn').hidden=!!me;$('logoutBtn').hidden=!me;}
 async function loadAccount(){if(!token)return;try{me=await api('me');renderAccount()}catch(e){if(e.code==='login')resetAccount();else status(e.message)}}
 function requireLogin(fn){if(me){fn();return}afterLogin=fn;setSignup(false);$('auth').showModal();$('nick').focus()}
 function setSignup(v){signup=v;$('authTitle').textContent=v?'Создать аккаунт':'Вход в альбом';$('authSubmit').textContent=v?'Зарегистрироваться':'Войти';$('toggleSignup').textContent=v?'Уже есть аккаунт? Войти':'Создать аккаунт';$('repeatLabel').hidden=!v;$('repeat').required=v;$('pass').autocomplete=v?'new-password':'current-password';msg($('authError'),'')}
@@ -365,7 +351,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.c
 $('auth').addEventListener('close',()=>{$('pass').value='';$('repeat').value='';if(!me)afterLogin=null});
 function tabState(mine){$('allBtn').setAttribute('aria-pressed',String(!mine));$('mineBtn').setAttribute('aria-pressed',String(mine))}
 const imageCache=new Map();
-async function photoUrl(id){const p=demoPhotos.find(x=>x.id===id);if(!p)throw Error('Фото недоступно');return p.url}
+async function photoUrl(id){if(!imageCache.has(id)){imageCache.set(id,api('image',{id},false).then(r=>'data:image/webp;base64,'+r.data).catch(e=>{imageCache.delete(id);throw e}));}return imageCache.get(id)}
 const pictureObserver=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pictureObserver.unobserve(e.target);loadImage(e.target)}}),{rootMargin:'180px'}):null;
 async function loadImage(img){try{let url=await photoUrl(img.dataset.photo);if(img.isConnected){img.src=url;img.hidden=false}}catch{if(img.isConnected){img.alt='Фото недоступно';img.parentElement.title='Фото недоступно'}}}
 function lazyImage(id,alt){let im=make('img');im.alt=alt;im.hidden=false;im.dataset.photo=id;im.decoding='async';if(pictureObserver)pictureObserver.observe(im);else loadImage(im);return im}
@@ -396,7 +382,7 @@ function photoCard(p,own){const card=make('article','photo-card');const imageBtn
  let reactions=make('div','reactions');
  for(const [k,v] of Object.entries(emoji)){let b=make('button','',v+' '+(p.counts?.[k]||0));b.setAttribute('aria-label',({heart:'Нравится',wow:'Восторг',fire:'Огонь',snow:'Снежинка'})[k]+' '+(p.counts?.[k]||0));b.setAttribute('aria-pressed',String(p.mine===k));b.onclick=()=>requireLogin(async()=>{busy(b,true);try{await api('react',{id:p.id,reaction:k});await showDetail(activeAlbum,{preserve:true})}catch(e){status(e.message)}finally{busy(b,false)}});reactions.append(b)}
  card.append(reactions);let a=make('div','actions');
- if(own){let edit=make('button','','Сменить рамку');edit.onclick=()=>openUpload(p);let del=make('button','danger','Удалить');del.onclick=async()=>{if(!confirm('Удалить эту фотографию из альбома?'))return;busy(del,true);try{await api('delete',{id:p.id});let c=imageCache.get(p.id);imageCache.delete(p.id);if(c)c.then(url=>URL.revokeObjectURL(url)).catch(()=>{});await showDetail(activeAlbum,{preserve:true})}catch(e){status(e.message)}finally{busy(del,false)}};a.append(edit,del)}
+ if(own){let edit=make('button','','Сменить рамку');edit.onclick=()=>openUpload(p);let del=make('button','danger','Удалить');del.onclick=async()=>{if(!confirm('Удалить эту фотографию из альбома?'))return;busy(del,true);try{await api('delete',{id:p.id});let c=imageCache.get(p.id);imageCache.delete(p.id);await showDetail(activeAlbum,{preserve:true})}catch(e){status(e.message)}finally{busy(del,false)}};a.append(edit,del)}
  else{let b=make('button','','Пожаловаться');b.onclick=()=>requireLogin(()=>{reportId=p.id;$('report').showModal()});a.append(b)}
  card.append(a);return card
 }
@@ -442,7 +428,7 @@ async function preparePhoto(file){
 }
 $('file').onchange=async()=>{const gen=++photoGeneration;clearPreview();msg($('uploadError'),'');if(!$('file').files[0])return;busy($('publishBtn'),true);try{let data=await preparePhoto($('file').files[0]);if(gen!==photoGeneration){URL.revokeObjectURL(data.url);return}uploadData=data;setPreviewRatio(data.width,data.height);$('previewImage').src=data.url;$('previewImage').hidden=false;syncFrameThumbnails()}catch(e){if(gen===photoGeneration)msg($('uploadError'),e.message)}finally{if(gen===photoGeneration)busy($('publishBtn'),false)}};
 $('uploadForm').onsubmit=async e=>{e.preventDefault();if(!editPhoto&&(!uploadData||!$('consent').checked)){msg($('uploadError'),!uploadData?'Сначала выбери фото.':'Подтверди разрешение на публикацию.');return}
- busy($('publishBtn'),true);msg($('uploadError'),'');try{let cap=$('caption').value.trim(),r;if(editPhoto)r=await api('edit',{id:editPhoto.id,caption:cap,frame:selectedFrame});else r=await api('upload',{data:uploadData.data,width:uploadData.width,height:uploadData.height,caption:cap,frame:selectedFrame,confirmed:true});if(r.album)me.album=r.album;$('upload').close();await showDetail(me.album||activeAlbum);status('Готово! Изменения будут видны до обновления страницы.')}catch(e){msg($('uploadError'),e.message)}finally{busy($('publishBtn'),false)}};
-$('reportForm').onsubmit=async e=>{e.preventDefault();busy($('reportSubmit'),true);try{await api('report',{id:reportId,reason:$('reason').value});$('report').close();status('Жалоба не отправлена. Эта возможность появится позже.')}catch(e){status(e.message);$('report').close()}finally{busy($('reportSubmit'),false)}};
+ busy($('publishBtn'),true);msg($('uploadError'),'');try{let cap=$('caption').value.trim(),r;if(editPhoto)r=await api('edit',{id:editPhoto.id,caption:cap,frame:selectedFrame});else r=await api('upload',{data:uploadData.data,width:uploadData.width,height:uploadData.height,caption:cap,frame:selectedFrame,confirmed:true});if(r.album)me.album=r.album;$('upload').close();await showDetail(me.album||activeAlbum);status('Готово! Изменения сохранены.')}catch(e){msg($('uploadError'),e.message)}finally{busy($('publishBtn'),false)}};
+$('reportForm').onsubmit=async e=>{e.preventDefault();busy($('reportSubmit'),true);try{await api('report',{id:reportId,reason:$('reason').value});$('report').close();status('Жалоба отправлена.')}catch(e){status(e.message);$('report').close()}finally{busy($('reportSubmit'),false)}};
 (async()=>{renderAccount();drawFrames();await loadAccount();const id=new URL(location.href).searchParams.get('album');if(id&&/^[0-9a-f-]{36}$/i.test(id))await showDetail(id);else await showAlbums()})();
 })();</script></body></html>
