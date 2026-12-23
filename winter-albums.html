@@ -17,7 +17,7 @@
 .frame {
   --rail:clamp(24px,3.2vw,38px);--corner:calc(var(--rail)*2.65);
   --paper:#f0ede4;--edge:#bdb9ac;--liner:#b4aaa0;
-  --sprite:url("/assets/winter-corners-botanical.webp");--sprite-size:300% 200%;--sprite-x:0%;--sprite-y:0%;
+  --sprite:url("/assets/winter-corners-varied.webp");--sprite-size:300% 200%;--sprite-x:0%;--sprite-y:0%;
   display:block;position:relative;padding:var(--rail);border:1px solid var(--edge);
   border-radius:4px;overflow:hidden;isolation:isolate;
   background:var(--paper);
@@ -44,14 +44,30 @@
 .frame[data-frame="gold"]   {--paper:#f4ead7;--edge:#c9b493;--liner:#b89e78;--sprite-x:50%;--sprite-y:0%}
 .frame[data-frame="berry"]  {--paper:#f4e9e5;--edge:#c8aaa4;--liner:#b99d98;--sprite-x:100%;--sprite-y:0%}
 .frame[data-frame="pine"]   {--paper:#e9eddf;--edge:#aeb9a3;--liner:#a0ae96;--sprite-x:0%;--sprite-y:100%}
-.frame[data-frame="aurora"] {--paper:#e9e4ed;--edge:#b9aec3;--liner:#a89bb8;--sprite-x:50%;--sprite-y:100%}
-.frame[data-frame="silver"] {--paper:#f2eee7;--edge:#c2bcb3;--liner:#b3ada5;--sprite-x:100%;--sprite-y:100%}
+.frame[data-frame="aurora"] {--paper:#f0eaf4;--edge:#b9aec3;--liner:#a89bb8;--sprite-x:50%;--sprite-y:100%;--corner:calc(var(--rail)*2.1)}
+.frame[data-frame="silver"] {--paper:#f2eee7;--edge:#c2bcb3;--liner:#b3ada5;--sprite-x:0%;--sprite-y:0%;--corner:calc(var(--rail)*2.3);--sprite:url("/assets/winter-corners-varied-accents.webp")}
+.frame[data-frame="silver"]::before {mix-blend-mode:multiply}
 .frame[data-frame="gingerbread"],.frame[data-frame="velvet"],.frame[data-frame="lace"] {
-  --sprite:url("/assets/winter-corners-handmade.webp");--sprite-size:300% 100%;--sprite-y:0%;
+  --sprite:url("/assets/winter-corners-varied-handmade.webp");--sprite-size:300% 100%;--sprite-y:0%;
 }
 .frame[data-frame="gingerbread"] {--paper:#e8d7ba;--edge:#c2a581;--liner:#9c8060;--sprite-x:0%}
 .frame[data-frame="velvet"]      {--paper:#e9ded8;--edge:#b2948a;--liner:#a57871;--sprite-x:50%}
 .frame[data-frame="lace"]        {--paper:#f2eadc;--edge:#cabc9f;--liner:#bcae93;--sprite-x:100%}
+/* Hand-painted, upright complementary lower-right ornaments instead of upside-down copies. */
+.frame[data-frame="gold"]::after,.frame[data-frame="aurora"]::after,.frame[data-frame="silver"]::after,.frame[data-frame="gingerbread"]::after,.frame[data-frame="velvet"]::after {
+  --sprite:url("/assets/winter-corners-varied-accents.webp");--sprite-size:300% 200%;
+  transform:none;mix-blend-mode:multiply;
+}
+.frame[data-frame="silver"]::after {--sprite-x:50%;--sprite-y:0%}
+.frame[data-frame="aurora"]::after {--sprite-x:100%;--sprite-y:0%;--corner:calc(var(--rail)*2.65)}
+.frame[data-frame="gold"]::after {--sprite-x:0%;--sprite-y:100%}
+.frame[data-frame="gingerbread"]::after {--sprite-x:50%;--sprite-y:100%}
+.frame[data-frame="velvet"]::after {--sprite-x:100%;--sprite-y:100%}
+.frame[data-frame="gold"],.frame[data-frame="gingerbread"],.frame[data-frame="velvet"] {--corner:calc(var(--rail)*2.3)}
+.frame[data-frame="frost"] {--paper:#ebf1f5}
+.frame[data-frame="berry"] {--paper:#f7ece7}
+.frame[data-frame="velvet"] {--paper:#f3e5e0}
+
 .album-card .frame {width:100%;--rail:clamp(17px,2.4vw,27px)}
 .album-card .frame-inner {--ratio:4/3}
 .frame-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -98,7 +114,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const tokenKey='sova-winter-album-demo-session';
-const frames={frost:'Морозная открытка',gold:'Тёплый свет',berry:'Ягоды на снегу',pine:'Зимний лес',aurora:'Сиреневая зима',silver:'Серебряный звон',gingerbread:'Пряничная сказка',velvet:'Красный бархат',lace:'Винтажное кружево'};
+const frames={frost:'Морозное кружево',gold:'Золотые колокольчики',berry:'Рябина на снегу',pine:'Зимний лес',aurora:'Снеговичок',silver:'Серебряные шары',gingerbread:'Пряничная сказка',velvet:'Красный бархат',lace:'Винтажное кружево'};
 const emoji={heart:'❤️',wow:'😍',fire:'🔥',snow:'❄️'};
 const errorText={login:'Войди в аккаунт и попробуй снова.',credentials:'Неверный ник или пароль.',taken:'Такой ник уже занят. Если это твой аккаунт, войди.',limit:'Достигнут лимит. В альбоме можно разместить 12 фотографий.',full:'Место для фотографий временно закончилось.',invalid:'Проверь данные и формат фотографии.',missing:'Фото больше недоступно.',consent:'Подтверди разрешение на публикацию.'};
 let token=null,me=null,activeAlbum=null,viewGeneration=0,offset=0,signup=false,afterLogin=null,uploadData=null,editPhoto=null,selectedFrame='frost',reportId=null,photoGeneration=0;
