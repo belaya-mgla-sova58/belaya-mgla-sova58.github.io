@@ -4,8 +4,15 @@ let db,user,isAdmin=false,active=null,tickets=[],captchaToken='',captchaWidget=n
 const names={new:'Новое',working:'В работе',resolved:'Решено'},types={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'};
 let page='';try{const q=new URLSearchParams(location.search).get('page');if(q){const u=new URL(q,location.origin);if(u.origin===location.origin)page=u.pathname.slice(0,300)}}catch{}
 const show=(id,v=true)=>{$(id).hidden=!v},say=t=>$('status').textContent=t;
+function retryVisible(v=true){show('mailRetry',v)}
+function timeout(p,ms,code){let timer;return Promise.race([p,new Promise((_,no)=>{timer=setTimeout(()=>no(Error(code)),ms)})]).finally(()=>clearTimeout(timer))}
 function el(tag,t){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n}
-function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
+function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');let done=false;const finish=err=>{if(done)return;done=true;clearTimeout(timer);if(err){s.remove();no(err)}else ok()};const timer=setTimeout(()=>finish(Error('sdk_timeout')),12000);s.src=src;s.onload=()=>finish();s.onerror=()=>finish(Error('sdk_blocked'));document.head.append(s)})}
+async function loadSDK(){
+ if(window.supabase?.createClient)return;
+ try {await script('/assets/vendor-supabase-js-2.121.0.js')} catch(e) {throw Error('sdk_blocked')}
+ if(typeof window.supabase?.createClient!=='function')throw Error('sdk_blocked')
+}
 function check(x){if(x.error)throw x.error;return x.data}
 function error(e){console.error('Sova mail:',e?.code||e?.message||'error');say('Не удалось выполнить действие. Проверь подключение и ограничения. Черновик не удалён.')}
 function fileList(id){const a=[...$(id).files];if(a.length>3||a.some(f=>!types[f.type]||f.size>5242880||!f.size))throw Error('files');return a}
@@ -16,8 +23,15 @@ function captchaError(code){
  captchaToken='';$('loginButton').disabled=true;
  const explanations={'110100':'Неверный Site Key.','110110':'Site Key не найден.','110200':'Домен портала не разрешён в Cloudflare.','200500':'Браузер или сеть блокируют окно проверки.','110600':'Время проверки истекло.'};
  const clean=String(code||'').replace(/[^0-9]/g,'').slice(0,8);
- say('Cloudflare: '+(explanations[clean]||'Проверка не завершена. Обнови страницу или попробуй другой браузер.')+(clean?' (код '+clean+')':''));
+ retryVisible();say('Cloudflare: '+(explanations[clean]||'Проверка не завершена. Обнови страницу или попробуй другой браузер.')+(clean?' (код '+clean+')':''));
  return true;
+}
+let captchaTheme;
+function wantedCaptchaTheme(){let theme=document.documentElement.dataset.winter;try{theme=theme||localStorage.getItem('sova.portal.theme.v1')}catch(_){}return theme==='day'?'light':'dark'}
+function renderCaptcha(){
+ captchaTheme=wantedCaptchaTheme();
+ captchaWidget=window.turnstile.render('#captcha',{sitekey:cfg.turnstileSiteKey,theme:captchaTheme,language:'ru',size:document.documentElement.clientWidth<380?'compact':'flexible',callback:token=>{captchaToken=token;$('loginButton').disabled=busy;retryVisible(false);say('Проверка пройдена. Можно войти.')},'expired-callback':()=>{captchaToken='';$('loginButton').disabled=true;retryVisible();say('Проверка истекла. Обнови страницу.')},'error-callback':captchaError});
+ if(captchaWidget===undefined||captchaWidget===null)throw new Error('captcha_render_failed');
 }
 async function loadCaptcha(){
  say('Загружается проверка Cloudflare…');
@@ -34,9 +48,14 @@ async function loadCaptcha(){
  });
  if(!window.turnstile||typeof window.turnstile.render!=='function')throw new Error('captcha_api_missing');
  try{
- captchaWidget=window.turnstile.render('#captcha',{sitekey:cfg.turnstileSiteKey,theme:'dark',size:'flexible',callback:token=>{captchaToken=token;$('loginButton').disabled=busy;say('Проверка пройдена. Можно войти.')},'expired-callback':()=>{captchaToken='';$('loginButton').disabled=true;say('Проверка истекла. Обнови страницу.')},'error-callback':captchaError});
+ renderCaptcha();
  }catch(e){console.error('Turnstile render:',e);throw new Error('captcha_render_failed')}
- if(captchaWidget===undefined||captchaWidget===null)throw new Error('captcha_render_failed');
+ const observer=new MutationObserver(()=>{
+  if(!busy&&!captchaToken&&captchaWidget!==null&&!$('login').hidden&&wantedCaptchaTheme()!==captchaTheme){
+   try{window.turnstile.remove(captchaWidget);captchaWidget=null;renderCaptcha()}catch(e){captchaError('')}
+  }
+ });
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-winter']});
 }
 async function openWorkspace(){
  user=check(await db.auth.getUser()).user;isAdmin=Boolean(check(await db.rpc('sova_is_admin')));
@@ -79,15 +98,15 @@ $('replyForm').onsubmit=async e=>{e.preventDefault();if(busy||!active)return;set
 $('ticketStatus').onchange=async()=>{if(busy||!isAdmin||!active)return;setBusy(true);try{check(await db.from('sova_tickets').update({status:$('ticketStatus').value}).eq('id',active));await refresh();say('Статус обновлён.')}catch(e){error(e)}finally{setBusy(false)}};
 async function init(){
  if(adminMode){$('heading').textContent='Кабинет SOVA';$('subtitle').textContent='Закрытые обращения и ответы игрокам';$('loginTitle').textContent='Вход администратора';show('playerHint',false);show('adminFields');$('email').required=true;$('password').required=true;$('loginButton').textContent='Войти';show('adminLink');$('adminLink').href='sova-mail.html';$('adminLink').textContent='Почта игрока'}
- if(!cfg.enabled||!cfg.url||!cfg.publishableKey||!cfg.turnstileSiteKey){say('Совина почта ещё не подключена к базе данных.');return}
+ if(!cfg.enabled||!cfg.url||!cfg.publishableKey||!cfg.turnstileSiteKey){show('disabled');retryVisible();say('Не удалось подключить почту. Попробуй обновить страницу.');return}
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url)||cfg.publishableKey.startsWith('sb_secret_'))throw Error('Unsafe config');
- await script('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:adminMode?'sova-mail-admin-v1':'sova-mail-player-v1',persistSession:true,autoRefreshToken:true}});
- show('disabled',false);const ses=check(await db.auth.getSession());if(ses.session&&await openWorkspace())return;show('login');await loadCaptcha();if(!captchaToken&&$('status').textContent==='Загружается проверка Cloudflare…')say('Пройди проверку для входа в почту.')
+ say('Подключаем Совину почту…');await loadSDK();db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:adminMode?'sova-mail-admin-v1':'sova-mail-player-v1',persistSession:true,autoRefreshToken:true}});
+ show('disabled',false);const ses=check(await timeout(db.auth.getSession(),12000,'session_timeout'));if(ses.session&&await openWorkspace())return;show('login');await loadCaptcha();if(!captchaToken&&$('status').textContent==='Загружается проверка Cloudflare…')say('Пройди проверку для входа в почту.')
 }
 init().catch(e=>{
  console.error('Sova mail init:',e?.code||e?.message||'error');
- const messages={captcha_timeout:'Cloudflare не ответил за 20 секунд. Проверь сеть или открой страницу в режиме инкогнито.',captcha_script_blocked:'Не загрузился скрипт Cloudflare. Проверь блокировщики и попробуй режим инкогнито.',captcha_api_missing:'Cloudflare загрузился, но API проверки недоступен.',captcha_render_failed:'Не удалось создать окно Cloudflare. Проверь Site Key и настройки виджета.'};
- say(messages[e?.message]||'Ошибка подключения почты. Код: '+(e?.code||e?.name||'INIT'));
+ retryVisible();const messages={sdk_timeout:'Не удалось загрузить почту. Попробуй обновить страницу.',sdk_blocked:'Не удалось загрузить почту. Попробуй обновить страницу.',session_timeout:'Почта не ответила за 12 секунд. Проверь подключение и попробуй снова.',captcha_timeout:'Cloudflare не ответил за 20 секунд. Проверь сеть или открой страницу в режиме инкогнито.',captcha_script_blocked:'Не загрузился скрипт Cloudflare. Проверь блокировщики и попробуй режим инкогнито.',captcha_api_missing:'Cloudflare загрузился, но API проверки недоступен.',captcha_render_failed:'Не удалось создать окно Cloudflare. Проверь Site Key и настройки виджета.'};
+ say(messages[e?.message]||'Не удалось подключить почту. Попробуй обновить страницу.');
  $('loginButton').disabled=true;
 });
 })();
