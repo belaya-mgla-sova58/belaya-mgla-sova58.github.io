@@ -48,7 +48,7 @@ html:root[data-winter] body.sova-mail-reading[data-night-neon] main>header{box-s
 }
 @layer sovaWinterPalette {
 html:root[data-winter] body.sova-mail-reading main{background:transparent!important;background-image:none!important;box-shadow:none!important}
-html:root[data-winter] body.sova-mail-reading main>header>a{display:inline-flex!important;align-items:center!important;padding:7px 12px!important;border-radius:10px!important;text-decoration:none!important;border:1px solid var(--wp-line,#aca6ba)!important}
+html:root[data-winter] body.sova-mail-reading main>header>a:not([hidden]){display:inline-flex!important;align-items:center!important;padding:7px 12px!important;border-radius:10px!important;text-decoration:none!important;border:1px solid var(--wp-line,#aca6ba)!important}
 html:root[data-winter="day"] body.sova-mail-reading main :is(button,input,textarea,select,.stats div):not(#sovaTheme button){background:#f8f2fa!important;color:#30243f!important;-webkit-text-fill-color:#30243f!important;border-color:#c8bfd7!important;text-shadow:none!important}
 html:root[data-winter="night"] body.sova-mail-reading main :is(button,input,textarea,select,.stats div):not(#sovaTheme button){background:#1b3154!important;color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important;border-color:#6687af!important;text-shadow:none!important}
 html:root[data-winter="day"] body.sova-mail-reading main button.primary:not(:disabled){background:#dcebef!important;color:#284753!important;border-color:#a8c1cf!important}
@@ -62,6 +62,12 @@ html:root[data-winter="night"] body.sova-mail-reading main .msg.admin{background
 html:root[data-winter] body.sova-mail-reading main{background:transparent!important;box-shadow:none!important}
 html:root[data-winter] body.sova-mail-reading main #captcha{margin:12px 0;max-width:100%;overflow:hidden}
 body.sova-mail-reading main #mailRetry{margin:10px 0 0}
+
+@layer sovaWinterPalette {
+html:root[data-winter] body.sova-mail-reading main>header>a[hidden]{display:none!important}
+html:root[data-winter="day"] body.sova-mail-reading[data-night-neon] main .panel{box-shadow:0 3px 14px rgba(62,82,123,.12)!important;border-color:#c8bfd7!important}
+html:root[data-winter="night"] body.sova-mail-reading[data-night-neon] main .panel{box-shadow:0 4px 16px rgba(4,14,39,.2)!important;border-color:#6784a5!important}
+}
 </style></head><body class="sova-guide-neon-v1 sova-mail-reading" data-night-neon="utility"><div class="night-neon-spectrum" aria-hidden="true"></div><main><header><a href="index.html">← Белая Мгла</a><a href="sova-mail.html" id="adminLink" hidden>Почта игрока</a></header><h1>🦉 <span id="heading">Совина почта</span></h1><p class="sub" id="subtitle">Нашёл ошибку в гайде или калькуляторе? Расскажи Сове и приложи скриншот.</p><div id="status" role="status" class="notice">Подключаем Совину почту…</div><button id="mailRetry" type="button" hidden>Обновить страницу</button><noscript><p class="notice">Для входа в почту включи JavaScript и обнови страницу.</p></noscript>
 <section id="disabled" class="panel" hidden><h2>Почта временно недоступна</h2><p>Пока подключение не восстановится, сообщения и изображения не отправляются.</p></section>
 <section id="login" class="panel" hidden><h2 id="loginTitle">Начать переписку</h2><p id="playerHint">Вход без регистрации. Ответы доступны в этом же браузере, пока сохранена сессия. Не очищай данные сайта, если ждёшь ответ.</p><form id="loginForm"><div id="adminFields" hidden><label>Электронная почта<input id="email" type="email" autocomplete="username"></label><label>Пароль<input id="password" type="password" autocomplete="current-password"></label></div><div id="captcha"></div><button id="loginButton" class="primary" type="submit" disabled>Открыть почту</button></form></section>
