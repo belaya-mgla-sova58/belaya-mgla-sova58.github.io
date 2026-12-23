@@ -271,9 +271,34 @@ input[type=file]::file-selector-button{background:#e3e9de;border:1px solid #b9c9
 #upload .frame-picker-note{margin:5px 0 2px;color:#60716b;font-size:.79rem;line-height:1.4}
 @media(max-width:680px){#upload .frame-choices{max-height:min(49dvh,420px)}}
 
+
+/* Album introduction belongs to the same header as the illustrated hero. */
+.album-heading{margin:0 0 22px}
+.album-heading .hero{margin:0;border-radius:22px 22px 0 0}
+.album-intro{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px;
+ padding:22px clamp(18px,3vw,34px);background:#fffaf0;border:1px solid #d5d9d0;border-top:0;
+ border-radius:0 0 22px 22px;color:#40534a;box-shadow:0 6px 18px #3e423511;
+}
+.album-intro p{margin:0;line-height:1.62;font-size:clamp(.89rem,1.1vw,1rem)}
+.album-intro strong{font-weight:750;color:#294a3d}
+.album-intro p:last-child{color:#315447;font-weight:650}
+@media(max-width:680px){
+ .album-heading{margin-bottom:15px}
+ .album-heading .hero{border-radius:17px 17px 0 0}
+ .album-intro{grid-template-columns:1fr;padding:17px 16px;gap:12px;border-radius:0 0 17px 17px}
+}
 </style></head>
 <body><main class="wrap"><header class="topbar"><a href="/" class="pill" aria-label="На главную Белой Мглы">← <span>На сайт</span></a><span class="brand">Белая Мгла · SOVA58</span><div class="account"><span id="name" hidden></span><button id="loginBtn" class="small">Войти</button><button id="logoutBtn" class="small" hidden>Выйти</button></div></header>
-<section class="hero" aria-labelledby="albumHeroTitle"><div class="hero-copy"><span class="eyebrow">Зима в государстве 58</span><h1 id="albumHeroTitle">Новогодние<br>альбомы</h1><p>Собери самые тёплые моменты зимы в одном альбоме. Выбирай любимые фотографии и праздничные рамки.</p><button class="primary" id="heroMine">Мой альбом&nbsp; →</button></div></section>
+<header class="album-heading">
+<section class="hero" aria-labelledby="albumHeroTitle"><div class="hero-copy"><span class="eyebrow">Зима в государстве 58</span><h1 id="albumHeroTitle">Новогодние<br>альбомы</h1><p>Давайте познакомимся друг с другом немного ближе за пределами игры и поделимся своим праздничным настроением!</p><button class="primary" id="heroMine">Мой альбом&nbsp; →</button></div></section>
+<div class="album-intro">
+ <p>Загружайте фотографии новогодних ёлок, украшений, зимних пейзажей, домашних любимцев, праздничных блюд и просто тёплых моментов из вашей жизни.</p>
+ <p>У каждого игрока будет свой альбом, в который можно добавить <strong>до 12 фотографий</strong>, выбрать красивую праздничную рамку и написать небольшую подпись.</p>
+ <p>Заглядывайте в альбомы других игроков, оставляйте реакции и делитесь новогодним настроением.</p>
+ <p>Пусть у нас появится общая коллекция зимних воспоминаний нашего 58-го государства!</p>
+</div>
+</header>
 <div class="demo-notice"><span class="demo-mark">Демо</span><span>Загружаемые фотографии и реакции остаются в этой вкладке, не отправляются на сервер и исчезают при обновлении страницы.</span></div><div class="toolbar"><div class="section-title"><h2 id="heading">Альбомы игроков</h2><p id="albumSummary" class="section-summary" hidden></p></div><nav class="tabs" aria-label="Разделы альбомов"><button id="allBtn" aria-pressed="true">Все альбомы</button><button id="mineBtn" aria-pressed="false">Мой альбом</button></nav></div>
 <div id="status" class="status" role="status" hidden></div>
 <section id="gallery" aria-label="Альбомы игроков"><div id="albums" class="grid albums"></div><button id="more" class="more" hidden>Показать ещё</button></section>
