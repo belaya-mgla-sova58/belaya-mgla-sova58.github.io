@@ -4,7 +4,7 @@ let db,user,isAdmin=false,active=null,tickets=[],captchaToken='',captchaWidget=n
 const names={new:'Новое',working:'В работе',resolved:'Решено'},types={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'};
 let page='';try{const q=new URLSearchParams(location.search).get('page');if(q){const u=new URL(q,location.origin);if(u.origin===location.origin)page=u.pathname.slice(0,300)}}catch{}
 const show=(id,v=true)=>{$(id).hidden=!v},say=t=>$('status').textContent=t;
-function retryVisible(v=true){show('mailRetry',v)}
+function retryVisible(v=true){const el=$('mailRetry');if(el)el.hidden=!v}
 function timeout(p,ms,code){let timer;return Promise.race([p,new Promise((_,no)=>{timer=setTimeout(()=>no(Error(code)),ms)})]).finally(()=>clearTimeout(timer))}
 function el(tag,t){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n}
 function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');let done=false;const finish=err=>{if(done)return;done=true;clearTimeout(timer);if(err){s.remove();no(err)}else ok()};const timer=setTimeout(()=>finish(Error('sdk_timeout')),12000);s.src=src;s.onload=()=>finish();s.onerror=()=>finish(Error('sdk_blocked'));document.head.append(s)})}
