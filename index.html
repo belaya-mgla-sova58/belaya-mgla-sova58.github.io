@@ -2289,6 +2289,64 @@ box-shadow:inset 0 0 0 2px #6c1607,inset 0 0 0 3px #d5934b,0 2px 6px #160500cc;p
 #appMain a.north-read>span{position:absolute!important;z-index:2;inset:3.25% 22% auto!important;height:9.55%!important;width:56%!important;display:flex!important;justify-content:center;align-items:center;box-sizing:border-box;padding:0!important;margin:0!important;border-radius:999px;border:1px solid #ffedb9!important;background:linear-gradient(#ffedb4,#f6cf7c 50%,#e0a449)!important;color:#3e210b!important;-webkit-text-fill-color:#3e210b;text-shadow:0 1px #ffedaf;font:bold 20px/1 Georgia,serif!important;font-size:7.6cqw!important;letter-spacing:.04em;text-transform:none!important;box-shadow:0 3px 9px #000b,inset 0 0 0 2px #89551f,inset 0 0 0 3px #fff1b1;pointer-events:none}
 #appMain a.north-read:hover>span,#appMain a.north-read:focus-visible>span{filter:brightness(1.09)}
 #appMain a.north-read:focus-visible{outline:3px solid #ffe59c;outline-offset:3px}
+</style><style id="sova-home-winter-reference-v1">
+/* Home only. Atmosphere from the paired winter hall references. Content, layout,
+   navigation, blank areas and existing images deliberately unchanged. */
+html[data-winter="night"]:has(body[data-static-route="home"]),
+html[data-winter="night"] body[data-static-route="home"].modern-v424.star-glass-v436{
+  background-color:#10162c!important;
+  background-image:radial-gradient(ellipse at 86% 7%,#19527c62 0,transparent 37%),radial-gradient(ellipse at 5% 22%,#49316e5c 0,transparent 42%),radial-gradient(ellipse at 72% 77%,#173b6d47 0,transparent 45%),linear-gradient(145deg,#191833 0%,#101b38 47%,#101327 100%)!important;
+}
+html[data-winter="day"]:has(body[data-static-route="home"]),
+html[data-winter="day"] body[data-static-route="home"].modern-v424.star-glass-v436{
+  background-color:#f0edf5!important;
+  background-image:radial-gradient(ellipse at 86% 6%,#c9e6f98a 0,transparent 44%),radial-gradient(ellipse at 6% 20%,#f6dce993 0,transparent 43%),radial-gradient(ellipse at 67% 77%,#fff5dc70 0,transparent 45%),linear-gradient(150deg,#f8f3f5 0%,#eaeaf6 54%,#eceff6 100%)!important;
+}
+html[data-winter="night"] body[data-static-route="home"]{--hall-text:#f2efff;--hall-sub:#bccfe5;--hall-gold:#ffe3a2;--hall-pink:#ed9ccb;--hall-cyan:#8edfff;--hall-lilac:#c5b1ff;--hall-green:#8fe5cb;--hall-line:#7b95bd}
+html[data-winter="day"] body[data-static-route="home"]{--hall-text:#30263c;--hall-sub:#51475f;--hall-gold:#b18a51;--hall-pink:#d59ab9;--hall-cyan:#83bdd7;--hall-lilac:#b7a3d8;--hall-green:#83bdbb;--hall-line:#b9c9de}
+/* The current two-column spread and blank left panel keep their original sizing.
+   Only the borders, title accents and visible controls change. */
+html[data-winter] body[data-static-route="home"].is-home-route.modern-v424 #appMain .sova-book-news-row,
+html[data-winter] body[data-static-route="home"].is-home-route.modern-v424 #appMain .bm-whats-new-link,
+html[data-winter] body[data-static-route="home"].is-home-route.modern-v424 #appMain .home-extra-unique-v1162>a,
+html[data-winter] body[data-static-route="home"].is-home-route.modern-v424 #appMain .sova-book-tool-list>a{--hall-card-accent:var(--hall-cyan)}
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .sova-book-news-row:nth-of-type(4n+2),
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .home-extra-unique-v1162>a:nth-of-type(4n+2),
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .sova-book-tool-list>a:nth-of-type(4n+2){--hall-card-accent:var(--hall-lilac)}
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .sova-book-news-row:nth-of-type(4n+3),
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .home-extra-unique-v1162>a:nth-of-type(4n+3),
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .sova-book-tool-list>a:nth-of-type(4n+3){--hall-card-accent:var(--hall-green)}
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .sova-book-news-row:nth-of-type(4n),
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .home-extra-unique-v1162>a:nth-of-type(4n),
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .sova-book-tool-list>a:nth-of-type(4n){--hall-card-accent:var(--hall-pink)}
+html[data-winter] body[data-static-route="home"].is-home-route #appMain .bm-whats-new-link{--hall-card-accent:var(--hall-lilac)}
+html[data-winter="night"] body[data-static-route="home"].is-home-route.modern-v424 #appMain :is(.home-extra-unique-v1162>a,.sova-book-tool-list>a,.bm-whats-new-link){
+  border-color:color-mix(in srgb,var(--hall-card-accent) 70%,#1d3657)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hall-card-accent) 20%,transparent),0 0 8px color-mix(in srgb,var(--hall-card-accent) 28%,transparent)!important;
+}
+html[data-winter="day"] body[data-static-route="home"].is-home-route.modern-v424 #appMain :is(.home-extra-unique-v1162>a,.sova-book-tool-list>a,.bm-whats-new-link){
+  border-color:color-mix(in srgb,var(--hall-card-accent) 78%,#f5f1f8)!important;
+  box-shadow:inset 0 0 0 1px #ffffffcc,0 2px 8px color-mix(in srgb,var(--hall-card-accent) 22%,transparent)!important;
+}
+html[data-winter="day"] body[data-static-route="home"].is-home-route.modern-v424 #appMain .sova-book-news-row{
+  color:var(--hall-text)!important;background-color:#f6f3f9!important;
+  background-image:none!important;border-color:#d6d5e5!important;
+}
+html[data-winter="day"] body[data-static-route="home"].is-home-route.modern-v424 #appMain .sova-book-news-row :is(b,strong,small,.sova-book-news-title,.sova-book-news-copy){color:var(--hall-text)!important}
+html[data-winter="night"] body[data-static-route="home"].is-home-route.modern-v424 #appMain :is(.sova-book-news-head h2,#bm-home-whats-new-title,#home-tools-v1016,.bm-svs-spread-title){
+  color:var(--hall-gold)!important;text-shadow:0 0 14px #fbc67130!important
+}
+html[data-winter="day"] body[data-static-route="home"].is-home-route.modern-v424 #appMain :is(.sova-book-news-head h2,#bm-home-whats-new-title,#home-tools-v1016,.bm-svs-spread-title){
+  color:#52405f!important;text-shadow:none!important
+}
+html[data-winter="day"] body[data-static-route="home"].is-home-route.modern-v424 #appMain .bm-home-whats-new .bm-whats-new-icon{color:#926e9e!important}
+html[data-winter="night"] body[data-static-route="home"].is-home-route.modern-v424 #appMain .bm-home-whats-new .bm-whats-new-icon{color:#c7e5fc!important;filter:drop-shadow(0 0 3px #8cd6ff70)}
+html[data-winter="day"] body[data-static-route="home"].is-home-route.modern-v424 #appMain .ogonek-feature-link :is(.ogonek-news-arrow,.ogonek-feature-arrow,.ogonek-news-go){color:#785950!important;border-color:#c5a77d!important;background:#fff9ee!important}
+/* The consent window follows the current palette without changing choices or behavior. */
+html[data-winter="day"] body[data-static-route="home"] #sova-metrika-consent{background:#faf7fd!important;color:#30263c!important;border-color:#b7c8df!important;box-shadow:0 10px 35px #614f702b!important}
+html[data-winter="day"] body[data-static-route="home"] #sova-metrika-consent :is(p,summary,button,span,div,strong){color:#30263c!important}
+html[data-winter="day"] body[data-static-route="home"] #sova-metrika-consent :is(button,summary){background:#f0effa!important;border-color:#a6bbd1!important}
+html[data-winter="night"] body[data-static-route="home"] #sova-metrika-consent{border-color:#799bb8!important;box-shadow:0 8px 30px #040b1e90,0 0 12px #69c9f02a!important}
 </style></head><body class="sova-home-dark-book-v1 home-night-neon-v1 is-home-route home-diamond-v1 home-hq-v405 home-hq-v406 home-site-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444" data-static-route="home">
 <section id="sova-metrika-consent" role="dialog" aria-label="Настройки аналитики"><strong>Настройки аналитики</strong><p>Разрешить аналитику Яндекса и Google? Можно отказаться и пользоваться порталом как обычно.</p><details><summary>Подробнее об аналитике</summary><p>Яндекс Метрика и Google Analytics используют cookie и учитывают посещения. Вебвизор записывает движения мыши, клики, прокрутку и переходы. Введённый текст скрывается. Имена и игровые ники не запрашиваем. Аналитика включается только после нажатия «Разрешить».</p></details><div id="sova-metrika-actions"><button type="button" id="sova-metrika-accept">Разрешить</button><button type="button" id="sova-metrika-decline">Нет, спасибо</button></div></section>
 
