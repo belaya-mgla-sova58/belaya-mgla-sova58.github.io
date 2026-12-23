@@ -74,6 +74,20 @@ main .panel .calc-res-grid-v378>div:nth-child(6){--fr-res:#c39bea}
 main .panel .calc-res-grid-v378>div{background:color-mix(in srgb,var(--wp-pane,#202c40) 86%,var(--fr-res,#78d6a0))!important;border-color:color-mix(in srgb,var(--fr-res,#78d6a0) 55%,var(--wp-line,#63738a))!important}
 main nav a[aria-current="page"]{background:#83bff4!important;color:#16344d!important;-webkit-text-fill-color:#16344d!important}
 main.fire nav a[aria-current="page"]{background:#ffad86!important;color:#582c19!important;-webkit-text-fill-color:#582c19!important}
+
+/* sova-furnace-key-text-v2 */
+main .panel .calc-res-grid-v378>div:nth-child(1){--fr-value-night:#f5ae90;--fr-value-day:#a64c27;}
+main .panel .calc-res-grid-v378>div:nth-child(2){--fr-value-night:#e3ce8d;--fr-value-day:#86601e;}
+main .panel .calc-res-grid-v378>div:nth-child(3){--fr-value-night:#c6c6ee;--fr-value-day:#514f8b;}
+main .panel .calc-res-grid-v378>div:nth-child(4){--fr-value-night:#8bd0f3;--fr-value-day:#236895;}
+main .panel .calc-res-grid-v378>div:nth-child(5){--fr-value-night:#ffac80;--fr-value-day:#a3471b;}
+main .panel .calc-res-grid-v378>div:nth-child(6){--fr-value-night:#cba5ff;--fr-value-day:#7043a3;}
+main .panel .calc-res-grid-v378>div :is(b,strong){color:var(--fr-value-night,#9edcba)!important;-webkit-text-fill-color:var(--fr-value-night,#9edcba)!important;}
+:host-context(html[data-winter="day"]) main .panel .calc-res-grid-v378>div :is(b,strong){color:var(--fr-value-day,#296d45)!important;-webkit-text-fill-color:var(--fr-value-day,#296d45)!important;}
+main .panel .calc-select-v378 label>span{color:#8ecaff!important;-webkit-text-fill-color:#8ecaff!important;font-weight:650;}
+:host-context(html[data-winter="day"]) main .panel .calc-select-v378 label>span{color:#205e8e!important;-webkit-text-fill-color:#205e8e!important;}
+main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-text-fill-color:#ffc991!important;}
+:host-context(html[data-winter="day"]) main .panel .calc-refining-grid-v1>div strong{color:#94551a!important;-webkit-text-fill-color:#94551a!important;}
 </style><main class="fire"><header><img alt=""><div><small>БЕЛАЯ МГЛА　 /　 SOVA58</small><h1>Калькулятор Топки</h1></div></header><nav aria-label="Режим Топки"><a href="furnace-calculator.html">Обычная · 20–30</a><a href="fire-furnace-calculator.html" aria-current="page">Огненная · 1–10</a></nav><div class="panel"><section class="calc-select-v378">
 <label><span> Сейчас</span><select id="fireFrom"></select></label>
 <div aria-hidden="true" class="calc-arrow-v378">→</div>
