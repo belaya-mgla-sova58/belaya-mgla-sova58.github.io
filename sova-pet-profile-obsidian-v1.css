@@ -47,3 +47,12 @@ html:root body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pet
 html:root body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain :is(a,button,summary,input):focus-visible{
  outline:2px solid var(--pd-amber)!important;outline-offset:2px;
 }
+
+/* Seasonal detail refinement: keep the classic style outside data-winter. */
+html:root[data-winter="day"] body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active .pet-detail-img{background:#f1eaf5!important;border-color:#cfc4db!important;box-shadow:none!important}
+html:root[data-winter="night"] body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pets"] main#appMain#appMain .route-page.active .pet-detail-img{background:#203656!important;border-color:#7893b8!important;box-shadow:none!important}
+html[data-winter] body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pets"] #appMain .reveal{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;animation:none!important}
+html[data-winter] body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pets"] #appMain :is(.pet-detail-panel,.pet-detail-hero){content-visibility:visible!important;contain-intrinsic-size:none!important}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+html:root[data-winter] body.sova-pet-profile-obsidian-v1.is-pets-route[data-static-route="pets"].modern-v424.star-glass-v436 > footer.site-footer-v256{width:min(900px,calc(100% - var(--desktop-sidebar,250px) - 24px))!important;max-width:calc(100% - var(--desktop-sidebar,250px) - 24px)!important;margin-inline-start:max(calc(var(--desktop-sidebar,250px) + 12px),calc((100% - 900px + var(--desktop-sidebar,250px))/2))!important;margin-inline-end:auto!important;box-sizing:border-box!important}
+}
