@@ -1,0 +1,19 @@
+/* Original in-game item images, readable with any site palette. */
+html body.sova-event-guide-book .page .section-content .sgi-img{display:inline-block!important;width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;min-width:0!important;min-height:0!important;object-fit:contain!important;flex:0 0 44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;vertical-align:middle!important}
+html body.sova-event-guide-book .page .section-content .sgi-img.sgi-mini{width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;flex:0 0 34px!important}
+html body.sova-event-guide-book .page .section-content .sgi-inline{display:inline-flex!important;align-items:center!important;gap:4px!important;vertical-align:middle!important;max-width:100%!important;min-width:0!important;flex-wrap:wrap!important;font:inherit!important;color:inherit!important;text-shadow:inherit!important;background:none!important}
+html body.sova-event-guide-book .page .section-content .sgi-inline>span{display:inline!important;font:inherit!important;color:inherit!important}
+html body.sova-event-guide-book .page .section-content .sgi-row{display:flex!important;flex-wrap:wrap!important;gap:7px 12px!important;align-items:center!important;min-width:0!important;max-width:100%!important;margin:8px 0 10px!important;padding:0!important;background:transparent!important}
+html body.sova-event-guide-book .page .section-content .sgi-chip{display:inline-flex!important;align-items:center!important;gap:5px!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;flex-wrap:wrap!important;flex:0 1 auto!important;line-height:1.35!important;font-size:13px!important;font-weight:650!important;margin:0!important;padding:2px 6px!important;border:1px solid currentColor!important;border-radius:9px!important;box-shadow:none!important;background:transparent!important;text-shadow:none!important}
+html body.sova-event-guide-book .page .section-content .sgi-pictures{display:inline-flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.sova-event-guide-book .page .section-content .sgi-pictures .sgi-img{width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;flex:0 0 34px!important}
+html body.sova-event-guide-book .page .section-content .sgi-name{display:inline!important;overflow-wrap:anywhere!important;white-space:normal!important;font:inherit!important;color:inherit!important}
+html body.showdown-chronicle .page .section-content .ally-stages.sgi-stages>li{grid-template-columns:minmax(0,1fr)!important;gap:6px!important;padding:12px 14px!important}
+html body.showdown-chronicle .page .section-content .ally-stages.sgi-stages>li::before{display:none!important;content:none!important}
+html body.showdown-chronicle .page .section-content .sgi-stages .sgi-row{margin:8px 0 0!important}
+@media(max-width:600px){
+ html body.sova-event-guide-book .page .section-content .sgi-row{gap:5px 7px!important}
+ html body.sova-event-guide-book .page .section-content .sgi-chip{padding:2px 5px!important;font-size:12px!important}
+ html body.sova-event-guide-book .page .section-content .sgi-pictures .sgi-img{width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;flex:0 0 30px!important}
+ html body.showdown-chronicle .page .section-content .ally-stages.sgi-stages>li{padding:10px!important}
+}
