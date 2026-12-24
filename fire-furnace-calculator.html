@@ -191,8 +191,8 @@ const extraLadders={'Медпункт':[infirmary,lateInfirmary],'Командн
  const costFor=(name,n)=>{if(name==='Посольство' && n===1)return R(13,13,2.7,.679,33);const tier=Math.ceil(n/5);if(extraLadders[name])return tier<=5?extraLadders[name][0][tier-1]:extraLadders[name][1][tier-6][(n-1)%5];if(tier<=5)return name==='Огненная Топка'?furnace[tier-1]:table[name][tier-1];return (name==='Огненная Топка'?lateFurnace:name==='Посольство'?lateEmbassy:lateCamp)[tier-6][(n-1)%5];};
  const label=n=>{if(n===-1)return 'Уровень 29';if(n===0)return 'Уровень 30';const stage=Math.ceil(n/5),step=((n-1)%5)+1;return step===5?`ОТ-${stage}`:stage===1?`30 • шаг ${step}/5`:`ОТ-${stage-1}.${step}`;};
  const fillProgress=(el,maxStage=4,allow29=false)=>{if(allow29)el.add(new Option('Уровень 29','-1'));el.add(new Option('Уровень 30','0'));for(let n=1;n<=maxStage*5;n++)el.add(new Option(label(n),String(n)));};
- from.add(new Option('Топка 30','0'));for(let n=1;n<=50;n++)from.add(new Option(label(n),String(n)));
- for(let s=1;s<=10;s++)to.add(new Option('ОТ-'+s,String(s*5)));
+ from.add(new Option('Топка 30','0'));for(let n=1;n<=50;n++)from.add(new Option(label(n).replace(/^ОТ-/,''),String(n)));
+ for(let s=1;s<=10;s++)to.add(new Option(String(s),String(s*5)));
  fillProgress(root.getElementById('fireEmbassy'),10,true);fillProgress(root.getElementById('fireInfantry'),10);fillProgress(root.getElementById('fireMarksman'),10);fillProgress(root.getElementById('fireLancer'),10);
  const research=root.getElementById('fireResearch');research.add(new Option('Уровень 29','-1'));research.add(new Option('Уровень 30','0'));research.value='0';
  from.value='0';to.value='5';Object.values(ids).forEach(id=>root.getElementById(id).value='0');
