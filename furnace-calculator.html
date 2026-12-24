@@ -85,6 +85,41 @@ main .panel .calc-select-v378 label>span{color:#8ecaff!important;-webkit-text-fi
 :host-context(html[data-winter="day"]) main .panel .calc-select-v378 label>span{color:#205e8e!important;-webkit-text-fill-color:#205e8e!important;}
 main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-text-fill-color:#ffc991!important;}
 :host-context(html[data-winter="day"]) main .panel .calc-refining-grid-v1>div strong{color:#94551a!important;-webkit-text-fill-color:#94551a!important;}
+
+/* sova-furnace-compact-v3 — common layout and clear budget states */
+main .panel .calc-res-grid-v378>div[hidden],
+main .panel [hidden]{display:none!important}
+main .panel .calc-res-grid-v378>div:nth-child(5){border-width:2px!important;border-color:var(--fr-value-night,#ffac80)!important}
+:host-context(html[data-winter="day"]) main .panel .calc-res-grid-v378>div:nth-child(5){border-color:var(--fr-value-day,#a3471b)!important}
+main .panel .furnace-empty{margin:8px 0;color:var(--fr-tone,#78d6a0)!important}
+main .panel .furnace-stage-help{margin:4px 0 10px;padding:0 6px;font-size:13px}
+main .panel .furnace-split{margin:10px 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:transparent}
+main .panel .furnace-split summary{font-size:14px;color:var(--fr-tone,#78d6a0)}
+main .panel .furnace-split[open]>summary{margin-bottom:5px}
+main .panel .furnace-split table{font-variant-numeric:tabular-nums}
+main .panel .furnace-split td:last-child{color:inherit}
+main .panel .furnace-copy{display:block;width:100%;margin-top:10px;padding:9px 12px;min-height:44px;border:1px solid #78d6a0;border-radius:10px;background:#1f513e;color:#edfff3!important;-webkit-text-fill-color:#edfff3!important;font:inherit;font-weight:650;cursor:pointer}
+main .panel .furnace-copy:focus-visible{outline:2px solid #91e8b3;outline-offset:3px}
+main .panel .furnace-copy-status{margin:6px 0 0;font-size:13px}
+main .panel .furnace-copy-status:empty{display:none}
+main .panel .furnace-copy-fallback{width:100%;min-height:100px;margin-top:8px;padding:8px;border:1px solid var(--line);background:#101729;color:#f6f7ff;border-radius:8px;font:inherit}
+main .panel .bm-budget-table .bm-shortage{color:#ff929c!important;-webkit-text-fill-color:#ff929c!important;font-weight:700}
+main .panel .bm-budget-table .bm-enough{color:#8ce5a9!important;-webkit-text-fill-color:#8ce5a9!important;font-weight:700}
+main .panel .bm-budget-table .bm-not-needed{color:#bac5d8!important;-webkit-text-fill-color:#bac5d8!important}
+:host-context(html[data-winter="day"]) main .panel .furnace-split summary,:host-context(html[data-winter="day"]) main .panel .furnace-empty{color:#25653d!important;-webkit-text-fill-color:#25653d!important}
+:host-context(html[data-winter="day"]) main .panel .bm-budget-table .bm-shortage{color:#a12738!important;-webkit-text-fill-color:#a12738!important}
+:host-context(html[data-winter="day"]) main .panel .bm-budget-table .bm-enough{color:#22683c!important;-webkit-text-fill-color:#22683c!important}
+:host-context(html[data-winter="day"]) main .panel .bm-budget-table .bm-not-needed{color:#526075!important;-webkit-text-fill-color:#526075!important}
+@media(max-width:650px){
+ main .panel .calc-res-grid-v378{column-gap:7px;row-gap:7px}
+ main .panel .calc-res-grid-v378>div{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;row-gap:2px;min-height:62px;padding:7px 5px;text-align:left;justify-content:initial;align-content:center}
+ main .panel .calc-res-grid-v378 img{width:32px;height:32px;grid-row:1/3;align-self:center}
+ main .panel .calc-res-grid-v378 b{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+ main .panel .calc-res-grid-v378 strong{font-size:15px;line-height:1.2}
+ main .panel .calc-select-v378 select{font-size:14px}
+ main .panel .furnace-split table{font-size:11px}
+ main .panel .bm-budget-table th,main .panel .bm-budget-table td{padding:7px 2px}
+}
 </style><main class=""><header><img alt=""><div><small>БЕЛАЯ МГЛА　 /　 SOVA58</small><h1>Калькулятор Топки</h1></div></header><nav aria-label="Режим Топки"><a href="furnace-calculator.html" aria-current="page">Обычная · 20–30</a><a href="fire-furnace-calculator.html">Огненная · 1–10</a></nav><div class="panel"><section class="calc-select-v378">
 <label><span> Сейчас</span><select id="calcFrom"></select></label>
 <div aria-hidden="true" class="calc-arrow-v378">→</div>
@@ -92,7 +127,7 @@ main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-te
 </section>
 <details class="simple-furnace-details"><summary> Уточнить уровни зданий (необязательно)</summary><section class="calc-buildings-v379">
 <h2> Уровни ваших зданий сейчас</h2>
-<p>Для точного результата проверьте реальные уровни зданий. Без этого используется оценка по минимальным требованиям уже достигнутой топки.</p>
+<p>Укажите реальные уровни зданий, чтобы не считать уже выполненные улучшения повторно.</p>
 <div class="calc-building-grid-v379">
 <label><span> Посольство</span><select id="curEmbassy"></select></label>
 <label><span> Научный центр</span><select id="curResearch"></select></label>
@@ -101,7 +136,7 @@ main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-te
 <label><span> Лагерь копейщиков</span><select id="curLancer"></select></label>
 </div>
 </section></details>
-<div class="calc-note-v378"><b>Простой расчёт:</b> по умолчанию учитываются только обязательные улучшения от выбранной топки до цели. Это ориентировочная сумма: если здания уже улучшены выше минимума, затраты будут меньше. Точный результат можно получить в настройке уровней зданий.</div>
+<div class="calc-note-v378"><b>Как уточнить расчёт:</b> укажите реальные уровни зданий. Иначе считаем по минимальным требованиям текущей топки; если здания уже улучшены, фактические расходы могут быть ниже.</div>
 <section class="calc-total-v378">
 <h2> Всего потребуется</h2>
 <div class="calc-res-grid-v378">
@@ -110,9 +145,14 @@ main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-te
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_coal"></span><b>Уголь</b><strong id="totalCoal">0</strong></div>
 <div><span aria-hidden="true" class="catalog-game-icon ci-resource_iron"></span><b>Железо</b><strong id="totalIron">0</strong></div>
 </div>
+<p class="furnace-empty" id="furnaceEmpty" hidden>Цель уже достигнута. Дополнительные ресурсы не нужны.</p>
+<details class="furnace-split" id="furnaceSplit"><summary>Из чего складывается сумма</summary><div id="furnaceSplitResult"></div></details>
+<button class="furnace-copy" id="furnaceCopy" type="button">Скопировать расчёт</button>
+<p class="furnace-copy-status" id="furnaceCopyStatus" role="status" aria-live="polite"></p>
+<textarea class="furnace-copy-fallback" id="furnaceCopyFallback" aria-label="Текст расчёта для копирования" readonly hidden></textarea>
 </section>
-<section class="fire-per-building-v1 bm-route-budget-v1"><h2>Запасы и остаток для общего маршрута</h2><p>Запасы вводятся ниже, в блоке отдельных зданий. Этот итог не складывается с отдельным расчётом.</p><div id="bmRouteBudget"></div></section>
-<section class="calc-total-v378 fire-per-building-v1" id="normalPerBuilding"><h2>Расчёт по каждому зданию</h2><p>Выберите текущий и желаемый уровень от 1 до 30. Стоимость других зданий не включается. Общий маршрут Топки 20–30 выше рассчитывается отдельно.</p><div class="fire-building-cards" id="normalBuildingCards"></div><div class="fire-building-sum bm-stock-v1"><h3>Ваши запасы</h3><p>Введите количество в единицах, например 1000000 = 1 млн. Запасы вычитаются из общего итога, а не из каждого здания отдельно.</p><div class="bm-stock-grid"><label>Мясо<input id="bmBuildingStock0" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Древесина<input id="bmBuildingStock1" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Уголь<input id="bmBuildingStock2" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Железо<input id="bmBuildingStock3" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label></div></div><div class="fire-building-sum" id="normalBuildingSum" aria-live="polite"></div><p class="fire-building-foot">Базовые справочные стоимости, без скидок. Уровень 1 считается уже построенным. Для Топки 27 оставлено 24 млн угля. Для лагерей на 30-м уровне источники расходятся по железу: 5,8 млн для пехоты и стрелков, 5,2 млн для копейщиков по таблицам WhiteoutData. Данные округлены источником и не подтверждены непосредственно в RU-версии.</p></section>
+<section class="fire-per-building-v1 bm-route-budget-v1"><h2>Сколько ещё нужно собрать</h2><p>Ваши запасы вычтены из стоимости выбранного пути улучшений.</p><div id="bmRouteBudget"></div></section>
+<section class="calc-total-v378 fire-per-building-v1" id="normalPerBuilding"><h2>Расчёт по каждому зданию</h2><p>Выберите уровни от 1 до 30. Здесь считаются только выбранные здания, без требований к другим постройкам. Не прибавляйте этот итог к расчёту выше.</p><div class="fire-building-cards" id="normalBuildingCards"></div><div class="fire-building-sum bm-stock-v1"><h3>Ваши запасы</h3><p>Введите количество ресурсов целиком: 1 млн = 1000000. Запасы сохраняются на этом устройстве.</p><div class="bm-stock-grid"><label>Мясо<input id="bmBuildingStock0" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Древесина<input id="bmBuildingStock1" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Уголь<input id="bmBuildingStock2" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label><label>Железо<input id="bmBuildingStock3" type="number" inputmode="numeric" min="0" step="1" max="9007199254740991" value="0"/></label></div></div><div class="fire-building-sum" id="normalBuildingSum" aria-live="polite"></div><p class="fire-building-foot">Базовые справочные стоимости, без скидок. Уровень 1 считается уже построенным. Для Топки 27 оставлено 24 млн угля. Для лагерей на 30-м уровне источники расходятся по железу: 5,8 млн для пехоты и стрелков, 5,2 млн для копейщиков по таблицам WhiteoutData. Данные округлены источником и не подтверждены непосредственно в RU-версии.</p></section>
 <details class="simple-furnace-route"><summary> Посмотреть порядок улучшений</summary><section class="calc-route-v378">
 <div class="calc-route-head-v378"><h2> Что улучшать по порядку</h2><span id="calcStepCount"></span></div>
 <div class="calc-steps-v378" id="calcSteps"></div>
@@ -141,7 +181,7 @@ main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-te
  const req={20:['Посольство',19,'Научный центр',19],21:['Посольство',20,'Лагерь пехоты',20],22:['Посольство',21,'Лагерь стрелков',21],23:['Посольство',22,'Лагерь копейщиков',22],24:['Посольство',23,'Научный центр',23],25:['Посольство',24,'Лагерь пехоты',24],26:['Посольство',25,'Лагерь стрелков',25],27:['Посольство',26,'Лагерь копейщиков',26],28:['Посольство',27,'Научный центр',27],29:['Посольство',28,'Лагерь пехоты',28],30:['Посольство',29,'Лагерь стрелков',29]};
  const table={'Посольство':embassy,'Научный центр':research,'Лагерь пехоты':infantry,'Лагерь стрелков':marksman,'Лагерь копейщиков':lancer};
  const ids={'Посольство':'curEmbassy','Научный центр':'curResearch','Лагерь пехоты':'curInfantry','Лагерь стрелков':'curMarksman','Лагерь копейщиков':'curLancer'};
- for(let n=20;n<=30;n++){from.add(new Option('Топка '+n,n));to.add(new Option('Топка '+n,n));}
+ for(let n=20;n<=30;n++){from.add(new Option(String(n),n));to.add(new Option(String(n),n));}
  for(const [name,id] of Object.entries(ids)){const el=root.getElementById(id);const firstKnownLevel=1;for(let n=firstKnownLevel;n<=30;n++)el.add(new Option('Ур. '+n,n));}
  from.value='20';to.value='25';
  const defaults={'curEmbassy':19,'curResearch':19,'curInfantry':19,'curMarksman':19,'curLancer':19};Object.entries(defaults).forEach(([id,v])=>root.getElementById(id).value=String(v));
@@ -166,7 +206,7 @@ main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-te
    }
    const fc=furnace[f];out.push({name:'Топка',from:f-1,to:f,cost:fc,kind:'furnace'});total=add(total,fc);
   }
-  routeBudget=total;refreshBudgets();
+  routeBudget=total;refreshBudgets();renderRouteSummary(out,total);
   root.getElementById('totalMeat').textContent=fmt(total[0]);root.getElementById('totalWood').textContent=fmt(total[1]);root.getElementById('totalCoal').textContent=fmt(total[2]);root.getElementById('totalIron').textContent=fmt(total[3]);root.getElementById('calcStepCount').textContent=a>=30?'Топка 30 достигнута':out.length+' шагов';
   stepsEl.innerHTML=a>=30?'<div class="calc-note-v378">Максимальный обычный уровень Топки (30) уже достигнут. Для дальнейшей прокачки перейдите в <a href="fire-furnace-calculator.html">калькулятор Огненной топки</a>.</div>':out.map((x,i)=>`<article class="calc-step-v378 ${x.kind==='furnace'?'is-furnace':''}"><div class="calc-step-num-v378">${i+1}</div><div class="calc-step-body-v378"><div class="calc-step-title-v378"><b>${x.name}</b><strong>${x.from} → ${x.to}</strong></div><div class="calc-step-res-v378">${resHtml(x.cost)}</div>${x.kind==='furnace'?'<div class="calc-ready-v378">После обязательных зданий можно запускать Топку</div>':''}</div></article>`).join('');
  }
@@ -203,11 +243,48 @@ main .panel .calc-refining-grid-v1>div strong{color:#ffc991!important;-webkit-te
  const budgetKey='sova58-building-stocks-normal-v1';
  let routeBudget=R(0,0,0,0),independentBudget=R(0,0,0,0);
  const countBudget=x=>Math.round(x).toLocaleString('ru-RU');
+ // Keep current cost calculations unchanged; the following is only a presentation layer.
+ const exactRouteValue=(x,i)=>Math.round(x*(i<4?1e6:1));
+ const selectedText=el=>el.options[el.selectedIndex]?.text||el.value;
+ const shortRouteValue=(x,i)=>i<4?fmt(x):countBudget(x);
+ function renderRouteSummary(out,total){
+  const cards=root.querySelectorAll('.calc-total-v378:not(.fire-per-building-v1) .calc-res-grid-v378>div');
+  cards.forEach((card,i)=>{card.hidden=exactRouteValue(total[i],i)===0});
+  const noCost=total.every((x,i)=>exactRouteValue(x,i)===0);
+  root.getElementById('furnaceEmpty').hidden=!noCost;
+  root.getElementById('furnaceSplit').hidden=noCost;
+  const furnaceOnly=out.filter(x=>x.kind==='furnace').reduce((a,x)=>add(a,x.cost),total.map(()=>0));
+  const prereqOnly=out.filter(x=>x.kind==='pre').reduce((a,x)=>add(a,x.cost),total.map(()=>0));
+  const rows=budgetNames.map((name,i)=>exactRouteValue(total[i],i)>0
+    ?'<tr><th scope="row">'+name+'</th><td>'+ (exactRouteValue(furnaceOnly[i],i)?shortRouteValue(furnaceOnly[i],i):'—')+'</td><td>'+(exactRouteValue(prereqOnly[i],i)?shortRouteValue(prereqOnly[i],i):'—')+'</td></tr>':'').join('');
+  root.getElementById('furnaceSplitResult').innerHTML='<div class="bm-budget-table-wrap"><table aria-label="Расходы на топку и обязательные здания"><thead><tr><th scope="col">Ресурс</th><th scope="col">Топка</th><th scope="col">Обязательные здания</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  root.getElementById('furnaceCopyStatus').textContent='';
+  root.getElementById('furnaceCopyFallback').hidden=true;
+ }
+ function routeCopyText(){
+  const parts=['Топка'+' '+selectedText(from)+' → '+selectedText(to),'Всего потребуется (с обязательными зданиями, без скидок):'];
+  const resources=budgetNames.map((name,i)=>{const amount=exactRouteValue(routeBudget[i],i);return amount>0?name+': '+countBudget(amount):''}).filter(Boolean);
+  return parts.concat(resources.length?resources:['Цель уже достигнута. Ресурсы не нужны.']).join('\n');
+ }
+ root.getElementById('furnaceCopy').addEventListener('click',async()=>{
+  const text=routeCopyText(),status=root.getElementById('furnaceCopyStatus'),fallback=root.getElementById('furnaceCopyFallback');
+  fallback.hidden=true;
+  try{
+   if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(text);
+   status.textContent='Расчёт скопирован.';
+  }catch(e){
+   fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();
+   let copied=false;try{copied=document.execCommand('copy')}catch(e){}
+   fallback.hidden=copied;status.textContent=copied?'Расчёт скопирован.':'Выделите и скопируйте текст ниже.';
+  }
+ });
+
  const cleanStock=(x,i)=>Math.max(0,Math.min(Number(stockInputs[i].max)||Number.MAX_SAFE_INTEGER,Math.floor(Number(x)||0)));
  function readStocks(){return stockInputs.map((el,i)=>cleanStock(el.value,i))}
  function budgetTable(cost){
   const stocks=readStocks(),needed=cost.map((x,i)=>Math.round(x*(i<4?1e6:1)));
-  return '<div class="bm-budget-table-wrap"><table class="bm-budget-table"><thead><tr><th>Материал</th><th>Нужно</th><th>Есть</th><th>Не хватает</th></tr></thead><tbody>'+budgetNames.map((n,i)=>'<tr><th scope="row">'+n+'</th><td>'+countBudget(needed[i])+'</td><td>'+countBudget(stocks[i])+'</td><td>'+countBudget(Math.max(0,needed[i]-stocks[i]))+'</td></tr>').join('')+'</tbody></table></div>';
+  return '<div class="bm-budget-table-wrap"><table class="bm-budget-table"><thead><tr><th>Материал</th><th>Нужно</th><th>Есть</th><th>Не хватает</th></tr></thead><tbody>'+budgetNames.map((n,i)=>'<tr><th scope="row">'+n+'</th><td>'+countBudget(needed[i])+'</td><td>'+countBudget(stocks[i])+'</td><td class="'+(needed[i]===0?'bm-not-needed':needed[i]>stocks[i]?'bm-shortage':'bm-enough')+'">'+(needed[i]===0?'—':needed[i]>stocks[i]?countBudget(needed[i]-stocks[i]):'Хватает')+'</td></tr>').join('')+'</tbody></table></div>';
  }
  function refreshBudgets(){
   root.getElementById('bmRouteBudget').innerHTML=budgetTable(routeBudget);
@@ -239,7 +316,7 @@ const p=root.querySelector(".panel");
  const building=t=>{t=t.toLowerCase();return [['топк',1,1],['посольств',22,32],['научн',25,25],['исследовательск',25,25],['пехот',28,30],['стрелк',27,29],['копейщ',26,31],['командн',23,34],['медпункт',24,33],['академ',19,19]].find(r=>t.includes(r[0]))?.[1+k]};
  const total=p.querySelector('.calc-total-v378'),levels=p.querySelector('.simple-furnace-details'),note=p.querySelector('.calc-note-v378'),budget=p.querySelector('.bm-route-budget-v1'),stock=p.querySelector('.bm-stock-v1');
  levels.prepend(levels.querySelector('summary'));levels.querySelector('summary').textContent='Уточнить уровни зданий';levels.append(note);
- const d=document.createElement('details');d.innerHTML='<summary>Ваши запасы и нехватка ресурсов</summary>';total.after(levels,d);d.append(stock,budget);
+ const d=document.createElement('details');d.innerHTML='<summary>Ваши запасы и нехватка ресурсов</summary>';total.after(levels,d,p.querySelector(".simple-furnace-route"));d.append(stock,budget);
  p.querySelectorAll('.calc-res-grid-v378>div').forEach((el,i)=>pic(el,res[i]));
  p.querySelectorAll('.bm-stock-grid label').forEach((el,i)=>pic(el,res[i]));
  p.querySelectorAll('.calc-building-grid-v379 label span,.fire-building-card h3').forEach(el=>pic(el,building(el.textContent)));
