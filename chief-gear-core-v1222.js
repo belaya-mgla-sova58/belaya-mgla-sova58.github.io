@@ -232,7 +232,7 @@ function renderSetBonuses(){
  $('setAtkProgress').textContent=progress(after.atkTier+1,6);
  $('setNote').textContent=after.def>before.def||after.atk>before.atk?'✓ Ваш план повышает комплектные бонусы. Эти проценты показаны отдельно от обычной мощности предметов и не удваиваются.':'Чтобы увеличить комплектный бонус, доведите 3 или 6 предметов до следующего порога качества.';
 }
-function calculate(){const {needs,power,gs,cs,count}=collect(),p=pool(),bonus=Math.max(0,Math.min(500,Number(state.bonus)||0));const gearPoints=Math.round(gs*36*(1+bonus/100)),charmPoints=Math.round(cs*70*(1+bonus/100));$('power').textContent='+'+fmt(power);$('gearPoints').textContent=fmt(gearPoints);$('charmPoints').textContent=fmt(charmPoints);$('totalPoints').textContent=fmt(gearPoints+charmPoints);$('planned').textContent=fmt(count);const nd=$('needs');nd.innerHTML='';for(const [id,name] of Object.entries(mats)){const required=needs[id],stock=p[id]||0,missing=Math.max(0,required-stock),box=document.createElement('div');box.className='need';const n=document.createElement('div');n.className='name';n.append(materialHeading(id,name));const val=document.createElement('strong');val.textContent=fmt(required);const have=document.createElement('span');have.className='have';have.textContent='Есть: '+fmt(stock);const lack=document.createElement('span');lack.className='deficit '+(missing?'bad':'ok');lack.textContent=missing?'Не хватает: '+fmt(missing):'✓ Хватает';box.append(n,val,have,lack);nd.append(box)}updateExchangeInfo();renderMini();renderSlots();renderSetBonuses();renderExtras()}
+function calculate(){const copyStatus=$('chiefCopyStatus'),copyFallback=$('chiefCopyFallback');if(copyStatus)copyStatus.hidden=true;if(copyFallback)copyFallback.hidden=true;const {needs,power,gs,cs,count}=collect(),p=pool(),bonus=Math.max(0,Math.min(500,Number(state.bonus)||0));const gearPoints=Math.round(gs*36*(1+bonus/100)),charmPoints=Math.round(cs*70*(1+bonus/100));$('power').textContent='+'+fmt(power);$('gearPoints').textContent=fmt(gearPoints);$('charmPoints').textContent=fmt(charmPoints);$('totalPoints').textContent=fmt(gearPoints+charmPoints);$('planned').textContent=fmt(count);const nd=$('needs');nd.innerHTML='';for(const [id,name] of Object.entries(mats)){const required=needs[id],stock=p[id]||0,missing=Math.max(0,required-stock),box=document.createElement('div');box.className='need';const n=document.createElement('div');n.className='name';n.append(materialHeading(id,name));const val=document.createElement('strong');val.textContent=fmt(required);const have=document.createElement('span');have.className='have';have.textContent='Есть: '+fmt(stock);const lack=document.createElement('span');lack.className='deficit '+(missing?'bad':'ok');lack.textContent=missing?'Не хватает: '+fmt(missing):'✓ Хватает';box.append(n,val,have,lack);nd.append(box)}updateExchangeInfo();renderMini();renderSlots();renderSetBonuses();renderExtras()}
 
 
 // BULK CONTROL AND RESOURCE-BOUNDED RECOMMENDATIONS
@@ -661,4 +661,49 @@ $('resetBtn').onclick=()=>{
  clearOptimizerPreview();setCategory('gear');renderInventory();renderExchange();
  $('bonus').value='0';$('svsGoal').value='';calculate();
 };
+
+function chiefPlanText(){
+ const total=collect(),balance=exchangeBalance(),bonus=Math.max(0,Math.min(500,Number(state.bonus)||0));
+ if(!total.count)return '';
+ const lines=['Калькулятор губернатора · Белая Мгла'];
+ for(const cat of ['gear','charm']){
+  const plans=[];
+  for(const [id,,name,troop] of positions(cat)){
+   const v=state[cat][id],data=rows(cat);
+   if(v.to<=v.from)continue;
+   plans.push(name+' ('+troop+'): '+(v.from<0?'Не улучшено':data[v.from].label)+' → '+data[v.to].label);
+  }
+  if(plans.length)lines.push('',cat==='gear'?'Снаряжение:':'Талисманы:',...plans);
+ }
+ lines.push('','Материалы:');
+ for(const [id,name] of Object.entries(mats)){
+  if(!total.needs[id])continue;
+  const amount=total.needs[id],missing=Math.max(0,amount-balance.p[id]);
+  lines.push(name+': '+fmt(amount)+' (не хватает: '+fmt(missing)+')');
+ }
+ if(state.exchanges.length)lines.push('Запасы учитывают доступные запланированные обмены.'+(balance.skipped?' Недоступные обмены не учтены: '+balance.skipped+'.':''));
+ const gp=Math.round(total.gs*36*(1+bonus/100)),cp=Math.round(total.cs*70*(1+bonus/100));
+ lines.push('','Прирост мощи: +'+fmt(total.power),'Очки СВС: '+fmt(gp+cp)+' за подходящие дни подготовки.');
+ if(gp)lines.push('Снаряжение: '+fmt(gp));
+ if(cp)lines.push('Талисманы: '+fmt(cp));
+ if(bonus)lines.push('Учтён бонус СВС: '+bonus.toLocaleString('ru-RU')+'%.');
+ return lines.join('\n');
+}
+async function copyChiefPlan(){
+ const value=chiefPlanText(),status=$('chiefCopyStatus'),fallback=$('chiefCopyFallback');
+ status.hidden=false;fallback.hidden=true;
+ if(!value){status.textContent='Сначала выберите уровни для улучшения.';return;}
+ try{
+  if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+  await navigator.clipboard.writeText(value);
+  status.textContent='План скопирован.';
+ }catch(e){
+  fallback.value=value;fallback.hidden=false;fallback.focus();fallback.select();
+  let copied=false;try{copied=document.execCommand('copy')}catch(e){}
+  fallback.hidden=copied;status.textContent=copied?'План скопирован.':'Выделите и скопируйте текст ниже.';
+ }
+}
+const chiefCopyButton=$('chiefCopyPlan');
+if(chiefCopyButton)chiefCopyButton.addEventListener('click',copyChiefPlan);
+
 renderSlots();renderSelects();renderBulk();renderInventory();renderExchange();calculate();showStorageStatus();

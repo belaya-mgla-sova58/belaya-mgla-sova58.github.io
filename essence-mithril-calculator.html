@@ -718,6 +718,8 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
 <div class="ec-result"><b> Мифическое снаряжение</b><strong id="ecNeedMythic">0</strong><small id="ecLeftMythic">Из запаса: 0</small></div>
 </div>
 <p class="ec-status" role="status" aria-live="polite" id="ecStatus"></p>
+<details class="ec-fold" id="ecAffordable"><summary> На что хватит моих материалов?</summary>
+<div class="ec-note" id="ecAffordableResult" aria-live="polite"></div></details>
 </section>
 
 <details class="ec-fold ec-panel-disclosure" id="ecMoreResults">
@@ -979,6 +981,74 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
   const per={essence,mithril,mythic};
   return {item:x,masteryGoal,savedStones,forgeRows,steps,per,total:{essence:essence*qty,mithril:mithril*qty,mythic:mythic*qty}};
  };
+
+ // Preview a feasible part of the selected plan, without spending or editing anything.
+ const resourceKeys=['essence','mithril','mythic'];
+ const fitsBudget=(cost,stock)=>resourceKeys.every(k=>cost[k]<=stock[k]);
+ const hasCost=cost=>resourceKeys.some(k=>cost[k]>0);
+ const startForge=item=>String(item.masteryFrom)+(item.masteryProgress?'.'+item.masteryProgress:'');
+ function affordableCandidates(r){
+  const item=r.item;
+  // Reuse every actual forging step from the existing cost calculation.
+  const prefixes=[{label:startForge(item),level:item.masteryFrom,essence:0,mythic:0}];
+  for(const step of r.forgeRows){
+   const prev=prefixes[prefixes.length-1];
+   prefixes.push({label:step.label,level:Math.floor(Number(step.label)),essence:prev.essence+step.essence,mythic:prev.mythic+step.mythic});
+  }
+  const stages=stageValues.filter(s=>s>=item.mithrilFrom&&s<=item.mithrilTo).reverse();
+  const candidates=[];
+  for(const stage of stages){
+   // compute() supplies the same red conversion and gate costs as the main plan.
+   const gate=compute({...item,qty:1,masteryTo:item.masteryFrom,mithrilTo:stage});
+   const redMythic=gate.per.mythic-gate.forgeRows.reduce((sum,step)=>sum+step.mythic,0);
+   for(let p=prefixes.length-1;p>=0;p--){
+    const prefix=prefixes[p];
+    if(prefix.level<requiredMastery(stage))continue;
+    const cost={essence:prefix.essence,mithril:gate.per.mithril,mythic:prefix.mythic+redMythic};
+    if(hasCost(cost))candidates.push({forge:prefix.label,stage,cost});
+   }
+  }
+  return candidates;
+ }
+ function affordablePlan(rows,stock){
+  const remaining={...stock},result=[];
+  for(const r of rows){
+   if(!hasCost(r.total))continue;
+   const candidates=affordableCandidates(r),groups=new Map();
+   for(let n=0;n<r.item.qty;n++){
+    const chosen=candidates.find(c=>fitsBudget(c.cost,remaining));
+    if(!chosen)break;
+    resourceKeys.forEach(k=>remaining[k]-=chosen.cost[k]);
+    const key=chosen.forge+'|'+chosen.stage;
+    const group=groups.get(key);
+    if(group)group.qty++;
+    else groups.set(key,{...chosen,item:r.item,qty:1});
+   }
+   result.push(...groups.values());
+  }
+  return {result,remaining};
+ }
+ function renderAffordable(rows,totals){
+  const area=$('ecAffordableResult');
+  if(!hasCost(totals)){area.textContent='Выбери желаемые уровни — покажем, что можно сделать уже сейчас.';return;}
+  if(!hasCost(state.stock)){area.textContent='Введи свои запасы материалов, чтобы увидеть доступные улучшения.';return;}
+  if(fitsBudget(totals,state.stock)){area.textContent='Материалов хватает на весь выбранный план. Опыт усиления нужно проверить отдельно.';return;}
+  const plan=affordablePlan(rows,state.stock);
+  if(!plan.result.length){area.textContent='Пока не хватает материалов даже на ближайший шаг выбранного плана.';return;}
+  const intro=document.createElement('p');intro.textContent='Можно выполнить часть плана:';
+  const list=document.createElement('ul');
+  for(const r of plan.result){
+   const line=document.createElement('li');
+   const parts=[];
+   if(r.forge!==startForge(r.item))parts.push('Ковка '+startForge(r.item)+' → '+r.forge);
+   if(r.stage!==r.item.mithrilFrom)parts.push('Красное: '+(r.item.mithrilFrom<0?'нет':'+'+r.item.mithrilFrom)+' → '+(r.stage===0?'открыть':'+'+r.stage));
+   line.textContent=optionNames[r.item.gear]+(r.qty>1?' × '+r.qty:'')+': '+parts.join('; ');
+   list.append(line);
+  }
+  const note=document.createElement('p');note.textContent='По порядку выбранных предметов, с приоритетом красных этапов. Общие запасы не считаются дважды. Опыт усиления не учтён.';
+  area.replaceChildren(intro,list,note);
+ }
+
  const recalc=()=>{
   $('ecMithrilTable').innerHTML=gates.map(x=>'<tr><td>+'+x.level+'</td><td>'+fmt(x.mithril)+'</td><td>'+fmt(x.level===20?state.firstGateMythic:x.mythic)+'</td><td>'+x.mastery+'</td></tr>').join('');
   const rows=state.items.map(compute);
@@ -1002,6 +1072,7 @@ body.is-essence-mithril-calc-route #ecApp .ec-table-wrap::-webkit-scrollbar-thum
     '</article>';
   }).join('');
   latest={rows,totals};
+  renderAffordable(rows,totals);
   save();
  };
  const syncInputs=()=>{
