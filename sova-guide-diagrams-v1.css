@@ -66,3 +66,33 @@
  .page .section-content .sg-visual .sg-wave-grid {gap:3px!important}
  .page .section-content .sg-visual .sg-wave {min-height:46px!important}
 }
+
+/* Follow the site's day/night switch without losing contrast to its global palette layer. */
+.page .section-content figure.sg-visual {--wp-ink:var(--sg-ink)}
+html[data-winter="day"] .page .section-content figure.sg-visual {
+ --sg-ink:#30243f;--sg-muted:#51445d;--sg-cyan:#285c83;--sg-green:#235c40;--sg-gold:#794c1b;--sg-purple:#674295;--sg-red:#9b314a;
+ background:linear-gradient(145deg,#fffdfa,#f2edf8)!important;border-color:#b5a2c9!important;
+}
+html[data-winter="day"] .page .section-content .sg-visual .sg-map {background:radial-gradient(ellipse at center,#e4f0f8,#f1ebf7)!important;border-color:#a6b0c1!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-tile {background:#e8eff7!important;border-color:#93a9c1!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-tile.sg-cap {background:#dff1e3!important;border-color:#79aa8d!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-tile.sg-trap {background:#ffe5bd!important;border-color:#ce9954!important;box-shadow:none!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-tile.sg-empty {background:transparent!important;border-color:#b5b6c0!important}
+html[data-winter="day"] .page .section-content .sg-visual :is(.sg-hero,.sg-step,.sg-check>div) {background:#e8eef8!important;border-color:#9cacc6!important}
+html[data-winter="day"] .page .section-content .sg-visual :is(.sg-hero.sg-good,.sg-step.sg-confirm,.sg-check .sg-full,.sg-wave.sg-online) {background:#e0f2e6!important;border-color:#7fae90!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-hero.sg-bad {background:#fce5ea!important;border-color:#d994a5!important}
+html[data-winter="day"] .page .section-content .sg-visual :is(.sg-step.sg-hq,.sg-check .sg-low,.sg-wave.sg-hq) {background:#ffedcf!important;border-color:#d2ae76!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-wave {background:#e6f0fa!important;border-color:#a0b7d1!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-wave.sg-online {background:#e0f2e6!important;border-color:#7fae90!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-wave.sg-hq {background:#ffedcf!important;border-color:#d2ae76!important}
+html[data-winter="day"] .page .section-content .sg-visual .sg-bar {background:#e5e0ea!important}
+/* The existing winter theme uses !important inside this layer; use it for the scoped diagram colors too. */
+@layer sovaWinterPalette {
+ .page .section-content figure.sg-visual :is(.sg-title,.sg-label,.sg-ratio-head b,.sg-hero b,.sg-wave span) {color:var(--sg-ink)!important;-webkit-text-fill-color:currentColor!important}
+ .page .section-content figure.sg-visual :is(figcaption,.sg-note,.sg-sub,.sg-key span,.sg-hero small,.sg-ratio-head span,.sg-tile) {color:var(--sg-muted)!important;-webkit-text-fill-color:currentColor!important}
+ .page .section-content figure.sg-visual :is(.sg-tile.sg-cap,.sg-hero.sg-good b,.sg-wave.sg-online b,.sg-arrows,.sg-arrows span) {color:var(--sg-green)!important}
+ .page .section-content figure.sg-visual :is(.sg-tile.sg-trap,.sg-wave.sg-hq b) {color:var(--sg-gold)!important}
+ .page .section-content figure.sg-visual .sg-hero.sg-bad b {color:var(--sg-red)!important}
+ .page .section-content figure.sg-visual .sg-wave:not(.sg-online):not(.sg-hq) b {color:var(--sg-cyan)!important}
+ .page .section-content figure.sg-visual .sg-tile.sg-empty {color:transparent!important}
+}
