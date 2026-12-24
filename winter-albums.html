@@ -290,7 +290,7 @@ input[type=file]::file-selector-button{background:#e3e9de;border:1px solid #b9c9
 }
 #upload .frame-choices img[hidden]{display:none!important}
 </style></head>
-<body><main class="wrap"><header class="topbar"><a href="/" class="pill" aria-label="На главную Белой Мглы">← <span>На сайт</span></a><span class="brand">Белая Мгла · SOVA58</span><div class="account"><span id="name" hidden></span><button id="loginBtn" class="small">Войти</button><button id="logoutBtn" class="small" hidden>Выйти</button></div></header>
+<body><main class="wrap"><header class="topbar"><a href="/" class="pill" aria-label="На главную Белой Мглы">← <span>На сайт</span></a><span class="brand">Белая Мгла · SOVA58</span><div class="account"><span id="name" hidden></span><button id="loginBtn" class="small">Указать ник</button></div></header>
 <header class="album-heading">
 <section class="hero" aria-labelledby="albumHeroTitle"><div class="hero-copy"><span class="eyebrow">Зима в государстве 58</span><h1 id="albumHeroTitle">Новогодние<br>альбомы</h1><p>Давайте познакомимся друг с другом немного ближе за пределами игры и поделимся своим праздничным настроением!</p><button class="primary" id="heroMine">Мой альбом&nbsp; →</button></div></section>
 <div class="album-intro">
@@ -305,24 +305,25 @@ input[type=file]::file-selector-button{background:#e3e9de;border:1px solid #b9c9
 <section id="gallery" aria-label="Альбомы игроков"><div id="albums" class="grid albums"></div><button id="more" class="more" hidden>Показать ещё</button></section>
 <section id="detail" hidden><div class="toolbar"><button id="backBtn">← Все альбомы</button><button id="uploadBtn" class="primary" hidden>＋ Добавить фото</button></div><div id="photoCards" class="photo-grid"></div></section>
 <footer class="footer">Новогодние воспоминания · Белая Мгла · SOVA58</footer></main>
-<dialog id="auth" class="dialog"><button class="close" type="button" data-close="auth" aria-label="Закрыть">×</button><h2 id="authTitle">Вход в альбом</h2><p id="authCopy" class="muted">Введи свой игровой ник и пароль или создай новый профиль.</p><form id="authForm" class="fields"><label>Игровой ник<input id="nick" required type="text" autocomplete="username" maxlength="24"></label><label>Пароль<input id="pass" required type="password" autocomplete="current-password" minlength="8" maxlength="72"></label><label id="repeatLabel" hidden>Повтори пароль<input id="repeat" type="password" autocomplete="new-password" minlength="8" maxlength="72"></label><p id="authError" class="status" role="alert" hidden></p><button id="authSubmit" type="submit" class="primary">Войти</button><button id="toggleSignup" type="button">Создать аккаунт</button></form></dialog>
+<dialog id="auth" class="dialog"><button class="close" type="button" data-close="auth" aria-label="Закрыть">×</button><h2 id="authTitle">Твой игровой ник</h2><p id="authCopy" class="muted">Просто укажи ник. Регистрация не нужна. Твой альбом запомнится в этом браузере.</p><form id="authForm" class="fields"><label>Игровой ник<input id="nick" required type="text" autocomplete="nickname" maxlength="24"></label><p id="authError" class="status" role="alert" hidden></p><button id="authSubmit" type="submit" class="primary">Продолжить</button></form></dialog>
 <dialog id="upload" class="dialog" style="width:min(96vw,910px)"><button class="close" type="button" data-close="upload" aria-label="Закрыть">×</button><h2 id="uploadTitle">Добавить фотографию</h2><form id="uploadForm" class="upload-layout"><div class="preview"><div class="frame" id="previewFrame" data-frame="frost"><div class="frame-inner" id="previewBox"><span class="flake">❄</span><img id="previewImage" alt="Предпросмотр фото" hidden></div></div><p class="muted" style="font-size:.82rem;text-align:center">Рамка подстраивается под снимок — без обрезки.</p></div><div class="fields"><label id="fileLabel">Выбери фото<input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif"></label><label>Подпись (необязательно)<textarea id="caption" maxlength="160" placeholder="Например, наш первый снег…"></textarea></label><div><div class="frame-picker-heading"><b>Новогодняя рамка</b><span id="frameCount" class="frame-picker-count"></span></div><p class="frame-picker-note" id="framePickerNote">Прокрути список рамок, чтобы увидеть всю коллекцию.</p><div class="frame-choices" id="frameChoices" role="group" aria-label="Все новогодние рамки" aria-describedby="framePickerNote" tabindex="0" style="margin-top:8px"></div></div><label class="consent" id="consentLabel"><input type="checkbox" id="consent"><span>Подтверждаю, что могу поделиться этой фотографией.</span></label><p class="muted" id="photoLimit" style="margin:0;font-size:.8rem">В альбом можно добавить до 12 фотографий.</p><p id="uploadError" class="status" role="alert" hidden></p><button type="submit" id="publishBtn" class="primary">Добавить фото</button></div></form></dialog>
 <dialog id="zoom" class="dialog photozoom"><button class="close" type="button" data-close="zoom" aria-label="Закрыть">×</button><h2 id="zoomTitle">Фотография</h2><div id="zoomBody" class="zoom-inner"></div></dialog>
 <dialog id="report" class="dialog"><button class="close" type="button" data-close="report" aria-label="Закрыть">×</button><h2>Пожаловаться на фото</h2><p class="muted">Укажи причину жалобы.</p><form id="reportForm" class="fields"><label>Причина<select id="reason"><option value="privacy">Фото без разрешения / личные данные</option><option value="inappropriate">Неподходящее содержание</option><option value="other">Другая причина</option></select></label><button class="primary" type="submit" id="reportSubmit">Отправить жалобу</button></form></dialog>
 <script>(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const tokenKey='sova-winter-album-session';
+const tokenKey='sova-winter-album-guest-v1';
+const legacyTokenKey='sova-winter-album-session';
 const frames={frost:'Морозное кружево',gold:'Золотые колокольчики',berry:'Рябина на снегу',pine:'Зимний лес',aurora:'Снеговичок',silver:'Серебряные шары',gingerbread:'Пряничная сказка',velvet:'Красный бархат',lace:'Винтажное кружево', 'classic-frost':'Морозная открытка','classic-gold':'Тёплый свет','classic-berry':'Зимние ягоды','classic-pine':'Снежные шишки','classic-aurora':'Сиреневые огоньки','classic-silver':'Жемчужная лента','classic-gingerbread':'Пряничный домик','classic-velvet':'Винтажный бант','classic-lace':'Кружевные цветы','silver-fir':'Серебряная ель'};
 const emoji={heart:'❤️',wow:'😍',fire:'🔥',snow:'❄️'};
-const errorText={login:'Войди в аккаунт и попробуй снова.',credentials:'Неверный ник или пароль.',taken:'Такой ник уже занят. Если это твой аккаунт, войди.',limit:'В альбоме уже 12 фотографий.',full:'Место для фотографий временно закончилось.',invalid:'Не получилось добавить фото. Попробуй выбрать другой снимок.',missing:'Фото больше недоступно.',consent:'Подтверди разрешение на публикацию.'};
-let token=null,me=null,activeAlbum=null,viewGeneration=0,offset=0,signup=false,afterLogin=null,uploadData=null,editPhoto=null,selectedFrame='frost',reportId=null,photoGeneration=0;
-try{token=sessionStorage.getItem(tokenKey)}catch{}
+const errorText={login:'Укажи игровой ник и попробуй снова.',limit:'В альбоме уже 12 фотографий.',full:'Место для фотографий временно закончилось.',invalid:'Не получилось добавить фото. Попробуй выбрать другой снимок.',missing:'Фото больше недоступно.',consent:'Подтверди разрешение на публикацию.'};
+let token=null,me=null,activeAlbum=null,viewGeneration=0,offset=0,afterLogin=null,uploadData=null,editPhoto=null,selectedFrame='frost',reportId=null,photoGeneration=0;
+try{token=localStorage.getItem(tokenKey)||sessionStorage.getItem(legacyTokenKey)}catch{}
 const make=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
 const msg=(el,t)=>{el.textContent=t||'';el.hidden=!t};
 const status=t=>msg($('status'),t);
 function busy(btn,on){btn.disabled=on;btn.setAttribute('aria-busy',String(on))}
-function sessionSave(v){token=v;try{if(v)sessionStorage.setItem(tokenKey,v);else sessionStorage.removeItem(tokenKey)}catch{}}
+function sessionSave(v){token=v;try{if(v)localStorage.setItem(tokenKey,v);else {localStorage.removeItem(tokenKey);sessionStorage.removeItem(legacyTokenKey)}}catch{}}
 async function rpc(name,args){
  const key='sb_publishable_kKhGd7WFa3vHM5uia5AE0Q_ZDN3XbXU';
  const res=await fetch('https://xksqvorezdcjaparkogk.supabase.co/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(args)});
@@ -331,24 +332,23 @@ async function rpc(name,args){
 }
 async function api(action,payload={},withToken=true){let r=await rpc('sova_albums_v1',{action,ticket:withToken?token:null,payload});if(r?.error){if(r.error==='login'&&token)resetAccount();throw Object.assign(Error(errorText[r.error]||'Не удалось выполнить действие.'),{code:r.error});}return r}
 function resetAccount(){me=null;sessionSave(null);renderAccount()}
-function renderAccount(){ $('name').hidden=!me;$('name').textContent=me?.nick||'';$('loginBtn').hidden=!!me;$('logoutBtn').hidden=!me;}
+function renderAccount(){ $('name').hidden=!me;$('name').textContent=me?.nick||'';$('loginBtn').hidden=!!me;}
 async function loadAccount(){if(!token)return;try{me=await api('me');renderAccount()}catch(e){if(e.code==='login')resetAccount();else status(e.message)}}
-function requireLogin(fn){if(me){fn();return}afterLogin=fn;setSignup(false);$('auth').showModal();$('nick').focus()}
-function setSignup(v){signup=v;$('authTitle').textContent=v?'Создать аккаунт':'Вход в альбом';$('authSubmit').textContent=v?'Зарегистрироваться':'Войти';$('toggleSignup').textContent=v?'Уже есть аккаунт? Войти':'Создать аккаунт';$('repeatLabel').hidden=!v;$('repeat').required=v;$('pass').autocomplete=v?'new-password':'current-password';msg($('authError'),'')}
-$('toggleSignup').onclick=()=>setSignup(!signup);
+function requireLogin(fn){if(me){fn();return}afterLogin=fn;msg($('authError'),'');$('auth').showModal();$('nick').focus()}
 $('loginBtn').onclick=()=>requireLogin(()=>showAlbums());
 $('authForm').onsubmit=async e=>{
- e.preventDefault();const n=$('nick').value.normalize('NFC').trim(),pw=$('pass').value;
- if(signup&&pw!==$('repeat').value){msg($('authError'),'Пароли не совпадают.');return}
- if(new TextEncoder().encode(pw).length>72){msg($('authError'),'Пароль слишком длинный.');return}
+ e.preventDefault();const n=$('nick').value.normalize('NFC').trim();
+ if(!n||[...n].length>24){msg($('authError'),'Укажи ник от 1 до 24 символов.');return}
  busy($('authSubmit'),true);msg($('authError'),'');
- try{const r=await rpc('ugu188_account',{n,pw,portrait:'ugu',signup,legacy:null});if(r.error)throw Error(r.error==='limit'?'Слишком много попыток. Попробуй через 10 минут.':errorText[r.error]||'Проверь ник и пароль.');if(!r.token)throw Error('Не удалось войти.');
- sessionSave(r.token);me=await api('me');renderAccount();$('auth').close();$('pass').value='';$('repeat').value='';let fn=afterLogin;afterLogin=null;if(fn)await fn();else await showAlbums();
+ try{
+  let t;try{t=localStorage.getItem(tokenKey)||crypto.randomUUID();localStorage.setItem(tokenKey,t)}catch{throw Error('Разреши сохранение данных сайта в браузере, чтобы не потерять свой альбом.')}
+  const r=await rpc('sova_albums_v1',{action:'guest',ticket:t,payload:{nick:n}});
+  if(r.error)throw Error(r.error==='invalid'?'Проверь игровой ник.':errorText[r.error]||'Не удалось сохранить ник.');
+  sessionSave(t);me=await api('me');renderAccount();$('auth').close();let fn=afterLogin;afterLogin=null;if(fn)await fn();else await showAlbums();
  }catch(e){msg($('authError'),e.message)}finally{busy($('authSubmit'),false)}
 };
-$('logoutBtn').onclick=async()=>{let t=token;resetAccount();try{await rpc('ugu188_logout',{ticket:t})}catch{}await showAlbums()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
-$('auth').addEventListener('close',()=>{$('pass').value='';$('repeat').value='';if(!me)afterLogin=null});
+$('auth').addEventListener('close',()=>{if(!me)afterLogin=null});
 function tabState(mine){$('allBtn').setAttribute('aria-pressed',String(!mine));$('mineBtn').setAttribute('aria-pressed',String(mine))}
 const imageCache=new Map();
 async function photoUrl(id){if(!imageCache.has(id)){imageCache.set(id,api('image',{id},false).then(r=>'data:image/webp;base64,'+r.data).catch(e=>{imageCache.delete(id);throw e}));}return imageCache.get(id)}
