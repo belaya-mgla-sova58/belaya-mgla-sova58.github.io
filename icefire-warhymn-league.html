@@ -2,6 +2,7 @@
 
 <html lang="ru">
 <head>
+<style>@layer iwlContrast;</style>
 <link rel="stylesheet" href="/sova-guide-neon-v1.css?v=1" data-sova-guide-neon-v1/>
 <meta charset="utf-8"/>
 
@@ -69,7 +70,31 @@ body.iwl-guide .iwl-image-link{color:#a7e6ff!important;text-decoration:underline
 body.iwl-guide .iwl-icon{display:inline-block!important;width:30px!important;height:30px!important;object-fit:contain!important;vertical-align:middle!important;margin-right:6px!important}
 body.iwl-guide .iwl-subtle{font-size:13px!important;color:#d9e3ed!important;line-height:1.5!important}
 @media(max-width:600px){body.iwl-guide .iwl-grid,body.iwl-guide .iwl-photo{grid-template-columns:minmax(0,1fr)!important}body.iwl-guide .iwl-photo img{max-width:250px!important;margin:auto!important}body.iwl-guide .iwl-table th,body.iwl-guide .iwl-table td{padding:8px 6px!important;font-size:13px!important}body.iwl-guide .iwl-flow{gap:6px!important}body.iwl-guide .iwl-flow span{padding:7px 9px!important;font-size:13px!important}body.iwl-guide .iwl-ratio{padding:10px!important}body.iwl-guide .new-event-heading{padding:14px!important}}
-</style></head>
+</style><style id="iwl-theme-contrast">@layer iwlContrast{
+html body.iwl-guide{--iwl-surface:#303748;--iwl-text:#eef4fc;--iwl-heading:#c3ebff;--iwl-border:#7db2db88;--iwl-good-bg:#29443f;--iwl-good-text:#b0fddc;--iwl-bad-bg:#4b363e;--iwl-bad-text:#ffc1ca;--iwl-note-bg:#493b32;--iwl-note-text:#ffd69c;--iwl-flow-bg:#34475c;--iwl-row:#30394a;--iwl-row-alt:#394356;--iwl-th:#42526b;--iwl-link:#b4eaff}
+html[data-winter="day"] body.iwl-guide{--iwl-surface:#edf3f9;--iwl-text:#30243f;--iwl-heading:#304d72;--iwl-border:#a4b7d1;--iwl-good-bg:#e1f3ea;--iwl-good-text:#225d45;--iwl-bad-bg:#f8e6e9;--iwl-bad-text:#8c3049;--iwl-note-bg:#f8eed9;--iwl-note-text:#754c22;--iwl-flow-bg:#e2edf8;--iwl-row:#f8f6fc;--iwl-row-alt:#eeeafa;--iwl-th:#dbe5f4;--iwl-link:#27598a}
+html body.iwl-guide :is(.iwl-info,.iwl-card,.iwl-ratio,.iwl-note,.iwl-flow span,.iwl-table){background:var(--iwl-surface)!important;background-image:none!important;border-color:var(--iwl-border)!important;color:var(--iwl-text)!important;-webkit-text-fill-color:var(--iwl-text)!important}
+html body.iwl-guide :is(.iwl-info,.iwl-card,.iwl-note,.iwl-ratio,.iwl-flow,.iwl-legend,.iwl-table) :is(p,li,strong,b,span,td,th,h3){color:var(--iwl-text)!important;-webkit-text-fill-color:var(--iwl-text)!important;text-shadow:none!important}
+html body.iwl-guide :is(.iwl-info,.iwl-card) h3{color:var(--iwl-heading)!important;-webkit-text-fill-color:var(--iwl-heading)!important}
+html body.iwl-guide .iwl-good{background:var(--iwl-good-bg)!important;border-color:var(--iwl-good-text)!important}
+html body.iwl-guide .iwl-good h3{color:var(--iwl-good-text)!important;-webkit-text-fill-color:var(--iwl-good-text)!important}
+html body.iwl-guide .iwl-no{background:var(--iwl-bad-bg)!important;border-color:var(--iwl-bad-text)!important}
+html body.iwl-guide .iwl-no h3{color:var(--iwl-bad-text)!important;-webkit-text-fill-color:var(--iwl-bad-text)!important}
+html body.iwl-guide .iwl-note{background:var(--iwl-note-bg)!important;border-color:var(--iwl-note-text)!important}
+html body.iwl-guide .iwl-note strong{color:var(--iwl-note-text)!important;-webkit-text-fill-color:var(--iwl-note-text)!important}
+html body.iwl-guide .iwl-flow span{background:var(--iwl-flow-bg)!important}
+html body.iwl-guide .iwl-flow b{color:var(--iwl-heading)!important;-webkit-text-fill-color:var(--iwl-heading)!important}
+html body.iwl-guide .iwl-table table{background:var(--iwl-row)!important}
+html body.iwl-guide .iwl-table td{background:var(--iwl-row)!important;color:var(--iwl-text)!important;-webkit-text-fill-color:var(--iwl-text)!important;border-color:var(--iwl-border)!important}
+html body.iwl-guide .iwl-table tbody tr:nth-child(even) td{background:var(--iwl-row-alt)!important}
+html body.iwl-guide .iwl-table th{background:var(--iwl-th)!important;color:var(--iwl-heading)!important;-webkit-text-fill-color:var(--iwl-heading)!important;border-color:var(--iwl-border)!important}
+html body.iwl-guide .iwl-bar span{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px #17202f!important}
+html body.iwl-guide .iwl-inf{background:#386a9f!important}html body.iwl-guide .iwl-lan{background:#8a5b20!important}html body.iwl-guide .iwl-mm{background:#26725a!important}
+html body.iwl-guide :is(.iwl-subtle,.iwl-section-note,.iwl-photo figcaption){color:var(--iwl-text)!important;-webkit-text-fill-color:var(--iwl-text)!important}
+html body.iwl-guide a.iwl-image-link{color:var(--iwl-link)!important;-webkit-text-fill-color:var(--iwl-link)!important}
+html body.iwl-guide .new-event-heading img.new-event-cover-v2{aspect-ratio:2/1!important;object-fit:contain!important;object-position:center!important;max-height:none!important}
+}</style>
+</head>
 <body class="sova-guide-neon-v1 sova-event-guide-book event-diamond-v1 event-obsidian-v1 luxury-chronicle bear-chronicle new-event-guide-v1 iwl-guide" data-night-neon="event"><div class="night-neon-spectrum" aria-hidden="true"></div>
 <div aria-hidden="true" class="top-progress"><span id="readProgress"></span></div>
 <header class="header">
