@@ -29,8 +29,8 @@
 #cc-russian-map .cc-rus-node:hover{background:#304c68!important;z-index:6}
 #cc-russian-map .cc-rus-node:focus-visible,#cc-russian-map button:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
 #cc-russian-map .cc-rus-node-top{color:var(--cc-pale)!important;font-size:17px;font-weight:800;line-height:1;display:block;white-space:nowrap;letter-spacing:-.45px;text-shadow:none!important}
-#cc-russian-map .cc-rus-compact .cc-rus-node-top{font-size:18px;letter-spacing:-.65px}
-#cc-russian-map .cc-rus-compact.cc-side-C .cc-rus-node-top{font-size:14px}
+#cc-russian-map .cc-rus-compact .cc-rus-node-top{font-size:16px;letter-spacing:-.4px}
+#cc-russian-map .cc-rus-compact.cc-side-C .cc-rus-node-top{font-size:15px}
 #cc-russian-map .cc-rus-node-name{display:block;color:white!important;font-size:16px;line-height:1.06;font-weight:700;max-width:100%;overflow-wrap:break-word;text-wrap:balance;text-shadow:none!important}
 #cc-russian-map .cc-rus-selected{display:flex;flex-direction:column;gap:5px;margin:12px 0;padding:12px 14px;border:1px solid #547da3;border-radius:10px;background:#223a58;min-height:84px;font-size:14px;color:#c7d9ec}
 #cc-russian-map .cc-rus-selected-code{color:var(--cc-pale)!important;font-weight:800}
@@ -53,3 +53,6 @@ body.cc-rus-no-scroll{overflow:hidden!important}
 #cc-russian-map.cc-rus-expanded{position:fixed!important;inset:0!important;z-index:2147483640!important;margin:0!important;border-radius:0!important;overflow:auto;padding:16px max(16px,env(safe-area-inset-left))!important;background:#14233b!important;max-width:none!important}
 #cc-russian-map.cc-rus-expanded .cc-rus-scroll{max-height:calc(100dvh - 185px);min-height:250px;}
 @media(max-width:650px){#cc-russian-map{padding:9px}#cc-russian-map .cc-rus-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#cc-russian-map .cc-rus-tabs button{font-size:12px!important;padding:8px 5px!important}#cc-russian-map .cc-rus-actions{gap:5px}#cc-russian-map .cc-rus-actions button{padding:7px 8px!important;font-size:12px!important}#cc-russian-map .cc-rus-actions [data-cc-action=expand]{margin-left:0!important}#cc-russian-map .cc-rus-directory{grid-template-columns:1fr}#cc-russian-map .cc-rus-scroll{max-height:60dvh}#cc-russian-map.cc-rus-expanded .cc-rus-scroll{max-height:calc(100dvh - 230px)}}
+
+#cc-russian-map#cc-russian-map#cc-russian-map .cc-rus-compact{padding:3px 2px!important;}
+#cc-russian-map#cc-russian-map#cc-russian-map .cc-rus-selected{color:#dbeaff!important;}

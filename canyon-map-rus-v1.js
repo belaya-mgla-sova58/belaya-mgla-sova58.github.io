@@ -6,10 +6,20 @@ const sideNames={S:"Вестники бури",F:"Огненная гварди�
 const scroller=root.querySelector(".cc-rus-scroll"),sheet=root.querySelector(".cc-rus-sheet"),note=root.querySelector(".cc-rus-selected"),zoomText=root.querySelector(".cc-rus-zoom-value"),viewButtons=[...root.querySelectorAll("[data-cc-view]")],legend=root.querySelector(".cc-rus-caption"),full=root.querySelector("[data-cc-action=expand]");
 let view="all",scale=1,selected=null,plane=null,dimensions=null,manualZoom=false,wide=false,placeholder=null;
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+const palette={S:"#fff0c8",F:"#ffe3dd",I:"#d7f6ff",C:"#dbffed"};
+function force(el,prop,value){if(el)el.style.setProperty(prop,value,"important");}
+function paintText(){
+ for(const e of root.querySelectorAll("h3,p,button,span,strong,small,b,summary,a,figcaption"))force(e,"color","#edf6ff");
+ for(const e of root.querySelectorAll(".cc-rus-intro,.cc-rus-caption,.cc-rus-source,.cc-rus-selection-side,.cc-rus-list-button small"))force(e,"color","#bed1e5");
+ for(const e of root.querySelectorAll(".cc-rus-node-top,.cc-rus-selected-code,.cc-rus-list-group h3,.cc-rus-list-button b")){let side=["S","F","I","C"].find(k=>e.closest(".cc-side-"+k));force(e,"color",palette[side]||"#edf6ff");}
+ for(const e of root.querySelectorAll(".cc-rus-tabs button,.cc-rus-actions button")){let on=e.getAttribute("aria-pressed")==="true",side=e.dataset.ccView;force(e,"background-color",on?"#315a79":"#223953");force(e,"color",palette[side]||"#edf6ff");}
+ for(const e of root.querySelectorAll(".cc-rus-node")){force(e,"background-color",e.getAttribute("aria-pressed")==="true"?"#325578":"#0f1d2f");}
+ for(const e of root.querySelectorAll(".cc-rus-node-name"))force(e,"color","#ffffff");
+}
 function fitScale(){return Math.max(.19,Math.min(1.25,(scroller.clientWidth-4)/dimensions.w))}
 function defaultScale(){return Math.max(fitScale(),view==="all"?.58:.78)}
 function applyScale(next,center){let prior=scale;scale=Math.max(.19,Math.min(2,next));if(!plane)return;let ratio=scale/(prior||1),cx=scroller.scrollLeft+scroller.clientWidth/2,cy=scroller.scrollTop+scroller.clientHeight/2;sheet.style.width=(dimensions.w*scale)+"px";sheet.style.height=(dimensions.h*scale)+"px";plane.style.transform="scale("+scale+")";zoomText.textContent=Math.round(scale*100)+"%";if(center){scroller.scrollLeft=Math.max(0,cx*ratio-scroller.clientWidth/2);scroller.scrollTop=Math.max(0,cy*ratio-scroller.clientHeight/2)}}
-function selectedCard(p){selected=p;note.replaceChildren();let tag=el("span","cc-rus-selected-code cc-side-"+p.side,p.id+" · "+p.type),h=el("strong","",p.name),minor=el("span","cc-rus-selection-side",sideNames[p.side]);note.append(tag,h,minor);root.querySelectorAll(".cc-rus-node").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.code===p.id?"true":"false")});}
+function selectedCard(p){selected=p;note.replaceChildren();let tag=el("span","cc-rus-selected-code cc-side-"+p.side,p.id+" · "+p.type),h=el("strong","",p.name),minor=el("span","cc-rus-selection-side",sideNames[p.side]);note.append(tag,h,minor);root.querySelectorAll(".cc-rus-node").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.code===p.id?"true":"false")});paintText();}
 function line(px,py,lx,ly,side){let l=el("span","cc-rus-leader cc-side-"+side),dx=lx-px,dy=ly-py;l.style.left=px+"px";l.style.top=py+"px";l.style.width=Math.hypot(dx,dy)+"px";l.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";return l;}
 function render(recenter=true){
 const layout=layouts[view], [x0,y0,x1,y1]=layout.crop;dimensions={w:x1-x0,h:y1-y0};
@@ -21,7 +31,7 @@ let b=el("button","cc-rus-node cc-side-"+p.side+(view==="all"?" cc-rus-compact":
 b.append(el("span","cc-rus-node-top",p.id+" · "+(view==="all"&&p.side==="C"?"Цитадель":p.type)));if(view!=="all")b.append(el("span","cc-rus-node-name",p.name));b.addEventListener("click",()=>selectedCard(p));labelLayer.append(b);
 }
 sheet.append(plane);viewButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ccView===view)));legend.textContent=view==="all"?"Все 94 здания. Выбери сторону, чтобы увидеть крупные полные названия.":"31 здание · "+sideNames[view]+". Нажми на подпись для подробностей.";
-manualZoom=false;applyScale(defaultScale(),false);if(recenter){scroller.scrollLeft=0;scroller.scrollTop=0;}if(selected&&view!=="all"&&selected.side!==view){selected=null;note.textContent="Нажми на любое здание, чтобы увидеть его название."}
+manualZoom=false;applyScale(defaultScale(),false);if(recenter){scroller.scrollLeft=0;scroller.scrollTop=0;}if(selected&&view!=="all"&&selected.side!==view){selected=null;note.textContent="Нажми на любое здание, чтобы увидеть его название."}paintText();
 }
 function selectView(next){if(!layouts[next])return;view=next;render();}viewButtons.forEach(b=>b.addEventListener("click",()=>selectView(b.dataset.ccView)));
 root.querySelector("[data-cc-action=plus]").addEventListener("click",()=>{manualZoom=true;applyScale(scale*1.25,true)});
