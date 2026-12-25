@@ -56,12 +56,3 @@ body.cc-rus-no-scroll{overflow:hidden!important}
 
 #cc-russian-map#cc-russian-map#cc-russian-map .cc-rus-compact{padding:3px 2px!important;}
 #cc-russian-map#cc-russian-map#cc-russian-map .cc-rus-selected{color:#dbeaff!important;}
-
-/* Компактные подписи: меньше самой постройки, а не большие карточки. */
-#cc-russian-map#cc-russian-map .cc-rus-node{border-width:1.5px!important;border-radius:5px!important;padding:2px 3px!important;gap:2px!important;box-shadow:0 1px 3px rgba(6,18,31,.45)!important}
-#cc-russian-map#cc-russian-map .cc-rus-node-top{font-size:12px!important;font-weight:800;letter-spacing:-.25px;line-height:1!important}
-#cc-russian-map#cc-russian-map .cc-rus-node-name{font-size:12px!important;line-height:1.05!important;font-weight:650}
-#cc-russian-map#cc-russian-map .cc-rus-compact .cc-rus-node-top{font-size:13px!important;letter-spacing:-.35px}
-#cc-russian-map#cc-russian-map .cc-rus-compact.cc-side-C .cc-rus-node-top{font-size:13px!important}
-#cc-russian-map#cc-russian-map .cc-rus-dot{width:11px;height:11px;border-width:2px;box-shadow:0 0 0 1px var(--cc-color)}
-#cc-russian-map#cc-russian-map .cc-rus-leader{height:2px;box-shadow:0 0 0 .4px #172b40;opacity:.9}
