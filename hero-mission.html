@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<link rel="stylesheet" href="/sova-guide-neon-v1.css?v=1" data-sova-guide-neon-v1/>
+<meta charset="utf-8"/>
+<style>@layer sovaEventGuideBook;</style>
+<link rel="stylesheet" href="/sova-heroes-book-v1.css?v=1"/>
+<link rel="stylesheet" href="/sova-event-guide-book-v1.css?v=1"/>
+
+<link rel="stylesheet" href="/sova-night-neon-menu-v1.css?v=1">
+
+<link rel="stylesheet" href="/sova-night-neon-portal-v2.css?v=2">
+
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Белая Мгла • Миссия героя</title>
+<link rel="stylesheet" href="guides-shared-v1222.css?v=1226"/><style>
+
+/* Миссия героя: собственный фиолетовый неон и оформление по шаблону Осады */
+.mission-chronicle .constellation-banner{border:2px solid #b782ff!important;box-shadow:0 0 12px rgba(180,117,255,.85),inset 0 0 19px rgba(154,93,237,.27),0 0 38px rgba(107,54,180,.38)!important}
+.mission-chronicle .constellation-banner::before{border-color:#ccadff!important}
+.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#cbabff,transparent)}
+.mission-chronicle .orion-label{color:#e9d9ff}
+.mission-chronicle .section-frame{border-color:rgba(185,136,255,.38)}
+.mission-chronicle .section-frame.gold{border-color:rgba(202,162,255,.64)}
+.mission-chronicle .section-content .savebox{border:1px solid rgba(185,136,255,.42);background:rgba(93,49,153,.2);padding:15px 18px;border-radius:15px;margin:15px 0}
+.mission-chronicle .section-content .joe-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.mission-chronicle .section-content .joe-quick>div{border:1px solid rgba(187,143,249,.4);border-radius:15px;padding:14px;background:rgba(25,23,59,.8);display:flex;flex-direction:column;gap:7px}
+.mission-chronicle .section-content .joe-quick b{color:#e5d3ff;font-size:clamp(18px,2vw,25px)}
+.mission-chronicle .section-content .joe-quick span{font-size:13px;color:#c5cbe4}
+@media(max-width:500px){.mission-chronicle .section-content .joe-quick{grid-template-columns:1fr 1fr}.mission-chronicle .section-content .joe-quick>div{padding:10px}.mission-chronicle .section-content .joe-quick b{font-size:16px}}
+
+/* Only the actual planet image and section title in Joe's planet navigation. */
+body.mission-chronicle #toc a.photo-planet-link::before,
+body.mission-chronicle #toc a.photo-planet-link::after,
+body.mission-chronicle #mobileToc a.photo-planet-link::before,
+body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #62e8d9!important;box-shadow:0 0 14px rgba(82,232,218,.8),inset 0 0 18px rgba(70,232,218,.2)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#8fffe9!important;box-shadow:0 0 16px rgba(75,236,219,.75),inset 0 0 12px rgba(75,236,219,.27)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#9fffe9,transparent)}
+body.mission-chronicle .section-frame{border-color:rgba(95,218,204,.38)}
+body.mission-chronicle .section-content .showdown-compact,body.mission-chronicle .section-content .showdown-player,body.mission-chronicle .section-content .rule.good{padding:15px;border-radius:16px;background:rgba(29,86,90,.23);border:1px solid rgba(100,223,209,.36);margin:14px 0}
+body.mission-chronicle .section-content .showdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+body.mission-chronicle .section-content .showdown-card{display:flex;flex-direction:column;gap:8px;border-radius:14px;background:rgba(16,45,57,.85);border:1px solid rgba(100,223,209,.32);padding:15px}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+@media(max-width:540px){body.mission-chronicle .section-content .showdown-grid{grid-template-columns:1fr}}
+
+/* Чемпионат: коралловая неоновая рамка и планеты без двойных значков */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #ff977f!important;box-shadow:0 0 13px rgba(255,132,107,.83),inset 0 0 16px rgba(255,127,98,.24),0 0 35px rgba(192,70,65,.31)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#ffb396!important;box-shadow:0 0 14px rgba(255,155,109,.76),inset 0 0 10px rgba(255,155,109,.31)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#ffc0a3,transparent)}
+body.mission-chronicle .orion-label{color:#ffe0d5}
+body.mission-chronicle .section-frame{border-color:rgba(255,143,125,.33)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(255,177,137,.59)}
+body.mission-chronicle .section-content .ac-warning,body.mission-chronicle .section-content .ac-tip,body.mission-chronicle .section-content .ac-important{margin:14px 0;padding:15px;border:1px solid rgba(255,168,133,.32);border-radius:15px;background:rgba(101,45,46,.22)}
+body.mission-chronicle .section-content .ac-ratio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:17px 0}
+body.mission-chronicle .section-content .ac-ratio span{display:flex;flex-direction:column;gap:6px;align-items:center;padding:14px 8px;border:1px solid rgba(255,160,133,.34);border-radius:14px;background:rgba(72,36,47,.4)}
+body.mission-chronicle .section-content .ac-ratio b{font-size:22px;color:#ffccae}
+body.mission-chronicle .section-content .ac-ratio small{color:#d6dce9;font-size:12px}
+body.mission-chronicle .section-content .ac-image{margin:18px auto;text-align:center;max-width:680px}
+body.mission-chronicle .section-content .ac-image img{display:block;width:100%;height:auto;object-fit:contain;border-radius:15px}
+body.mission-chronicle .section-content .ac-caption{font-size:12px;color:#c0cde3;margin-top:8px}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+@media(max-width:520px){body.mission-chronicle .section-content .ac-ratio{gap:5px}body.mission-chronicle .section-content .ac-ratio span{padding:10px 4px}}
+
+/* Миссия героя: синий неон, созвездие Лебедя, чистые планеты */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #789eff!important;box-shadow:0 0 13px rgba(102,145,255,.83),inset 0 0 17px rgba(89,130,255,.23),0 0 36px rgba(60,92,210,.33)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#a3beff!important;box-shadow:0 0 14px rgba(121,158,255,.75),inset 0 0 10px rgba(121,158,255,.3)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#c5d2ff,transparent)}
+body.mission-chronicle .orion-label{color:#e4eaff}
+body.mission-chronicle .section-frame{border-color:rgba(118,150,255,.35)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(159,180,255,.62)}
+body.mission-chronicle .section-content .mob-warning,body.mission-chronicle .section-content .mob-tip,body.mission-chronicle .section-content .mob-important{margin:15px 0;padding:16px;border-radius:15px;border:1px solid rgba(145,168,255,.35);background:rgba(43,53,111,.28)}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Рудник: изумрудное свечение, созвездие Дракона, планеты без лишних иконок */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #6beeb0!important;box-shadow:0 0 13px rgba(94,236,169,.78),inset 0 0 17px rgba(69,222,151,.2),0 0 36px rgba(44,156,105,.3)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#a6ffd0!important;box-shadow:0 0 14px rgba(101,251,175,.75),inset 0 0 10px rgba(101,251,175,.3)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#adffce,transparent)}
+body.mission-chronicle .orion-label{color:#d9ffe7}
+body.mission-chronicle .section-frame{border-color:rgba(97,222,153,.35)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(166,255,208,.6)}
+body.mission-chronicle .ff-skill-route,body.mission-chronicle .section-content .ff-tip{display:flex;flex-direction:column;gap:7px;padding:15px;margin:15px 0;border:1px solid rgba(113,231,168,.37);border-radius:15px;background:rgba(28,90,64,.24)}
+body.mission-chronicle .ff-skill-route strong{color:#c2ffdc;font-size:clamp(16px,2vw,23px);line-height:1.5}
+body.mission-chronicle .ff-skill-route small{color:#bbdcce}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Торговый путь: янтарная шапка, Возничий и навигация без накладных значков */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #ffcd77!important;box-shadow:0 0 13px rgba(252,187,87,.82),inset 0 0 17px rgba(229,157,61,.25),0 0 36px rgba(181,113,39,.33)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#ffdfa7!important;box-shadow:0 0 14px rgba(255,194,103,.77),inset 0 0 10px rgba(255,194,103,.3)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#ffe1a2,transparent)}
+body.mission-chronicle .orion-label{color:#ffedc8}
+body.mission-chronicle .section-frame{border-color:rgba(245,184,90,.36)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(255,218,148,.64)}
+body.mission-chronicle .intro-card .tundra-compact,body.mission-chronicle .section-content .tundra-box{padding:15px;border-radius:15px;background:rgba(105,70,25,.23);border:1px solid rgba(255,207,122,.37);margin:15px 0;line-height:1.6}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Миссия героя: розово-лиловый неон, Близнецы, чистые планеты */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #e3a0f9!important;box-shadow:0 0 13px rgba(225,139,255,.8),inset 0 0 18px rgba(196,104,239,.24),0 0 34px rgba(152,74,190,.29)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#f2bbff!important;box-shadow:0 0 15px rgba(232,157,255,.77),inset 0 0 10px rgba(232,157,255,.26)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#f3c5ff,transparent)}
+body.mission-chronicle .orion-label{color:#f9e4ff}
+body.mission-chronicle .section-frame{border-color:rgba(209,129,236,.37)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(239,184,255,.63)}
+body.mission-chronicle .intro-card .bia-compact,body.mission-chronicle .section-content .bia-compact{padding:15px;border-radius:15px;background:rgba(89,40,108,.26);border:1px solid rgba(225,154,249,.39);margin:15px 0;line-height:1.6}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Литейная: алый неон и звёзды Орла. Только планеты, без дополнительных значков. */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #ff7f91!important;box-shadow:0 0 13px rgba(255,113,132,.8),inset 0 0 18px rgba(246,85,111,.22),0 0 35px rgba(188,47,74,.29)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#ffb7bf!important;box-shadow:0 0 15px rgba(255,146,165,.76),inset 0 0 10px rgba(255,146,165,.28)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#ffc1c9,transparent)}
+body.mission-chronicle .orion-label{color:#ffe0e4}
+body.mission-chronicle .section-frame{border-color:rgba(244,116,140,.37)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(255,173,188,.66)}
+body.mission-chronicle .section-content .foundry-quick,body.mission-chronicle .section-content .foundry-note{margin:15px 0;padding:16px;border:1px solid rgba(255,154,173,.37);border-radius:15px;background:rgba(100,37,60,.25)}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Форты: ледяной голубой неон, Геркулес и планеты без дополнительных значков */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #7dd6ff!important;box-shadow:0 0 13px rgba(100,202,255,.82),inset 0 0 18px rgba(79,178,245,.22),0 0 35px rgba(44,122,195,.28)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#b6ebff!important;box-shadow:0 0 15px rgba(130,218,255,.76),inset 0 0 10px rgba(130,218,255,.27)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#b5eeff,transparent)}
+body.mission-chronicle .orion-label{color:#e2faff}
+body.mission-chronicle .section-frame{border-color:rgba(105,196,245,.37)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(168,230,255,.63)}
+body.mission-chronicle .intro-card .forts-short,body.mission-chronicle .section-content .forts-short{padding:15px;border:1px solid rgba(132,215,255,.35);border-radius:15px;background:rgba(29,71,105,.23);margin:14px 0}
+body.mission-chronicle .section-content h3{font-size:17px;line-height:1.4;color:#c7efff;margin:18px 0 10px}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Солнечный замок: сиреневое сияние Цефея и чистые планетные указатели */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #c7a0ff!important;box-shadow:0 0 14px rgba(185,126,255,.85),inset 0 0 19px rgba(150,93,240,.25),0 0 38px rgba(109,63,183,.33)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#dec0ff!important;box-shadow:0 0 15px rgba(208,161,255,.77),inset 0 0 11px rgba(208,161,255,.29)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#e2cbff,transparent)}
+body.mission-chronicle .banner-event-name{font-size:clamp(31px,3.9vw,60px)!important}
+body.mission-chronicle .orion-label{color:#f0e3ff}
+body.mission-chronicle .section-frame{border-color:rgba(187,143,245,.37)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(217,185,255,.66)}
+body.mission-chronicle .intro-card .castle-compact,body.mission-chronicle .section-content .castle-compact{padding:15px;border:1px solid rgba(201,160,255,.38);border-radius:15px;background:rgba(71,44,112,.26);margin:15px 0;line-height:1.6}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+@media(max-width:680px){body.mission-chronicle .banner-event-name{font-size:clamp(27px,7.1vw,43px)!important}}
+
+/* Каньон: малиново-розовый неон, Андромеда и планеты без лишних значков */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #ff83cf!important;box-shadow:0 0 14px rgba(255,114,204,.85),inset 0 0 19px rgba(255,80,176,.23),0 0 38px rgba(158,52,124,.32)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#ffb0e2!important;box-shadow:0 0 15px rgba(255,147,213,.78),inset 0 0 10px rgba(255,147,213,.29)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#ffd0e9,transparent)}
+body.mission-chronicle .orion-label{color:#ffe2f4}
+body.mission-chronicle .section-frame{border-color:rgba(247,124,196,.37)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(255,171,219,.67)}
+body.mission-chronicle .section-content .note{margin:15px 0;padding:16px;border:1px solid rgba(255,153,218,.37);border-radius:15px;background:rgba(110,43,91,.22)}
+body.mission-chronicle .section-content .note.good{border-color:rgba(137,244,197,.43);background:rgba(31,102,78,.2)}
+body.mission-chronicle .section-content .image-card{max-width:530px;margin:18px auto;text-align:center}
+body.mission-chronicle .section-content .image-card img{display:block;max-width:100%;height:auto;margin:auto;border-radius:14px;border:1px solid rgba(255,174,226,.25)}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+
+/* Миссия героя: созвездие Волка сохранено, отдельный медно-бирюзовый неон, чистые планеты */
+body.mission-chronicle .event-banner.constellation-banner{border:2px solid #4ce8cb!important;box-shadow:0 0 13px rgba(62,234,210,.78),inset 0 0 17px rgba(46,210,184,.24),0 0 36px rgba(38,144,142,.32)!important}
+body.mission-chronicle .event-banner.constellation-banner::before{border-color:#92ffe4!important;box-shadow:0 0 14px rgba(75,252,209,.75),inset 0 0 10px rgba(75,252,209,.3)!important}
+body.mission-chronicle .banner-title-rule{background:linear-gradient(90deg,#afffdf,transparent)}
+body.mission-chronicle .orion-label{color:#e0fff7}
+body.mission-chronicle .orion-card svg{filter:drop-shadow(0 0 5px rgba(87,255,216,.2))}
+body.mission-chronicle .section-frame{border-color:rgba(88,227,205,.34)}
+body.mission-chronicle .section-frame.gold{border-color:rgba(154,255,227,.62)}
+body.mission-chronicle .section-content .gina-card{border:1px solid rgba(110,236,208,.37);background:rgba(22,99,80,.24);padding:15px;border-radius:15px;margin:15px 0;line-height:1.7}
+body.mission-chronicle .section-content .gina-card.gina-important{border-color:rgba(255,196,116,.5);background:rgba(96,67,25,.23)}
+body.mission-chronicle #toc a.photo-planet-link::before,body.mission-chronicle #toc a.photo-planet-link::after,body.mission-chronicle #mobileToc a.photo-planet-link::before,body.mission-chronicle #mobileToc a.photo-planet-link::after{content:none!important;display:none!important;background-image:none!important}
+/* Литейная: исходная снежинка №4, точная миниатюра оригинального PNG */
+body.mission-chronicle .event-banner.constellation-banner .banner-content{
+  justify-content:center!important;min-height:170px!important;text-align:center!important;padding:18px 24px!important;
+}
+body.mission-chronicle .event-banner.constellation-banner .banner-title-area{
+  flex:1 1 auto!important;padding:5px!important;max-width:100%!important;
+}
+body.mission-chronicle .event-banner.constellation-banner .banner-event-name{
+  font-size:clamp(35px,4.1vw,60px)!important;line-height:1.05!important;
+}
+body.mission-chronicle .event-banner.constellation-banner .banner-title-rule{margin:13px auto 0!important}
+body.mission-chronicle .event-banner.constellation-banner .orion-card{display:none!important}
+body.mission-chronicle #toc a.snowflake-link,
+body.mission-chronicle #mobileToc a.snowflake-link{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  min-height:51px!important;padding:5px 7px!important;background-image:none!important;
+}
+body.mission-chronicle #toc a.snowflake-link::before,
+body.mission-chronicle #toc a.snowflake-link::after,
+body.mission-chronicle #mobileToc a.snowflake-link::before,
+body.mission-chronicle #mobileToc a.snowflake-link::after{
+  content:none!important;display:none!important;
+}
+body.mission-chronicle a.snowflake-link .section-snowflake{
+  width:27px!important;height:27px!important;min-width:27px!important;flex:0 0 27px!important;
+  display:block!important;object-fit:contain!important;overflow:visible;
+  border:0!important;background:none!important;
+  filter:hue-rotate(var(--snow-hue,0deg)) saturate(1.18) drop-shadow(0 0 2px var(--section-accent,#9ce9ff));
+  transition:transform .23s ease,filter .23s ease;
+}
+body.mission-chronicle a.snowflake-link .portal-label{
+  flex:1;min-width:0;line-height:1.4!important;white-space:normal!important;
+}
+body.mission-chronicle a.snowflake-link:hover .section-snowflake,
+body.mission-chronicle a.snowflake-link:focus-visible .section-snowflake,
+body.mission-chronicle a.snowflake-link.active .section-snowflake{
+  transform:rotate(12deg) scale(1.14);
+  filter:hue-rotate(var(--snow-hue,0deg)) saturate(1.28) drop-shadow(0 0 5px var(--section-accent,#9ce9ff));
+}
+body.mission-chronicle .section-frame{
+  border-color:color-mix(in srgb,var(--section-accent,#9ce9ff) 36%,transparent)!important;
+}
+body.mission-chronicle .section-frame .summary-kicker,
+body.mission-chronicle .section-frame .summary-title{
+  color:var(--section-accent,#9ce9ff)!important;
+}
+@media(max-width:680px){
+  body.mission-chronicle .event-banner.constellation-banner .banner-content{min-height:150px!important}
+  body.mission-chronicle .event-banner.constellation-banner .banner-event-name{font-size:clamp(30px,7.5vw,46px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.mission-chronicle a.snowflake-link .section-snowflake{transition:none!important}
+}
+
+</style>
+<link href="favicon.ico" rel="icon" sizes="any"/><link href="favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><meta content="#031426" name="theme-color"/><meta content="article" property="og:type"/><meta content="Белая мгла · SOVA58" property="og:site_name"/><meta content="Белая Мгла • Миссия героя" property="og:title"/><meta content="Гайд по событию «Миссия героя»: этапы, награды и экономия ресурсов." property="og:description"/><meta content="https://belaya-mgla-sova58.github.io/hero-mission.html" property="og:url"/><meta content="https://belaya-mgla-sova58.github.io/assets/hero-mission-cover-v1.webp" property="og:image"/><link href="https://belaya-mgla-sova58.github.io/hero-mission.html" rel="canonical"/><link href="manifest-v541.webmanifest" rel="manifest"/><meta content="SOVA58" name="author"/><link rel="stylesheet" href="event-luxury-unified-v1.css?v=4"/><meta name="description" content="Гайд по Миссии героя: правила события и советы по прохождению."/><link rel="stylesheet" href="belaya-no-blue-sitewide-v11.css?v=11" data-no-blue-sitewide/>
+<link rel="stylesheet" href="sova-mobile-guide-reading-v1.css?v=4" data-sova-mobile-guide-v1/><link rel="stylesheet" href="guide-quick-start-v1.css"/>
+<script defer src="/sova-portal-footer-owl-v1.js?v=reading2212g" data-sova-portal-footer-owl></script>
+<style id="sova-mission-art-v1">body.mission-chronicle .sova-mission-art-v1{display:block!important;box-sizing:border-box!important;width:100%!important;overflow:hidden!important;border-radius:16px!important;margin:0 0 12px!important}body.mission-chronicle .sova-mission-art-v1 img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3/1!important;object-fit:contain!important;opacity:1!important}@layer sovaWinterPalette{body.mission-chronicle .sova-mission-art-v1{display:block!important;box-sizing:border-box!important;width:100%!important;overflow:hidden!important;border-radius:16px!important;margin:0 0 12px!important}body.mission-chronicle .sova-mission-art-v1 img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3/1!important;object-fit:contain!important;opacity:1!important}}@layer sovaEventGuideBook{body.mission-chronicle .sova-mission-art-v1{display:block!important;box-sizing:border-box!important;width:100%!important;overflow:hidden!important;border-radius:16px!important;margin:0 0 12px!important}body.mission-chronicle .sova-mission-art-v1 img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3/1!important;object-fit:contain!important;opacity:1!important}}</style>
+<link rel="stylesheet" href="sova-guide-item-icons-v1.css">
+<style>
+body.mission-chronicle .fort-stats,body.mission-chronicle .fort-two,body.mission-chronicle .fort-pets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+body.mission-chronicle .fort-card,body.mission-chronicle .fort-stats>div,body.mission-chronicle .fort-flow>div,body.mission-chronicle .fort-pets>div,body.mission-chronicle .fort-leg{min-width:0;border:1px solid rgba(148,185,235,.45);border-radius:13px;background:linear-gradient(140deg,rgba(49,77,122,.36),rgba(22,39,71,.52));padding:14px;box-sizing:border-box}
+body.mission-chronicle .fort-stats>div,body.mission-chronicle .fort-pets>div{display:flex;flex-direction:column;gap:6px}
+body.mission-chronicle .fort-stats>div strong{color:#cef8ff;font-size:clamp(21px,3vw,30px);line-height:1.15}
+body.mission-chronicle .fort-card b,body.mission-chronicle .fort-flow b,body.mission-chronicle .fort-pets b,body.mission-chronicle .fort-leg b{display:block;color:#ceedff;font-size:1.04em;margin-bottom:5px}
+body.mission-chronicle .fort-card p{margin:8px 0 0}
+body.mission-chronicle .fort-card ul{margin:8px 0;padding-left:1.2em}
+body.mission-chronicle .fort-good{border-color:rgba(102,233,193,.47);background:rgba(29,91,90,.32)}
+body.mission-chronicle .fort-good b,body.mission-chronicle .fort-good strong{color:#a1f6d6}
+body.mission-chronicle .fort-warm{border-color:rgba(237,193,111,.54);background:rgba(120,86,42,.22)}
+body.mission-chronicle .fort-warm b{color:#ffe0a2}
+body.mission-chronicle .fort-bad{border-color:rgba(247,153,167,.44);background:rgba(113,44,67,.23)}
+body.mission-chronicle .fort-bad b{color:#ffc4ce}
+body.mission-chronicle .fort-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+body.mission-chronicle .fort-flow>div{display:flex;flex-direction:column;gap:5px;text-align:left;overflow-wrap:break-word}
+body.mission-chronicle .fort-hold{display:grid;gap:10px;margin:15px 0}
+body.mission-chronicle .fort-leg>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+body.mission-chronicle .fort-track{height:12px;border-radius:20px;overflow:hidden;background:rgba(9,19,37,.62);margin:8px 0}
+body.mission-chronicle .fort-track i{height:100%;display:block;background:linear-gradient(90deg,#4fa8d4,#8cf8ea);border-radius:20px}
+body.mission-chronicle .fort-leg-win .fort-track i{background:linear-gradient(90deg,#389d83,#96f1a9)}
+body.mission-chronicle .fort-interrupt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 12px;color:#ffc2cb}
+body.mission-chronicle .fort-leg-win{border-color:#6ccda8}
+body.mission-chronicle .fort-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:14px 0}
+body.mission-chronicle .fort-items>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;border:1px solid rgba(151,187,223,.3);background:rgba(23,43,78,.4);border-radius:11px;padding:10px 5px;min-width:0}
+body.mission-chronicle .fort-icon{width:44px!important;height:44px!important;object-fit:contain;flex-shrink:0}
+body.mission-chronicle .fort-items span,body.mission-chronicle .fort-small,body.mission-chronicle .fort-leg small{font-size:.92em;line-height:1.45}
+body.mission-chronicle .fort-hero-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px;margin:14px 0}
+body.mission-chronicle .fort-hero{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(146,185,230,.38);border-radius:12px;background:rgba(46,68,109,.36);min-width:0}
+body.mission-chronicle .fort-hero img{width:53px!important;height:60px!important;object-fit:cover;flex-shrink:0;border-radius:8px}
+body.mission-chronicle .fort-hero span{display:flex;flex-direction:column;gap:3px;min-width:0}
+body.mission-chronicle .fort-hero small{font-size:.9em;line-height:1.3}
+body.mission-chronicle .fort-note,body.mission-chronicle .fort-sources{border:1px solid rgba(168,196,241,.45);background:rgba(55,76,122,.28);border-radius:12px;padding:12px 14px;margin:14px 0}
+body.mission-chronicle .fort-note b{color:#ffe2ae}
+body.mission-chronicle .fort-sources summary{cursor:pointer;font-weight:700;color:#cfeaff}
+body.mission-chronicle .fort-sources li{margin:5px 0}
+body.mission-chronicle .fort-errors li{margin:7px 0}
+body.mission-chronicle .ft-reward-icon{width:37px!important;height:37px!important;object-fit:contain;vertical-align:middle;display:inline-block;margin-right:5px}
+@media(max-width:550px){
+body.mission-chronicle .fort-flow,body.mission-chronicle .fort-two{grid-template-columns:1fr}
+body.mission-chronicle .fort-stats,body.mission-chronicle .fort-pets{gap:8px}
+body.mission-chronicle .fort-stats>div,body.mission-chronicle .fort-pets>div{padding:10px}
+body.mission-chronicle .fort-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mission-chronicle .fort-hero-group{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+body.mission-chronicle .ft-reward-icon{width:30px!important;height:30px!important}
+}
+@media(max-width:350px){body.mission-chronicle .fort-items,body.mission-chronicle .fort-pets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="gina-guide-20261225">
+body.mission-chronicle .sk-score{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0}
+body.mission-chronicle .sk-score strong{font-size:clamp(23px,3vw,34px);line-height:1.15}
+body.mission-chronicle .sk-goals{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mission-chronicle .sk-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+body.mission-chronicle .sk-timeline>div{border:1px solid rgba(148,185,235,.45);border-top:3px solid #7fd8ee;border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:rgba(78,120,176,.12);overflow-wrap:break-word}
+body.mission-chronicle .sk-timeline strong{font-size:1.35em;font-variant-numeric:tabular-nums}
+body.mission-chronicle .sk-timeline b{font-size:1em}
+body.mission-chronicle .sk-timeline span{font-size:.92em;line-height:1.4}
+body.mission-chronicle .fort-items>div{overflow-wrap:break-word}
+body.mission-chronicle .fort-card,body.mission-chronicle .fort-stats>div,body.mission-chronicle .fort-flow>div,body.mission-chronicle .fort-items>div,body.mission-chronicle .fort-note,body.mission-chronicle .fort-sources{background:rgba(91,140,200,.12)}
+body.mission-chronicle .fort-good{background:rgba(30,165,128,.10)}
+body.mission-chronicle .fort-warm{background:rgba(210,160,63,.12)}
+body.mission-chronicle .fort-bad{background:rgba(216,85,110,.10)}
+body.mission-chronicle :is(.fort-card b,.fort-stats>div strong,.fort-flow b,.fort-note b,.fort-sources summary){color:inherit}
+@media(max-width:850px){body.mission-chronicle .sk-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){body.mission-chronicle .sk-timeline,body.mission-chronicle .sk-goals{grid-template-columns:1fr}body.mission-chronicle .sk-timeline>div{border-top-width:1px;border-left:3px solid #7fd8ee;display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center}body.mission-chronicle .sk-timeline span{grid-column:2}}
+</style>
+<style id="gina-flow-style">
+body.mission-chronicle .gina-route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+body.mission-chronicle .gina-route>div{border:1px solid rgba(148,185,235,.45);border-top:3px solid #bca3f1;border-radius:12px;padding:12px;min-width:0;background:rgba(95,130,190,.12);display:flex;flex-direction:column;gap:6px;overflow-wrap:break-word}
+body.mission-chronicle .gina-route b{font-size:1.04em}
+body.mission-chronicle .gina-route small{font-size:.92em;line-height:1.45}
+body.mission-chronicle .gina-portrait{display:flex;align-items:center;gap:15px;margin:14px 0;min-width:0}
+body.mission-chronicle .gina-portrait img{width:82px!important;height:90px!important;object-fit:contain;flex-shrink:0;border-radius:12px}
+body.mission-chronicle .gina-portrait div{min-width:0}
+body.mission-chronicle .gina-portrait p{margin:5px 0 0}
+body.mission-chronicle .fort-stats.gina-savings{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mission-chronicle .fort-stats.gina-savings>div{text-align:center;align-items:center}
+body.mission-chronicle .fort-stats.gina-savings>div:last-child{border-color:rgba(72,192,145,.7);background:rgba(62,183,130,.13)}
+body.mission-chronicle .gina-legacy{display:block;position:relative;scroll-margin-top:100px;height:0}
+body.mission-chronicle :is(.fort-hero,.fort-note,.fort-sources){background:rgba(91,140,200,.12)}
+@media(max-width:850px){body.mission-chronicle .gina-route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){body.mission-chronicle .gina-route{grid-template-columns:1fr}body.mission-chronicle .gina-route>div{border-top-width:1px;border-left:3px solid #bca3f1}body.mission-chronicle .gina-savings strong{font-size:clamp(19px,5vw,25px)!important}body.mission-chronicle .gina-savings span{font-size:.88em}body.mission-chronicle .gina-portrait img{width:66px!important;height:76px!important}}
+@media(min-width:1100px){html body.mission-chronicle main.page>aside.aside-guide{position:sticky!important;top:88px!important;align-self:start!important;max-height:calc(100vh - 100px)!important;overflow-y:auto!important;}}
+</style>
+<style id="mission-guide-layout">
+body.mission-chronicle .sova-mission-art-v1{position:relative!important;isolation:isolate}
+body.mission-chronicle .sova-mission-art-v1 img{object-fit:cover!important;aspect-ratio:3/1!important}
+body.mission-chronicle .mission-cover-title{position:absolute;inset:auto 0 0;padding:16px 18px;font:700 clamp(22px,4.2vw,48px)/1.15 Georgia,serif;color:#fff;text-shadow:0 2px 6px #101b32;background:linear-gradient(transparent,rgba(8,21,42,.88));letter-spacing:.02em;text-align:center}
+body.mission-chronicle .mission-heroes-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+body.mission-chronicle a.mission-hero{display:flex;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid rgba(148,185,235,.45);border-radius:11px;background:rgba(78,120,176,.12);text-decoration:none!important;color:inherit!important}
+body.mission-chronicle a.mission-hero:hover{border-color:#9bd5f7}
+body.mission-chronicle a.mission-hero-near{border-color:#b4a1ef;background:rgba(151,118,219,.13)}
+body.mission-chronicle .mission-gen{min-width:58px;font-weight:700;line-height:1.2;font-size:1.05em}
+body.mission-chronicle .mission-gen small{font-size:.67em;font-weight:400}
+body.mission-chronicle a.mission-hero img{width:50px!important;height:56px!important;object-fit:cover;border-radius:7px;flex-shrink:0}
+body.mission-chronicle a.mission-hero b{min-width:0;overflow-wrap:break-word}
+body.mission-chronicle .mission-reward-table{display:grid;gap:5px;margin:14px 0}
+body.mission-chronicle .mission-reward-row,body.mission-chronicle .mission-reward-head{display:grid;grid-template-columns:.75fr 1.15fr 1.2fr 1.35fr 1.35fr;gap:5px;align-items:stretch}
+body.mission-chronicle .mission-reward-row>* ,body.mission-chronicle .mission-reward-head>*{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;border:1px solid rgba(148,185,235,.32);background:rgba(78,120,176,.10);border-radius:7px;min-width:0;overflow-wrap:break-word;line-height:1.25}
+body.mission-chronicle .mission-reward-head>*{flex-direction:column;gap:3px;font-size:.85em;font-weight:bold}
+body.mission-chronicle .mission-reward-head .fort-icon{width:30px!important;height:30px!important}
+body.mission-chronicle .mission-total>*{background:rgba(62,183,130,.13);font-weight:bold;border-color:rgba(62,183,130,.45)}
+body.mission-chronicle .mission-mobile-label{display:none}
+body.mission-chronicle .fort-card b .fort-icon{height:27px!important;width:27px!important;vertical-align:middle;margin-right:5px}
+@media(max-width:1100px){body.mission-chronicle .mission-heroes-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+body.mission-chronicle .mission-heroes-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body.mission-chronicle a.mission-hero{flex-wrap:wrap;gap:6px;padding:8px}body.mission-chronicle .mission-gen{font-size:.93em;min-width:0}body.mission-chronicle .mission-gen br{display:none}body.mission-chronicle .mission-gen small{margin-left:3px}
+body.mission-chronicle a.mission-hero img{width:40px!important;height:44px!important}
+body.mission-chronicle .mission-hero b{font-size:.95em}
+body.mission-chronicle .mission-reward-head{display:none}
+body.mission-chronicle .mission-reward-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px;border:1px solid rgba(148,185,235,.45);border-radius:10px;background:rgba(78,120,176,.08)}
+body.mission-chronicle .mission-reward-row>strong{grid-column:span 2;font-size:1.15em;padding:8px}
+body.mission-chronicle .mission-reward-row:not(.mission-total)>strong:after{content:" побед";font-size:.78em;font-weight:normal;margin-left:4px}
+body.mission-chronicle .mission-reward-row>span{display:flex;flex-direction:column;gap:4px;padding:8px 4px;font-weight:600}
+body.mission-chronicle .mission-mobile-label{display:block;font-size:.74em;font-weight:normal}
+body.mission-chronicle .mission-cover-title{padding:10px 6px}
+}
+</style>
+</head>
+<body class="sova-guide-neon-v1 sova-event-guide-book luxury-chronicle bear-chronicle mission-chronicle" data-night-neon="event"><div class="night-neon-spectrum" aria-hidden="true"></div>
+<div aria-hidden="true" class="top-progress"><span id="readProgress"></span></div>
+<header class="header">
+<div class="header-inner">
+<a class="brand" href="https://belaya-mgla-sova58.github.io/">✦ БЕЛАЯ МГЛА</a>
+</div>
+</header>
+<main class="page">
+<aside aria-hidden="true" class="left-space"><nav aria-label="Разделы портала" class="bm-guide-nav"><div class="bm-guide-nav-title">Белая Мгла</div><a href="index.html">Главная</a><a aria-current="page" href="events.html">События</a><a href="heroes.html">Герои</a><a href="gear.html">Снаряжение</a><a href="experts.html">Эксперты</a><a href="pets.html">Питомцы</a><a href="calculators.html">Калькуляторы</a><a href="other.html">Все гайды</a></nav></aside>
+<section class="main">
+<h1 class="sr-title" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Миссия героя</h1><section class="sova-mission-art-v1" aria-label="Обложка гайда"><img src="assets/hero-mission-cover-v1.webp" alt="Зимняя экспедиция в поисках таинственного противника" width="2172" height="724" loading="eager" fetchpriority="high" decoding="async"/><span class="mission-cover-title" aria-hidden="true">Миссия героя</span></section><div aria-label="Миссия героя" class="event-banner constellation-banner" role="img">
+<div class="banner-content">
+<div class="banner-title-area">
+
+<div class="banner-event-name">Миссия<br/>героя</div>
+<span class="banner-title-rule"></span>
+</div>
+
+</div>
+</div>
+<div class="sova-heroes-spread sova-event-guide-spread">
+<div class="sova-heroes-leaf sova-heroes-left">
+<div class="intro-card"><p>Как найти Жнецов, собрать 10 фрагментов героя и не потратить лишнюю выносливость.</p><div class="battle-facts"><div class="battle-fact"><span>С 4-го поколения</span></div><div class="battle-fact"><span>3 дня</span></div><div class="battle-fact"><span>10 побед</span></div><div class="battle-fact"><span>Фрагменты героя</span></div></div></div><div class="bear-page-links"><a class="bear-secondary-link" href="events.html">← Все события</a></div>
+
+</div>
+<div class="sova-heroes-leaf sova-heroes-right"><span class="sova-heroes-ribbon" aria-hidden="true"></span>
+<section class="guide-quick" aria-labelledby="guide-quick-title"><h2 id="guide-quick-title">Что делать: коротко</h2><ol class="guide-quick-steps"><li>Охоться на зверей и собирай детали.</li><li>Находи Жнецов и создавай рейды.</li><li>Победи 10 Жнецов, забери сундуки и помогай союзникам.</li></ol><nav class="guide-quick-jumps" aria-label="Быстрые переходы"><ul><li><a href="#s4">Награды</a></li><li><a href="#s5">Герои</a></li><li><a href="#s6">Выносливость</a></li><li><a href="#s7">Обмен</a></li></ul></nav></section>
+</div>
+</div>
+<div class="mobile-guide">
+<details data-guide-toc>
+<summary>✦ Содержание гайда</summary>
+<nav id="mobileToc" aria-label="Содержание гайда"></nav>
+</details>
+</div>
+<section class="section-frame" id="s1"><div class="section-heading"><div class="summary-text"><div class="summary-title">Что такое «Миссия героя»?</div></div></div><div class="section-content"><p>Если помнишь «Месть Джины», то освоиться будет легко. С 4-го поколения её сменяет «Миссия героя». Вместо Криптидов мы охотимся на Жнецов, а за задания получаем фрагменты мифического героя.</p><div class="fort-stats"><div><strong>3 дня</strong><span>длится событие</span></div><div><strong>10 фрагментов</strong><span>за пять заданий</span></div></div><p>Обычно событие возвращается каждые две недели. Какой герой будет в наградах, зависит от поколения твоего государства.</p><p><a href="ginas-revenge.html">Чем отличалась «Месть Джины»?</a></p></div></section>
+<section class="section-frame" id="s2"><div class="section-heading"><div class="summary-text"><div class="summary-title">Где взять детали?</div></div></div><div class="section-content"><p>Во время события охоться на обычных зверей на карте. За победу могут выпасть детали, которые помогают найти Жнеца, а также добыча с вещами внутри.</p><div class="fort-note"><b>Начни с Маяка.</b> Когда там есть задания на охоту, заодно можно получить шанс найти детали. Так не придётся тратить лишнюю выносливость.</div><p>Детали выпадают не каждый раз. Их стоит собирать, пока идёт событие: оставшиеся можно сохранить до следующего раза.</p></div></section>
+<section class="section-frame" id="s3"><div class="section-heading"><div class="summary-text"><div class="summary-title">Как найти и победить Жнеца?</div></div></div><div class="section-content"><div class="gina-route" aria-label="Схема прохождения события"><div><b>1. Зверь</b><small>Охоться на карте.</small></div><div><b>2. Детали</b><small>Собери нужные вещи.</small></div><div><b>3. Жнец</b><small>Найди его через окно события.</small></div><div><b>4. Рейд</b><small>Победи вместе с союзниками и забери призы.</small></div></div><ol><li>Открой «События» → «Миссия героя».</li><li>Найди Жнеца с помощью собранных деталей.</li><li>Создай рейд и дождись союзников.</li><li>После победы загляни в окно события и забери доступные награды.</li></ol><p>Не нужно призывать сразу несколько Жнецов. Удобнее закончить один рейд и только потом начинать следующий.</p></div></section>
+<section class="section-frame gold" id="s4"><div class="section-heading"><div class="summary-text"><div class="summary-title">Сколько Жнецов нужно победить?</div></div></div><div class="section-content"><p>Всего пять сундуков. Они открываются после 1, 3, 5, 7 и 10 побед. За все задания можно получить 10 фрагментов героя, который сейчас указан в событии.</p><div class="sk-timeline" aria-label="Фрагменты героя за этапы"><div><strong>1</strong><b>Победа</b><span>+1 фрагм.</span></div><div><strong>3</strong><b>Победы</b><span>+2 фрагм.</span></div><div><strong>5</strong><b>Побед</b><span>+2 фрагм.</span></div><div><strong>7</strong><b>Побед</b><span>+2 фрагм.</span></div><div><strong>10</strong><b>Побед</b><span>+3 фрагм.</span></div></div><h3>Награды за каждый сундук</h3><div class="mission-reward-table" role="table" aria-label="Награды по числу побед"><div class="mission-reward-head" role="row"><span role="columnheader">Побед</span><span role="columnheader">Фрагменты</span><span role="columnheader"><img class="fort-icon" src="assets/catalog-items-v20261224/hero-xp.png" alt="" width="44" height="44" loading="lazy" decoding="async">Опыт героя</span><span role="columnheader">Сундуки снаряжения</span><span role="columnheader"><img class="fort-icon" src="assets/catalog-essence.png" alt="" width="44" height="44" loading="lazy" decoding="async">Камни эссенции</span></div><div class="mission-reward-row" role="row"><strong role="cell">1</strong><span role="cell"><span class="mission-mobile-label">Фрагменты</span>1</span><span role="cell"><span class="mission-mobile-label">Опыт героя</span>5 000</span><span role="cell"><span class="mission-mobile-label">Сундуки</span>—</span><span role="cell"><span class="mission-mobile-label">Камни эссенции</span>—</span></div><div class="mission-reward-row" role="row"><strong role="cell">3</strong><span role="cell"><span class="mission-mobile-label">Фрагменты</span>2</span><span role="cell"><span class="mission-mobile-label">Опыт героя</span>5 000</span><span role="cell"><span class="mission-mobile-label">Сундуки</span>1</span><span role="cell"><span class="mission-mobile-label">Камни эссенции</span>—</span></div><div class="mission-reward-row" role="row"><strong role="cell">5</strong><span role="cell"><span class="mission-mobile-label">Фрагменты</span>2</span><span role="cell"><span class="mission-mobile-label">Опыт героя</span>10 000</span><span role="cell"><span class="mission-mobile-label">Сундуки</span>1</span><span role="cell"><span class="mission-mobile-label">Камни эссенции</span>—</span></div><div class="mission-reward-row" role="row"><strong role="cell">7</strong><span role="cell"><span class="mission-mobile-label">Фрагменты</span>2</span><span role="cell"><span class="mission-mobile-label">Опыт героя</span>10 000</span><span role="cell"><span class="mission-mobile-label">Сундуки</span>1</span><span role="cell"><span class="mission-mobile-label">Камни эссенции</span>2</span></div><div class="mission-reward-row" role="row"><strong role="cell">10</strong><span role="cell"><span class="mission-mobile-label">Фрагменты</span>3</span><span role="cell"><span class="mission-mobile-label">Опыт героя</span>20 000</span><span role="cell"><span class="mission-mobile-label">Сундуки</span>2</span><span role="cell"><span class="mission-mobile-label">Камни эссенции</span>3</span></div><div class="mission-reward-row mission-total" role="row"><strong role="cell">Всего</strong><span role="cell"><span class="mission-mobile-label">Фрагменты</span>10</span><span role="cell"><span class="mission-mobile-label">Опыт героя</span>50 000</span><span role="cell"><span class="mission-mobile-label">Сундуки</span>5</span><span role="cell"><span class="mission-mobile-label">Камни эссенции</span>5</span></div></div><p class="fort-small">Это награды за пять сундуков, а не за каждый отдельный рейд. Перед началом посмотри, какие призы показаны у тебя в игре.</p><div class="fort-note"><b>После 10 побед</b> новых сундуков за число побеждённых Жнецов уже нет. Можно продолжать помогать другим игрокам или вернуться к охоте на обычных зверей.</div></div></section>
+<section class="section-frame gold" id="s5"><div class="section-heading"><div class="summary-text"><div class="summary-title">Каких героев можно получить?</div></div></div><div class="section-content"><p>Чаще всего в награду дают фрагменты героя из одного из прошлых поколений. Например, когда в государстве открывается 4-е поколение, в событии появляется Филли, а не новый герой 4-го поколения.</p><div class="mission-heroes-list"><a class="mission-hero mission-hero-near" href="hero-philly.html"><span class="mission-gen">4-е<br><small>поколение</small></span><img src="assets/heroes/gen-02/philly/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Филли</b></a><a class="mission-hero mission-hero-near" href="hero-greg.html"><span class="mission-gen">5-е<br><small>поколение</small></span><img src="assets/heroes/gen-03/greg/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Грег</b></a><a class="mission-hero" href="hero-ahmose.html"><span class="mission-gen">6-е<br><small>поколение</small></span><img src="assets/heroes/gen-04/ahmose/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Ахмос</b></a><a class="mission-hero" href="hero-norah.html"><span class="mission-gen">7-е<br><small>поколение</small></span><img src="assets/heroes/gen-05/norah/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Нора</b></a><a class="mission-hero" href="hero-wayne.html"><span class="mission-gen">8-е<br><small>поколение</small></span><img src="assets/heroes/gen-06/wayne/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Уэйн</b></a><a class="mission-hero" href="hero-edith.html"><span class="mission-gen">9-е<br><small>поколение</small></span><img src="assets/heroes/gen-07/edith/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Эдит</b></a><a class="mission-hero" href="hero-sonya.html"><span class="mission-gen">10-е<br><small>поколение</small></span><img src="assets/heroes/gen-08/sonya/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Соня</b></a><a class="mission-hero" href="hero-xura.html"><span class="mission-gen">11-е<br><small>поколение</small></span><b>Ксура</b></a><a class="mission-hero" href="hero-gregory.html"><span class="mission-gen">12-е<br><small>поколение</small></span><img src="assets/heroes/gen-10/gregory/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Грегори</b></a><a class="mission-hero" href="hero-lloyd.html"><span class="mission-gen">13-е<br><small>поколение</small></span><img src="assets/heroes/gen-11/lloyd/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Ллойд</b></a><a class="mission-hero" href="hero-ligeia.html"><span class="mission-gen">14-е<br><small>поколение</small></span><img src="assets/heroes/gen-12/ligeia/portrait.webp" alt="" width="50" height="56" loading="lazy" decoding="async"><b>Лигея</b></a><a class="mission-hero" href="hero-gisela.html"><span class="mission-gen">15-е<br><small>поколение</small></span><b>Гизела</b></a></div><p class="fort-small">Список для государств с 4-го по 15-е поколение. Когда появятся новые поколения, проверяй имя героя в окне события.</p></div></section>
+<section class="section-frame" id="s6"><div class="section-heading"><div class="summary-text"><div class="summary-title">Как экономить выносливость?</div></div></div><div class="section-content"><div class="gina-portrait"><img src="assets/heroes/epic/gina/portrait.webp" alt="Джина" width="82" height="90" loading="lazy"><div><b><a href="hero-gina.html">Джина</a></b><p>Она остаётся полезной даже тогда, когда «Месть Джины» уже закончилась. Её навык снижает расход выносливости на охоте до 20%.</p></div></div><div class="fort-two"><div class="fort-card"><b><img class="fort-icon" src="assets/catalog-items-v20261224/chief-stamina.png" alt="" width="44" height="44" loading="lazy" decoding="async">Свой рейд</b><p>Бери Джину в отряд. Перед отправкой посмотри, сколько выносливости спишется.</p></div><div class="fort-card fort-good"><b>Рейд союзника</b><p>Выносливость не тратится. Получать награды за помощь можно до 50 раз в день.</p></div></div><p>В «Альянс» → «Война» включи автоприсоединение и оставь свободный отряд. Так сможешь помогать союзникам, даже когда занят другими делами.</p><p>Не рассчитывай на 50 фрагментов мифического героя: награды за помощь отличаются от пяти сундуков события.</p></div></section>
+<section class="section-frame" id="s7"><div class="section-heading"><div class="summary-text"><div class="summary-title">Куда девать старые рога и детали?</div></div></div><div class="section-content"><p>Если после «Мести Джины» у тебя остались рога Криптида, не спеши их тратить. В «Миссии героя» есть обмен.</p><div class="fort-two"><div class="fort-card"><b>Рога и детали</b><p>Если Джина ещё не развита, проверь, можно ли обменять их на её фрагменты.</p></div><div class="fort-card fort-warm"><b>Добыча</b><p>Можно обменять лишние предметы на добычу и получить полезные вещи.</p></div></div><p>В добыче могут быть:</p><div class="fort-items"><div><img class="fort-icon" src="assets/catalog-diamond.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Алмазы</span></div><div><img class="fort-icon" src="assets/catalog-items-v20261224/speedup-general.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Ускорения</span></div><div><img class="fort-icon" src="assets/catalog-items-v20261224/hero-xp.png" alt="" width="44" height="44" loading="lazy" decoding="async"><span>Опыт героя</span></div></div><p>Не меняй все детали до того, как закончишь 10 своих рейдов. Условия и количество предметов для обмена смотри в самом событии.</p></div></section>
+<section class="section-frame" id="s8"><div class="section-heading"><div class="summary-text"><div class="summary-title">Совет Совы</div></div></div><div class="section-content"><p>Я бы не оставляла всю охоту на последний день. Сначала собрала бы детали и закрыла 10 Жнецов, а потом помогала союзникам и копила остатки на следующее событие. Особенно если нужно беречь выносливость перед СВС.</p><p>И не забывай забрать сундуки до окончания события. Даже если герой тебе сейчас не нужен, бесплатные фрагменты лишними не будут.</p><details class="fort-sources"><summary>Источники</summary><ul><li><a href="https://whiteoutsurvival.wiki/event/heros-mission" target="_blank" rel="noopener noreferrer">Правила и награды события</a></li><li><a href="https://whiteoutdata.com/events/heros-mission-event/" target="_blank" rel="noopener noreferrer">Награды за пять сундуков</a></li><li><a href="https://www.whiteoutsurvival-community.com/guides/heroes/hero-mission.html" target="_blank" rel="noopener noreferrer">Герои и обмен предметов</a></li></ul></details></div></section>
+<div class="footnote">Белая Мгла · SOVA58</div>
+</section>
+<aside class="aside-guide">
+<h2>Содержание гайда</h2>
+<nav class="toc" id="toc"></nav>
+</aside>
+</main>
+<button aria-label="Наверх" class="to-top" id="toTop">
+<svg viewbox="0 0 24 24"><path d="M12 19V7"></path><path d="M6 13l6-6 6 6"></path></svg>
+</button>
+<script>
+const progress = document.getElementById('readProgress');
+const toTop = document.getElementById('toTop');
+const toc = document.getElementById('toc');
+const mobileToc = document.getElementById('mobileToc');
+const sections = [...document.querySelectorAll('.main section.section-frame[id]')];
+const sectionColors = [
+  '#f3d18b','#8ddfff','#b8a4ff','#f7ca82','#79e6d0',
+  '#ff9fbd','#84baff','#edb0f8','#f4cd89','#9fe0ff',
+  '#a8e2a4','#ffa994','#f6d488'
+];
+const snowHues = [95,180,0,95,145,10,185,0,95,175,135,30,95];
+sections.forEach((section, index) => {
+  const title = section.querySelector('.summary-title').textContent.trim();
+  const color = sectionColors[index % sectionColors.length];
+  section.style.setProperty('--section-accent', color);
+  [toc,mobileToc].forEach(nav => {
+    const a = document.createElement('a');
+    a.href = '#' + section.id;
+    a.dataset.target = section.id;
+    a.className = 'photo-planet-link snowflake-link';
+    a.style.setProperty('--section-accent', color);
+    a.setAttribute('aria-label', title);
+    const svg = document.createElement('img');
+    svg.className = 'section-snowflake';
+    svg.src = 'assets/winter-siege-nav-snowflake.webp';
+    svg.alt = '';
+    svg.decoding = 'async';
+    svg.width = 27;
+    svg.height = 27;
+    svg.style.setProperty('--snow-hue', snowHues[index % snowHues.length]+'deg');
+    const label = document.createElement('span');
+    label.className = 'portal-label';
+    label.textContent = title;
+    a.append(svg, label);
+    nav.appendChild(a);
+  });
+});
+
+function updateProgress(){
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
+  if(scrollTop > 500){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      document.querySelectorAll('.toc a').forEach(a => a.classList.toggle('active', a.dataset.target === entry.target.id));
+      document.querySelectorAll('#mobileToc a').forEach(a => a.classList.toggle('active', a.dataset.target === entry.target.id));
+    }
+  });
+}, {rootMargin:'-40% 0px -45% 0px', threshold:0});
+
+sections.forEach(section => observer.observe(section));
+window.addEventListener('scroll', updateProgress, {passive:true});
+window.addEventListener('load', updateProgress);
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+<link rel="stylesheet" href="belaya-unified-palette-v25.css?v=27" data-sova-unified-theme/><script defer src="sova-mobile-guide-reading-v1.js?v=5"></script><link rel="stylesheet" href="sova-reading-comfort-v1.css?v=1" data-sova-reading-comfort/><link rel="stylesheet" href="/sova-diamond-guide-nav-v1.css?v=1"/>
+</body>
+</html>
