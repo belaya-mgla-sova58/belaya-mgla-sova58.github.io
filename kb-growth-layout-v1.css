@@ -160,3 +160,29 @@ html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.acti
 
 }
 html:not([data-winter]) .kb-growth-ribbon{display:none!important}
+@layer kbGrowthLayout{
+/* Side-column summaries need room for actual titles, not an invisible desktop-sized action label. */
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] .guide-fold-summary-v414{display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;align-items:center!important;gap:4px!important;position:relative!important;}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] .guide-fold-summary-v414 .guide-fold-title-v414{width:auto!important;min-width:0!important;padding-inline:0!important;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;opacity:1!important;line-height:1.35!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] .guide-fold-summary-v414 .guide-fold-action-v414{display:none!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] details>.guide-fold-summary-v414::after{display:block!important;content:"⌄"!important;position:static!important;grid-column:2!important;width:16px!important;text-align:center!important;color:var(--kb-accent)!important;font-size:17px!important;opacity:1!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] details[open]>.guide-fold-summary-v414::after{content:"⌃"!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon::-webkit-scrollbar{height:5px!important;background:transparent!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon::-webkit-scrollbar-track{background:transparent!important;border:none!important;box-shadow:none!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon::-webkit-scrollbar-thumb{background:#829bb6!important;border-radius:4px!important;border:none!important}
+html[data-winter="day"] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon{scrollbar-color:#9bb2c9 #edf5fc!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon{scrollbar-width:thin!important;scrollbar-color:#829bb6 #263951!important}
+}
+@layer sovaWinterPalette{
+/* Side-column summaries need room for actual titles, not an invisible desktop-sized action label. */
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] .guide-fold-summary-v414{display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;align-items:center!important;gap:4px!important;position:relative!important;}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] .guide-fold-summary-v414 .guide-fold-title-v414{width:auto!important;min-width:0!important;padding-inline:0!important;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;opacity:1!important;line-height:1.35!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] .guide-fold-summary-v414 .guide-fold-action-v414{display:none!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] details>.guide-fold-summary-v414::after{display:block!important;content:"⌄"!important;position:static!important;grid-column:2!important;width:16px!important;text-align:center!important;color:var(--kb-accent)!important;font-size:17px!important;opacity:1!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-col[data-kb-side] details[open]>.guide-fold-summary-v414::after{content:"⌃"!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon::-webkit-scrollbar{height:5px!important;background:transparent!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon::-webkit-scrollbar-track{background:transparent!important;border:none!important;box-shadow:none!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon::-webkit-scrollbar-thumb{background:#829bb6!important;border-radius:4px!important;border:none!important}
+html[data-winter="day"] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon{scrollbar-color:#9bb2c9 #edf5fc!important}
+html[data-winter] body.kb-growth-layout-v1 main#appMain#appMain .route-page.active .kb-growth-ribbon{scrollbar-width:thin!important;scrollbar-color:#829bb6 #263951!important}
+}
