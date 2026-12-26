@@ -109,7 +109,19 @@
 /* На телефонах порядок остаётся прежним: день, цель, запасы, итог. */
 @media (max-width:950px){.leftColumn,.rightColumn{display:contents}}
 </style><link rel="stylesheet" href="/sova-reading-type-v1.css?v=1">
-</head>
+<style id="knowledge-calculator-topics-v1">@layer sovaWinterPalette{
+html[data-winter] body .panel.dayPanel{--topic-calc-ink:#a8c9fa;--topic-calc-edge:#7293c2;--topic-calc-paper:#1d304b}
+html[data-winter="day"] body .panel.dayPanel{--topic-calc-ink:#295a96;--topic-calc-edge:#a4bfe2;--topic-calc-paper:#f2f7ff}
+html[data-winter] body .panel.stocksPanel{--topic-calc-ink:#a6e6e2;--topic-calc-edge:#65b2b5;--topic-calc-paper:#18343c}
+html[data-winter="day"] body .panel.stocksPanel{--topic-calc-ink:#216a71;--topic-calc-edge:#99c8ca;--topic-calc-paper:#f0fafb}
+html[data-winter] body .panel.goalPanel{--topic-calc-ink:#ffdfa1;--topic-calc-edge:#c7a773;--topic-calc-paper:#382e22}
+html[data-winter="day"] body .panel.goalPanel{--topic-calc-ink:#79581b;--topic-calc-edge:#d8bd86;--topic-calc-paper:#fffaf0}
+html[data-winter] body .panel.planPanel{--topic-calc-ink:#b5efc1;--topic-calc-edge:#7fcb9a;--topic-calc-paper:#26372e}
+html[data-winter="day"] body .panel.planPanel{--topic-calc-ink:#256541;--topic-calc-edge:#98bda1;--topic-calc-paper:#f5fbf4}
+html[data-winter] body .panel.dayPanel,html[data-winter] body .panel.stocksPanel,html[data-winter] body .panel.goalPanel,html[data-winter] body .panel.planPanel{border-color:var(--topic-calc-edge)!important;background:var(--topic-calc-paper)!important;box-shadow:inset 4px 0 0 var(--topic-calc-edge)!important}
+html[data-winter] body .panel.dayPanel :is(h2,h3,.ec-panel-head h2),html[data-winter] body .panel.stocksPanel :is(h2,h3,.ec-panel-head h2),html[data-winter] body .panel.goalPanel :is(h2,h3,.ec-panel-head h2),html[data-winter] body .panel.planPanel :is(h2,h3,.ec-panel-head h2){color:var(--topic-calc-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+
+}</style></head>
 <body data-bm-calc-journal data-sova-audit-kopilka data-sova-planner="kopilka" data-night-neon="tool"><div class="night-neon-spectrum" aria-hidden="true"></div><main>
 <div class="top"><span class="brand"> БЕЛАЯ МГЛА · СВС</span><a class="portal-back" href="calculators.html">← Все калькуляторы</a></div>
 <h1>Совина копилка</h1><p class="subtitle">Сколько есть, сколько хочешь очков и сколько понадобится.</p>
