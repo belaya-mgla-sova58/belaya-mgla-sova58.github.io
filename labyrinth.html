@@ -2,6 +2,7 @@
 
 <html lang="ru">
 <head>
+<style>@layer bearThreeLayout;</style>
 <link rel="stylesheet" href="/sova-guide-neon-v1.css?v=1" data-sova-guide-neon-v1/>
 <meta charset="utf-8"/>
 
@@ -68,10 +69,241 @@ body.new-event-guide-v1 .labyrinth-hero-inline img{width:54px;height:54px;object
 body.new-event-guide-v1 .labyrinth-march .labyrinth-ratio{margin-top:8px}
 body.new-event-guide-v1 .labyrinth-related{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 @media(max-width:600px){body.new-event-guide-v1 .labyrinth-schedule{grid-template-columns:minmax(0,1fr)}body.new-event-guide-v1 .labyrinth-ratio{padding:10px}body.new-event-guide-v1 .labyrinth-ratio-head{gap:4px}body.new-event-guide-v1 .labyrinth-legend{gap:6px 12px}}
-</style></head>
-<body class="sova-guide-neon-v1 sova-event-guide-book event-diamond-v1 event-obsidian-v1 luxury-chronicle bear-chronicle new-event-guide-v1" data-night-neon="event"><div class="night-neon-spectrum" aria-hidden="true"></div>
+</style><link rel="stylesheet" href="guide-header-unified-v1.css?v=1"/>
+<style id="bear-three-layout-v1">
+@layer bearThreeLayout {
+html body.bear-three-layout-v1 {
+ --bear3-panel:#1a2841;--bear3-soft:#263957;--bear3-border:#4c6085;--bear3-ink:#eff2ff;--bear3-muted:#b8c5dd;
+ --bear3-accent:#d1baff;--bear3-active:#684e9f;--bear3-heading:#cdb6f9;--bear3-blue:#a3d8f6;--bear3-gold:#f3d9a1;
+ --bear3-shadow:0 6px 21px #01061929;--bear3-sticky-offset:0px;
+}
+html[data-winter="day"] body.bear-three-layout-v1 {
+ --bear3-panel:#fffafa;--bear3-soft:#f3edf5;--bear3-border:#dcc9da;--bear3-ink:#342e40;--bear3-muted:#655f70;
+ --bear3-accent:#83415d;--bear3-active:#83415d;--bear3-heading:#83415d;--bear3-blue:#286385;--bear3-gold:#86561b;
+ --bear3-shadow:0 6px 21px #49365811;
+}
+html:not([data-winter]) body.bear-three-layout-v1 {
+ --bear3-panel:#262629;--bear3-soft:#35353a;--bear3-border:#64636c;--bear3-ink:#f7f5f2;--bear3-muted:#c6c3c1;
+ --bear3-accent:#d9e8ef;--bear3-active:#526579;--bear3-heading:#e1edf2;--bear3-blue:#9bd9ee;--bear3-gold:#f3d9a1;
+}
+html body.bear-three-layout-v1 main.page {display:block!important;box-sizing:border-box!important;width:100%!important;max-width:1450px!important;margin:0 auto!important;padding:16px 24px 36px!important;overflow:visible!important}
+html body.bear-three-layout-v1 main.page > section.main {display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important;grid-column:auto!important}
+html body.bear-three-layout-v1 :is(main.page>.left-space,main.page>.aside-guide,main.page>.bm-toc-docking-slot,#bm-sticky-contents-v1,.main .mobile-guide,.main>.event-banner,body>header.header) {display:none!important}
+html body.bear-three-layout-v1 .bear-portal-bar{display:flex!important;position:relative!important;top:auto!important;align-items:center!important;gap:15px!important;box-sizing:border-box!important;min-height:54px!important;padding:7px clamp(12px,2vw,24px)!important;width:100%!important;max-width:none!important;overflow:hidden!important;background:var(--bear3-panel)!important;border-bottom:1px solid var(--bear3-border)!important;color:var(--bear3-ink)!important}
+html body.bear-three-layout-v1 .bear-portal-brand {white-space:nowrap!important;color:var(--bear3-ink)!important;font:800 14px/1.3 system-ui!important;text-decoration:none!important;flex:none!important;letter-spacing:.04em}
+html body.bear-three-layout-v1 .bear-portal-links {display:flex!important;align-items:center!important;gap:14px!important;flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:thin!important;white-space:nowrap!important}
+html body.bear-three-layout-v1 .bear-portal-links a {background:none!important;color:var(--bear3-muted)!important;text-decoration:none!important;font:600 13px/1.4 system-ui!important;flex:none!important;padding:6px 0!important}
+html body.bear-three-layout-v1 .bear-portal-links a:hover {color:var(--bear3-accent)!important;text-decoration:underline!important}
+html body.bear-three-layout-v1 .bear-theme-slot{display:flex;flex:none;align-items:center;min-width:0}
+html body.bear-three-layout-v1 .bear-theme-slot #sovaTheme{position:static!important;display:flex!important;margin:0!important;inset:auto!important;transform:none!important;white-space:nowrap!important}
+html body.bear-three-layout-v1 .bear-live-cover {display:block!important;overflow:visible!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;width:100%!important;max-width:none!important;margin:0 0 9px!important;min-height:0!important}
+html body.bear-three-layout-v1 .bear-live-cover>img {display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;aspect-ratio:3/1!important;object-fit:contain!important;opacity:1!important;filter:none!important;border-radius:13px!important;box-shadow:var(--bear3-shadow)!important}
+html body.bear-three-layout-v1 .bear-live-cover>.sova-guide-cover-heading-v1 {display:block!important;text-align:center!important;background:none!important;border:0!important;box-shadow:none!important;padding:12px 0 6px!important;margin:0!important;min-height:0!important}
+html body.bear-three-layout-v1 .bear-live-cover h1 {display:block!important;position:static!important;margin:0!important;padding:0!important;color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important;font:700 clamp(28px,4vw,48px)/1.2 Georgia,serif!important;text-align:center!important;text-shadow:none!important;white-space:normal!important;overflow:visible!important;clip:auto!important;clip-path:none!important}
+html body.bear-three-layout-v1 #bear-section-ribbon {position:sticky!important;top:var(--bear3-sticky-offset)!important;z-index:101!important;display:flex!important;align-items:center!important;gap:6px!important;background:var(--bear3-panel)!important;border:1px solid var(--bear3-border)!important;box-shadow:var(--bear3-shadow)!important;border-radius:12px!important;margin:0 0 16px!important;padding:6px!important;box-sizing:border-box!important;max-width:100%!important;min-width:0!important}
+html body.bear-three-layout-v1 #bear-section-ribbon .bear-ribbon-track {display:flex!important;align-items:center!important;gap:6px!important;flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;scrollbar-color:var(--bear3-border) transparent;overscroll-behavior-x:contain;scroll-snap-type:x proximity;touch-action:pan-x pan-y;padding:1px 0 3px!important}
+html body.bear-three-layout-v1 #bear-section-ribbon :is(a,button){box-sizing:border-box!important;border:1px solid var(--bear3-border)!important;border-radius:8px!important;background:var(--bear3-soft)!important;color:var(--bear3-ink)!important;-webkit-text-fill-color:currentColor!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;flex:none!important;cursor:pointer!important}
+html body.bear-three-layout-v1 #bear-section-ribbon a {display:block!important;padding:9px 10px!important;font:700 13px/1.3 system-ui!important;scroll-snap-align:start}
+html body.bear-three-layout-v1 #bear-section-ribbon button {display:grid!important;place-items:center!important;width:34px!important;height:38px!important;padding:0!important;font:700 23px/1 system-ui!important;color:var(--bear3-accent)!important}
+html body.bear-three-layout-v1 #bear-section-ribbon a:is([aria-current="location"],:hover) {background:var(--bear3-active)!important;border-color:var(--bear3-active)!important;color:#fff!important}
+html body.bear-three-layout-v1 #bear-section-ribbon button:disabled {opacity:.45!important;cursor:default!important}
+html body.bear-three-layout-v1 #bear-section-ribbon :is(a,button):focus-visible {outline:2px solid var(--bear3-accent)!important;outline-offset:1px!important}
+html body.bear-three-layout-v1 #bear-three-grid {display:flex!important;flex-direction:column!important;gap:13px!important;min-width:0!important;align-items:stretch!important;margin:0!important;overflow:visible!important}
+html body.bear-three-layout-v1 #bear-three-grid[data-desktop="true"] {display:grid!important;grid-template-columns:minmax(210px,1fr) minmax(0,2.7fr) minmax(210px,1fr)!important;align-items:start!important;gap:14px!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-column {display:flex!important;flex-direction:column!important;gap:13px!important;min-width:0!important;align-items:stretch!important}
+html body.bear-three-layout-v1 #bear-three-grid :is(.section-frame,.sova-event-guide-spread) {box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;background:var(--bear3-panel)!important;border:1px solid var(--bear3-border)!important;border-radius:14px!important;box-shadow:var(--bear3-shadow)!important;overflow:hidden!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-frame {scroll-margin-top:calc(var(--bear3-sticky-offset) + 70px)!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-frame .section-heading {padding:13px 17px!important;background:var(--bear3-panel)!important;border-bottom:1px solid var(--bear3-border)!important;min-width:0!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-frame .section-content {padding:15px 19px!important;background:var(--bear3-panel)!important;color:var(--bear3-ink)!important;line-height:1.6!important;min-width:0!important;overflow-wrap:anywhere!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-frame .summary-title {font:700 clamp(20px,2vw,26px)/1.25 Georgia,serif!important;color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important;letter-spacing:normal!important;text-shadow:none!important;white-space:normal!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-frame.gold .summary-title {color:var(--bear3-gold)!important}
+html body.bear-three-layout-v1 #bear-three-grid .summary-kicker {color:var(--bear3-muted)!important;-webkit-text-fill-color:currentColor!important;font:700 10px/1.3 system-ui!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-content h3 {color:var(--bear3-blue)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html body.bear-three-layout-v1 #bear-three-grid .section-content :is(p,li,td,th,dd,dt),html body.bear-three-layout-v1 #bear-three-grid .guide-quick-steps li,html body.bear-three-layout-v1 #bear-three-grid .intro-card p {color:var(--bear3-ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-text-link {color:var(--bear3-blue)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter="day"] body.bear-three-layout-v1 #bear-three-grid :is(.section-content,.guide-quick) :is(strong,b) {color:#783d59!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter="day"] body.bear-three-layout-v1 #bear-three-grid :is(.bear-good>strong,.bear-good>strong>a) {color:#26714e!important}
+html[data-winter="day"] body.bear-three-layout-v1 #bear-three-grid :is(.bear-caution>strong,.bear-mistake>strong) {color:#a03952!important}
+html[data-winter="day"] body.bear-three-layout-v1 #bear-three-grid :is(.bear-value,.bear-optional>strong) {color:#86561b!important}
+html body.bear-three-layout-v1 #bear-three-grid .sova-event-guide-spread {display:block!important;padding:12px!important;position:relative!important}
+html body.bear-three-layout-v1 #bear-three-grid .sova-event-guide-spread::before,html body.bear-three-layout-v1 #bear-three-grid .sova-event-guide-spread::after,html body.bear-three-layout-v1 #bear-three-grid .sova-heroes-ribbon {display:none!important}
+html body.bear-three-layout-v1 #bear-three-grid .sova-heroes-leaf {display:block!important;width:100%!important;max-width:none!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+html body.bear-three-layout-v1 #bear-three-grid :is(.intro-card,.guide-quick) {background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;max-width:none!important}
+html body.bear-three-layout-v1 #bear-three-grid .intro-top {padding:3px 0!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-column-caption,html body.bear-three-layout-v1 #bear-three-grid .guide-quick h2 {font:700 20px/1.3 Georgia,serif!important;color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important;margin:0 0 8px!important;text-shadow:none!important}
+html body.bear-three-layout-v1 #bear-three-grid .battle-facts {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:10px 0!important}
+html body.bear-three-layout-v1 #bear-three-grid .battle-fact {padding:9px!important;min-width:0!important;min-height:0!important;background:var(--bear3-soft)!important;color:var(--bear3-ink)!important;border:1px solid var(--bear3-border)!important;border-radius:8px!important;box-shadow:none!important;font:600 13px/1.4 system-ui!important;overflow-wrap:anywhere!important}
+html body.bear-three-layout-v1 #bear-three-grid .battle-fact span {color:var(--bear3-accent)!important;-webkit-text-fill-color:currentColor!important;font:inherit!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-page-links {display:flex!important;flex-direction:column!important;gap:7px!important;margin:12px 0 0!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-page-links a {box-sizing:border-box!important;display:block!important;width:100%!important;background:var(--bear3-soft)!important;border:1px solid var(--bear3-border)!important;color:var(--bear3-ink)!important;text-align:center!important;border-radius:8px!important;padding:9px 7px!important;min-height:0!important;white-space:normal!important;box-shadow:none!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-page-links .bear-primary-link {background:var(--bear3-active)!important;color:white!important}
+html body.bear-three-layout-v1 #bear-three-grid .guide-quick-steps {padding-left:19px!important;margin:6px 0 10px!important}
+html body.bear-three-layout-v1 #bear-three-grid .guide-quick-check {font-size:13px!important;color:var(--bear3-muted)!important;-webkit-text-fill-color:currentColor!important}
+html body.bear-three-layout-v1 #bear-three-grid .guide-quick-jumps ul {display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding:0!important}
+html body.bear-three-layout-v1 #bear-three-grid .guide-quick-jumps a {padding:5px 7px!important;font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-side .section-heading {padding:11px 12px!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-side .summary-title {font-size:20px!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-side .section-content {padding:12px!important;font-size:14px!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-side .section-content :is(p,li),html body.bear-three-layout-v1 #bear-three-grid .bear-side .intro-card p,html body.bear-three-layout-v1 #bear-three-grid .bear-side .guide-quick-steps li {font-size:14px!important;line-height:1.55!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-side .section-content :is(ul,ol) {padding-left:18px!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-side .battle-facts{grid-template-columns:1fr!important}
+html body.bear-three-layout-v1 #bear-three-grid .bear-column-label {text-align:center;font:700 11px/1.3 system-ui;color:var(--bear3-muted);text-transform:uppercase;letter-spacing:.045em}
+@media(max-width:1099px){
+ html body.bear-three-layout-v1 main.page {padding:12px 12px 28px!important}
+ html body.bear-three-layout-v1 #bear-three-grid[data-desktop="true"] {display:flex!important;flex-direction:column!important}
+ html body.bear-three-layout-v1 #bear-three-grid .section-frame .section-content {padding:14px!important}
+ html body.bear-three-layout-v1 #bear-three-grid .section-frame .section-heading {padding:12px 14px!important}
+ html body.bear-three-layout-v1 #bear-three-grid .section-frame .summary-title{font-size:21px!important}
+}
+@media(max-width:680px){
+ html body.bear-three-layout-v1 .bear-portal-bar {flex-wrap:wrap!important;gap:8px!important;padding:8px 12px!important}
+ html body.bear-three-layout-v1 .bear-portal-links {order:3;flex:1 1 100%!important;gap:12px!important}
+ html body.bear-three-layout-v1 .bear-theme-slot {margin-left:auto!important}
+ html body.bear-three-layout-v1 #bear-section-ribbon {padding:5px!important;gap:3px!important;margin-bottom:12px!important}
+ html body.bear-three-layout-v1 #bear-section-ribbon button {width:29px!important;height:36px!important}
+ html body.bear-three-layout-v1 #bear-section-ribbon a {font-size:12px!important;padding:9px 8px!important}
+ html body.bear-three-layout-v1 .bear-live-cover>img{border-radius:11px!important}
+}
+}
+/* The portal prepends its winter theme layer before page styles. Override only
+   the elements introduced by this layout inside that same layer as well. */
+@layer sovaWinterPalette {
+html[data-winter] body.bear-three-layout-v1 main.page .bear-live-cover {border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page .bear-live-cover .sova-guide-cover-heading-v1 {background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page .bear-live-cover .sova-guide-cover-heading-v1 h1 {color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-section-ribbon .bear-ribbon-track a:is([aria-current="location"],:hover) {color:#fff!important;-webkit-text-fill-color:#fff!important;background:var(--bear3-active)!important;border-color:var(--bear3-active)!important;text-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-section-ribbon .bear-ribbon-track a:not([aria-current="location"]):not(:hover){color:var(--bear3-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 .bear-portal-bar .bear-theme-slot .wp-bar{display:flex!important;margin:0!important;padding:0!important;width:auto!important;min-width:0!important;background:transparent!important;box-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 .bear-portal-bar #sovaTheme{margin:0!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .sova-event-guide-spread {background:var(--bear3-panel)!important;border:1px solid var(--bear3-border)!important;border-radius:14px!important;padding:12px!important;box-shadow:var(--bear3-shadow)!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .sova-event-guide-spread :is(.sova-heroes-leaf,.intro-card,.guide-quick) {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .intro-top {overflow:visible!important;padding:3px 0!important;margin:0!important;background:transparent!important;border:0!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .intro-top .kicker {display:block!important;clip-path:none!important;letter-spacing:normal!important;color:var(--bear3-muted)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact::before {content:none!important;display:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact{padding:9px!important;background:var(--bear3-soft)!important;border:1px solid var(--bear3-border)!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact span{color:var(--bear3-accent)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .bear-column-caption{color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important}
+}
+
+</style>
+<style id="bear-topic-palette-v1">
+@layer sovaWinterPalette {
+html[data-winter] body.bear-three-layout-v1 main.page :is(.quick-side) {--bear-topic-paper:#28372d;--bear-topic-head:#354d3a;--bear-topic-edge:#7fcb9a;--bear-topic-text:#b5efc1;--bear-topic-active:#366748;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(.quick-side) {--bear-topic-paper:#f5fbf4;--bear-topic-head:#e4f2e3;--bear-topic-edge:#98bda1;--bear-topic-text:#256541;--bear-topic-active:#39734c;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(.facts-side) {--bear-topic-paper:#1b3338;--bear-topic-head:#254950;--bear-topic-edge:#62b9bc;--bear-topic-text:#a5e8e0;--bear-topic-active:#28666a;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(.facts-side) {--bear-topic-paper:#f2faf9;--bear-topic-head:#def1ee;--bear-topic-edge:#97c8c0;--bear-topic-text:#246a65;--bear-topic-active:#2b6f6a;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#section-1,a[href="#section-1"]) {--bear-topic-paper:#1c2b43;--bear-topic-head:#2a415f;--bear-topic-edge:#759ac8;--bear-topic-text:#b9d8ff;--bear-topic-active:#365e91;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#section-1,a[href="#section-1"]) {--bear-topic-paper:#f2f7ff;--bear-topic-head:#e1eaf8;--bear-topic-edge:#a6bfe1;--bear-topic-text:#295c94;--bear-topic-active:#3f6595;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#section-4,a[href="#section-4"]) {--bear-topic-paper:#17343c;--bear-topic-head:#23505b;--bear-topic-edge:#69bdcd;--bear-topic-text:#acebf3;--bear-topic-active:#2c6878;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#section-4,a[href="#section-4"]) {--bear-topic-paper:#f1fafb;--bear-topic-head:#dceff4;--bear-topic-edge:#9bcbd5;--bear-topic-text:#216c7c;--bear-topic-active:#2e7283;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#section-12,a[href="#section-12"]) {--bear-topic-paper:#30273e;--bear-topic-head:#493657;--bear-topic-edge:#b49acb;--bear-topic-text:#e2c6fa;--bear-topic-active:#664683;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#section-12,a[href="#section-12"]) {--bear-topic-paper:#f9f4fc;--bear-topic-head:#eee2f4;--bear-topic-edge:#c9afd8;--bear-topic-text:#714385;--bear-topic-active:#79508d;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#section-14,a[href="#section-14"]) {--bear-topic-paper:#1d352f;--bear-topic-head:#2b5147;--bear-topic-edge:#7ab9a5;--bear-topic-text:#b8eed9;--bear-topic-active:#3a6e59;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#section-14,a[href="#section-14"]) {--bear-topic-paper:#f0faf6;--bear-topic-head:#dff0e8;--bear-topic-edge:#94c4ae;--bear-topic-text:#286b54;--bear-topic-active:#337159;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#s-formations,a[href="#s-formations"]) {--bear-topic-paper:#24372d;--bear-topic-head:#36543c;--bear-topic-edge:#91ba83;--bear-topic-text:#c6ecc0;--bear-topic-active:#486a3f;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#s-formations,a[href="#s-formations"]) {--bear-topic-paper:#f5faf1;--bear-topic-head:#e6efdc;--bear-topic-edge:#a6c38e;--bear-topic-text:#496e35;--bear-topic-active:#52713c;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#section-23,a[href="#section-23"]) {--bear-topic-paper:#3b2736;--bear-topic-head:#57384a;--bear-topic-edge:#c68fab;--bear-topic-text:#ffd0df;--bear-topic-active:#8b4969;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#section-23,a[href="#section-23"]) {--bear-topic-paper:#fff5f8;--bear-topic-head:#f4e1eb;--bear-topic-edge:#d8aabc;--bear-topic-text:#853f65;--bear-topic-active:#904969;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#s-player,a[href="#s-player"]) {--bear-topic-paper:#252b46;--bear-topic-head:#3a446a;--bear-topic-edge:#929ed6;--bear-topic-text:#d1d6ff;--bear-topic-active:#4f5c93;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#s-player,a[href="#s-player"]) {--bear-topic-paper:#f5f5ff;--bear-topic-head:#e6e8f7;--bear-topic-edge:#b2b9de;--bear-topic-text:#4d5794;--bear-topic-active:#555e96;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#s-owl,a[href="#s-owl"]) {--bear-topic-paper:#3a3028;--bear-topic-head:#574735;--bear-topic-edge:#c5a27c;--bear-topic-text:#f8d7a8;--bear-topic-active:#895e34;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#s-owl,a[href="#s-owl"]) {--bear-topic-paper:#fff9f0;--bear-topic-head:#f4e7d5;--bear-topic-edge:#d7bb97;--bear-topic-text:#815929;--bear-topic-active:#8b5a31;}
+html[data-winter] body.bear-three-layout-v1 main.page :is(#s-sources,a[href="#s-sources"]){--bear-topic-paper:#332c42;--bear-topic-head:#4f4064;--bear-topic-edge:#b5a4d5;--bear-topic-text:#e2d5ff;--bear-topic-active:#62528a;}
+html[data-winter="day"] body.bear-three-layout-v1 main.page :is(#s-sources,a[href="#s-sources"]){--bear-topic-paper:#faf6ff;--bear-topic-head:#eee6fa;--bear-topic-edge:#ccbae4;--bear-topic-text:#64478e;--bear-topic-active:#715196;}
+/* Each section has its own restrained hue. Body text stays readable. */
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id],
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid :is(.quick-side,.facts-side) {
+ background:var(--bear-topic-paper)!important;background-image:none!important;border:1px solid var(--bear-topic-edge)!important;
+ box-shadow:0 6px 20px #0000000d!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-heading {
+ background:var(--bear-topic-head)!important;background-image:none!important;border-bottom:1px solid var(--bear-topic-edge)!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-content {
+ background:var(--bear-topic-paper)!important;background-image:none!important;
+ color:var(--bear3-ink)!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] :is(.summary-title,.summary-kicker),
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-content h3,
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid :is(.quick-side,.facts-side) :is(.guide-quick h2,.bear-column-caption,.kicker) {
+ color:var(--bear-topic-text)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-content :is(p,li) > :is(strong,b),
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .quick-side .guide-quick-steps li > strong,
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact span {
+ color:var(--bear-topic-text)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-content :is(.bear-mistake,.bear-caution,.joe-mistake,.joe-caution)>strong{color:#fac0c3!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter="day"] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-content :is(.bear-mistake,.bear-caution,.joe-mistake,.joe-caution)>strong{color:#923f3c!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .section-content :is(.bear-caution,.joe-caution){
+ border-left:3px solid var(--bear-topic-edge)!important;background:var(--bear-topic-head)!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .quick-side .guide-quick-steps li{
+ background:var(--bear-topic-head)!important;background-image:none!important;border:1px solid color-mix(in srgb,var(--bear-topic-edge) 45%,transparent)!important;
+ border-radius:8px!important;margin:6px 0!important;padding:7px 8px!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .quick-side .guide-quick-steps li::marker{color:var(--bear-topic-text)!important;font-weight:700}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .quick-side :is(.guide-quick-jumps a,.guide-quick-check),
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact {
+ background:var(--bear-topic-head)!important;background-image:none!important;border-color:var(--bear-topic-edge)!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .quick-side .guide-quick-jumps a,
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .bear-secondary-link {
+ color:var(--bear-topic-text)!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .bear-primary-link {
+ background:var(--bear-topic-active)!important;background-image:none!important;border-color:var(--bear-topic-edge)!important;
+ color:white!important;-webkit-text-fill-color:white!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .bear-left>.bear-column-label {color:#b5efc1!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .bear-center>.bear-column-label {color:#b9d8ff!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .bear-right>.bear-column-label {color:#ffe2a4!important}
+html[data-winter="day"] body.bear-three-layout-v1 main.page #bear-three-grid .bear-left>.bear-column-label{color:#256541!important}
+html[data-winter="day"] body.bear-three-layout-v1 main.page #bear-three-grid .bear-center>.bear-column-label{color:#295c94!important}
+html[data-winter="day"] body.bear-three-layout-v1 main.page #bear-three-grid .bear-right>.bear-column-label{color:#825d1c!important}
+/* The corresponding ribbon tab repeats the section's color. */
+html[data-winter] body.bear-three-layout-v1 main.page #bear-section-ribbon .bear-ribbon-track a[href^="#"]:not([aria-current="location"]):not(:hover){
+ background:var(--bear-topic-head)!important;background-image:none!important;
+ color:var(--bear-topic-text)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--bear-topic-edge)!important;
+}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-section-ribbon .bear-ribbon-track a[href^="#"]:is([aria-current="location"],:hover){
+ background:var(--bear-topic-active)!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--bear-topic-edge)!important;
+}
+}
+</style>
+<style id="bear-event-detail-palette-v1">
+@layer bearThreeLayout {html body.bear-three-layout-v1 .bear-live-cover .sova-guide-cover-heading-v1 :is(p,span){display:block!important;position:static!important;color:var(--bear3-muted)!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important;margin:6px auto!important;background:transparent!important;max-width:70ch!important}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id]::before,html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id]::after{display:none!important;content:none!important}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .bear-side :is(.labyrinth-grid,.labyrinth-players,.labyrinth-cycle){grid-template-columns:minmax(0,1fr)!important;flex-wrap:wrap!important}
+
+}
+@layer sovaWinterPalette {
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id]::before,html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id]::after{display:none!important;content:none!important}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] :is(.labyrinth-card,.labyrinth-note,.labyrinth-player,.labyrinth-person,.labyrinth-energy,.labyrinth-levels>div,.labyrinth-ratio){background:var(--bear-topic-head)!important;background-image:none!important;border-color:color-mix(in srgb,var(--bear-topic-edge) 65%,transparent)!important;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] :is(.labyrinth-card,.labyrinth-note,.labyrinth-player,.labyrinth-person,.labyrinth-energy,.labyrinth-levels>div,.labyrinth-ratio) :is(strong,b,h3,h4){color:var(--bear-topic-text)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] table th {background:var(--bear-topic-head)!important;color:var(--bear-topic-text)!important;-webkit-text-fill-color:currentColor!important;border-color:var(--bear-topic-edge)!important;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] table tr:nth-child(even) td {background:color-mix(in srgb,var(--bear-topic-head) 42%,var(--bear-topic-paper))!important;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] :is(.labyrinth-card,.labyrinth-note,.labyrinth-player,.labyrinth-person,.labyrinth-energy,.labyrinth-levels>div,.labyrinth-ratio) {overflow-wrap:anywhere;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(1) {--bear-topic-paper:#1c2b43;--bear-topic-head:#2a415f;--bear-topic-edge:#759ac8;--bear-topic-text:#b9d8ff;--bear-topic-active:#365e91;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(1) {--bear-topic-paper:#f2f7ff;--bear-topic-head:#e1eaf8;--bear-topic-edge:#a6bfe1;--bear-topic-text:#295c94;--bear-topic-active:#3f6595;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(2) {--bear-topic-paper:#17343c;--bear-topic-head:#23505b;--bear-topic-edge:#69bdcd;--bear-topic-text:#acebf3;--bear-topic-active:#2c6878;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(2) {--bear-topic-paper:#f1fafb;--bear-topic-head:#dceff4;--bear-topic-edge:#9bcbd5;--bear-topic-text:#216c7c;--bear-topic-active:#2e7283;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(3) {--bear-topic-paper:#30273e;--bear-topic-head:#493657;--bear-topic-edge:#b49acb;--bear-topic-text:#e2c6fa;--bear-topic-active:#664683;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(3) {--bear-topic-paper:#f9f4fc;--bear-topic-head:#eee2f4;--bear-topic-edge:#c9afd8;--bear-topic-text:#714385;--bear-topic-active:#79508d;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(4) {--bear-topic-paper:#1d352f;--bear-topic-head:#2b5147;--bear-topic-edge:#7ab9a5;--bear-topic-text:#b8eed9;--bear-topic-active:#3a6e59;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(4) {--bear-topic-paper:#f0faf6;--bear-topic-head:#dff0e8;--bear-topic-edge:#94c4ae;--bear-topic-text:#286b54;--bear-topic-active:#337159;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(5) {--bear-topic-paper:#24372d;--bear-topic-head:#36543c;--bear-topic-edge:#91ba83;--bear-topic-text:#c6ecc0;--bear-topic-active:#486a3f;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(5) {--bear-topic-paper:#f5faf1;--bear-topic-head:#e6efdc;--bear-topic-edge:#a6c38e;--bear-topic-text:#496e35;--bear-topic-active:#52713c;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(6) {--bear-topic-paper:#3b2736;--bear-topic-head:#57384a;--bear-topic-edge:#c68fab;--bear-topic-text:#ffd0df;--bear-topic-active:#8b4969;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(6) {--bear-topic-paper:#fff5f8;--bear-topic-head:#f4e1eb;--bear-topic-edge:#d8aabc;--bear-topic-text:#853f65;--bear-topic-active:#904969;}
+html[data-winter] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(7) {--bear-topic-paper:#252b46;--bear-topic-head:#3a446a;--bear-topic-edge:#929ed6;--bear-topic-text:#d1d6ff;--bear-topic-active:#4f5c93;}
+html[data-winter="day"] body.new-event-guide-v1.bear-three-layout-v1 main.page #bear-three-grid .section-frame[id] .labyrinth-schedule .labyrinth-card:nth-child(7) {--bear-topic-paper:#f5f5ff;--bear-topic-head:#e6e8f7;--bear-topic-edge:#b2b9de;--bear-topic-text:#4d5794;--bear-topic-active:#555e96;}
+}
+</style>
+</head>
+<body class="sova-guide-neon-v1 sova-event-guide-book event-diamond-v1 event-obsidian-v1 luxury-chronicle bear-chronicle new-event-guide-v1 bear-three-layout-v1 sova-guide-cover-active-v1" data-night-neon="event"><div class="night-neon-spectrum" aria-hidden="true"></div>
 <div aria-hidden="true" class="top-progress"><span id="readProgress"></span></div>
-<header class="header">
+<header class="sova-guide-topnav-v1 bear-portal-bar"><a class="bear-portal-brand" href="index.html">✦ БЕЛАЯ МГЛА</a><nav class="bear-portal-links" aria-label="Разделы портала"><a href="index.html">Главная</a><a href="events.html">События</a><a href="heroes.html">Герои</a><a href="gear.html">Снаряжение</a><a href="experts.html">Эксперты</a><a href="pets.html">Питомцы</a><a href="calculators.html">Калькуляторы</a><a href="other.html">Все гайды</a><a href="cheats.html">Шпоры</a><a href="alliance.html">Альянс</a></nav><div class="bear-theme-slot"></div></header><header class="header">
 <div class="header-inner">
 <a class="brand" href="https://belaya-mgla-sova58.github.io/">БЕЛАЯ МГЛА</a>
 </div>
@@ -79,8 +311,8 @@ body.new-event-guide-v1 .labyrinth-related{display:flex;flex-wrap:wrap;gap:8px;m
 <main class="page">
 <aside aria-hidden="true" class="left-space"><nav aria-label="Разделы портала" class="bm-guide-nav"><div class="bm-guide-nav-title">Белая Мгла</div><a href="index.html">Главная</a><a aria-current="page" href="events.html">События</a><a href="heroes.html">Герои</a><a href="gear.html">Снаряжение</a><a href="experts.html">Эксперты</a><a href="pets.html">Питомцы</a><a href="calculators.html">Калькуляторы</a><a href="other.html">Все гайды</a></nav></aside>
 <section class="main">
-<header class="new-event-heading"><img class="new-event-cover-v2" src="assets/labyrinth-approved-2172x724-v1.webp" alt="Шесть зон Лабиринта на скалистых островах в зимнем тумане" width="2172" height="724" loading="eager" fetchpriority="high" decoding="async"/><span>БЕЛАЯ МГЛА · SOVA58</span><h1>Лабиринт</h1><p>Шесть зон, разные усиления и награды каждую неделю.</p></header>
-<div class="sova-heroes-spread sova-event-guide-spread"><div class="sova-heroes-leaf sova-heroes-left"><div class="intro-card"><p>Если в Лабиринте не получается пройти очередной этап, это не всегда значит, что тебе не хватает общей мощи. В каждой зоне работает определённая часть твоего развития.</p><p>Здесь можно спокойно экспериментировать: войска не погибают.</p></div><div class="bear-page-links"><a class="bear-secondary-link" href="events.html">← Все события</a></div></div><div class="sova-heroes-leaf sova-heroes-right"><section class="guide-quick" aria-labelledby="guide-quick-title"><h2 id="guide-quick-title">Что делать каждый день</h2><ol class="guide-quick-steps"><li>Проверь, какие зоны открыты.</li><li>Забери награды за пройденные этапы через рейд.</li><li>Проверь соотношение войск и попробуй новые этапы.</li><li>Не забывай про еженедельный магазин.</li></ol><nav class="guide-quick-jumps" aria-label="Быстрые переходы"><ul><li><a href="#section-4">Расписание</a></li><li><a href="#section-14">Соотношение войск</a></li><li><a href="#s-formations">Герои и отряды</a></li><li><a href="#section-23">Магазин</a></li></ul></nav></section></div></div><div class="mobile-guide"><details data-guide-toc><summary>Содержание гайда</summary><nav id="mobileToc" aria-label="Содержание гайда"></nav></details></div>
+<section class="sova-guide-cover-v1 bear-live-cover" aria-label="Обложка гайда"><img class="new-event-cover-v2" src="assets/labyrinth-approved-2172x724-v1.webp" alt="Шесть зон Лабиринта на скалистых островах в зимнем тумане" width="2172" height="724" loading="eager" fetchpriority="high" decoding="async"/><div class="sova-guide-cover-heading-v1"><span>БЕЛАЯ МГЛА · SOVA58</span><h1>Лабиринт</h1><p>Шесть зон, разные усиления и награды каждую неделю.</p></div></section>
+<nav id="bear-section-ribbon" aria-label="Содержание гайда"><button type="button" class="bear-ribbon-prev" aria-label="Прокрутить меню влево">‹</button><div class="bear-ribbon-track" tabindex="0"><a href="#section-1" aria-current="location">Открытие</a><a href="#section-4">Расписание</a><a href="#section-12">Усиления</a><a href="#section-14">Войска</a><a href="#s-formations">Три отряда</a><a href="#section-23">Награды</a><a href="#s-player">Советы игроков</a><a href="#s-owl">Совет Совы</a><a href="#s-sources">Источники</a></div><button type="button" class="bear-ribbon-next" aria-label="Прокрутить меню вправо">›</button></nav><div id="bear-three-grid"><div class="sova-heroes-spread sova-event-guide-spread facts-side"><div class="bear-column-caption">Основные сведения</div><div class="sova-heroes-leaf sova-heroes-left"><div class="intro-card"><p>Если в Лабиринте не получается пройти очередной этап, это не всегда значит, что тебе не хватает общей мощи. В каждой зоне работает определённая часть твоего развития.</p><p>Здесь можно спокойно экспериментировать: войска не погибают.</p></div><div class="bear-page-links"><a class="bear-secondary-link" href="events.html">← Все события</a></div></div></div><div class="sova-heroes-spread sova-event-guide-spread quick-side"><div class="sova-heroes-leaf sova-heroes-right"><section class="guide-quick" aria-labelledby="guide-quick-title"><h2 id="guide-quick-title">Что делать каждый день</h2><ol class="guide-quick-steps"><li>Проверь, какие зоны открыты.</li><li>Забери награды за пройденные этапы через рейд.</li><li>Проверь соотношение войск и попробуй новые этапы.</li><li>Не забывай про еженедельный магазин.</li></ol><nav class="guide-quick-jumps" aria-label="Быстрые переходы"><ul><li><a href="#section-4">Расписание</a></li><li><a href="#section-14">Соотношение войск</a></li><li><a href="#s-formations">Герои и отряды</a></li><li><a href="#section-23">Магазин</a></li></ul></nav></section></div></div><div class="mobile-guide"><details data-guide-toc><summary>Содержание гайда</summary><nav id="mobileToc" aria-label="Содержание гайда"></nav></details></div>
 <section class="section-frame gold" id="section-1"><span id="section-2" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-3" class="labyrinth-legacy-anchor" aria-hidden="true"></span><div class="section-heading"><div class="summary-text"><div class="summary-title">Как открыть Лабиринт?</div></div></div><div class="section-content"><p>Вход находится в <b>Командном центре</b>. Режим открывается в понедельник четвёртой недели государства при Топке 19 и Командном центре 1.</p><div class="labyrinth-grid"><div class="labyrinth-card"><strong>5 попыток в сутки</strong><p>На каждую открытую зону отдельно. По наблюдениям игроков, победа попытку не расходует.</p></div><div class="labyrinth-card"><strong>03:00 МСК</strong><p>Ежедневное обновление попыток (03:00 МСК, 00:00 по времени игры).</p></div></div><div class="labyrinth-note"><b>Важно:</b> если в среду открыты две зоны, у каждой свой счётчик. Не нужно делить пять попыток между ними.</div></div></section>
 <section class="section-frame" id="section-4"><span id="section-5" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-6" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-7" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-8" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-9" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-10" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-22" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-31" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-32" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-33" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-34" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-35" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-36" class="labyrinth-legacy-anchor" aria-hidden="true"></span><div class="section-heading"><div class="summary-text"><div class="summary-title">Расписание и усиления зон</div></div></div><div class="section-content"><p>Дни указаны по игровому календарю: новый день начинается в 03:00 МСК.</p><div class="labyrinth-schedule"><div class="labyrinth-card"><div class="labyrinth-day">Понедельник — вторник</div><p><b>Земля героев</b><br>Герои, их обычное и эксклюзивное снаряжение.</p></div><div class="labyrinth-card"><div class="labyrinth-day">Среда — четверг</div><p><b>Пещера монстров</b><br>Питомцы и их навыки (после открытия питомцев).</p><p><b>Шахта талисманов</b><br>Талисманы губернатора (с Топки 25).</p></div><div class="labyrinth-card"><div class="labyrinth-day">Пятница — суббота</div><p><b>Исследовательский центр</b><br>Боевые исследования и Военная академия.</p><p><b>Кузница снаряжения</b><br>Снаряжение губернатора (с Топки 22).</p></div><div class="labyrinth-card"><div class="labyrinth-day">Воскресенье</div><p><b>Сердце Геи</b><br>Общее боевое развитие и собственные войска.</p></div></div><p>В разных версиях игры названия зон могут немного отличаться.</p></div></section>
 <section class="section-frame" id="section-12"><span id="section-11" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-13" class="labyrinth-legacy-anchor" aria-hidden="true"></span><div class="section-heading"><div class="summary-text"><div class="summary-title">Какие войска и усиления работают?</div></div></div><div class="section-content"><div class="labyrinth-grid"><div class="labyrinth-card"><strong>4 зоны без героев</strong><p>Пещера, Шахта, Исследовательский центр и Кузница: один отряд, бонусы только соответствующей системы.</p></div><div class="labyrinth-card"><strong>2 зоны с героями</strong><p>Земля героев и Сердце Геи: до трёх отрядов, работают навыки Экспедиции.</p></div></div><ul class="tip-list"><li>Первые пять зон дают войска Лабиринта. Обычно это Т10. По данным глобальной версии, в Исследовательском центре после развития технологий могут предоставляться более высокие ступени.</li><li>В Сердце Геи участвуют свои войска, но боевых потерь нет и отряды на карте не пропадают.</li><li>В Пещере навыки питомцев действуют автоматически по правилам зоны. В Сердце Геи также учитываются доступные характеристики питомцев.</li></ul><div class="labyrinth-note"><b>Не включай усиления специально ради Лабиринта.</b> Внешние боевые усиления, должности, бонусы президента, альянса, государства и сооружений не действуют. Из бонусов зданий в Сердце Геи учитывается вместимость Командного центра.</div></div></section>
@@ -89,7 +321,7 @@ body.new-event-guide-v1 .labyrinth-related{display:flex;flex-wrap:wrap;gap:8px;m
 <section class="section-frame" id="section-23"><span id="section-24" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-25" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-26" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-27" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-28" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-29" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-30" class="labyrinth-legacy-anchor" aria-hidden="true"></span><span id="section-39" class="labyrinth-legacy-anchor" aria-hidden="true"></span><div class="section-heading"><div class="summary-text"><div class="summary-title">Рейд, награды и магазин</div></div></div><div class="section-content"><div class="labyrinth-grid"><div class="labyrinth-card"><strong>Рейд</strong><p>После первых десяти этапов зоны открывается быстрое получение повторных наград.</p></div><div class="labyrinth-card"><strong>Первая победа</strong><p>Награды за каждый новый этап выдаются один раз.</p></div><div class="labyrinth-card"><strong>Ядра Лабиринта</strong><p>Заполняют шкалу общего прогресса и открывают разовые награды.</p></div><div class="labyrinth-card"><strong>Светящиеся камни</strong><p>Валюта магазина. Чем больше пройденных этапов, тем больше повторных наград.</p></div></div><p>Еженедельно прогресс прохождения для рейдов обновляется, но достижения первого прохождения остаются. Забирай рейд при открытии зоны. Магазин обновляется по понедельникам в 03:00 МСК.</p><p><b>Что брать в магазине?</b> Выбирай по своему развитию:</p><div class="labyrinth-grid"><div class="labyrinth-card"><img class="labyrinth-icon" src="assets/catalog-mythril.png" width="46" height="46" loading="lazy" decoding="async" alt=""><strong>Мифрил</strong><p>Если уже улучшаешь красное снаряжение.</p></div><div class="labyrinth-card"><img class="labyrinth-icon" src="assets/catalog-items-v20261224/fire-crystal-shard.png" width="46" height="46" loading="lazy" decoding="async" alt=""><strong>Осколки кристаллов огня</strong><p>Если открыта Военная академия и нужны исследования.</p></div><div class="labyrinth-card"><img class="labyrinth-icon" src="assets/catalog-items-v20261224/mythic-general-hero-shard.png" width="46" height="46" loading="lazy" decoding="async" alt=""><strong>Фрагменты и снаряжение героев</strong><p>Если тормозит Земля героев.</p></div><div class="labyrinth-card"><strong>Снаряжение и талисманы губернатора</strong><p>Если не хватает материалов для Кузницы или Шахты.</p></div></div><p>Товары и количество доступных покупок зависят от возраста государства. Ускорители лучше брать после нужных редких материалов.</p><div class="labyrinth-note"><b><a href="expert-justus-preview.html">Юстус</a></b> увеличивает количество светокамней за рейды: от +4% до +20% на максимальном уровне навыка. Например, вместо 1 000 камней получишь 1 200 при максимальном навыке. Эксперт должен быть доступен в твоём государстве.</div></div></section>
 <section class="section-frame" id="s-player"><div class="section-heading"><div class="summary-text"><div class="summary-title">Мнение и советы игроков</div></div></div><div class="section-content"><p>Рекомендации из обсуждений игрового сообщества — не универсальные правила.</p><div class="labyrinth-players"><div class="labyrinth-player"><strong>Не смотри только на мощь</strong><p>Игроки проходят этапы даже с меньшей мощью, когда подбирают правильный состав войск.</p><small><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/whiteoutsurvival/comments/1n8dkii/">Обсуждение игроков ↗</a></small></div><div class="labyrinth-player"><strong>55/15/30 вместо равных долей</strong><p>Некоторые игроки после перехода к большей доле пехоты смогли пройти этапы, на которых долго стояли.</p><small><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/whiteoutsurvival/comments/1hpicu5/">Обсуждение игроков ↗</a></small></div><div class="labyrinth-player"><strong>Не доверяй автоподбору вслепую</strong><p>Сортировка по мощности иногда выбирает Джину или героев с небойцовскими навыками. Лучше проверить Экспедицию.</p><small><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/whiteoutsurvival/comments/1hvib0k/">Обсуждение игроков ↗</a></small></div><div class="labyrinth-player"><strong>Меняй состав на сложных этапах</strong><p>Игроки отмечают, что одно и то же соотношение не всегда подходит: отчёт помогает подобрать новый вариант.</p><small><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/whiteoutsurvival/comments/1i07xn4/">Обсуждение игроков ↗</a></small></div></div></div></section>
 <section class="section-frame gold" id="s-owl"><div class="section-heading"><div class="summary-text"><div class="summary-title">Совет Совы</div></div></div><div class="section-content"><p>Я бы не гналась за рейтингом. Каждую неделю спокойно забирай рейды и проходи столько новых этапов, сколько получается. Не расходуй все попытки на один и тот же состав. Если не вышло, вернись к зоне на следующий день, пока она открыта.</p></div></section>
-<section class="section-frame" id="s-sources"><div class="section-heading"><div class="summary-text"><div class="summary-title">Откуда информация?</div></div></div><div class="section-content"><details class="labyrinth-sources"><summary>Источники</summary><ul><li><a href="https://centurygames.helpshift.com/hc/en/64-whiteout-survival/section/1359-the-labyrinth/" target="_blank" rel="noopener noreferrer">Официальная справка Century Games</a> — открытие, награды, рейд и ограничения усилений.</li><li><a href="https://www.whiteoutsurvival.wiki/event/the-labyrinth" target="_blank" rel="noopener noreferrer">Справочник игры</a> — расписание и правила.</li><li><a href="https://belaya-mgla-vyzhivanie.ru/sobytiya/labirint/" target="_blank" rel="noopener noreferrer">Русскоязычный гайд</a> — названия и примеры составов.</li><li><a href="https://wostools.net/wiki/events/labyrinth" target="_blank" rel="noopener noreferrer">WoSTools</a> и <a href="https://wosguru.com/labyrinth" target="_blank" rel="noopener noreferrer">WoS Guru</a> — особенности отрядов и пропорции.</li><li><a href="https://whiteoutsurvival.wiki/expert/justus" target="_blank" rel="noopener noreferrer">Юстус</a> — бонус к рейдам.</li><li><a href="https://www.reddit.com/r/whiteoutsurvival/comments/1sjuok5/labyrinth_troop_ratios/" target="_blank" rel="noopener noreferrer">Обсуждение трёх отрядов</a> — схема Грег/Миа.</li></ul><p>Некоторые детали могут отличаться в русской и глобальной версиях. Проверяй условия в своей игре.</p></details><div class="labyrinth-related"><a class="bear-secondary-link" href="arena.html">Арена</a><a class="bear-secondary-link" href="beacon.html">Маяк</a><a class="bear-secondary-link" href="experts.html">Эксперты</a><a class="bear-secondary-link" href="calculators.html">Калькуляторы</a></div></div></section><div class="footnote">Белая Мгла · SOVA58</div>
+<section class="section-frame" id="s-sources"><div class="section-heading"><div class="summary-text"><div class="summary-title">Откуда информация?</div></div></div><div class="section-content"><details class="labyrinth-sources"><summary>Источники</summary><ul><li><a href="https://centurygames.helpshift.com/hc/en/64-whiteout-survival/section/1359-the-labyrinth/" target="_blank" rel="noopener noreferrer">Официальная справка Century Games</a> — открытие, награды, рейд и ограничения усилений.</li><li><a href="https://www.whiteoutsurvival.wiki/event/the-labyrinth" target="_blank" rel="noopener noreferrer">Справочник игры</a> — расписание и правила.</li><li><a href="https://belaya-mgla-vyzhivanie.ru/sobytiya/labirint/" target="_blank" rel="noopener noreferrer">Русскоязычный гайд</a> — названия и примеры составов.</li><li><a href="https://wostools.net/wiki/events/labyrinth" target="_blank" rel="noopener noreferrer">WoSTools</a> и <a href="https://wosguru.com/labyrinth" target="_blank" rel="noopener noreferrer">WoS Guru</a> — особенности отрядов и пропорции.</li><li><a href="https://whiteoutsurvival.wiki/expert/justus" target="_blank" rel="noopener noreferrer">Юстус</a> — бонус к рейдам.</li><li><a href="https://www.reddit.com/r/whiteoutsurvival/comments/1sjuok5/labyrinth_troop_ratios/" target="_blank" rel="noopener noreferrer">Обсуждение трёх отрядов</a> — схема Грег/Миа.</li></ul><p>Некоторые детали могут отличаться в русской и глобальной версиях. Проверяй условия в своей игре.</p></details><div class="labyrinth-related"><a class="bear-secondary-link" href="arena.html">Арена</a><a class="bear-secondary-link" href="beacon.html">Маяк</a><a class="bear-secondary-link" href="experts.html">Эксперты</a><a class="bear-secondary-link" href="calculators.html">Калькуляторы</a></div></div></section></div><div class="footnote">Белая Мгла · SOVA58</div>
 </section>
 <aside class="aside-guide">
 <h2>Снежный указатель</h2>
@@ -102,5 +334,81 @@ body.new-event-guide-v1 .labyrinth-related{display:flex;flex-wrap:wrap;gap:8px;m
 </button>
 <script src="guides-shared-v1222.js?v=reading2212g"></script>
 <script defer src="sova-mobile-guide-reading-v1.js?v=5"></script><link rel="stylesheet" href="/sova-diamond-guide-nav-v1.css?v=1"/>
+<script id="bear-three-layout-script">
+(function(){
+ "use strict";
+ var grid=document.getElementById("bear-three-grid"),ribbon=document.getElementById("bear-section-ribbon");
+ if(!grid||!ribbon)return;
+ var facts=grid.querySelector(".facts-side"),quick=grid.querySelector(".quick-side");
+ var sections=Array.from(grid.querySelectorAll(".section-frame[id]"));
+ var oldMobile=grid.querySelector(".mobile-guide");
+ var mq=matchMedia("(min-width:1100px)");
+ function column(kind,caption,items){
+  var c=document.createElement("div");c.className="bear-column "+kind;
+  var label=document.createElement("div");label.className="bear-column-label";label.textContent=caption;c.appendChild(label);
+  items.forEach(function(el){c.appendChild(el)});return c;
+ }
+ function layout(){
+  var desktop=mq.matches;
+  if(grid.dataset.desktop===String(desktop))return;
+  grid.dataset.desktop=String(desktop);
+  if(desktop){
+   var byId=function(id){return sections.find(function(s){return s.id===id})};
+   var leftIds=["s-player","s-owl"],rightIds=["section-23","s-sources"];
+   var left=column("bear-side bear-left","Кратко и советы",[quick].concat(leftIds.map(byId)));
+   var center=column("bear-center","Основной гайд",sections.filter(function(s){return !leftIds.includes(s.id)&&!rightIds.includes(s.id)}));
+   var right=column("bear-side bear-right","Сведения и награды",[facts].concat(rightIds.map(byId)));
+   grid.replaceChildren(left,center,right);if(oldMobile)grid.appendChild(oldMobile);
+  }else{
+   grid.replaceChildren(facts,quick);if(oldMobile)grid.appendChild(oldMobile);
+   sections.forEach(function(el){grid.appendChild(el)});
+  }
+ }
+ var track=ribbon.querySelector(".bear-ribbon-track"),prev=ribbon.querySelector(".bear-ribbon-prev"),next=ribbon.querySelector(".bear-ribbon-next"),links=Array.from(track.querySelectorAll("a[href^='#']"));
+ function motion(){return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}
+ function arrowState(){prev.disabled=track.scrollLeft<=1;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1}
+ function pan(d){track.scrollBy({left:d*Math.max(160,track.clientWidth*.6),behavior:motion()})}
+ function current(id,reveal){
+  var a=links.find(function(a){return a.hash==="#"+id})||links[0];
+  links.forEach(function(x){if(x===a)x.setAttribute("aria-current","location");else x.removeAttribute("aria-current")});
+  if(reveal){var ar=a.getBoundingClientRect(),tr=track.getBoundingClientRect();if(ar.left<tr.left)track.scrollBy({left:ar.left-tr.left,behavior:motion()});else if(ar.right>tr.right)track.scrollBy({left:ar.right-tr.right,behavior:motion()})}
+ }
+ var lastPicked=location.hash.slice(1)||sections[0].id,raf=0;
+ function hash(){lastPicked=location.hash.slice(1)||sections[0].id;current(lastPicked,true)}
+ function onScroll(){
+  if(raf)return;
+  raf=requestAnimationFrame(function(){
+   raf=0;var line=Math.max(16,ribbon.getBoundingClientRect().bottom+12);
+   var picked=sections.find(function(s){return s.id===lastPicked});
+   if(picked){var pr=picked.getBoundingClientRect();if(pr.top<=line+100&&pr.bottom>line){current(lastPicked,false);return}}
+   var candidates=mq.matches?sections.filter(function(s){return !["s-player","s-owl","section-23","s-sources"].includes(s.id)}):sections;
+   var here=candidates.find(function(s){var z=s.getBoundingClientRect();return z.top<=line+100&&z.bottom>line});
+   if(here)current(here.id,true);
+  })
+ }
+ prev.addEventListener("click",function(){pan(-1)});
+ next.addEventListener("click",function(){pan(1)});
+ track.addEventListener("scroll",arrowState,{passive:true});
+ links.forEach(function(a){a.addEventListener("click",function(){lastPicked=a.hash.slice(1);current(lastPicked,true)})});
+ window.addEventListener("hashchange",hash);window.addEventListener("scroll",onScroll,{passive:true});
+ if(mq.addEventListener)mq.addEventListener("change",function(){layout();arrowState()});else mq.addListener(function(){layout();arrowState()});
+ window.addEventListener("resize",arrowState,{passive:true});
+ layout();hash();arrowState();
+ var themeMoves=0;
+ function themeToHeader(){
+  var theme=document.getElementById("sovaTheme"),slot=document.querySelector(".bear-theme-slot");
+  if(!theme||!slot)return;
+  var bar=theme.closest(".wp-bar")||theme;
+  if(bar.parentElement!==slot&&themeMoves<8){themeMoves++;slot.appendChild(bar);}
+ }
+ themeToHeader();
+ // The shared theme script may rebuild or reposition its control on load or mode change.
+ // Move the existing node, never duplicate the controls or change how the mode is saved.
+ var themeObserver=new MutationObserver(themeToHeader);
+ themeObserver.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener("load",themeToHeader,{once:true});
+})()
+
+</script>
 </body>
 </html>
