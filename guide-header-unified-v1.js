@@ -27,7 +27,7 @@ var pics={
 "mercenary-prestige":"mercenary-prestige-cosmic-v1210-sovcontrol-v1.webp",
 "snowplow":"snowplow-approved-2172x724-sovcontrol-v1.webp",
 "state-power":"state-power-approved-2172x724-sovcontrol-v1.webp",
-"svs":"svs-battle-siege-approved-2172x724-sovcontrol-v1.webp",
+"svs":"svs-battle-approved-2172x724-v1.webp",
 "svs-prep":"svs-prep-approved-2172x724-sovcontrol-v1.webp",
 "tundra-trade-route":"tundra-trade-route-approved-2172x724-sovcontrol-v1.webp",
 "troops":"svs-battle-siege-approved-2172x724-sovcontrol-v1.webp",
