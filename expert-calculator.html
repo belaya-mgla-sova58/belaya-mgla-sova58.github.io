@@ -4,15 +4,76 @@
 <title>Калькулятор экспертов | Белая мгла · SOVA58</title>
 <meta name="description" content="Книги знаний, печати, близость и ускорения для всех экспертов. Очки СВС и Сражения альянсов.">
 <link rel="icon" href="favicon.ico">
+<meta name="theme-color" content="#100e29">
+<style>@layer sovaContrastAudit;</style>
+<link rel="stylesheet" href="/sova-night-neon-portal-v2.css?v=2">
+<link rel="stylesheet" href="bm-calculator-journal-v1.css?v=1" media="screen and (min-width:1100px) and (hover:hover) and (pointer:fine)">
+<script id="expert-theme-early-v1">try{document.documentElement.dataset.winter=localStorage.getItem('sova.portal.theme.v1')==='day'?'day':'night'}catch(e){document.documentElement.dataset.winter='night'}</script>
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#131922;--surface:#0c111a;--line:#35434d;--ink:#f2f6fc;--muted:#b7c5d3;--ice:#9ce6ff;--gold:#ffda8b;--green:#99efc6;--purple:#d3afff;--red:#ffb6ad}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 85% 0,#223142 0,transparent 36%),radial-gradient(ellipse at 0 16%,#251e38 0,transparent 32%),var(--bg);font:15px/1.5 system-ui,-apple-system,sans-serif}
 main{width:min(1180px,100%);margin:auto;padding:20px 20px 56px}a{color:var(--ice);text-decoration:none}a:hover{text-decoration:underline}nav{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}header{padding:24px 0 20px}h1{font-size:clamp(29px,4.7vw,48px);line-height:1.12;margin:7px 0 8px;letter-spacing:-.03em}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0}p{margin:7px 0}.brand{color:var(--ice);font-weight:750;letter-spacing:.08em;font-size:12px}.muted,small{color:var(--muted)}small{font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}.panel{padding:17px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(140deg,#1b2430,#121720 65%);box-shadow:0 10px 24px #0003}.stack{display:grid;gap:13px;min-width:0}.toolbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.toolbar label{flex:1 1 190px}.toolbar button{flex:0 0 auto}button,select,input{font:inherit;color:inherit}button{border:1px solid #536474;border-radius:9px;padding:10px 13px;background:#1a2934;cursor:pointer;font-weight:650;min-height:44px}button:hover{border-color:var(--ice);background:#243b49}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}input[type=number],select{width:100%;min-width:0;border:1px solid #526273;border-radius:8px;padding:9px;background:#0b111b;min-height:44px}input[type=checkbox]{width:19px;height:19px;accent-color:#74d7fa;flex:none}label>span{display:block;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:4px}.primary{background:#a5e5f7;color:#091720;border-color:#a5e5f7}.primary:hover{color:#fff}.expert{border-left:3px solid var(--purple)}.expertHead{display:flex;align-items:center;gap:12px;margin-bottom:13px}.avatar{width:64px;height:64px;object-fit:contain;background:#0d1420;border-radius:10px;flex:none}.expertHead>div{flex:1;min-width:0}.expertHead h2{margin:0;font-size:24px}.remove{font-size:13px;padding:8px;min-height:40px}.aff{padding:12px;background:#0e1520;border:1px solid #414a63;border-radius:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.check{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin:7px 0 0;min-height:29px}.check[hidden]{display:none}.summaryLine{color:var(--purple);font-size:13px;margin:9px 0 0;overflow-wrap:anywhere}.skill{padding:13px 0;border-bottom:1px solid #34404b}.skill:last-of-type{border-bottom:0}.skillTitle{display:flex;align-items:center;gap:9px}.skillTitle img{width:42px;height:42px;object-fit:contain;flex:none;filter:none}.skillTitle div{min-width:0}.skillTitle small{display:block}.skill .two{margin-top:7px}.skillcost{display:block;margin-top:7px;color:var(--gold);font-size:13px;overflow-wrap:anywhere}.error{display:none;margin-top:10px;padding:10px;border:1px solid #9a5d58;background:#362026;color:var(--red);border-radius:8px;font-size:13px}.error.show{display:block}.totals{position:sticky;top:14px}.resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}.metric{border:1px solid #465262;border-radius:12px;min-height:96px;padding:11px;background:#0c141e}.metric span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.metric img{width:26px;height:26px;object-fit:contain}.metric strong{display:block;margin-top:5px;font-size:clamp(19px,2.7vw,28px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric.books strong{color:var(--gold)}.metric.seals strong{color:var(--purple)}.metric.time strong{color:var(--green)}.metric.affinity strong{color:var(--ice)}.controls{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.control-wrap{margin:10px 0}.inlinecheck{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}.events{display:grid;gap:10px;margin-top:13px}.event{border-radius:13px;background:#0e1821;padding:13px;border:1px solid #4f839d}.event.svs{border-color:#6aa9cb}.event.alliance{background:#211b2a;border-color:#9c80be}.event h3{color:var(--ice)}.event.alliance h3{color:var(--purple)}.score{font-size:clamp(27px,4vw,36px);font-weight:800;line-height:1.2;margin:8px 0 3px;color:var(--ice);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.alliance .score{color:var(--purple)}.breakdown{font-size:12px;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}.event .two{gap:7px}.event select{font-size:13px}.event label>span{font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1 1 120px}.note{font-size:12px;color:var(--muted);line-height:1.55}.note strong{color:var(--ink)}details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}summary{cursor:pointer;color:var(--ice);font-weight:600}footer{margin-top:24px;color:var(--muted);font-size:12px}.empty{padding:18px;text-align:center;color:var(--muted)}[hidden]{display:none!important}.jump{display:none}#notice{min-height:18px}.warning{color:var(--red)}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.totals{position:static}.jump{display:block;margin-top:12px}.panel{padding:14px}main{padding:15px 12px 40px}}@media(max-width:390px){.panel{padding:11px}.metric{padding:9px}.expertHead{gap:8px}.avatar{width:48px;height:48px}.remove{padding:6px}.two{gap:7px}.metric strong{font-size:20px}}
+</style><style id="sova-expert-calculator-portal-v1">
+body.sova-expert-calculator main{width:min(1160px,100%);padding:20px 18px 56px}
+body.sova-expert-calculator main>nav{gap:10px 24px;margin:0 0 4px;line-height:1.55}
+body.sova-expert-calculator main>header{position:relative;padding:22px 24px 22px 113px;margin-bottom:20px;border:1px solid #878b96;border-radius:8px;background:linear-gradient(112deg,#2c3039,#191b21 70%);box-shadow:inset 0 0 0 4px #0e10155e,inset 0 0 0 5px #a0a9b546}
+body.sova-expert-calculator main>header::before{content:"";position:absolute;inset:50% auto auto 24px;transform:translateY(-50%);width:68px;height:68px;background:url("assets/electric-calc-experts-v1.webp") center/contain no-repeat;pointer-events:none}
+body.sova-expert-calculator .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em}
+body.sova-expert-calculator main>header h1{font-size:clamp(34px,4.35vw,62px);overflow-wrap:anywhere;line-height:1.13}
+body.sova-expert-calculator main>header .muted{font-size:15px;line-height:1.55}
+body.sova-expert-calculator .layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+body.sova-expert-calculator .panel{min-width:0}
+body.sova-expert-calculator .avatar{background:none}
+@media(max-width:850px){
+ body.sova-expert-calculator main{padding:15px 18px 40px}
+ body.sova-expert-calculator main>header{padding:16px 14px 18px;margin-bottom:16px}
+ body.sova-expert-calculator main>header::before{position:static;transform:none;width:52px;height:52px;float:right;margin:0 0 6px 9px}
+ body.sova-expert-calculator main>header h1{font-size:clamp(27px,7vw,34px);line-height:1.12;letter-spacing:-.02em}
+ body.sova-expert-calculator .layout{grid-template-columns:minmax(0,1fr)}
+ body.sova-expert-calculator .toolbar{align-items:stretch}
+}
+@media(max-width:360px){body.sova-expert-calculator main{padding-inline:12px}body.sova-expert-calculator .metric span{flex-wrap:wrap}}
+@layer sovaContrastAudit{
+html[data-winter] body.sova-expert-calculator{
+ --ink:var(--wp-ink);--muted:#c9d8ee;--ice:#a8e8ff;--gold:#ffdc95;--green:#94ecc5;--purple:#e2c7ff;--red:#ffc5c2;--line:#58739d;
+ --expert-panel:#111f40;--expert-plan:#12274a;--expert-result:#172f39;--expert-row:#162a4a;--expert-input:#10294d;--expert-button:#1b3658;
+ --expert-blue:#112d4d;--expert-violet:#292040;--expert-field:#99bbd9;--expert-alert:#3e2535;
+}
+html[data-winter=day] body.sova-expert-calculator{
+ --ink:var(--wp-ink);--muted:#51445f;--ice:#145775;--gold:#82500d;--green:#216844;--purple:#654087;--red:#8a2338;--line:#cabed8;
+ --expert-panel:#fff9f3;--expert-plan:#f0f5ff;--expert-result:#f1f8f2;--expert-row:#fff9ef;--expert-input:#edf0fa;--expert-button:#f7f1ff;
+ --expert-blue:#e9f4f9;--expert-violet:#f3ecfc;--expert-field:#755e92;--expert-alert:#fff0ee;
+}
+html[data-winter] body.sova-expert-calculator main>header{background:var(--wp-paper)!important;border-color:var(--wp-line)!important;box-shadow:none!important;border-radius:8px!important;color:var(--wp-ink)!important}
+html[data-winter] body.sova-expert-calculator main>header :is(h1,.eyebrow){color:var(--wp-title)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-winter] body.sova-expert-calculator main>header .muted{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main .panel{background:var(--expert-panel)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-winter] body.sova-expert-calculator main .panel.expert{background:var(--expert-plan)!important;border-left:5px solid var(--wp-blue)!important}
+html[data-winter] body.sova-expert-calculator main .panel.totals{background:var(--expert-result)!important;border-left:5px solid var(--wp-mint)!important}
+html[data-winter] body.sova-expert-calculator main :is(.aff,.metric){background:var(--expert-row)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-winter] body.sova-expert-calculator main .avatar{background:transparent!important;box-shadow:none!important}
+html[data-winter] body.sova-expert-calculator main .event.svs{background:var(--expert-blue)!important;border-color:var(--wp-blue)!important}
+html[data-winter] body.sova-expert-calculator main .event.alliance{background:var(--expert-violet)!important;border-color:var(--wp-violet)!important}
+html[data-winter] body.sova-expert-calculator main :is(input:not([type=checkbox]),select,option){background:var(--expert-input)!important;border-color:var(--line)!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main button:not(.primary):not(#sovaTheme *){background:var(--expert-button)!important;color:var(--ink)!important;border-color:var(--line)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main button.primary{background:#a5e5f7!important;color:#16304a!important;border-color:#6298b1!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important}
+html[data-winter] body.sova-expert-calculator main :is(h2,h3,label,.muted,.note,small,.metric span,.breakdown,.check,footer){color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-winter] body.sova-expert-calculator main :is(.note,small,.breakdown,label>span,.metric span){color:var(--muted)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main :is(a,summary){color:var(--ice)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main :is(.metric.books strong,.skillcost){color:var(--gold)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main :is(.metric.seals strong,.summaryLine,.alliance .score,.event.alliance h3){color:var(--purple)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main :is(.metric.time strong,.totals>h2){color:var(--green)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main :is(.metric.affinity strong,.score,.event.svs h3){color:var(--ice)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main :is(.error,.warning){color:var(--red)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.sova-expert-calculator main .error{background:var(--expert-alert)!important}
+html[data-winter] body.sova-expert-calculator main :is(.note,.breakdown){background:none!important;box-shadow:none!important}
+html[data-winter] body.sova-expert-calculator main :is(.skill,.controls,details){border-color:var(--line)!important}
+}
 </style></head>
-<body><main>
+<body data-bm-calc-journal data-night-neon="tool" data-static-route="expert-calculator" class="sova-expert-calculator"><div class="night-neon-spectrum" aria-hidden="true"></div><main>
 <nav aria-label="Навигация"><a href="index.html">‹ Главная</a><a href="calculators.html">Все калькуляторы</a><a href="experts.html">Эксперты</a></nav>
-<header><div class="brand">БЕЛАЯ МГЛА · SOVA58</div><h1>Калькулятор экспертов</h1><p class="muted">Укажи текущие и желаемые уровни. Сова посчитает ресурсы, время обучения и очки двух событий.</p><a class="jump" href="#results">Перейти к результатам ↓</a></header>
+<header><div class="eyebrow brand">БЕЛАЯ МГЛА · SOVA58 / ИНСТРУМЕНТЫ</div><h1>Калькулятор экспертов</h1><p class="muted">Укажи текущие и желаемые уровни. Сова посчитает ресурсы, время обучения и очки двух событий.</p><a class="jump" href="#results">Перейти к результатам ↓</a></header>
 <div class="layout"><div class="stack">
 <section class="panel"><div class="toolbar"><label><span>Выбрать эксперта</span><select id="expertSelect"><option value="" selected disabled>Выбери эксперта</option></select></label><button class="primary" id="add" disabled>+ Добавить</button></div><div class="actions"><button id="reset">Сбросить план</button></div><p class="note">Добавь нескольких экспертов, чтобы увидеть общий расход. Уровень навыка 0 означает, что он ещё не открыт.</p></section>
 <div class="stack" id="plans"></div></div>
@@ -107,4 +168,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. -->
-</body></html>
+<script defer src="/sova-portal-footer-owl-v1.js?v=contrast261226" data-sova-portal-footer-owl></script></body></html>
