@@ -303,6 +303,25 @@ html body.bear-three-layout-v1 #bear-three-grid .bear-column-label {text-align:c
  html body.bear-three-layout-v1 .bear-live-cover>img{border-radius:11px!important}
 }
 }
+/* The portal prepends its winter theme layer before page styles. Override only
+   the elements introduced by this layout inside that same layer as well. */
+@layer sovaWinterPalette {
+html[data-winter] body.bear-three-layout-v1 main.page .bear-live-cover {border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page .bear-live-cover .sova-guide-cover-heading-v1 {background:transparent!important;border:0!important;box-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page .bear-live-cover .sova-guide-cover-heading-v1 h1 {color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-section-ribbon .bear-ribbon-track a:is([aria-current="location"],:hover) {color:#fff!important;-webkit-text-fill-color:#fff!important;background:var(--bear3-active)!important;border-color:var(--bear3-active)!important;text-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-section-ribbon .bear-ribbon-track a:not([aria-current="location"]):not(:hover){color:var(--bear3-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 .bear-portal-bar .bear-theme-slot .wp-bar{display:flex!important;margin:0!important;padding:0!important;width:auto!important;min-width:0!important;background:transparent!important;box-shadow:none!important}
+html[data-winter] body.bear-three-layout-v1 .bear-portal-bar #sovaTheme{margin:0!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .sova-event-guide-spread {background:var(--bear3-panel)!important;border:1px solid var(--bear3-border)!important;border-radius:14px!important;padding:12px!important;box-shadow:var(--bear3-shadow)!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .sova-event-guide-spread :is(.sova-heroes-leaf,.intro-card,.guide-quick) {background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .intro-top {overflow:visible!important;padding:3px 0!important;margin:0!important;background:transparent!important;border:0!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .intro-top .kicker {display:block!important;clip-path:none!important;letter-spacing:normal!important;color:var(--bear3-muted)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact::before {content:none!important;display:none!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact{padding:9px!important;background:var(--bear3-soft)!important;border:1px solid var(--bear3-border)!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .facts-side .battle-fact span{color:var(--bear3-accent)!important;-webkit-text-fill-color:currentColor!important}
+html[data-winter] body.bear-three-layout-v1 main.page #bear-three-grid .bear-column-caption{color:var(--bear3-heading)!important;-webkit-text-fill-color:currentColor!important}
+}
 
 </style>
 </head>
@@ -530,12 +549,19 @@ html body.bear-three-layout-v1 #bear-three-grid .bear-column-label {text-align:c
  if(mq.addEventListener)mq.addEventListener("change",function(){layout();arrowState()});else mq.addListener(function(){layout();arrowState()});
  window.addEventListener("resize",arrowState,{passive:true});
  layout();hash();arrowState();
+ var themeMoves=0;
  function themeToHeader(){
   var theme=document.getElementById("sovaTheme"),slot=document.querySelector(".bear-theme-slot");
-  if(theme&&slot){if(theme.parentElement!==slot)slot.appendChild(theme);return true}
-  return false;
+  if(!theme||!slot)return;
+  var bar=theme.closest(".wp-bar")||theme;
+  if(bar.parentElement!==slot&&themeMoves<8){themeMoves++;slot.appendChild(bar);}
  }
- if(!themeToHeader()){var observer=new MutationObserver(function(){if(themeToHeader())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener("load",function(){if(themeToHeader())observer.disconnect()},{once:true})}
+ themeToHeader();
+ // The shared theme script may rebuild or reposition its control on load or mode change.
+ // Move the existing node, never duplicate the controls or change how the mode is saved.
+ var themeObserver=new MutationObserver(themeToHeader);
+ themeObserver.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener("load",themeToHeader,{once:true});
 })()
 
 </script>
