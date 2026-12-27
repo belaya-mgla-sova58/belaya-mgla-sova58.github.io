@@ -527,6 +527,14 @@ html[data-winter] body #sovaTheme button{min-height:44px!important}
 @layer sovaPortalLayoutAuditV1{
 @media screen{
 /* Layout and accessibility are independent of the selected seasonal palette. */
+/* Keep the existing white image logo legible on a snowy background. */
+html[data-winter=day] body .nav-wrap img.sidebar-exact-logo{
+ filter:drop-shadow(0 1px 1px #54496d) drop-shadow(0 0 2px #62567c)!important;
+}
+html[data-winter] body #sova-online-v1{
+ color:var(--wp-ink)!important;background:var(--wp-paper)!important;border-color:var(--wp-line)!important;
+}
+html[data-winter] body #sova-online-v1 :is(span,b,strong){color:inherit!important;-webkit-text-fill-color:currentColor!important}
 /* Readable detail labels and comfortable touch controls on audited specialty pages. */
 html[data-winter] body.mission-chronicle .mission-gen small{
  font-size:12px!important;line-height:1.35!important;font-weight:600!important;
