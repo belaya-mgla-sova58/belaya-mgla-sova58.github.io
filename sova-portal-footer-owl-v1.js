@@ -481,6 +481,8 @@ html[data-winter] body :is(.nav-wrap,.mobile-bottom-v424,.bm-guide-nav,.site-bac
 html[data-winter] body :is(.nav-wrap,.mobile-bottom-v424,.bm-guide-nav,.site-back-nav,.sova-book-toc,.sova-book-desktop-links,.sova-book-appendix-items) a:is([href*="state-58"],[href*="join-58"]){--wp-accent:var(--wp-coral)!important}
 html[data-winter] body :is(.nav-wrap,.bm-guide-nav,.site-back-nav,.sova-book-news-list) a:is([href*="creative"],[href*="ogonek"]){--wp-accent:var(--wp-orchid)!important}
 html[data-winter] body :is(.nav-wrap,.bm-guide-nav,.site-back-nav) a[href*="sova58.html"]{--wp-accent:var(--wp-lavender)!important}
+html[data-winter] body :is(.nav-wrap,.mobile-bottom-v424,.bm-guide-nav,.site-back-nav,.sova-book-toc,.sova-book-desktop-links) a:is([href="index.html"],[href="/index.html"],[href="/"],[href="./"]){--wp-accent:var(--wp-ice)!important}
+html[data-winter] body :is(.nav-wrap,.mobile-bottom-v424,.bm-guide-nav,.site-back-nav,.sova-book-toc,.sova-book-desktop-links) a:is(.sova-mail-menu-v1,[href^="sova-mail.html"],[href^="/sova-mail.html"]){--wp-accent:var(--wp-blue)!important}
 html[data-winter] body .sova-book-tools{--wp-accent:var(--wp-blue)!important}
 html[data-winter] body .sova-book-news{--wp-accent:var(--wp-gold)!important}
 html[data-winter] body .bm-home-whats-new{--wp-accent:var(--wp-orchid)!important}
