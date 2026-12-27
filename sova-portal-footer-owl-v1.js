@@ -527,6 +527,26 @@ html[data-winter] body #sovaTheme button{min-height:44px!important}
 @layer sovaPortalLayoutAuditV1{
 @media screen{
 /* Layout and accessibility are independent of the selected seasonal palette. */
+/* Readable detail labels and comfortable touch controls on audited specialty pages. */
+html[data-winter] body.mission-chronicle .mission-gen small{
+ font-size:12px!important;line-height:1.35!important;font-weight:600!important;
+}
+html[data-winter] body :is(.inlinecheck,.toggle):has(> input[type="checkbox"]),
+html[data-winter] body label:has(> #allowJoin5){
+ min-height:44px!important;align-items:center!important;box-sizing:border-box!important;
+}
+html[data-winter] body :is(#allowJoin5,#allSpeed,#stockEnabled,#optResearchCommon){
+ width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;
+ flex:0 0 26px!important;align-self:center!important;accent-color:var(--wp-accent);
+}
+@media(max-width:600px){
+ html[data-winter] body #seek,html[data-winter] body #volume{
+  min-height:36px!important;box-sizing:border-box!important;cursor:pointer;
+ }
+ html[data-winter] body #volume{min-width:60px!important}
+ html[data-winter] body :is(.viz-name,.viz-labels,.playerline,.player-state){font-size:11px!important;line-height:1.35!important}
+}
+
 html[data-winter] body :is(.breadcrumbs-v409,.sova-guide-breadcrumbs-v1){
  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
  padding-inline:12px!important;overflow-wrap:anywhere;clip-path:none!important;
