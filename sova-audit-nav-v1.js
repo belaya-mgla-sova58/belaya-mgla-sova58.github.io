@@ -29,6 +29,17 @@
   const old=body.querySelector(':scope > .header,:scope > .mobilebar');
   body.insertBefore(header,old||body.firstChild);
   body.classList.add('sova-audit-legacy-nav');
+  // Keep the guide's sticky section navigation immediately below the actual mobile header.
+  const syncGuideOffset=()=>{
+   const r=header.getBoundingClientRect();
+   const visible=getComputedStyle(header).display!=='none'&&r.height>0;
+   const height=visible?Math.ceil(r.height):0;
+   document.documentElement.style.setProperty('--sova-audit-nav-height',height+'px');
+  };
+  if('ResizeObserver' in window)new ResizeObserver(syncGuideOffset).observe(header);
+  window.addEventListener('resize',syncGuideOffset,{passive:true});
+  syncGuideOffset();
+
   const main=body.querySelector('main.page > section.main');
   // Some older guides have only a desktop list; give it an in-flow counterpart on mobile.
   if(main&&!main.querySelector('.mobile-guide details[data-guide-toc]')){

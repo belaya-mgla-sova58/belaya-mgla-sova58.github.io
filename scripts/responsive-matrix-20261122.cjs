@@ -3,7 +3,7 @@
 const {chromium,devices}=require('playwright');
 const fs=require('node:fs'),path=require('node:path');
 const ORIGIN='https://belaya-mgla-sova58.github.io';
-const PAGES=['/','/news.html','/events.html','/heroes.html','/hero-generations.html',
+const PAGES=['/','/news-elena.html','/events.html','/heroes.html','/hero-generations.html',
  '/newbie.html','/gear.html','/experts.html','/pets.html','/calculators.html','/other.html',
  '/svs-prep.html','/fishing.html','/svs-kopilka-test.html','/bear-helper.html',
  '/furnace-calculator.html','/fire-furnace-calculator.html',

@@ -522,6 +522,118 @@ html[data-winter] body #sovaTheme button{min-height:44px!important}
 }
 }`;
  document.head.prepend(crystalStyle);
+ const layoutStyle=document.createElement('style');layoutStyle.id='sovaPortalLayoutAuditV1';
+ layoutStyle.textContent=`
+@layer sovaPortalLayoutAuditV1{
+@media screen{
+/* Layout and accessibility are independent of the selected seasonal palette. */
+html[data-winter] body :is(.breadcrumbs-v409,.sova-guide-breadcrumbs-v1){
+ box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+ padding-inline:12px!important;overflow-wrap:anywhere;clip-path:none!important;
+}
+html[data-winter] body .breadcrumbs-v409 > a{
+ display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;
+ min-width:max-content!important;padding-inline:2px!important;margin-inline:0!important;
+ text-indent:0!important;transform:none!important;clip-path:none!important;white-space:nowrap!important;
+ -webkit-mask-image:none!important;mask-image:none!important;
+}
+html[data-winter] body .breadcrumbs-v409 > [aria-current="page"]{min-width:0!important;overflow-wrap:anywhere}
+html[data-winter] body #calculatorsHub .calc-hub-open{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:36px!important;max-width:100%!important;box-sizing:border-box!important;
+ padding:6px 12px!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;
+ white-space:normal!important;text-align:center!important;overflow-wrap:anywhere;
+ color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;
+ border:1px solid color-mix(in srgb,var(--wp-accent) 70%,var(--wp-line))!important;
+ background:var(--wp-pane)!important;text-shadow:none!important;border-radius:9px!important;
+}
+html[data-winter] body #calculatorsHub .calc-hub-card:focus-visible{
+ outline:2px solid var(--wp-title)!important;outline-offset:3px!important;
+}
+html[data-winter] body :is(#bear-section-ribbon,#gear-theme-ribbon){
+ display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;
+ align-items:center!important;gap:6px!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;isolation:isolate;overflow:hidden!important;
+}
+html[data-winter] body :is(#bear-section-ribbon .bear-ribbon-track,#gear-theme-ribbon .gear-ribbon-track){
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;overflow-x:auto!important;overflow-y:hidden!important;
+ padding:3px 2px 5px!important;position:relative!important;contain:paint;
+ scrollbar-width:thin;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;
+}
+html[data-winter] body :is(#bear-section-ribbon,#gear-theme-ribbon) > button{
+ position:relative!important;inset:auto!important;transform:none!important;box-sizing:border-box!important;
+ width:36px!important;min-width:36px!important;max-width:36px!important;min-height:40px!important;
+ align-self:center!important;z-index:1!important;flex:none!important;
+}
+html[data-winter] body :is(#bear-section-ribbon,#gear-theme-ribbon) :is(a,button):focus-visible{
+ outline:2px solid var(--wp-title)!important;outline-offset:-2px!important;
+}
+html[data-winter] body.bear-three-layout-v1 .bear-theme-slot{
+ flex:0 0 auto!important;min-width:0!important;max-width:100%!important;align-self:center!important;
+}
+html[data-winter] body.bear-three-layout-v1 .bear-theme-slot .wp-bar{margin:0!important;padding:0!important}
+html[data-winter] body.bear-three-layout-v1 .bear-portal-links{min-width:0!important;flex-wrap:wrap!important}
+html[data-winter] body.bear-three-layout-v1{--bear3-sticky-offset:var(--sova-audit-nav-height,0px)!important}
+html[data-winter] body.bear-three-layout-v1 #bear-section-ribbon{top:calc(var(--sova-audit-nav-height,0px) + 4px)!important;z-index:101!important}
+html[data-winter] body :is(#mobileMenuToggle.sova-inline-menu-v1257,#mobileTopbar > #mobileMenuToggle,#sova-audit-mobile-nav .audit-nav-menu){
+ color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important;
+ background:var(--wp-paper)!important;border-color:color-mix(in srgb,var(--wp-accent) 75%,var(--wp-line))!important;
+ text-shadow:none!important;min-height:44px!important;
+}
+html[data-winter] body :is(#mobileMenuToggle.sova-inline-menu-v1257,#mobileTopbar > #mobileMenuToggle)::after{
+ color:var(--wp-ink)!important;-webkit-text-fill-color:var(--wp-ink)!important;text-shadow:none!important;
+}
+html[data-winter] body #sova-audit-mobile-nav{
+ background:var(--wp-paper)!important;color:var(--wp-ink)!important;border-color:var(--wp-line)!important;
+}
+html[data-winter] body #sova-audit-mobile-nav .audit-nav-menu{font-size:13px!important;min-width:58px!important}
+html[data-winter] body #sova-audit-mobile-nav .site-search-box-v426{
+ background:var(--wp-pane)!important;color:var(--wp-ink)!important;border-color:var(--wp-line)!important;
+}
+html[data-winter] body #sova-audit-mobile-nav :is(input,button,a):focus-visible,
+html[data-winter] body #mobileMenuToggle:focus-visible,
+html[data-winter] body #sovaTheme button:focus-visible{
+ outline:2px solid var(--wp-title)!important;outline-offset:2px!important;
+}
+html[data-winter] body #sova-audit-mobile-nav input::placeholder{color:var(--wp-ink)!important;opacity:.76}
+html[data-winter] body #sova-audit-mobile-nav .audit-nav-drawer{background:var(--wp-paper)!important;border-color:var(--wp-line)!important}
+html[data-winter] body #sova-audit-mobile-nav .audit-nav-drawer a{
+ color:var(--wp-ink)!important;-webkit-text-fill-color:currentColor!important;background:var(--wp-pane)!important;
+ border-color:var(--wp-line)!important;min-height:44px!important;
+}
+html[data-winter] body #sova-audit-mobile-nav .audit-nav-drawer a[aria-current]{
+ border-color:var(--wp-accent)!important;box-shadow:inset 0 0 0 1px var(--wp-accent)!important;
+}
+@media(max-width:920px){
+ html[data-winter]:not(.force-desktop-root) body.sova-audit-legacy-nav.bear-three-layout-v1 > .bear-portal-bar{
+  display:flex!important;position:relative!important;inset:auto!important;z-index:1!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;
+  padding:8px 12px!important;box-sizing:border-box!important;min-width:0!important;
+ }
+ html[data-winter]:not(.force-desktop-root) body.sova-audit-legacy-nav.bear-three-layout-v1 > .bear-portal-bar .bear-portal-links{display:none!important}
+ html[data-winter]:not(.force-desktop-root) body.sova-audit-legacy-nav.bear-three-layout-v1 .bear-portal-brand{
+  flex:1 1 auto!important;min-width:0!important;white-space:normal!important;line-height:1.25!important;
+  font-size:clamp(11px,3.8vw,15px)!important;overflow-wrap:normal!important;
+ }
+ html[data-winter]:not(.force-desktop-root) body.bear-three-layout-v1 .bear-theme-slot #sovaTheme button{
+  min-height:40px!important;padding:5px 8px!important;gap:4px!important;
+ }
+ html[data-winter]:not(.force-desktop-root) body #sova-audit-mobile-nav{
+  z-index:125!important;grid-template-columns:auto minmax(0,1fr)!important;gap:6px!important;padding:7px 10px!important;
+ }
+ html[data-winter]:not(.force-desktop-root) body #sova-audit-mobile-nav .site-search-box-v426{min-width:0!important;min-height:44px!important}
+ html[data-winter]:not(.force-desktop-root) body #calculatorsHub .calc-hub-open{min-height:40px!important;padding:7px 10px!important}
+}
+@media(max-width:420px){
+ html[data-winter] body :is(#bear-section-ribbon,#gear-theme-ribbon){grid-template-columns:36px minmax(0,1fr) 36px!important;gap:3px!important;padding:5px!important}
+ html[data-winter] body .breadcrumbs-v409{padding-inline:10px!important;font-size:12px!important;gap:5px!important}
+}
+}
+}
+`;
+ document.head.prepend(layoutStyle);
+
 
  for(const [el,image,position,size,repeat,color] of artwork){
   el.style.setProperty('background-image',image,'important');
@@ -571,6 +683,12 @@ html[data-winter] body #sovaTheme button{min-height:44px!important}
   placeButton();
  }
  function placeButton(){
+  const slot=document.querySelector('.bear-theme-slot');
+  if(slot){
+   if(button.parentElement!==bar)bar.append(button);
+   if(bar.parentElement!==slot)slot.append(bar);
+   return;
+  }
   const search=document.querySelector('.site-search-box-v426');
   if(search&&search.parentElement&&search.getBoundingClientRect().width>180&&innerWidth>700){
    const host=search.parentElement;host.classList.add('wp-search-host');if(button.parentElement!==host)search.after(button);bar.remove();

@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const ROOT='https://belaya-mgla-sova58.github.io';
-const pages=['/','/news.html','/events.html','/heroes.html','/gear.html',
+const pages=['/','/news-elena.html','/events.html','/heroes.html','/gear.html',
  '/experts.html','/pets.html','/other.html','/state-58.html','/svs-prep.html',
  '/ogonek.html','/news-elena.html','/faq.html','/winter-siege.html',
  '/newbie.html','/creative-corner.html'];
