@@ -105,7 +105,10 @@ jobs:
               choose(page,"#fireFrom",0)
               choose(page,"#fireTo",5)
               assert number(page,"#fCrystal")>0
-              assert number(page,"#fRefined")==0
+              # Zero-cost resources are intentionally omitted from the compact totals grid.
+              # Verify the computed value as well as that UI contract, then check visibility at a high stage.
+              expect(page.locator("#fRefined")).to_have_text("0")
+              expect(page.locator("#fRefined")).to_be_hidden()
               choose(page,"#fireTo",50)
               assert number(page,"#fRefined")>0
               refining=page.locator("details.calc-refining-v1")
