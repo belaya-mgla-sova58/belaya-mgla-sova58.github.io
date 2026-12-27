@@ -188,6 +188,38 @@
       }
     }
 
+    // The desktop home layout intentionally hides the old book footer. Keep the
+    // existing privacy-settings button reachable in whichever footer is visible.
+    if(document.body.classList.contains('is-home-route')){
+      var bookControls=document.querySelector('.sova-book-footer-controls');
+      var siteFooter=document.querySelector('footer.site-footer-v256');
+      var homeSettingsRegion;
+      function placeHomeSettings(){
+        var bookFooter=bookControls&&bookControls.closest('footer');
+        var target=bookFooter&&getComputedStyle(bookFooter).display!=='none'?bookControls:
+          siteFooter&&getComputedStyle(siteFooter).display!=='none'?siteFooter:null;
+        if(!target){
+          if(!homeSettingsRegion){
+            homeSettingsRegion=document.createElement('div');
+            homeSettingsRegion.id='sova-home-settings-region';
+            homeSettingsRegion.setAttribute('role','region');
+            homeSettingsRegion.setAttribute('aria-label','Настройки сайта');
+            homeSettingsRegion.style.cssText='display:flex;justify-content:center;padding:12px 12px 18px;box-sizing:border-box';
+            document.body.appendChild(homeSettingsRegion);
+          }
+          target=homeSettingsRegion;
+        }
+        if(openButton.parentElement!==target)target.appendChild(openButton);
+        if(homeSettingsRegion)homeSettingsRegion.hidden=target!==homeSettingsRegion;
+        for(var pair of Object.entries({position:'static',inset:'auto',left:'auto',right:'auto',bottom:'auto',top:'auto',transform:'none',opacity:'1',margin:'0',minHeight:'40px',fontSize:'13px',maxWidth:'100%',flex:'0 0 auto'})){
+          openButton.style.setProperty(pair[0].replace(/[A-Z]/g,function(m){return '-'+m.toLowerCase()}),pair[1],'important');
+        }
+      }
+      placeHomeSettings();
+      window.addEventListener('load',placeHomeSettings,{once:true});
+      window.addEventListener('resize',placeHomeSettings,{passive:true});
+    }
+
     function showDialog() {
       dialog.hidden = false;
       openButton.hidden = true;
