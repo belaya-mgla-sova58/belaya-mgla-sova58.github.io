@@ -12,7 +12,7 @@ var pics={
 "alliance-showdown":"alliance-showdown-cosmic-v1197.jpg",
 "arena":"canyon-clash-cosmic-v1208-sovcontrol-v1.webp",
 "armament-competition":"castle-cosmic-v1206-sovcontrol-v1.webp",
-"bear":"bear-hunt-cosmic-v1195-sovcontrol-v1.webp",
+"bear":"bear-header-v2.webp",
 "brothers-in-arms":"brothers-in-arms-cosmic-v1205-sovcontrol-v1.webp",
 "canyon-clash":"canyon-clash-cosmic-v1208-sovcontrol-v1.webp",
 "castle":"castle-cosmic-v1206-sovcontrol-v1.webp",
