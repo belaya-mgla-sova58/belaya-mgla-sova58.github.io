@@ -173,7 +173,8 @@ body.hc-route #hc-page #hc-replacement-more[hidden]{display:none!important}
 body.hc-route #hc-page #hc-chosen{scroll-margin-top:12px!important}
 @media(max-width:650px){body.hc-route #hc-page .hc-share-row{flex-direction:column!important}body.hc-route #hc-page .hc-share-row input{flex:initial!important;min-height:44px!important}body.hc-route #hc-page .hc-share-row button{width:100%!important}body.hc-route #hc-page .hc-replacement-controls{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}body.hc-route #hc-page .hc-replacement-grid{grid-template-columns:minmax(0,1fr)!important}body.hc-route #hc-page .hc-replacement-card{padding:10px!important}}
 }
-</style></head><body class="is-heroes-route site-hq-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444 hc-route" data-static-route="heroes" data-night-neon="guide"><div class="night-neon-spectrum" aria-hidden="true"></div><div aria-hidden="true" class="owl-top-ornaments-v44"><span class="owl-branch-left-v44"></span><span class="owl-branch-right-v44"></span></div><div aria-hidden="true" class="winter-photo-decor-v40"><span class="winter-photo-frame-v40"></span><span class="winter-photo-sigil-v40">✦</span><span class="winter-photo-wave-v40"></span></div><div aria-hidden="true" class="winter-site-background-v1"></div><div aria-hidden="true" class="winter-site-frame-v1"></div>
+</style><link rel="stylesheet" href="portal-saved-items.css?v=1">
+</head><body class="is-heroes-route site-hq-v407 modern-v422 modern-v424 star-glass-v436 cosmic-visible-v444 hc-route" data-static-route="heroes" data-night-neon="guide"><div class="night-neon-spectrum" aria-hidden="true"></div><div aria-hidden="true" class="owl-top-ornaments-v44"><span class="owl-branch-left-v44"></span><span class="owl-branch-right-v44"></span></div><div aria-hidden="true" class="winter-photo-decor-v40"><span class="winter-photo-frame-v40"></span><span class="winter-photo-sigil-v40">✦</span><span class="winter-photo-wave-v40"></span></div><div aria-hidden="true" class="winter-site-background-v1"></div><div aria-hidden="true" class="winter-site-frame-v1"></div>
 <div aria-hidden="true" class="site-cosmic-background-v442"></div>
 <div aria-label="Мобильная навигация" class="mobile-topbar" id="mobileTopbar"><button aria-expanded="false" aria-label="Открыть меню" id="mobileMenuToggle" type="button">☰</button><div class="mobile-topbar-title"><strong>БЕЛАЯ МГЛА</strong><small>Гайды</small></div><a aria-label="На главную" href="index.html">⌂</a></div>
 <div aria-hidden="true" class="mobile-nav-overlay" id="mobileNavOverlay"></div>
@@ -200,7 +201,7 @@ body.hc-route #hc-page #hc-chosen{scroll-margin-top:12px!important}
 <div id="hc-chosen" class="hc-pair" aria-live="polite"></div>
 <p class="hc-hint" id="hc-notice"></p><div class="hc-share" id="hc-share">
 <label for="hc-share-url">Ссылка на это сравнение</label>
-<div class="hc-share-row"><input id="hc-share-url" type="url" readonly spellcheck="false" aria-label="Ссылка на выбранных героев"><button id="hc-copy-link" type="button">Скопировать ссылку</button></div>
+<div class="hc-share-row"><input id="hc-share-url" type="url" readonly spellcheck="false" aria-label="Ссылка на выбранных героев"><button id="hc-copy-link" type="button">Скопировать ссылку</button></div><div class="portal-save-comparison-row"><button type="button" class="portal-save-comparison" id="portal-save-comparison">☆ Сохранить сравнение</button><p class="portal-save-compare-status" id="portal-save-compare-status" role="status" hidden></p></div>
 <p class="hc-hint" id="hc-share-status" role="status">При открытии ссылки сохраняются оба героя, выбранная задача и настройки подбора замены.</p>
 </div>
 
@@ -549,4 +550,5 @@ body.hc-route #hc-page #hc-chosen{scroll-margin-top:12px!important}
  filter.addEventListener('change',()=>{options(A.value,B.value);render()});
  el('hc-swap').addEventListener('click',()=>{const v=A.value;A.value=B.value;B.value=v;render()});
 })();
-</script></body></html>
+</script><script defer src="sova-mail-config.js"></script><script defer src="assets/vendor-supabase-js-2.121.0.js"></script><script defer src="portal-saved-catalog.js?v=1"></script><script defer src="portal-saved-items.js?v=1"></script>
+</body></html>

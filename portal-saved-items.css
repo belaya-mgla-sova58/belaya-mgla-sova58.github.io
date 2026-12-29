@@ -1,0 +1,44 @@
+/* Personal collection, scoped to saved-item controls. */
+.portal-favorite-parent{position:relative!important}
+button.portal-favorite-star{position:absolute!important;box-sizing:border-box!important;z-index:6!important;width:38px!important;height:38px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;min-width:0!important;max-width:none!important;border:1px solid #b1c8dc!important;border-radius:9px!important;background:#101b2ded!important;color:#eef8ff!important;font:700 26px/1 system-ui,sans-serif!important;box-shadow:0 2px 6px #0005!important;cursor:pointer!important;pointer-events:auto!important}
+button.portal-favorite-star[hidden]{display:none!important}
+button.portal-favorite-star.is-saved{color:#ffdc83!important;background:#382b18f2!important;border-color:#e9bb60!important}
+button.portal-favorite-star:hover,button.portal-save-comparison:hover{border-color:#ffe095!important}
+button.portal-favorite-star:focus-visible,button.portal-save-comparison:focus-visible,.portal-saved-remove:focus-visible,.portal-saved-card-link:focus-visible{outline:2px solid #ffe095!important;outline-offset:3px!important}
+button.portal-favorite-star[disabled],button.portal-save-comparison[disabled]{opacity:.65!important;cursor:wait!important}
+.portal-catalog-status,.portal-save-compare-status{margin:8px 0!important;padding:7px 10px!important;border-radius:8px!important;color:#deefff!important;background:#1a3049!important;font-size:13px!important}
+.portal-catalog-status[hidden],.portal-save-compare-status[hidden]{display:none!important}
+.portal-save-error{border:1px solid #d86d7d!important}
+button.portal-save-comparison{border:1px solid #8eacbf!important;border-radius:9px!important;background:#20384d!important;color:#eaf5ff!important;font-weight:700!important;padding:10px 12px!important;cursor:pointer!important}
+button.portal-save-comparison.is-saved{color:#ffe0a0!important;border-color:#caa35a!important;background:#47351e!important}
+#portal-saved-panel{grid-column:1/-1;min-width:0;color:var(--ink);display:grid;gap:18px}
+#portal-saved-panel[hidden]{display:none!important}
+.portal-saved-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.portal-saved-heading h2{margin:0;font:750 clamp(24px,3vw,34px)/1.2 system-ui,sans-serif}
+.portal-saved-heading p{margin:3px 0 0;color:var(--muted)}
+.portal-saved-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,25px);min-width:0}
+.portal-saved-section[data-kind=event]{border-top:3px solid #c99f59}.portal-saved-section[data-kind=hero]{border-top:3px solid #8bb9dd}.portal-saved-section[data-kind=comparison]{border-top:3px solid #aa91d7}
+.portal-saved-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.portal-saved-section-head h3{margin:0;font-size:20px;letter-spacing:-.02em;color:var(--ink)}
+.portal-saved-section-head a{color:var(--accent);font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.portal-saved-count{display:inline-grid;place-items:center;min-width:27px;height:27px;border:1px solid var(--line);color:var(--muted);background:var(--soft);border-radius:20px;font-size:12px;margin-inline-start:5px}
+.portal-saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.portal-saved-section[data-kind=hero] .portal-saved-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr))}
+.portal-saved-empty{grid-column:1/-1;margin:0;padding:14px;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:10px}
+.portal-saved-card{position:relative;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.portal-saved-card-link{display:flex;flex-direction:column;gap:5px;min-width:0;height:100%;padding:10px;color:var(--ink);text-decoration:none}
+.portal-saved-card-link:hover{background:var(--soft)}
+.portal-saved-card-link strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.portal-saved-card-link small{font-size:11px;color:var(--muted)}
+.portal-saved-cover{width:100%;aspect-ratio:3/1;object-fit:contain;background:var(--soft);border-radius:7px}
+.portal-saved-hero .portal-saved-cover{aspect-ratio:1/1;max-height:150px;object-fit:contain}
+.portal-saved-cover.is-fallback{object-fit:contain;padding:22px}
+.portal-saved-duo{display:flex;align-items:center;gap:8px;justify-content:center;min-height:84px;padding:7px;background:var(--soft);border-radius:7px}
+.portal-saved-portrait{width:70px;height:70px;object-fit:contain;border-radius:7px}
+.portal-saved-vs{font-size:13px;font-weight:bold;color:var(--muted)}
+.portal-saved-open{color:var(--accent);font-size:12px;font-weight:650;margin-top:auto}
+.portal-saved-remove{position:absolute;box-sizing:border-box;right:5px;top:5px;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:700 22px/1 system-ui,sans-serif;cursor:pointer;z-index:2;display:grid;place-items:center}
+#portal-saved-status{margin:0;color:var(--muted);font-size:13px}#portal-saved-status[hidden]{display:none}
+@media(max-width:480px){button.portal-favorite-star{width:34px!important;height:34px!important;font-size:23px!important}.portal-saved-section[data-kind=hero] .portal-saved-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-saved-section-head h3{font-size:17px}.portal-saved-portrait{width:56px;height:56px}}
+
+.portal-saved-section[data-kind=comparison] .portal-saved-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.portal-saved-card-link{box-sizing:border-box}.portal-save-comparison-row{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
