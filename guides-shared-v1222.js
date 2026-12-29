@@ -69,3 +69,6 @@ toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}
 
 
 ;(()=>{if(document.querySelector('script[src*="sova-portal-footer-owl-v1.js"]'))return;const s=document.createElement('script');s.src='/sova-portal-footer-owl-v1.js?v=contrast261226';s.defer=true;s.setAttribute('data-sova-portal-footer-owl','');document.head.appendChild(s)})();
+
+/* Private local recent materials; only load when a portal account session exists. */
+(function(){try{if(window.top!==window.self||!localStorage.getItem('sova-portal-account-v1')||window.__sovaPortalRecentV1||document.querySelector('script[data-sova-portal-recent]'))return;var s=document.createElement('script');s.src='/portal-recent.js?v=1';s.defer=true;s.setAttribute('data-sova-portal-recent','');document.head.appendChild(s)}catch(_){}})();

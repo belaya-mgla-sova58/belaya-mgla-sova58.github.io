@@ -782,3 +782,6 @@ html[data-winter] body #sova-audit-mobile-nav .audit-nav-drawer a[aria-current]{
  setTimeout(settle,450);setTimeout(settle,1400);setTimeout(settle,2300);
  window.addEventListener('resize',replay,{passive:true});
 })();
+
+/* Private local recent materials; only load when a portal account session exists. */
+(function(){try{if(window.top!==window.self||!localStorage.getItem('sova-portal-account-v1')||window.__sovaPortalRecentV1||document.querySelector('script[data-sova-portal-recent]'))return;var s=document.createElement('script');s.src='/portal-recent.js?v=1';s.defer=true;s.setAttribute('data-sova-portal-recent','');document.head.appendChild(s)}catch(_){}})();
