@@ -2167,7 +2167,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 
 @layer sovaHomeMobileTidyV1 {
 
-  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-bare-cover-v1>.sova-book-left>.bm-home-whats-new{
+  html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .bm-home-whats-new{
+   max-width:var(--book-news-width,420px)!important;
    display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
    flex:0 0 auto!important;margin:12px 0!important;padding:clamp(13px,1.3vw,20px)!important;
    border-radius:10px!important;border:1px solid #575557!important;
@@ -2243,8 +2244,8 @@ html body.sova-home-dark-book-v1.is-home-route.modern-v424 #appMain .sova-book-b
 </style>
 <style id="sova-home-story-teaser-style">
 #sova-home-story-teaser{display:none!important}
-@media (max-width:820px), (max-width:1099px) and (hover:none) and (pointer:coarse){
- html:not(.force-desktop-root) body.is-home-route #appMain #sova-home-story-teaser{
+@media (max-width:1099px), (hover:none), (pointer:coarse){
+ html body.is-home-route #appMain #sova-home-story-teaser{
   display:block!important;width:min(100%,420px);margin:14px auto 16px;
   box-sizing:border-box;border:1px solid #54606b;border-radius:12px;
   overflow:hidden;background:#0b2138;
@@ -2433,9 +2434,9 @@ html body #appMain .site-search-v426 .sova-portal-account-link-v1:focus-visible{
   <a class="bm-whats-new-link" href="new-year-2027.html"><svg class="bm-whats-new-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="16" height="15" rx="1.5"/><path d="M8 9h8m-8 3h8m-8 3h4"/></svg><span><small>30 декабря · Новости игры</small><strong>Прелюдия к Новому году и Магазин инея</strong></span><span class="bm-whats-new-arrow" aria-hidden="true">›</span></a>
   <a class="bm-whats-new-link" href="hero-generations.html#gen-18"><svg class="bm-whats-new-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2H5ZM3 12l2-2m14 0 2 2"/></svg><span><small>27 декабря · Новые герои</small><strong>Добавлены 18-е, 19-е и 20-е поколения</strong></span><span class="bm-whats-new-arrow" aria-hidden="true">›</span></a>
   <a class="bm-whats-new-link" href="expert-calculator.html"><svg class="bm-whats-new-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3" rx=".5"/><path d="M8 12h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1"/></svg><span><small>26 декабря · Новый калькулятор</small><strong>Калькулятор экспертов</strong></span><span class="bm-whats-new-arrow" aria-hidden="true">›</span></a>
-  <a class="bm-whats-new-link" href="pet-calculator.html"><svg class="bm-whats-new-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3" rx=".5"/><path d="M8 12h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1"/></svg><span><small>26 декабря · Новый калькулятор</small><strong>Калькулятор питомцев</strong></span><span class="bm-whats-new-arrow" aria-hidden="true">›</span></a>
-  <a class="bm-whats-new-link" href="news-update-2026-12-21.html"><svg class="bm-whats-new-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="16" height="15" rx="1.5"/><path d="M8 9h8m-8 3h8m-8 3h4"/></svg><span><small>21 декабря · Новости игры</small><strong>Большое обновление</strong></span><span class="bm-whats-new-arrow" aria-hidden="true">›</span></a>
-  <a class="bm-whats-new-link" href="/tayna-severa/index.html"><svg class="bm-whats-new-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5c-2.3-2-5.3-2.5-9-1.5v13c3.7-1 6.7-.5 9 1.5 2.3-2 5.3-2.5 9-1.5V5c-3.7-1-6.7-.5-9 1.5v13"/></svg><span><small>Сказка · Тайна Севера</small><strong>Новогодние приключения Ослика и Совы</strong></span><span class="bm-whats-new-arrow" aria-hidden="true">›</span></a>
+  
+  
+  
  </div>
 </section>
 
@@ -2471,7 +2472,7 @@ html body #appMain .site-search-v426 .sova-portal-account-link-v1:focus-visible{
 </a>
 </div></section>
   <a id="sova-home-story-teaser" class="north-read" href="/tayna-severa/index.html" aria-label="Читать сказку «Новогодние приключения Ослика и Совы»"><picture>
-   <source media="(max-width:820px), (max-width:1099px) and (hover:none) and (pointer:coarse)" srcset="assets/oslik-story-420.webp 420w, assets/oslik-story-600.webp 600w" sizes="(max-width:470px) calc(100vw - 52px), 420px" type="image/webp">
+   <source media="(max-width:1099px), (hover:none), (pointer:coarse)" srcset="assets/oslik-story-420.webp 420w, assets/oslik-story-600.webp 600w" sizes="(max-width:470px) calc(100vw - 52px), 420px" type="image/webp">
    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="760" height="1140" decoding="async" loading="eager" fetchpriority="high">
   </picture><span>Читать</span></a>
   <section class="bm-home-guide-links" aria-labelledby="bm-home-guides-title">
@@ -2840,9 +2841,7 @@ html body #appMain .site-search-v426 .sova-portal-account-link-v1:focus-visible{
    for (const link of eventGuides) if(!desktopGuides.includes(link)) link.remove();
    if (guideHome) guideHome.after(...desktopGuides);
    newsSlot.append(news);
-   const whatsNew=spread.querySelector('.bm-home-whats-new');
-   if(whatsNew) newsSlot.after(whatsNew,interviewUnderNews);
-   else newsSlot.after(interviewUnderNews);
+   newsSlot.after(interviewUnderNews);
    interviewUnderNews.append(marker,interview);
    if (bear&&bearPage) bearPage.append(bear);
    setToolCards(true);
@@ -2897,6 +2896,16 @@ html body #appMain .site-search-v426 .sova-portal-account-link-v1:focus-visible{
  };
  place();
  desktop.addEventListener('change',place);
+})();
+(()=>{
+ const block=document.querySelector('.bm-home-whats-new');
+ const wide=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
+ function moveUpdates(){
+  const book=document.getElementById(wide.matches?'sova-home-story-pc':'sova-home-story-teaser');
+  if(book && block){book.after(block);block.style.setProperty('--book-news-width',wide.matches?'390px':'420px');block.style.setProperty('margin-inline','auto','important');}
+ }
+ moveUpdates();
+ wide.addEventListener('change',moveUpdates);
 })();
 </script>
 <div id="fest58" aria-hidden="true"><svg width="100%" height="32"><defs><pattern id="festChain58" width="240" height="32" patternUnits="userSpaceOnUse"><path d="M0 1Q120 28 240 1" stroke="#bc9762" stroke-width="1.5" fill="none"/><g transform="translate(12 4) rotate(-14)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb0" fill="#ff365a"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(36 8) rotate(-11)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb1" fill="#ffcf41"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(60 11) rotate(-8)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb0" fill="#15f7bc"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(84 13) rotate(-5)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb1" fill="#63bdff"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(108 14) rotate(-2)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb0" fill="#ff7bd5"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(132 14) rotate(1)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb1" fill="#ff365a"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(156 13) rotate(4)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb0" fill="#ffcf41"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(180 11) rotate(7)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb1" fill="#15f7bc"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(204 8) rotate(10)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb0" fill="#63bdff"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g><g transform="translate(228 4) rotate(13)"><path d="M0 0v5" stroke="#906b46" stroke-width="5"/><g class="bulb1" fill="#ff7bd5"><circle cy="8" r="10" opacity=".16"/><circle cy="8" r="6" opacity=".36"/><ellipse cy="8" rx="3.6" ry="5"/><ellipse cx="-1" cy="7" rx="1" ry="2.6" fill="white"/></g></g></pattern></defs><rect width="100%" height="32" fill="url(#festChain58)"/></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
