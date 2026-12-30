@@ -8,7 +8,7 @@ const callbackSession=fragment.has('access_token')&&fragment.has('refresh_token'
 let pilot=false;try{if(new URLSearchParams(location.search).get('preview')==='1'||callbackSession)sessionStorage.setItem('sova-portal-preview','1');pilot=sessionStorage.getItem('sova-portal-preview')==='1'}catch{}
 let db=null,widget=null,captchaToken=null,busy=false,currentMode=null,captchaGeneration=0,turnstilePromise=null,recovering=fragment.get('type')==='recovery';
 function status(text,error=false){const e=$('status');e.textContent=text;e.classList.toggle('error',error);e.classList.toggle('hidden',!text)}
-function mode(name){const changed=currentMode!==name;currentMode=name;for(const id of modes)$(id).classList.toggle('hidden',id!==name);$('reg-tab').setAttribute('aria-selected',String(name==='reg'));$('login-tab').setAttribute('aria-selected',String(name==='login'||name==='reset'));$('captcha-box').classList.toggle('hidden',!['reg','login','reset'].includes(name));document.querySelector('.tabs').classList.toggle('hidden',name==='recovery');status('');if(changed){captchaSync()}}
+function mode(name){const changed=currentMode!==name;currentMode=name;for(const id of modes)$(id).classList.toggle('hidden',id!==name);$('reg-tab').setAttribute('aria-selected',String(name==='reg'));$('login-tab').setAttribute('aria-selected',String(name==='login'||name==='reset'));$('captcha-box').classList.toggle('hidden',!['reg','login','reset'].includes(name));document.querySelector('.tabs').classList.toggle('hidden',name==='recovery');status('');if(changed){if(name!=='recovery'){const url=new URL(location.href);url.searchParams.set('mode',name);history.replaceState(null,'',url)}captchaSync()}}
 function disableForms(on){for(const f of document.querySelectorAll('form button[type=submit]'))f.disabled=on}
 function captchaVisible(){return ['reg','login','reset'].includes(currentMode)}
 function captchaHelp(message='',retry=false){$('captcha-help').textContent=message;$('captcha-help').classList.toggle('hidden',!message);$('captcha-retry').classList.toggle('hidden',!retry)}
@@ -17,7 +17,7 @@ function captchaFailure(code){captchaToken=null;const suffix=/^\d{6}$/.test(Stri
 function captchaSync(){
  captchaRemove();if(!db||!captchaVisible())return;const generation=captchaGeneration;
  captchaHelp('Загружается проверка безопасности…');
- turnstileReady().then(()=>{if(generation!==captchaGeneration||!captchaVisible())return;widget=window.turnstile.render('#captcha-box',{sitekey:cfg.turnstileSiteKey,size:'flexible',retry:'never','refresh-expired':'manual','refresh-timeout':'manual',callback:token=>{if(generation===captchaGeneration){captchaToken=token;captchaHelp()}},'expired-callback':()=>{if(generation===captchaGeneration)captchaFailure()},'timeout-callback':()=>{if(generation===captchaGeneration)captchaFailure()},'error-callback':code=>{if(generation===captchaGeneration)captchaFailure(code);return true},'unsupported-callback':()=>{if(generation===captchaGeneration){captchaToken=null;captchaHelp('Этот браузер не поддерживает проверку безопасности. Обновите браузер.',false)}}});if(!captchaToken)captchaHelp()}).catch(()=>{if(generation===captchaGeneration){turnstilePromise=null;captchaHelp('Не удалось загрузить проверку безопасности. Попробуйте ещё раз.',true)}})
+ turnstileReady().then(()=>{if(generation!==captchaGeneration||!captchaVisible())return;widget=window.turnstile.render('#captcha-box',{sitekey:cfg.turnstileSiteKey,size:matchMedia('(max-width: 380px)').matches?'compact':'flexible',retry:'never','refresh-expired':'manual','refresh-timeout':'manual',callback:token=>{if(generation===captchaGeneration){captchaToken=token;captchaHelp()}},'expired-callback':()=>{if(generation===captchaGeneration)captchaFailure()},'timeout-callback':()=>{if(generation===captchaGeneration)captchaFailure()},'error-callback':code=>{if(generation===captchaGeneration)captchaFailure(code);return true},'unsupported-callback':()=>{if(generation===captchaGeneration){captchaToken=null;captchaHelp('Этот браузер не поддерживает проверку безопасности. Обновите браузер.',false)}}});if(!captchaToken)captchaHelp()}).catch(()=>{if(generation===captchaGeneration){turnstilePromise=null;captchaHelp('Не удалось загрузить проверку безопасности. Попробуйте ещё раз.',true)}})
 }
 function captchaReset(){captchaToken=null;if(!captchaVisible())return;captchaHelp();if(widget===null){captchaSync();return}try{window.turnstile.reset(widget)}catch{captchaSync()}}
 function bindNav(){for(const [id,n] of [['reg-tab','reg'],['login-tab','login'],['forgot','reset'],['back-login','login'],['switch-reg','reg']])$(id).onclick=()=>{if(!busy){mode(n)}};$('captcha-retry').onclick=()=>{if(!busy)captchaReset()};initTheme()}
@@ -36,5 +36,43 @@ function attachForms(){
 function turnstileReady(){if(window.turnstile?.render)return Promise.resolve();if(turnstilePromise)return turnstilePromise;turnstilePromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;let timer;const fail=()=>{clearTimeout(timer);s.remove();reject(new Error('Turnstile unavailable'))};s.onload=()=>{clearTimeout(timer);window.turnstile?.render?resolve():fail()};s.onerror=fail;timer=setTimeout(fail,15000);document.head.append(s)});return turnstilePromise}
 bindNav();disableForms(true);attachForms();
 if(!(account?.enabled||(account?.pilot&&pilot))||!cfg?.url||!cfg?.publishableKey||!cfg?.turnstileSiteKey||!window.supabase?.createClient){status('Регистрация пока не открыта. Гайды и калькуляторы доступны без аккаунта.');return}
-(async()=>{try{db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:'sova-portal-account-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>mode('recovery'),0)}});const ses=checked(await db.auth.getSession());if(callbackSession||fragment.has('error'))history.replaceState(null,'',location.pathname+location.search);if(ses.session)await loadProfile();else mode(new URLSearchParams(location.search).get('mode')==='login'?'login':'reg');disableForms(false);if(fragment.has('error')&&!ses.session)status('Ссылка недействительна или устарела. Запросите новое письмо.',true)}catch(err){db=null;disableForms(true);status('Не удалось подключиться к регистрации. Попробуйте позже.',true)}})()
-})()
+(async()=>{try{db=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:'sova-portal-account-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovering=true;setTimeout(()=>mode('recovery'),0)}});const ses=checked(await db.auth.getSession());if(callbackSession||fragment.has('error'))history.replaceState(null,'',location.pathname+location.search);if(ses.session)await loadProfile();else {const requested=new URLSearchParams(location.search).get('mode');mode(['login','reset'].includes(requested)?requested:'reg')};disableForms(false);if(fragment.has('error')&&!ses.session)status('Ссылка недействительна или устарела. Запросите новое письмо.',true)}catch(err){db=null;disableForms(true);status('Не удалось подключиться к регистрации. Попробуйте позже.',true)}})()
+})();
+
+
+(()=>{
+ const byId=id=>document.getElementById(id);
+ for(const input of document.querySelectorAll('input[type=password]')){
+   const wrapper=document.createElement('div');
+   wrapper.className='password-wrap';
+   const toggle=document.createElement('button');
+   toggle.type='button';
+   toggle.setAttribute('aria-controls',input.id);
+   function reveal(visible){
+     input.type=visible?'text':'password';
+     toggle.textContent=visible?'Скрыть':'Показать';
+     toggle.setAttribute('aria-label',toggle.textContent+' пароль');
+   }
+   input.before(wrapper);
+   wrapper.append(input,toggle);
+   reveal(false);
+   toggle.onclick=()=>reveal(input.type==='password');
+   input.form.addEventListener('reset',()=>reveal(false));
+   new MutationObserver(()=>{if(input.form.classList.contains('hidden'))reveal(false)})
+     .observe(input.form,{attributes:true,attributeFilter:['class']});
+ }
+ byId('forgot').addEventListener('click',()=>{
+   if(!byId('reset').classList.contains('hidden')){
+     byId('reset-email').value=byId('login-email').value;
+     byId('reset-email').focus();
+   }
+ });
+ document.querySelector('.tabs').addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const login=e.key==='Home'||(e.key!=='End'&&e.target.id==='reg-tab');
+   const tab=byId(login?'login-tab':'reg-tab');
+   tab.focus();
+   tab.click();
+ });
+})();
