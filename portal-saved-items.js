@@ -2,7 +2,7 @@
 (()=>{
 const catalog=window.SOVA_SAVED_CATALOG;if(!catalog)return;
 const page=location.pathname.split('/').pop(),$=id=>document.getElementById(id);
-const accountPage=page==='portal-account.html',comparePage=page==='hero-comparison.html',kind=page==='events.html'?'event':page==='hero-generations.html'?'hero':null;
+const accountPage=page==='portal-account.html'||page==='portal-profile.html',comparePage=page==='hero-comparison.html',kind=page==='events.html'?'event':page==='hero-generations.html'?'hero':null;
 const storeKey='sova-portal-account-v1',table='portal_saved_items',roleNames={arena:'Арена',bearLead:'Медведь · рейдер',bearJoin:'Медведь · участник',attack:'Атака',defense:'Защита'};
 let db=null,user=null,state='guest',saved=new Map(),busy=new Set(),revision=0,comparisonButton=null,catalogStatus=null,positions=[],positionFrame=0,refreshPromise=null,focusTimer=0;
 const key=(k,id)=>k+':'+id,element=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=label;return n};
