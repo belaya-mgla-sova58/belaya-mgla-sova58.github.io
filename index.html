@@ -2901,8 +2901,17 @@ html body #appMain .site-search-v426 .sova-portal-account-link-v1:focus-visible{
  const block=document.querySelector('.bm-home-whats-new');
  const wide=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
  function moveUpdates(){
-  const book=document.getElementById(wide.matches?'sova-home-story-pc':'sova-home-story-teaser');
-  if(book && block){book.after(block);block.style.setProperty('--book-news-width',wide.matches?'390px':'420px');block.style.setProperty('margin-inline','auto','important');}
+  if(!block)return;
+  if(wide.matches){
+   const left=document.querySelector('.sova-book-bare-cover-v1 > .sova-book-left');
+   const slot=left?.querySelector(':scope > .sova-home-news-slot');
+   const news=document.getElementById('portal-news');
+   const anchor=slot?.contains(news)?slot:news?.closest('.sova-book-left')?news:null;
+   if(anchor){anchor.after(block);block.style.setProperty('--book-news-width','100%');block.style.setProperty('margin-inline','auto','important');}
+  }else{
+   const book=document.getElementById('sova-home-story-teaser');
+   if(book){book.after(block);block.style.setProperty('--book-news-width','420px');block.style.setProperty('margin-inline','auto','important');}
+  }
  }
  moveUpdates();
  wide.addEventListener('change',moveUpdates);
