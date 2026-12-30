@@ -36,6 +36,7 @@ async function visit(browser,filename,mode){
    ? {...devices['Pixel 7'],serviceWorkers:'block',reducedMotion:'reduce'}
    : {viewport:{width:1440,height:900},deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce'});
  const page=await context.newPage();
+ let closing=false;
  rec.rateLimited=[];
   // Browser tests must not write counters, forms, or analytics events.
   await page.route('**/*',route=>{
@@ -51,12 +52,17 @@ async function visit(browser,filename,mode){
       const local=localPath(u);
       if(local && !local.startsWith('.') && exists(local) && fs.statSync(local).isFile()){
         return route.fetch({maxRedirects:0,timeout:24000}).then(async res=>{
+          if(closing || page.isClosed())return;
           if(res.status()===429){
             rec.rateLimited.push(local);
             return route.fulfill({path:path.join(process.cwd(),local)});
           }
           return route.fulfill({response:res});
-        },()=>route.abort());
+        }).catch(async err=>{
+          if(closing || page.isClosed())return;
+          httpErrors.push('Fetch failed '+u.pathname+' '+String(err).slice(0,100));
+          await route.abort().catch(()=>{});
+        });
       }
     }
     return route.continue();
@@ -120,6 +126,7 @@ async function visit(browser,filename,mode){
   const shot='issues-'+(screenshots++)+'-'+mode+'-'+filename.replace(/[^a-z0-9.-]/gi,'_')+'.jpg';
   try{await page.screenshot({path:path.join(output,shot),type:'jpeg',quality:48,fullPage:false,timeout:4500});rec.screenshot=shot}catch(e){}
  }
+ closing=true;
  await context.close().catch(()=>{});
  return rec;
 }
