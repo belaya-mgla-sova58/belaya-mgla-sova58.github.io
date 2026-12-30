@@ -675,7 +675,7 @@ html[data-winter] body #sova-audit-mobile-nav .audit-nav-drawer a[aria-current]{
  const choices=[['day','День','Снежное сияние — светлая тема','<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],['night','Ночь','Полярная ночь — тёмная тема','<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>']];
  for(const [mode,name,title,art] of choices){const el=document.createElement('button');el.type='button';el.dataset.mode=mode;el.title=title;el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg><span>'+name+'</span>';el.addEventListener('click',e=>{e.stopPropagation();set(mode);try{localStorage.setItem(key,mode)}catch(e){}});button.append(el)}
  function set(mode){
-  const day=mode==='day';root.dataset.winter=day?'day':'night';
+  const day=mode==='day', next=day?'day':'night';if(root.dataset.winter!==next)root.dataset.winter=next;
   // The rare dossier's paper frame is decorative, not the portrait image.
   // Keep the approved light frame in day mode; stop pinning its old paper texture in night mode.
   for(const [el,image,position,size,repeat,color] of artwork){
@@ -718,7 +718,7 @@ html[data-winter] body #sova-audit-mobile-nav .audit-nav-drawer a[aria-current]{
    return;
   }
   const search=document.querySelector('.site-search-box-v426');
-  if(search&&search.parentElement&&search.getBoundingClientRect().width>180&&innerWidth>700){
+  if(search&&search.parentElement&&innerWidth>700&&search.getBoundingClientRect().width>180){
    const host=search.parentElement;host.classList.add('wp-search-host');if(button.parentElement!==host)search.after(button);bar.remove();
   }else{
    const main=document.querySelector('main.page > .main,body[data-sova-audit-merger] > .wrap')||document.querySelector('main')||document.querySelector('.wrap')||document.body;
