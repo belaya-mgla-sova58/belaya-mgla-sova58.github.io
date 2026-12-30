@@ -135,7 +135,7 @@ function init(){
 
   var launcher=el('a',{id:'madamUguLauncherV720',href:'#','aria-label':'Открыть шар предсказаний Мадам Угу'});
   var img=el('img',{fetchpriority:'low',decoding:'async',alt:'Мадам Угу',src:'assets/madam-ugu-branch-v682-qa4-400.webp'});
-  launcher.appendChild(img);document.body.appendChild(launcher);
+  img.loading='lazy';launcher.appendChild(img);document.body.appendChild(launcher);
   var closeLauncher=el('button',{id:'madamUguCloseLauncherV720','aria-label':'Скрыть Мадам Угу ×'},'×');
   document.body.appendChild(closeLauncher);
 
@@ -400,12 +400,13 @@ function pickFortune(pool,textOf,book,daily){
   }
   launcher.onclick=function(e){
     e.preventDefault();
-    overlay.classList.add('is-open');
+    overlay.classList.add('is-open');launcher.setAttribute('aria-expanded','true');close.focus({preventScroll:true});
     document.documentElement.style.overflow='hidden';
     requestAnimationFrame(positionModalClose);
     setTimeout(positionModalClose,60);
   };
-  close.onclick=function(){overlay.classList.remove('is-open');document.documentElement.style.overflow=''};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-open'))close.click()});
+  close.onclick=function(){launcher.setAttribute('aria-expanded','false');launcher.focus({preventScroll:true});overlay.classList.remove('is-open');document.documentElement.style.overflow=''};
   window.addEventListener('resize',function(){if(overlay.classList.contains('is-open'))positionModalClose()});
   overlay.addEventListener('click',function(e){if(e.target===overlay)close.click()});
   closeLauncher.onclick=function(){launcher.remove();closeLauncher.remove()};

@@ -160,8 +160,8 @@ function init(){
   layer.innerHTML=`<div class="sova-support-shade" data-sova-close></div><div class="sova-support-shell"><button id="sovaSupportClose" class="sova-support-close" type="button" aria-label="Закрыть окошко" data-sova-close>×</button><section class="sova-support-dialog"><img class="sova-support-owl" src="${OWL_SRC}" alt="Милая белая сова с подарком"><div class="sova-support-kicker">🦉 Маленькая совиная просьба</div><h2 class="sova-support-title" id="sovaSupportTitle">Сова не кит,<br><span>но тоже любит подарочки</span> 💜</h2><p>До китовых запасов мне далеко, зато энтузиазма хоть отбавляй! 😂</p><p>Если вдруг захотите порадовать Сову подарочком в игре, буду очень рада! 💜</p><div class="sova-support-id"><div class="sova-support-id-label">🎁 Мой игровой ID</div><div class="sova-support-id-row"><span class="sova-support-id-num">${GAME_ID}</span><button type="button" class="sova-support-copy" id="sovaSupportCopy">⧉ Копировать</button></div><div class="sova-support-status" role="status" aria-live="polite" id="sovaSupportStatus"></div></div><p class="sova-support-aside">Сова, конечно, птица гордая… но от маленькой порции доната крылья не отвалятся! 😏✨</p><div class="sova-support-thanks">Спасибо каждому за поддержку! ❤️</div></section></div>`;
   document.body.append(layer);
   const reset=()=>{layer.hidden=true;button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});};
-  const close=()=>{if(layer.open)layer.close();reset();};
-  const open=()=>{if(layer.open)return;layer.hidden=false;layer.showModal();button.setAttribute('aria-expanded','true');layer.querySelector('.sova-support-close').focus({preventScroll:true});};
+  const close=()=>{if(layer.open)layer.close();};
+  const open=()=>{if(layer.open)return;layer.hidden=false;layer.showModal();button.setAttribute('aria-expanded','true');layer.scrollTop=0;layer.querySelector('.sova-support-close').focus({preventScroll:true});};
   layer.addEventListener('cancel',e=>{e.preventDefault();close()});
   layer.addEventListener('close',()=>{if(!layer.open)reset()});
   button.addEventListener('click',()=>layer.hidden?open():close());

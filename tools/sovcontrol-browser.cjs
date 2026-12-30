@@ -115,7 +115,7 @@ async function heroNav(page,ctx,rec){
     const bar=document.querySelector('nav.mobile-bottom-v424'),br=bar.getBoundingClientRect();
     const r=el.getBoundingClientRect();
     const links=[...el.querySelectorAll('a[href^="#"]')].map(a=>{const b=a.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,hit=document.elementFromPoint(x,y);return {href:a.getAttribute('href'),visible:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,hit:!!hit&&a.contains(hit),target:!!document.getElementById(a.hash.slice(1))};});
-    return {navBottom:r.bottom,barTop:br.top,position:getComputedStyle(el).position,viewport:innerWidth,forced:document.documentElement.classList.contains('force-desktop-root'),bodyClass:document.body.className,links};
+    return {navBottom:r.bottom,barTop:br.width&&br.height&&getComputedStyle(bar).visibility!=="hidden"?br.top:innerHeight,position:getComputedStyle(el).position,viewport:innerWidth,forced:document.documentElement.classList.contains('force-desktop-root'),bodyClass:document.body.className,links};
   });
   assert.equal(result.position,'relative','guide navigation must be in flow on tablet: '+JSON.stringify(result));
   assert(result.links.filter(x=>x.visible).length>0,'no visible guide links');

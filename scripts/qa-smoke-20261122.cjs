@@ -135,6 +135,15 @@ async function scenario(page,pathName,mode,record){
     await task('owl_close',async()=>{
       const launcher=page.locator('#madamUguLauncherV720');
       await launcher.waitFor({state:'attached',timeout:8500});
+      if(await launcher.evaluate(el=>!!el.closest('.sova-cover-owl-dock-v2'))){
+        const modal=page.locator('#madamUguOverlayV720');
+        await launcher.click({timeout:8000});
+        await modal.waitFor({state:'visible',timeout:4500});
+        await modal.locator('#madamUguModalCloseV720').click({timeout:5000});
+        await modal.waitFor({state:'hidden',timeout:5000});
+        await launcher.waitFor({state:'visible'});
+        return 'Docked owl opens and closes the prediction dialog';
+      }
       if(mode==='android'){
         await launcher.waitFor({state:'visible',timeout:8500});
         const close=page.locator('#bmOwlDismissV1097:visible, #madamUguCloseLauncherV720:visible').first();
@@ -212,6 +221,16 @@ async function scenario(page,pathName,mode,record){
   }
   if(pathName==='/news.html'){
     await task('news_card_artwork',async()=>{
+      await page.locator('#portal-news').waitFor({state:'attached',timeout:12000});
+      if(await page.locator('#portal-news').count()){
+        for(const target of ['news-elena.html','creative-corner.html','news-ru.html','site-updates.html']){
+          const card=page.locator('#portal-news a[href="'+target+'"]');
+          await card.scrollIntoViewIfNeeded();
+          await card.locator('img').first().evaluate(img=>img.decode());
+          if(!await card.isVisible())throw Error('Missing news card '+target);
+        }
+        return 'News address leads to four illustrated cards';
+      }
       const cards=await page.evaluate(()=>{
         const checks=['.news-category-card.elena','.news-category-card.creative-corner-fast-v1','.news-category-card.creative:not(.creative-corner-fast-v1)'];
         return checks.map(sel=>{const el=document.querySelector(sel);return {selector:sel,exists:!!el,image:el?getComputedStyle(el).backgroundImage:''}});
@@ -1342,6 +1361,8 @@ async function scenario(page,pathName,mode,record){
   if(pathName==='/essence-mithril-calculator.html'){
     await task('essence_stock_inputs',async()=>{
       const essence=page.locator('#ecStockEssence'),mithril=page.locator('#ecStockMithril');
+      const stock=page.locator('details.bm-ec-stock-v1:not([open]) > summary');
+      if(await stock.count())await stock.click();
       await essence.fill('1234');await essence.dispatchEvent('change');
       await mithril.fill('100');await mithril.dispatchEvent('change');
       if(await essence.inputValue()!=='1234')throw Error('Essence stock input not retained');
@@ -1358,6 +1379,8 @@ async function scenario(page,pathName,mode,record){
       await to.selectOption('10');
       const before=await page.locator('#fireSteps .calc-step-v378').count();
       if(before<10)throw Error('FC1–FC2 progression did not create enough steps: '+before);
+      const stock=page.locator('details:not([open])').filter({has:page.locator('#refineOwned')});
+      if(await stock.count())await stock.locator('summary').first().click();
       await page.locator('#refineOwned').fill('20');
       await page.locator('#refineOwned').dispatchEvent('change');
       await page.reload({waitUntil:'domcontentloaded',timeout:25000});
@@ -1641,17 +1664,21 @@ async function inspect(browser,ctx,mode,pathName){
         isMobile:true,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'
       });
       try{
-        for(const pathName of ['/','/calculators.html','/news.html']){
+        for(const pathName of ['/','/calculators.html','/news-ru.html']){
           const page=await ctx.newPage();
           const item={width,path:pathName,issues:[]};
           try{
             const response=await page.goto(ORIGIN+pathName,{waitUntil:'domcontentloaded',timeout:25000});
             await page.waitForTimeout(900);
             item.status=response?.status()||0;
+            const drawerToggle=page.locator('#mobileMenuToggle');
+            await drawerToggle.click({timeout:6000});
+            await page.waitForFunction(()=>document.querySelector('#mobileMenuToggle')?.getAttribute('aria-expanded')==='true');
+            await page.waitForTimeout(500);
             const geometry=await page.evaluate(()=>{
               const visible=el=>{if(!el)return false;const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0};
-              const nav=document.querySelector('nav.mobile-bottom-v424');
-              const links=nav?[...nav.querySelectorAll(':scope > a')]:[];
+              const nav=document.querySelector('.nav-wrap > nav');
+              const links=nav?[...nav.querySelectorAll(':scope > a.route-link')]:[];
               const navRect=nav?.getBoundingClientRect();
               const linkRects=links.map(a=>{const r=a.getBoundingClientRect();return {label:a.textContent.trim(),left:r.left,right:r.right,width:r.width,height:r.height}});
               const overflow=Math.max(0,document.documentElement.scrollWidth-innerWidth);
@@ -1663,7 +1690,9 @@ async function inspect(browser,ctx,mode,pathName){
             if(item.status>=400)item.issues.push('HTTP '+item.status);
             if(geometry.overflow>8)item.issues.push('Horizontal overflow '+geometry.overflow+'px');
             if(!geometry.navVisible)item.issues.push('Mobile navigation is hidden');
-            if(geometry.linkCount!==5)item.issues.push('Expected five mobile links, found '+geometry.linkCount);
+            if(geometry.linkCount<8||geometry.links.some(a=>a.height<32))item.issues.push('Missing primary navigation entries: '+geometry.linkCount);
+            await page.locator('#sovaMobileCloseV986').click({timeout:5000});
+            await page.waitForTimeout(400);
             if(geometry.clipping.length)item.issues.push('Clipped or too narrow navigation links: '+JSON.stringify(geometry.clipping));
             if(pathName==='/'){
               // Consent may cover the support button on first visit: dismiss it for testing.

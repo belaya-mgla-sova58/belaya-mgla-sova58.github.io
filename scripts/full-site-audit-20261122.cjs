@@ -36,6 +36,7 @@ async function visit(browser,filename,mode){
    ? {...devices['Pixel 7'],serviceWorkers:'block',reducedMotion:'reduce'}
    : {viewport:{width:1440,height:900},deviceScaleFactor:1,serviceWorkers:'block',reducedMotion:'reduce'});
  const page=await context.newPage();
+ rec.rateLimited=[];
   // Browser tests must not write counters, forms, or analytics events.
   await page.route('**/*',route=>{
     const request=route.request();
@@ -44,6 +45,20 @@ async function visit(browser,filename,mode){
     if(!['GET','HEAD'].includes(request.method())||
        /^(?:mc\.yandex\.(?:ru|com)|(?:www\.)?googletagmanager\.com|(?:www\.)?google-analytics\.com)$/i.test(hostname))
       return route.abort();
+    // Retain live results, recording local fallbacks separately when Pages throttles the runner.
+    const u=new URL(request.url());
+    if(u.origin===origin.origin && request.method()==='GET' && /\.(?:html|css|js|webp|png|jpe?g|svg|woff2?|gif)$/i.test(u.pathname)){
+      const local=localPath(u);
+      if(local && !local.startsWith('.') && exists(local) && fs.statSync(local).isFile()){
+        return route.fetch({maxRedirects:0,timeout:24000}).then(async res=>{
+          if(res.status()===429){
+            rec.rateLimited.push(local);
+            return route.fulfill({path:path.join(process.cwd(),local)});
+          }
+          return route.fulfill({response:res});
+        },()=>route.abort());
+      }
+    }
     return route.continue();
   });
  const errors=[],httpErrors=[];
@@ -62,7 +77,7 @@ async function visit(browser,filename,mode){
    const images=[...document.querySelectorAll('img')];
    const shown=images.filter(el=>{const r=el.getBoundingClientRect();const cs=getComputedStyle(el);return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&cs.visibility!=='hidden'&&cs.display!=='none'});
    return {
-     title:document.title,h1:document.querySelectorAll('h1').length,
+     title:document.title,h1:document.querySelectorAll('h1').length+(document.querySelector('#furnace-panel')?.shadowRoot?.querySelectorAll('h1').length||0),
      description:!!document.querySelector('meta[name="description"][content]'),
      noindex:/\bnoindex\b/i.test(document.querySelector('meta[name="robots"]')?.content||""),
      heroHeader:(()=>{const root=document.querySelector(".jero-page, .epic-page");if(!root)return null;return {heading:root.querySelector("h1")?.textContent.trim()||"",mobile:document.querySelector(".mobile-topbar-title small")?.textContent.trim()||"",icons:root.querySelectorAll(".jero-kicker .jero-chip img,.epic-kicker .epic-chip img").length}})(),
@@ -131,6 +146,7 @@ async function visit(browser,filename,mode){
  const summary={
   pages:pages.length,checks:records.length,publicChecks:publicChecks.length,
   legacyChecks:records.length-publicChecks.length,
+  limitedChecksWithLocalFallback:publicChecks.filter(x=>x.rateLimited?.length).length,
   problematicPublic:publicChecks.filter(x=>x.issues.length).length,
   missingLocal:publicChecks.filter(x=>x.missingLocal.length).length,
   failedAssets:publicChecks.filter(x=>x.httpAssetFailures.length).length,
