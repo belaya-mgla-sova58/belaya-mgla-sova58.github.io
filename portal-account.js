@@ -7,8 +7,14 @@ const fragment=new URLSearchParams(location.hash.slice(1));
 const callbackSession=fragment.has('access_token')&&fragment.has('refresh_token');
 let pilot=false;try{if(new URLSearchParams(location.search).get('preview')==='1'||callbackSession)sessionStorage.setItem('sova-portal-preview','1');pilot=sessionStorage.getItem('sova-portal-preview')==='1'}catch{}
 let db=null,widget=null,captchaToken=null,busy=false,currentMode=null,captchaGeneration=0,turnstilePromise=null,recovering=fragment.get('type')==='recovery';
-function status(text,error=false){const e=$('status');e.textContent=text;e.classList.toggle('error',error);e.classList.toggle('hidden',!text)}
-function mode(name){const changed=currentMode!==name;currentMode=name;for(const id of modes)$(id).classList.toggle('hidden',id!==name);$('reg-tab').setAttribute('aria-selected',String(name==='reg'));$('login-tab').setAttribute('aria-selected',String(name==='login'||name==='reset'));$('captcha-box').classList.toggle('hidden',!['reg','login','reset'].includes(name));document.querySelector('.tabs').classList.toggle('hidden',name==='recovery');status('');if(changed){if(name!=='recovery'){const url=new URL(location.href);url.searchParams.set('mode',name);history.replaceState(null,'',url)}captchaSync()}}
+function status(text,error=false){const e=$('status');
+ const inline=$('login-error');
+ const showInline=error&&currentMode==='login';
+ inline.textContent=showInline?text:'';
+ inline.classList.toggle('hidden',!showInline);
+ if(showInline)text='';
+ e.textContent=text;e.classList.toggle('error',error);e.classList.toggle('hidden',!text)}
+function mode(name){const changed=currentMode!==name;if(changed&&currentMode==='login')$('login-pw').value='';currentMode=name;for(const id of modes)$(id).classList.toggle('hidden',id!==name);$('reg-tab').setAttribute('aria-selected',String(name==='reg'));$('login-tab').setAttribute('aria-selected',String(name==='login'||name==='reset'));$('captcha-box').classList.toggle('hidden',!['reg','login','reset'].includes(name));document.querySelector('.tabs').classList.toggle('hidden',name==='recovery');status('');if(changed){if(name!=='recovery'){const url=new URL(location.href);url.searchParams.set('mode',name);history.replaceState(null,'',url)}captchaSync()}}
 function disableForms(on){for(const f of document.querySelectorAll('form button[type=submit]'))f.disabled=on}
 function captchaVisible(){return ['reg','login','reset'].includes(currentMode)}
 function captchaHelp(message='',retry=false){$('captcha-help').textContent=message;$('captcha-help').classList.toggle('hidden',!message);$('captcha-retry').classList.toggle('hidden',!retry)}
@@ -23,8 +29,28 @@ function captchaReset(){captchaToken=null;if(!captchaVisible())return;captchaHel
 function bindNav(){for(const [id,n] of [['reg-tab','reg'],['login-tab','login'],['forgot','reset'],['back-login','login'],['switch-reg','reg']])$(id).onclick=()=>{if(!busy){mode(n)}};$('captcha-retry').onclick=()=>{if(!busy)captchaReset()};initTheme()}
 function initTheme(){let t='night';try{const saved=localStorage.getItem('sova-portal-theme-v2');if(saved==='day'||saved==='night')t=saved}catch{}const btn=$('theme');function apply(value){document.documentElement.dataset.theme=value;btn.textContent=value==='day'?'☾ Ночь':'☀ День';try{localStorage.setItem('sova-portal-theme-v2',value)}catch{}}apply(t);btn.onclick=()=>apply(document.documentElement.dataset.theme==='night'?'day':'night')}
 function setBusy(next){busy=next;disableForms(next||!db)}
-function errorText(err){const code=err?.code||'';if(code==='invalid_credentials')return 'Не удалось войти. Проверьте почту и пароль.';if(code==='email_not_confirmed')return 'Сначала подтвердите электронную почту.';if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')return 'Слишком много попыток. Попробуйте позже.';if(code==='captcha_failed')return 'Повторите проверку безопасности.';if(code==='weak_password')return 'Выберите более надёжный пароль.';return 'Не удалось выполнить действие. Проверьте данные и повторите позже.'}
-async function run(e,action,needsCaptcha=true){e.preventDefault();if(!db||busy)return;if(needsCaptcha&&!captchaToken){status('Пройдите проверку безопасности.',true);return}setBusy(true);try{await action()}catch(err){status(errorText(err),true)}finally{if(needsCaptcha)captchaReset();setBusy(false);for(const field of e.target.querySelectorAll('input[type=password]'))field.value=''}}
+function errorText(err){const code=err?.code||'';if(code==='invalid_credentials')return 'Почта или пароль не подошли. Проверьте адрес и раскладку клавиатуры. Если забыли пароль, нажмите «Забыли пароль?».';if(code==='email_not_confirmed')return 'Сначала подтвердите электронную почту.';if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')return 'Слишком много попыток. Попробуйте позже.';if(code==='captcha_failed')return 'Повторите проверку безопасности.';if(code==='weak_password')return 'Выберите более надёжный пароль.';return 'Не удалось выполнить действие. Проверьте данные и повторите позже.'}
+async function run(e,action,needsCaptcha=true){
+ e.preventDefault();
+ if(!db||busy)return;
+ const login=e.target.id==='login';
+ const field=$(login?'login-pw':e.target.id+'-pw');
+ if(field)field.dispatchEvent(new Event('mask-password'));
+ if(needsCaptcha&&!captchaToken){status('Дождитесь проверки безопасности и попробуйте снова.',true);return}
+ status('');
+ setBusy(true);
+ let completed=false;
+ try{
+  await action();
+  completed=true;
+ }catch(err){
+  status(errorText(err),true);
+ }finally{
+  if(field&&(!login||completed))field.value='';
+  if(needsCaptcha)captchaReset();
+  setBusy(false);
+ }
+}
 function checked(r){if(r.error)throw r.error;return r.data}
 async function loadProfile(){const ses=checked(await db.auth.getSession());if(!ses.session){mode('login');return}const result=checked(await db.auth.getUser());if(!result.user||result.user.is_anonymous){await db.auth.signOut({scope:'local'});mode('login');return}if(recovering){mode('recovery');return}captchaRemove();location.replace('portal-profile.html')}
 function attachForms(){
@@ -57,6 +83,7 @@ if(!(account?.enabled||(account?.pilot&&pilot))||!cfg?.url||!cfg?.publishableKey
    wrapper.append(input,toggle);
    reveal(false);
    toggle.onclick=()=>reveal(input.type==='password');
+   input.addEventListener('mask-password',()=>reveal(false));
    input.form.addEventListener('reset',()=>reveal(false));
    new MutationObserver(()=>{if(input.form.classList.contains('hidden'))reveal(false)})
      .observe(input.form,{attributes:true,attributeFilter:['class']});
