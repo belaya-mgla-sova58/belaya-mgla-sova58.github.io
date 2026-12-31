@@ -12,7 +12,7 @@ const hints={
  stock:'Введите запасы и выберите день подготовки. Склад не списывает материалы автоматически.',
  calc:'Откройте калькулятор и нажмите «Сохранить в кабинет». Сохраняется текст итогов на момент расчёта.',
  squad:'Укажите героев по порядку. Доли войск в сумме должны давать 100%.',
- calendar:'Время указывается для выбранной зоны. Сохраните событие в календарь телефона для напоминания за 15 минут.'
+ calendar:'Для каждой ловушки укажите время своего альянса. Для новых событий по умолчанию выбран часовой пояс устройства. Сохраните событие в календарь телефона для напоминания за 15 минут.'
 };
 function el(tag,txt='',cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;
@@ -32,7 +32,6 @@ function field(box,key,label,type='text',opts={}){
 function options(input,entries){
  for(const [key,name] of Object.entries(entries))input.add(new Option(name,key));
 }
-function stamp(t){return new Date(t).toISOString().slice(0,16)}
 function timeOf(d){return Date.parse(d.date+'Z')-Number(d.zone)*60000}
 function countdown(t){
  const mins=Math.ceil((t-Date.now())/60000);
@@ -168,7 +167,13 @@ window.startPlanner=async(db,uid)=>{
     const val=Math.abs(i);
     zone.add(new Option('UTC'+(i<0?'−':'+')+Math.floor(val/60)+':'+String(val%60).padStart(2,'0')+(i===180?' · МСК':''),i));
    }
-   zone.value='180';
+   zone.value=String(-new Date().getTimezoneOffset());
+   if(!row){
+    const date=get('date');
+    let manual=false;
+    zone.onchange=()=>{manual=true};
+    date.onchange=()=>{if(!manual&&date.value)zone.value=String(-new Date(date.value).getTimezoneOffset())};
+   }
    note();
   }
   if(k==='calc'){
@@ -210,11 +215,7 @@ window.startPlanner=async(db,uid)=>{
   }else{
    tools.append(btn(k==='calendar'?'+ Событие':'+ Отряд',()=>editor(k),'plan-save'));
    if(k==='calendar'){
-    for(const time of ['16:30','21:00'])tools.append(btn('Медведь · '+time+' МСК',()=>{
-     const now=Date.now()+180*60000;
-     const date=stamp(now).slice(0,11)+time;
-     editor(k,null,{title:'Медведь',zone:180,date:date<stamp(now)?stamp(Date.parse(date+'Z')+86400000):date});
-    }));
+    tools.append(btn('+ Ловушка медведя',()=>editor(k,null,{title:'Медведь'})));
     records.sort((a,b)=>{
      const x=timeOf(a.payload),y=timeOf(b.payload),now=Date.now();
      return (x<now)-(y<now)||(x<now?y-x:x-y);
