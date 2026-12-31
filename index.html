@@ -2544,7 +2544,7 @@ html body.is-home-route #appMain #home-svs-secrets[hidden]{display:none!importan
 <a class="home-join58-v1" href="join-58.html"><span class="home-join58-emblem" aria-hidden="true">58</span><span class="home-join58-copy"><b>Государство 58 приглашает!</b><small>Планируешь перенос? Познакомься с нами.</small></span><span class="home-join58-arrow" aria-hidden="true">›</span></a>
 
 <div class="sova-book-appendix">
- <div class="sova-book-appendix-items"><div class="ogonek-new-marker-v1201"><span>✦ Новый выпуск № 04</span></div>
+ <div class="sova-book-appendix-items"><a id="vgb-winter-interview" href="vgb-svoi-lyudi.html" style="display:block!important;width:100%!important;max-width:900px;margin:16px auto!important;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px #b18f58"><picture style="display:block"><source media="(max-width:700px)" srcset="assets/vgb-winter/mobile.webp"><img style="display:block!important;width:100%!important;height:auto!important;max-height:none!important" src="assets/vgb-winter/banner.webp" alt="Свои люди. Новогоднее интервью (VgB)HiTmaN74 с участниками альянса. Читать"></picture></a><div class="ogonek-new-marker-v1201"><span>✦ Новый выпуск № 04</span></div>
 <div class="ogonek-news-feature home-ogonek-feature-v1200">
 <a class="ogonek-feature-link" href="ogonek.html">
 <picture style="display:contents"><source media="(min-width:1100px) and (hover:hover) and (pointer:fine)" srcset="assets/ogonek-home-480.webp 480w, assets/ogonek-home-960.webp 960w, assets/bm-home-ogonek-two-cups-v4.webp 1536w" sizes="(max-width:1550px) calc(50vw - 160px), 720px" type="image/webp"><img src="assets/bm-home-ogonek-two-cups-v4.webp" srcset="assets/ogonek-home-480.webp 480w, assets/ogonek-home-960.webp 960w" sizes="(max-width: 500px) calc(100vw - 50px), (max-width: 1099px) 100vw, (max-width: 1550px) calc(50vw - 160px), 720px" alt="К вам на огонёк: две чашки чая у камина" width="2048" height="680" loading="lazy" fetchpriority="low" decoding="async"></picture>
@@ -2869,7 +2869,7 @@ html body.is-home-route #appMain #home-svs-secrets[hidden]{display:none!importan
  if (bear) bear.before(bearHome);
  const newsHome=document.createComment('original news position');
  const interviewHome=document.createComment('original interview position');
- const interviewUnderNews=document.createElement('div');
+ const vgbWinter=document.getElementById('vgb-winter-interview'); const interviewUnderNews=document.createElement('div');
  interviewUnderNews.className='bm-home-ogonek-under-news';
  news.before(newsHome);
  marker.before(interviewHome);
@@ -2879,7 +2879,7 @@ html body.is-home-route #appMain #home-svs-secrets[hidden]{display:none!importan
    if (guideHome) guideHome.after(...desktopGuides);
    newsSlot.append(news);
    newsSlot.after(interviewUnderNews);
-   interviewUnderNews.append(marker,interview);
+   interviewUnderNews.append(vgbWinter,marker,interview);
    if (bear&&bearPage) bearPage.append(bear);
    setToolCards(true);
    if (stateIcon) stateIcon.src='assets/bm-home-state58-snow-house-v1.webp';
@@ -2893,7 +2893,7 @@ html body.is-home-route #appMain #home-svs-secrets[hidden]{display:none!importan
    newsHome.after(news);
    if (bear) bearHome.after(bear);
    setToolCards(false);
-   interviewHome.after(marker,interview);
+   interviewHome.after(vgbWinter,marker,interview);
    interviewUnderNews.remove();
    if (stateIcon && stateIconMobile) stateIcon.setAttribute('src',stateIconMobile);
    if (extraAlliance?.isConnected && extraBattle) extraAlliance.replaceWith(extraBattle);
