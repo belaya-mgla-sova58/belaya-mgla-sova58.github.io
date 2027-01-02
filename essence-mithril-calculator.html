@@ -796,9 +796,9 @@ html[data-winter] body .ec-panel[aria-labelledby="ecItemsTitle"] :is(h2,h3,.ec-p
 </div>
 <div class="ec-panel-actions"><button type="button" class="ec-secondary" id="ecXpReset">Сбросить расчёт опыта</button><span class="ec-status" role="status" aria-live="polite" id="ecXpStatus"></span></div>
 <details class="ec-info-details"><summary> Как считается опыт и что можно использовать</summary>
-<p>Золотое 0→100: <b>73 320 опыта</b>. Красное 1→100: <b>502 000 опыта</b>. Полный путь по обеим шкалам: <b>575 320 опыта</b> на один предмет (плюс отдельные материалы Ковки, повышения и укрепления).</p>
+<p>Золотое 0→100: <b>73 320 опыта</b>. Красное 1→100: <b>501 050 опыта</b>. Полный путь по обеим шкалам: <b>574 370 опыта</b> на один предмет (плюс отдельные материалы Ковки, повышения и укрепления).</p>
 <p>Для усиления можно использовать предметы опыта по 10 или 100 единиц, а также ненужное снаряжение: серое даёт 10, зелёное 30, синее 60, фиолетовое 150 опыта. При обычной перековке доступного золотого снаряжения возвращается 100% потраченного опыта; перековка мастерства возвращает только 50% Камней эссенции. <b>Важно:</b> по свидетельствам игроков, после повышения предмета до красного обычная перековка его опыта недоступна. Поэтому до повышения в красное проверь, правильно ли распределён опыт.</p>
-<p class="ec-source">Таблицы: <a href="https://whiteoutdata.com/data/hero-gear-xp-chart/" target="_blank" rel="noopener noreferrer">обычное усиление 1–100</a> · <a href="https://wos.h5joy-games.com/gears/hero-gears/" target="_blank" rel="noopener noreferrer">красное усиление 1–100</a> · <a href="https://www.bluestacks.com/blog/updates/white-out-survival/wos-ramadan-update-en.html" target="_blank" rel="noopener noreferrer">изменения перековки</a>.</p>
+<p class="ec-source">Таблицы: <a href="https://whiteoutdata.com/data/hero-gear-xp-chart/" target="_blank" rel="noopener noreferrer">обычное усиление 1–100</a> · <a href="https://whiteout-companion.com/en/guides/hero-gear/" target="_blank" rel="noopener noreferrer">красное усиление 1–100 и проверенные суммы</a> · <a href="https://www.bluestacks.com/blog/updates/white-out-survival/wos-ramadan-update-en.html" target="_blank" rel="noopener noreferrer">изменения перековки</a>.</p>
 <p class="ec-source">Данные получены из сторонних игровых таблиц. Перед крупным расходом в RU-версии сверь отображаемую стоимость с игрой. Если опыт уже частично вложен в текущий уровень, калькулятор не вычитает этот остаток автоматически.</p>
 </details>
 </section>
@@ -1179,7 +1179,7 @@ return 1900+50*(level-90);
 const legendaryXP=level=>{
 if(level<=1||level>100||level%20===0)return 0;
 if(level<=19)return 2500+50*(level-2);
-if(level<=39)return 3500+50*(level-21);
+if(level<=39)return 3450+50*(level-21);
 if(level<=59)return 4450+50*(level-41);
 if(level<=79)return 5500+100*(level-61);
 return 7500+100*(level-81);
